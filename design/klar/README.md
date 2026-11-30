@@ -10,6 +10,7 @@ folder by hand. How to use it: [`docs/design-system.md`](../../docs/design-syste
 | Approved | 2026-11-30, by the project owner ("reviewed and approved in Claude Design") |
 | Imported | 2026-11-30 (Phase 0, WX-1) |
 | Canonical tokens | `tokens.json`, sha256 `085585794eeae0e0…` |
+| Cross-checked | owner's zip export (2026-11-30 15:38, sha256 `6128a3480ccc72b6…`): 55 of 56 mapped files byte-identical, including every logo, icon, doc, port and the theme. `tokens.css` differs only in form (design-page variant with usage comments and 11 extra `--text-*` shorthands); all 69 shared variables have equal values. The repo keeps the `build-tokens.mjs` output that `check:tokens` verifies. The zip's favicon PNGs equal the `favicon.ico` entries. |
 
 ## Contents
 
