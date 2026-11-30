@@ -9,5 +9,10 @@
   "failureModeSource": "explicit",
   "source": "human",
   "autoKey": null,
-  "disposition": null
+  "disposition": {
+    "status": "resolved",
+    "by": "ana-ya (project owner; decision given in chat 2026-11-30, recorded by the orchestrator)",
+    "ts": "2026-11-30T12:53:43Z",
+    "note": "The contradicted claim (\"Gate G0 is passed\" in the /project-factory:init report) was false: init installs the loop only, while G0 also needs scaffold, green lint/build, stack ADR, .env.example and (WX-1) the design foundation. Fixed by evidence, not by waiver: ADR-0001 + scaffold (ef97712→d993395), Klar integration (0ca84b9), CI phase-aware fix + favicon (3d6f5c6); G0 criteria evidenced in docs/phase-0-checklist.md §3.1, docs/qa/phase-0-audit/{g0-battery,design-integration,ci-replay}-2026-11-30.txt. Root causes logged as framework findings F-01 (gate-status G0 computed from 2 file checks) and F-03 (init locks before scaffold). No Refs: PD-x: no process-auditor PD was raised; the fix landed as ordinary G0 work."
+  }
 }

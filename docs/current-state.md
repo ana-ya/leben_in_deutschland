@@ -6,17 +6,17 @@
 
 ## Last Updated
 
-- **Date and time:** 2026-11-30 11:30:00 (Europe/Berlin)
-- **Current phase:** Phase 0
-- **Last completed gate:** none — G0 is open (see `docs/phase-0-checklist.md` § 3.1)
+- **Date and time:** 2026-11-30 16:00:00 (Europe/Berlin)
+- **Current phase:** Phase 1
+- **Last completed gate:** G0
 - **Active change:** none
-- **Progress:** The loop is installed; the default stack is scaffolded (ADR-0001); the approved Klar design system is integrated (ADR-0003): tokens and theme, fonts, `lang="de"`, icons, manifest and logos. Components are kept as reference and ported per slice. The G0 commands are green and axe reports 0 serious/critical violations. G0 is ready for owner sign-off; it waits only on the human disposition of correction COR-1 and acceptance of CI's expected pre-Phase-1 red.
-- **Next task:** PAUSED for the owner: disposition COR-1 and sign off G0 (checklist § 3.1). Optional: provide `favicon.ico` (D-07). Then Phase 1 via the requirements-analyst (WX-2). Do NOT start Phase 1 before that.
+- **Progress:** G0 earned on 2026-11-30 with owner sign-off. Done so far: loop installed, default stack scaffolded (ADR-0001), Klar design system integrated (ADR-0003), CI made phase-aware (F-12) and green in a clean-clone replay, favicon.ico packed, correction COR-1 resolved. Phase 1 has started.
+- **Next task:** Phase 1 (WX-2). Run the requirements-analyst subagent on the owner's product input to produce `docs/product-brief.md`, `docs/requirements.md` and the batched clarification list, then Checkpoint 1. After G1: PAUSE for product design + prototype in Claude Design (WX-3).
 - **Claims:**
-  - Loop installed and git hooks fire — evidence: `trace/ledger.jsonl` (hook-run events), `docs/phase-0-checklist.md` rows E-09, E-10
-  - G0 command set green after scaffold — evidence: `docs/qa/phase-0-audit/g0-battery-2026-11-30.txt`
+  - G0 earned — evidence: `docs/phase-0-checklist.md` § 3.1, `docs/qa/phase-0-audit/g0-battery-2026-11-30.txt`
   - Klar design system integrated and verified — evidence: `docs/qa/phase-0-audit/design-integration-2026-11-30.txt`, `design/klar/README.md`
-  - Integrity lock verifying — evidence: `factory-lock.json`, `docs/qa/phase-0-audit/design-integration-2026-11-30.txt`
+  - CI green on Phase 0 (local replay) — evidence: `docs/qa/phase-0-audit/ci-replay-2026-11-30.txt`
+  - COR-1 resolved — evidence: `retro/corrections/001-g0-is-not-passed-yet.correction.json`
 
 > This header is machine-read: keep the exact formats `Phase <N>` and `G<N>`,
 > and give every done/verified claim an evidence path — `gate-status`
@@ -65,6 +65,6 @@ npx openspec validate --all --strict
 - The PostToolUse ESLint hook exits 2 on ESLint *errors* in edited files. Fix them; never bypass.
 - `qa-verify`/`gate-status` run in strict mode because `app/` exists, so NOT-EARNED lines are expected until real evidence exists (checklist § 3.1, F-08).
 - `next dev` re-adds the Next.js agent-rules block to AGENTS.md. It is already committed there; keep it.
-- Open correction COR-1 makes `gate-status` and `correct --check` render red until a human dispositions it. That is intended.
+- CI release hygiene is phase-aware (`scripts/check-release-mode.mjs`): it switches on when the capability plan or any OpenSpec change exists. Don't delete either to dodge it.
 - Never commit absolute home paths or the OS username. The pre-commit hook blocks them (checklist E-23); write `~` instead. History was rewritten on 2026-11-30 to remove one (V-07).
 - Do not archive OpenSpec changes before implementation and smoke test.
