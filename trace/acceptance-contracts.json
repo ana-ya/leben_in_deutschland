@@ -855,6 +855,14 @@
         "status": "mechanism-ok"
       }
     ],
+    "FR-80": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "mechanism-ok"
+      }
+    ],
     "FR-67": [
       {
         "method": "e2e",
@@ -1045,12 +1053,6 @@
     ],
     "NFR-4": [
       {
-        "method": "deploy-gated",
-        "mechanism": null,
-        "artifact": null,
-        "status": "missing-mechanism"
-      },
-      {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
@@ -1071,6 +1073,14 @@
         "mechanism": "npm:test:run",
         "artifact": null,
         "status": "mechanism-ok"
+      }
+    ],
+    "NFR-38": [
+      {
+        "method": "deploy-gated",
+        "mechanism": null,
+        "artifact": null,
+        "status": "missing-mechanism"
       }
     ],
     "NFR-7": [

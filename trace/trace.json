@@ -5,7 +5,7 @@
     "FR-2": "MVP",
     "FR-3": "MVP",
     "FR-4": "MVP",
-    "FR-5": "MVP",
+    "FR-5": "Future",
     "FR-6": "MVP",
     "FR-7": "MVP",
     "FR-8": "MVP",
@@ -64,9 +64,10 @@
     "FR-61": "MVP",
     "FR-62": "MVP",
     "FR-63": "MVP",
-    "FR-64": "MVP",
-    "FR-65": "MVP",
+    "FR-64": "Future",
+    "FR-65": "Future",
     "FR-66": "MVP",
+    "FR-80": "MVP",
     "FR-67": "Future",
     "FR-68": "Future",
     "FR-69": "Future",
@@ -86,13 +87,14 @@
     "NFR-4": "MVP",
     "NFR-5": "MVP",
     "NFR-6": "MVP",
+    "NFR-38": "Future",
     "NFR-7": "MVP",
     "NFR-8": "MVP",
     "NFR-9": "MVP",
     "NFR-10": "MVP",
-    "NFR-11": "MVP",
-    "NFR-12": "MVP",
-    "NFR-13": "MVP",
+    "NFR-11": "Future",
+    "NFR-12": "Future",
+    "NFR-13": "Future",
     "NFR-14": "Future",
     "NFR-15": "MVP",
     "NFR-16": "MVP",
@@ -122,7 +124,7 @@
     "TC-3": "MVP",
     "TC-4": "MVP",
     "TC-5": "MVP",
-    "TC-6": "MVP",
+    "TC-6": "Future",
     "TC-7": "MVP",
     "TC-8": "MVP",
     "TC-9": "MVP",
@@ -132,13 +134,15 @@
     "TC-13": "MVP",
     "BC-1": "MVP",
     "BC-2": "MVP",
-    "BC-3": "MVP",
+    "BC-3": "Future",
     "BC-4": "MVP",
     "BC-5": "MVP",
     "BC-6": "MVP",
     "BC-7": "MVP",
     "BC-8": "MVP",
-    "BC-9": "MVP"
+    "BC-9": "MVP",
+    "BC-10": "MVP",
+    "BC-11": "MVP"
   },
   "links": [
     {
@@ -164,13 +168,6 @@
     },
     {
       "id": "FR-4",
-      "specs": [],
-      "planned": null,
-      "tests": [],
-      "recordings": []
-    },
-    {
-      "id": "FR-5",
       "specs": [],
       "planned": null,
       "tests": [],
@@ -576,21 +573,14 @@
       "recordings": []
     },
     {
-      "id": "FR-64",
-      "specs": [],
-      "planned": null,
-      "tests": [],
-      "recordings": []
-    },
-    {
-      "id": "FR-65",
-      "specs": [],
-      "planned": null,
-      "tests": [],
-      "recordings": []
-    },
-    {
       "id": "FR-66",
+      "specs": [],
+      "planned": null,
+      "tests": [],
+      "recordings": []
+    },
+    {
+      "id": "FR-80",
       "specs": [],
       "planned": null,
       "tests": [],
@@ -614,10 +604,6 @@
     {
       "check": "spec-mention",
       "msg": "FR-4 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-5 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
     },
     {
       "check": "spec-mention",
@@ -849,15 +835,11 @@
     },
     {
       "check": "spec-mention",
-      "msg": "FR-64 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-65 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
       "msg": "FR-66 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
+    },
+    {
+      "check": "spec-mention",
+      "msg": "FR-80 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
     },
     {
       "check": "plan-ownership",
@@ -878,10 +860,6 @@
     {
       "check": "test-trace",
       "msg": "FR-4 has no test annotated \"@trace FR-4\""
-    },
-    {
-      "check": "test-trace",
-      "msg": "FR-5 has no test annotated \"@trace FR-5\""
     },
     {
       "check": "test-trace",
@@ -1113,15 +1091,11 @@
     },
     {
       "check": "test-trace",
-      "msg": "FR-64 has no test annotated \"@trace FR-64\""
-    },
-    {
-      "check": "test-trace",
-      "msg": "FR-65 has no test annotated \"@trace FR-65\""
-    },
-    {
-      "check": "test-trace",
       "msg": "FR-66 has no test annotated \"@trace FR-66\""
+    },
+    {
+      "check": "test-trace",
+      "msg": "FR-80 has no test annotated \"@trace FR-80\""
     },
     {
       "check": "recording-evidence",
@@ -1138,10 +1112,6 @@
     {
       "check": "recording-evidence",
       "msg": "FR-4 is not referenced by any recording manifest under docs/qa/"
-    },
-    {
-      "check": "recording-evidence",
-      "msg": "FR-5 is not referenced by any recording manifest under docs/qa/"
     },
     {
       "check": "recording-evidence",
@@ -1373,15 +1343,11 @@
     },
     {
       "check": "recording-evidence",
-      "msg": "FR-64 is not referenced by any recording manifest under docs/qa/"
-    },
-    {
-      "check": "recording-evidence",
-      "msg": "FR-65 is not referenced by any recording manifest under docs/qa/"
-    },
-    {
-      "check": "recording-evidence",
       "msg": "FR-66 is not referenced by any recording manifest under docs/qa/"
+    },
+    {
+      "check": "recording-evidence",
+      "msg": "FR-80 is not referenced by any recording manifest under docs/qa/"
     }
   ]
 }

@@ -5,7 +5,7 @@
 > mechanism (or obtain a human waiver under docs/qa/waivers/) before Phase 4.
 
 - Method: deploy-gated
-- Declared by: FR-68, NFR-4, NFR-11, NFR-12, NFR-13, NFR-14
+- Declared by: FR-68, NFR-38, NFR-11, NFR-12, NFR-13, NFR-14
 - Threshold: n/a (default — none parsed from text)
 - Reference URL: (none found in specs — fill in)
 - Breakpoints: TODO (e.g. 1440x900, 390x844)

@@ -1,13 +1,15 @@
 # Content sources: facts verified during Phase 1 intake
 
-Verified 2026-11-30. These facts constrain the requirements. The PDF itself is **not committed**
-(`.gitignore`) until permitted reuse is confirmed, because this repository is public.
+Verified 2026-11-30. These facts constrain the requirements. The source PDFs are **not committed**
+(`.gitignore`): the catalogue is publicly downloadable from BAMF (below), and the answer PDF is third-party.
+The owner decided on reuse (2026-11-30): see "Owner decisions" at the end.
 
 ## BAMF Gesamtfragenkatalog (PDF provided by the owner)
 
 | | |
 |---|---|
-| Local file | `docs/input/sources/bamf-gesamtfragenkatalog-2025-05-07.pdf` (git-ignored) |
+| Public source | https://www.bamf.de/SharedDocs/Anlagen/DE/Integration/Einbuergerung/gesamtfragenkatalog-lebenindeutschland.pdf?__blob=publicationFile |
+| Local file | `docs/input/sources/bamf-gesamtfragenkatalog-2025-05-07.pdf` (git-ignored; re-download from the public source) |
 | sha256 | `edd3ed5e56a35241b6cc61aa0630482dc9e64498db508a7d6892ccee2ec707a9` |
 | Title / author | "Gesamtfragenkatalog zum Test „Leben in Deutschland" und zum „Einbürgerungstest"", Bundesamt für Migration und Flüchtlinge |
 | Version | **Stand: 07.05.2025** (cover page); BAMF download page lists it as "Datum: 26.05.2025", described as "barrierefrei" |
@@ -23,6 +25,21 @@ Structure, from text extraction of every page:
 - **21 questions depend on images**: 5 in Teil I and 1 per state in Teil II (the coat-of-arms question).
   The PDF carries image descriptions written "from the viewer's perspective" (useful alt text).
 - Cover note: wording "can differ slightly from the original questions used" in the real test.
+
+## Answer PDF (third party, provided by the owner)
+
+| | |
+|---|---|
+| Local file | `docs/input/sources/lid-einbuergerung-fragen-und-antworten-2026-11-02.pdf` (git-ignored) |
+| sha256 | `dc464e525cc907a164e19318c6ac1983c4309605e865c7ed8d020b7a8de8a468` |
+| Publisher | **lid-einbuergerung.de**, an independent learning site that states it is not a BAMF website. Not an official source. |
+| Content | 43 pages, all 460 questions ("Fragen: BAMF-Gesamtfragenkatalog, Stand 07.05.2025"), correct answer in **bold with a tick**; "Antworten geprüft am 02.11.2026 im Online-Testcenter des BAMF". Generated 2026-11-02. |
+
+Feasibility check (2026-11-30): matching every question and option of the official catalogue against this PDF's bold
+markings resolved **414 of 460** questions to exactly one marked answer, with 0 multiple-bold conflicts. 46 failed to match
+automatically (wording, hyphenation or image options) and need manual resolution. Answer positions are spread
+(A 85, B 133, C 102, D 94 of the 414). Role: **drafting source for the answer key only.** The BAMF Online-Testcenter
+stays authoritative (owner input § 6); every entry is verified there before use.
 
 ## BAMF web pages (fetched 2026-11-30)
 
@@ -42,3 +59,14 @@ Structure, from text extraction of every page:
 3. **Two pass marks (15 vs 17 of 33)** depend on which test the learner is preparing for.
 4. **Reuse rights**: images are explicitly BAMF-owned (21 questions); text reuse terms are unstated. This needs a decision before publication.
 5. Catalogue **versioning**: BAMF updates the catalogue (Stand 07.05.2025). The app must state which version it shows.
+
+## Owner decisions on reuse (2026-11-30)
+
+- The project is **non-commercial**, for **study purposes**, and the MVP is a **locally runnable portfolio project hosted
+  as source code on GitHub, not a publicly deployed application**.
+- The question texts, answer key and catalogue images may be used in the project, with **content attribution,
+  licensing information and a BAMF non-affiliation disclaimer in the README**.
+- Impressum and privacy policy are deferred to a future public-deployment milestone, subject to legal review.
+- Note recorded for that milestone: a public GitHub repository still redistributes whatever it contains. BAMF states
+  exclusive rights to its uncredited images and gives no reuse terms for the texts. Re-check rights before any public
+  deployment and before widening distribution.
