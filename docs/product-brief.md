@@ -58,7 +58,8 @@ see the correct answer after each one. Commercial apps and independent learning 
 ## 3. What the platform must do, end to end
 
 **First visit.** The app opens in German. The learner can switch to English or Russian at any
-time, and the choice is remembered on the device. They choose their **Bundesland**, which sets
+time from the main screens and the first-run screen, but not during a practice session or a
+running exam (owner 2026-11-30, F-3), and the choice is remembered on the device. They choose their **Bundesland**, which sets
 the 310 relevant questions. There is no account and no target-test choice. The start screen
 says the app is not an official BAMF offering.
 
