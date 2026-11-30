@@ -141,6 +141,7 @@ First audit (scratch clone of `8867cc6`, before the scaffold):
 - **F-10** The battery calls `npx openspec`, but the npm package is `@fission-ai/openspec`. On a clean CI runner, without a devDependency, `npx openspec` does not resolve to the OpenSpec CLI.
 - **F-11** Test-layer runner scripts (here `scripts/run-tests.mjs`) are not covered by the integrity lock's file patterns, so a weakened runner would not be flagged.
 - **F-12** The CI template runs `check-traceability --release` on every push to `main`. Release mode makes G1 and G3 artifacts mandatory, so a correctly set-up Phase 0 project is permanently red, and the only local fix is deleting the flag. Fixed here with a phase-aware selector (`scripts/check-release-mode.mjs`); upstream should gate release mode on phase evidence.
+- **F-13** `templates/docs/requirements.template.md` prescribes bare Verification tags (`e2e`, `a11y`, `eval`, `recording`), but `check-acceptance-methods` detects only hyphenated bare tags or tags after a `verify:` keyword. Bare `e2e` etc. are therefore declared but never enforced. Found in Phase 1; this project prefixes every Verification cell with `verify:` (contracts detected 122 → 197).
 - **F-06** The PostToolUse hook template runs `npx eslint`, which silently downloads the latest ESLint when it is not installed. It also blocks on a missing config before any scaffold exists.
 
 ---

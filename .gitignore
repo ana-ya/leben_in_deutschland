@@ -21,3 +21,6 @@ next-env.d.ts
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# Third-party source documents: not committed until reuse rights are confirmed (see docs/input/sources/README.md)
+docs/input/sources/*.pdf
