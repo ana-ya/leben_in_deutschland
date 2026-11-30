@@ -1,0 +1,90 @@
+# Klar design-system integration — verification, 2026-11-30, working repo (uncommitted integration on top of 25e1616)
+### npm run lint  → exit 0
+### npm run typecheck  → exit 0
+### npm run check:tokens  → exit 0
+ok    design/klar/tokens.css
+ok    design/klar/klar-theme.css
+ok    design/klar/klar-tokens.json
+### npm run build  → exit 0
+✓ Compiled successfully in 445ms
+Warning: Failed to find font override values for font `Atkinson Hyperlegible Next`
+├ ○ /apple-icon.png
+├ ○ /icon.svg
+└ ○ /manifest.webmanifest
+### npm run test:run  → exit 0
+Scope: 0 test file(s) in layer 'unit'
+Result: SKIP-pending
+### npm run test:integration  → exit 0
+Scope: 0 test file(s) in layer 'integration'
+Result: SKIP-pending
+### npm run test:e2e  → exit 0
+Scope: 0 test file(s) in layer 'e2e'
+Result: SKIP-pending
+### npx openspec validate --all --strict  → exit 0
+No items found to validate.
+### node scripts/check-factory-integrity.mjs  → exit 0
+Scope: 23 locked file(s)
+Result: PASS
+### node scripts/correct.mjs --check  → exit 1
+Scope: 1 correction signal(s)
+FAIL  OPEN-CORRECTION COR-1: "G0 is not passed yet" (retro/corrections/001-g0-is-not-passed-yet.correction.json) — undispositioned; no gate may pass over it
+Result: FAIL (1)
+### node scripts/gate-status.mjs  → exit 1
+  G0  PASS           scaffold + loop installed
+  G1  FAIL           requirements signed off
+  G2  PASS           baseline specs  [traceability]
+  G3  FAIL           capability plan + acceptance methods exist  [acceptance-methods --mode=existence]
+  G4  NOT-EARNED     per-slice  [traceability · trajectory · acceptance-methods --mode=artifact · factory-integrity]  (committed-evidence)
+  G5  NOT-EARNED     hardening (coverage)  [coverage-ratchet]  (committed-evidence)
+  G6  NOT-EARNED     QA proof  [recordings · eval-ratchet · acceptance-methods --mode=artifact · visual-fidelity]  (committed-evidence)
+  G7  FAIL           release  [traceability --release --strict-tests --strict-recordings · trajectory --release --check-fresh · recordings · acceptance-methods --mode=artifact · factory-integrity]
+  G8  NOT-EARNED     UAT (trace regressions)  [traceability]  (committed-evidence)
+  trajectory           NOT-EARNED     [hard]  Scope: 0
+  recordings           NOT-EARNED     [hard]  Scope: 0
+  coverage             NOT-EARNED     [hard]  Scope: 0
+  evals                NOT-EARNED     [hard]  Scope: 0
+  acceptanceExistence  NOT-EARNED     [hard]  Scope: 0
+  acceptanceArtifact   NOT-EARNED     [hard]  Scope: 0
+  visual               NOT-EARNED     [experimental]  Scope: 0
+### node scripts/qa-verify.mjs  → exit 1
+Scope: 0 archived slice(s)
+Result: PASS, 1 warning(s)
+Scope: 0 clip(s) across 0 manifest(s)
+Result: NOT-EARNED
+Scope: 0 tagged requirement(s)
+Result: NOT-EARNED
+Scope: 0 breakpoint(s)
+Result: NOT-EARNED
+Scope: 1 guard(s) (phase 0, product code: yes)
+Result: NOT-EARNED (pending baseline — earn it with --update after a truthful green run)
+Scope: 23 locked file(s)
+Result: PASS
+Scope: 0 test file(s) in layer 'unit'
+Result: SKIP-pending
+Scope: 0 test file(s) in layer 'integration'
+Result: SKIP-pending
+
+### Rendered check: `next start` on port 3123, headless Chromium 360x740 (Playwright, scratch script)
+html lang=de dir=ltr; 3 next/font variables on <html>
+body background rgb(251, 248, 242) = surface-page #FBF8F2; color rgb(27, 42, 74) = text-primary #1B2A4A
+body font: "Atkinson Hyperlegible Next", "Golos Text", … at 16px/24px (Klar `body`); fonts loaded: Atkinson Hyperlegible Next
+meta theme-color #1B2A4A; links: manifest /manifest.webmanifest, icon /icon.svg, apple-touch-icon /apple-icon.png
+HTTP 200: /manifest.webmanifest, /icon.svg, /apple-icon.png, /icons/icon-192.png, /brand/lid-logo-horizontal-colour.svg
+manifest: name/short_name "Leben in Deutschland", lang de, theme #1B2A4A, background #FBF8F2, icons 192 any / 512 any / 512 maskable
+Tailwind default palette absent (no --color-red-500 / --color-blue-500); focus-ring base rule and prefers-reduced-motion rule present
+Note: Tailwind 4 emits only theme variables that are used, so unused tokens are absent until a utility uses them (see probe).
+
+### Utility probe: scratch clone build with a throwaway page using Klar utilities (never committed)
+ok: text-question text-heading-1 font-display rounded-pill shadow-lift min-h-control-lg size-target-min max-w-content-max
+ok: bg-cat-politik-100 text-text-on-accent text-running text-label-wrap ease-snap bg-success-100 outline-focus-ring
+--text-question:1.25rem
+
+### node scripts/check-a11y.mjs (BASE_URL=http://localhost:3123), axe-core WCAG A/AA, light + dark  → exit 0
+a11y: 1 route(s) × 2 scheme(s) — 0 serious/critical violation(s).
+
+### Component ports (design/klar/reference) in a scratch clone with lucide-react, as lib/klar/*.tsx
+npx tsc --noEmit (strict, React 19.3, Next 16.4.6) → exit 0
+npx eslint → 1 error: AnswerGroup.tsx 52:9 prefer-const ('cur' is never reassigned)
+
+### Export integrity: build-tokens.mjs --check against the artifact's own generated files → ok ×3 (tokens.json sha256 085585794eeae0e0)
+### Asset scan: 13 SVG + 4 PNG: no <script>, event handlers, external hrefs, foreignObject or metadata; no personal paths

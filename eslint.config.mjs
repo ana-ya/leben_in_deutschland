@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Design-system snapshot (vendored, not compiled; see docs/design-system.md).
+    "design/**",
   ]),
 ]);
 

@@ -1,0 +1,8 @@
+// klar/index.ts — barrel. Client files carry their own 'use client', so importing from here
+// in a Server Component is safe: server-safe pieces stay on the server.
+export * from './messages';
+export { KlarProvider, useKlar, type KlarProviderProps, type KlarContextValue } from './KlarProvider';
+export { Button, type ButtonProps } from './Button';
+export { AnswerGroup, AnswerOption, type AnswerGroupProps, type AnswerOptionProps, type AnswerValue } from './AnswerGroup';
+export { ProgressBar, type ProgressBarProps } from './ProgressBar';
+export { cn } from './cn';

@@ -1,0 +1,285 @@
+import type * as React from 'react';
+
+/* Klar — public API of window.Klar (components/bundle.js) and of the Next.js port.
+ * Every name declared here is exported by the bundle, and every bundle export is declared here.
+ *
+ * Next.js boundaries (App Router):
+ *   server-safe  no hooks, no context, strings via props:   Badge, Card (static or href), Feedback, Icon,
+ *                                                           ProgressBar, ProgressRing, StreakCounter, Achievement
+ *   shared       no hooks; client-only when given handlers:  Button, IconButton, Chip
+ *   client       'use client' (state, effects, context):    KlarProvider, useKlar, TextField, AnswerGroup,
+ *                                                           AnswerOption, QuestionCard
+ */
+
+export type IconName =
+  | 'check' | 'x' | 'volume' | 'translate' | 'bookmark' | 'flame' | 'info' | 'alert' | 'arrowRight' | 'search'
+  | 'trophy' | 'lock' | 'star' | 'mapPin' | 'landmark' | 'book' | 'users' | 'target' | 'refresh' | 'clock' | 'globe';
+export type CategoryTone = 'politik' | 'geschichte' | 'gesellschaft' | 'land';
+export type Dir = 'ltr' | 'rtl';
+
+/* ---------- Localization ---------- */
+
+/** Every string a Klar component renders by itself. Labels written by the app (button text, titles) are props, not messages. */
+export interface KlarMessages {
+  /** BCP 47 tag of the app language these messages are written in */
+  locale: string;
+  /** Screen-reader prefix of each answer: "Antwort A:" */
+  answerPrefix: (letter: string) => string;
+  resultCorrect: string;
+  resultIncorrect: string;
+  yourAnswer: string;
+  correctAnswer: string;
+  questionOf: (index: number, total: number) => string;
+  check: string;
+  next: string;
+  selectFirst: string;
+  feedbackCorrect: string;
+  feedbackIncorrect: string;
+  /** Lead-in before the correct answer text: "Richtig ist B:" */
+  correctIs: (letter: string) => string;
+  /** Names the learning language in the app language: "Lernsprache: Deutsch", "Язык обучения: немецкий" (Intl.DisplayNames) */
+  learningLanguage: (contentLang: string) => string;
+  progress: string;
+  assistTitle: string;
+  /** Plural-aware visible unit: 1 Tag / 2 Tage · 1 день / 2 дня / 5 дней */
+  streakUnit: (days: number) => string;
+  streakLabel: (days: number, active: boolean) => string;
+  locked: string;
+  unlocked: string;
+}
+export type KlarLabels = Partial<KlarMessages>;
+
+/** Built-in message sets. German is the default; English, Russian and Ukrainian are complete reference translations. */
+export declare const messages: { de: KlarMessages; en: KlarMessages; ru: KlarMessages; uk: KlarMessages };
+/** "rtl" for ar, fa, he, ur, ps, ckb, yi; otherwise "ltr" */
+export declare function getDir(locale: string): Dir;
+
+export interface KlarProviderProps {
+  /** App language: UI chrome, feedback and screen-reader text. Default "de". */
+  locale?: string;
+  /** Defaults to getDir(locale) */
+  dir?: Dir;
+  /** Learning language: question stems and answers. Default "de"; it is the language of the test. */
+  contentLang?: string;
+  /** Overrides on top of messages[locale] (falls back to German for missing keys) */
+  messages?: KlarLabels;
+  children?: React.ReactNode;
+}
+/** client */
+export declare function KlarProvider(props: KlarProviderProps): React.ReactElement;
+export interface KlarContextValue { locale: string; dir: Dir; contentLang: string; messages: KlarMessages }
+/** client · reads KlarProvider (German defaults outside one); `labels` are merged on top */
+export declare function useKlar(labels?: KlarLabels): KlarContextValue;
+
+/* ---------- Foundations ---------- */
+
+/** server-safe */
+export interface IconProps { name: IconName; size?: 'md' | 'lg'; /** Only for meaningful stand-alone icons */ label?: string; strokeWidth?: number; className?: string }
+export declare function Icon(props: IconProps): React.ReactElement;
+export declare const ICON_NAMES: IconName[];
+
+/* ---------- Actions ---------- */
+
+/** shared · no built-in text: while `loading`, change `children` yourself ("Wird gespeichert") */
+export interface ButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'disabled'> {
+  variant?: 'primary' | 'accent' | 'secondary' | 'ghost' | 'danger';
+  size?: 'md' | 'lg';
+  fullWidth?: boolean;
+  /** Spinner + aria-busy; clicks are ignored */
+  loading?: boolean;
+  /** Rendered as aria-disabled so it stays focusable and announced */
+  disabled?: boolean;
+  iconLeft?: IconName;
+  iconRight?: IconName;
+  /** Renders an <a> */
+  href?: string;
+}
+export declare function Button(props: ButtonProps): React.ReactElement;
+
+/** shared */
+export interface IconButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  icon: IconName;
+  /** Required accessible name in the app language; also the tooltip */
+  label: string;
+  /** A boolean makes it a toggle (aria-pressed) */
+  pressed?: boolean;
+  variant?: 'quiet' | 'outline' | 'inverse';
+}
+export declare function IconButton(props: IconButtonProps): React.ReactElement;
+
+/* ---------- Layout ---------- */
+
+/** server-safe when static or with href; client when given onClick */
+export interface CardProps extends Omit<React.HTMLAttributes<HTMLElement>, 'title'> {
+  variant?: 'default' | 'sunken' | 'inverse';
+  size?: 'md' | 'lg';
+  eyebrow?: React.ReactNode;
+  title?: React.ReactNode;
+  description?: React.ReactNode;
+  /** Header slot (ProgressRing, Badge); wraps below the title on narrow screens */
+  aside?: React.ReactNode;
+  href?: string;
+  onClick?: React.MouseEventHandler;
+}
+export declare function Card(props: CardProps): React.ReactElement;
+
+/* ---------- Forms ---------- */
+
+/** client (useId) */
+export interface TextFieldProps extends React.InputHTMLAttributes<HTMLInputElement> {
+  label: string;
+  hint?: string;
+  /** Sets aria-invalid and links the message via aria-describedby */
+  error?: string;
+  icon?: IconName;
+}
+export declare function TextField(props: TextFieldProps): React.ReactElement;
+
+/** shared */
+export interface ChipProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'onToggle'> {
+  selected?: boolean;
+  onToggle?: (next: boolean) => void;
+  icon?: IconName;
+  count?: number;
+}
+export declare function Chip(props: ChipProps): React.ReactElement;
+
+/* ---------- Quiz ---------- */
+
+export type AnswerValue = string | number;
+/** client · WAI-ARIA radio group: one tab stop, arrows move and select, Home/End, read-only after reveal */
+export interface AnswerGroupProps {
+  /** Controlled selection; null = nothing selected. Stays set after reveal. */
+  value?: AnswerValue | null;
+  defaultValue?: AnswerValue | null;
+  onChange?: (value: AnswerValue) => void;
+  /** Locks selection (aria-readonly) and shows results; focus can still move for review */
+  revealed?: boolean;
+  correctValue?: AnswerValue;
+  /** id of the question stem; or use `label` */
+  labelledBy?: string;
+  label?: string;
+  describedBy?: string;
+  required?: boolean;
+  /** Language of the answers. Default: KlarProvider contentLang ("de") */
+  contentLang?: string;
+  /** A–D and 1–4 pick an option while focus is inside the group (WCAG 2.1.4 safe). Default false. */
+  letterShortcuts?: boolean;
+  labels?: KlarLabels;
+  className?: string;
+  children: React.ReactNode;
+}
+export declare function AnswerGroup(props: AnswerGroupProps): React.ReactElement;
+
+/** client · must be a direct child of AnswerGroup; its state is derived from the group */
+export interface AnswerOptionProps {
+  value: AnswerValue;
+  /** Visible key, usually A–D */
+  letter: string;
+  children: React.ReactNode;
+  className?: string;
+}
+export declare function AnswerOption(props: AnswerOptionProps): React.ReactElement;
+
+/** client · reference composition, not a product screen */
+export interface QuestionCardProps {
+  /** Exam content, in contentLang */
+  question: string;
+  options: string[];
+  correctIndex: number;
+  explanation?: React.ReactNode;
+  explanationLang?: string;
+  category?: CategoryTone;
+  categoryLabel?: string;
+  index?: number;
+  total?: number;
+  contentLang?: string;
+  /** Optional learning-language assistance, rendered with its own lang/dir. Shown when you pass it; no toggle is built in. */
+  assist?: { content: React.ReactNode; lang: string; dir?: Dir; title?: string };
+  /** Free slot for exploratory tools (read aloud, bookmark…); nothing is built in */
+  tools?: React.ReactNode;
+  letterShortcuts?: boolean;
+  labels?: KlarLabels;
+  onAnswer?: (correct: boolean, selectedIndex: number) => void;
+  onNext?: () => void;
+  className?: string;
+}
+export declare function QuestionCard(props: QuestionCardProps): React.ReactElement;
+
+/* ---------- Feedback and status ---------- */
+
+/** server-safe */
+export interface FeedbackProps {
+  tone?: 'success' | 'danger' | 'info' | 'warning';
+  title?: React.ReactNode;
+  children?: React.ReactNode;
+  action?: React.ReactNode;
+  icon?: IconName;
+  role?: 'status' | 'alert' | 'note';
+  /** false for panels present from the first render */
+  live?: boolean;
+  lang?: string;
+  dir?: Dir;
+  className?: string;
+}
+export declare function Feedback(props: FeedbackProps): React.ReactElement;
+
+/** server-safe */
+export interface BadgeProps {
+  tone?: 'neutral' | 'ink' | 'accent' | 'success' | 'danger' | 'info' | CategoryTone;
+  /** Category tones add their icon; null removes it */
+  icon?: IconName | null;
+  lang?: string;
+  children: React.ReactNode;
+  className?: string;
+}
+export declare function Badge(props: BadgeProps): React.ReactElement;
+
+/* ---------- Progress ---------- */
+
+/** server-safe */
+export interface ProgressBarProps {
+  value: number;
+  max?: number;
+  label?: string;
+  showValue?: boolean;
+  /** Keep the label for screen readers only */
+  hideLabel?: boolean;
+  valueDisplay?: string;
+  /** Spoken value: "Frage 12 von 33" */
+  valueText?: string;
+  tone?: 'ink' | 'success';
+  /** Exploratory exam tracker: one entry per question */
+  segments?: Array<'todo' | 'answered' | 'current' | 'correct' | 'incorrect'>;
+  /** Number formatting locale; default labels.locale */
+  locale?: string;
+  labels?: KlarLabels;
+  className?: string;
+}
+export declare function ProgressBar(props: ProgressBarProps): React.ReactElement;
+
+/** server-safe */
+export interface ProgressRingProps { value: number; size?: number; stroke?: number; label?: string; locale?: string; labels?: KlarLabels; className?: string }
+export declare function ProgressRing(props: ProgressRingProps): React.ReactElement;
+
+/* ---------- Exploratory gamification ---------- */
+
+/** server-safe · exploratory */
+export interface StreakCounterProps { days: number; active?: boolean; labels?: KlarLabels; className?: string }
+export declare function StreakCounter(props: StreakCounterProps): React.ReactElement;
+
+/** server-safe · exploratory */
+export interface AchievementProps { title: string; description?: string; icon?: IconName; unlocked?: boolean; progress?: [number, number]; progressLabel?: string; labels?: KlarLabels; className?: string }
+export declare function Achievement(props: AchievementProps): React.ReactElement;
+
+declare global {
+  interface Window {
+    Klar: {
+      KlarProvider: typeof KlarProvider; useKlar: typeof useKlar; messages: typeof messages; getDir: typeof getDir;
+      Button: typeof Button; IconButton: typeof IconButton; Card: typeof Card; TextField: typeof TextField;
+      AnswerGroup: typeof AnswerGroup; AnswerOption: typeof AnswerOption; Feedback: typeof Feedback; Badge: typeof Badge;
+      Chip: typeof Chip; ProgressBar: typeof ProgressBar; ProgressRing: typeof ProgressRing; QuestionCard: typeof QuestionCard;
+      StreakCounter: typeof StreakCounter; Achievement: typeof Achievement; Icon: typeof Icon; ICON_NAMES: IconName[];
+    };
+  }
+}

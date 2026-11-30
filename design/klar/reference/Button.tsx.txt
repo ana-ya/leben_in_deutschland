@@ -1,0 +1,50 @@
+// klar/Button.tsx — shared component: no hooks and no 'use client'.
+// It renders on the server; it becomes part of the client bundle only when a client parent passes onClick.
+// No built-in text: while `loading`, change the children yourself ("Wird gespeichert").
+import * as React from 'react';
+import { cn } from './cn';
+
+type Variant = 'primary' | 'accent' | 'secondary' | 'ghost' | 'danger';
+type Size = 'md' | 'lg';
+
+const base =
+  'relative inline-flex max-w-full items-center justify-center gap-2 rounded-md border-2 border-transparent py-2.5 text-center font-body text-label text-balance ' +
+  'transition-[transform,box-shadow,background-color] duration-150 ease-snap select-none ' +
+  'aria-disabled:cursor-not-allowed aria-disabled:bg-surface-sunken aria-disabled:text-text-muted aria-disabled:border-line-200 aria-disabled:shadow-none aria-disabled:translate-y-0';
+const variants: Record<Variant, string> = {
+  primary: 'bg-ink-900 text-text-on-inverse shadow-lift hover:bg-ink-800 active:translate-y-[3px] active:shadow-none active:bg-ink-950',
+  accent: 'bg-signal-400 text-text-on-accent shadow-lift-accent hover:bg-signal-500 active:translate-y-[3px] active:shadow-none',
+  secondary: 'bg-surface-card text-text-primary border-ink-900 hover:bg-surface-sunken active:translate-y-px',
+  ghost: 'bg-transparent text-text-primary underline underline-offset-[3px] hover:bg-surface-sunken hover:decoration-2',
+  danger: 'bg-danger-600 text-text-on-inverse hover:bg-danger-800',
+};
+const sizes: Record<Size, string> = { md: 'min-h-control-md px-5', lg: 'min-h-control-lg px-6 text-[1.125rem] leading-6' };
+
+export interface ButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'disabled'> {
+  variant?: Variant;
+  size?: Size;
+  fullWidth?: boolean;
+  loading?: boolean;
+  /** Rendered as aria-disabled so the button stays focusable and announced */
+  disabled?: boolean;
+  iconLeft?: React.ReactNode;
+  iconRight?: React.ReactNode;
+}
+
+export function Button({ variant = 'primary', size = 'md', fullWidth, loading, disabled, iconLeft, iconRight, className, children, onClick, type = 'button', ...rest }: ButtonProps) {
+  const blocked = disabled || loading;
+  return (
+    <button
+      type={type}
+      aria-disabled={disabled || undefined}
+      aria-busy={loading || undefined}
+      className={cn(base, variants[variant], sizes[size], fullWidth && 'w-full', className)}
+      onClick={(e) => (blocked ? e.preventDefault() : onClick?.(e))}
+      {...rest}
+    >
+      {loading ? <span aria-hidden className="size-[18px] shrink-0 animate-spin rounded-full border-[2.5px] border-current border-e-transparent" /> : iconLeft}
+      <span className="min-w-0 text-label-wrap">{children}</span>
+      {!loading && iconRight}
+    </button>
+  );
+}

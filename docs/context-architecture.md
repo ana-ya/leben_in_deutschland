@@ -28,6 +28,7 @@ Loaded only when the task touches it, so its tokens are not paid on unrelated tu
 | a reusable procedure applies | a `SKILL.md` skill (vendored under `.agents/skills/`, listed in `skills-lock.json`) |
 | using a framework API | the installed package's bundled docs (`node_modules/<pkg>/dist/docs/`) — never memory |
 | doing QA / release | the QA pack under `docs/qa/`, the trajectory/traceability reports |
+| building or reviewing UI | `docs/design-system.md` → `design/klar/` (tokens, brand, a11y, localization, component guidelines) |
 | resuming work | `docs/current-state.md` (read, not embedded) |
 
 ## Rules

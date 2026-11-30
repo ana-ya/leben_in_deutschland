@@ -1,0 +1,32 @@
+// klar/KlarProvider.tsx — client boundary for app language vs learning language.
+'use client';
+import * as React from 'react';
+import { getDir, resolveMessages, type Dir, type KlarLabels, type KlarMessages } from './messages';
+
+export interface KlarContextValue { locale: string; dir: Dir; contentLang: string; messages: KlarMessages }
+const KlarContext = React.createContext<KlarContextValue | null>(null);
+
+export interface KlarProviderProps {
+  /** App language (UI chrome). Pass the route locale string from a Server Component. */
+  locale?: string;
+  dir?: Dir;
+  /** Learning language of questions and answers. Default "de". */
+  contentLang?: string;
+  /** String-only overrides are safe to pass from a Server Component; function messages must be defined client-side. */
+  messages?: KlarLabels;
+  children?: React.ReactNode;
+}
+
+export function KlarProvider({ locale = 'de', dir, contentLang = 'de', messages, children }: KlarProviderProps) {
+  const value = React.useMemo(
+    () => ({ locale, dir: dir ?? getDir(locale), contentLang, messages: resolveMessages(locale, messages) }),
+    [locale, dir, contentLang, messages],
+  );
+  return <KlarContext.Provider value={value}>{children}</KlarContext.Provider>;
+}
+
+/** Client components: provider messages (German outside a provider), `labels` merged on top. */
+export function useKlar(labels?: KlarLabels): KlarContextValue {
+  const ctx = React.useContext(KlarContext) ?? { locale: 'de', dir: 'ltr' as Dir, contentLang: 'de', messages: resolveMessages('de') };
+  return labels ? { ...ctx, messages: { ...ctx.messages, ...labels } } : ctx;
+}

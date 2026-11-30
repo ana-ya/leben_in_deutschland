@@ -1,0 +1,100 @@
+// klar/messages.ts — every string Klar components render by themselves (server-safe module).
+// App language only: exam content (questions, answers) is never translated here.
+// NOTE: messages contain functions (plurals, interpolation). Server Components may pass them to
+// server-safe components, but never across the client boundary: give client components a `locale`
+// string (KlarProvider) and let them import this module on the client.
+
+export type Dir = 'ltr' | 'rtl';
+
+export interface KlarMessages {
+  locale: string;
+  answerPrefix: (letter: string) => string;
+  resultCorrect: string;
+  resultIncorrect: string;
+  yourAnswer: string;
+  correctAnswer: string;
+  questionOf: (index: number, total: number) => string;
+  check: string;
+  next: string;
+  selectFirst: string;
+  feedbackCorrect: string;
+  feedbackIncorrect: string;
+  correctIs: (letter: string) => string;
+  /** "Lernsprache: Deutsch" · "Learning language: German" · "Язык обучения: немецкий" · "Мова навчання: німецька" */
+  learningLanguage: (contentLang: string) => string;
+  progress: string;
+  assistTitle: string;
+  streakUnit: (days: number) => string;
+  streakLabel: (days: number, active: boolean) => string;
+  locked: string;
+  unlocked: string;
+}
+export type KlarLabels = Partial<KlarMessages>;
+export type KlarLocale = 'de' | 'en' | 'ru' | 'uk';
+
+const plural = (locale: string) => {
+  const rules = new Intl.PluralRules(locale);
+  return (n: number, forms: Partial<Record<Intl.LDMLPluralRule, string>> & { other: string }) => forms[rules.select(n)] ?? forms.other;
+};
+/** Language name in the app language via Intl.DisplayNames (Deutsch, German, немецкий, німецька). */
+const langName = (display: string, code: string) => {
+  try { return new Intl.DisplayNames([display], { type: 'language' }).of(code) ?? code; } catch { return code; }
+};
+// \u00A0 (no-break space) keeps numbers and letters attached to their word: "Frage 12 von 33" never ends a line on "12".
+const pde = plural('de'), pen = plural('en'), pru = plural('ru'), puk = plural('uk');
+
+export const messages: Record<KlarLocale, KlarMessages> = {
+  de: {
+    locale: 'de', answerPrefix: (l) => `Antwort\u00A0${l}:`,
+    resultCorrect: 'Richtig', resultIncorrect: 'Falsch', yourAnswer: 'Deine Antwort', correctAnswer: 'Richtige Antwort',
+    questionOf: (i, n) => `Frage\u00A0${i} von\u00A0${n}`, check: 'Antwort prüfen', next: 'Weiter', selectFirst: 'Wähle zuerst eine Antwort aus.',
+    feedbackCorrect: 'Richtig', feedbackIncorrect: 'Nicht ganz', correctIs: (l) => `Richtig ist\u00A0${l}:`,
+    learningLanguage: (c) => `Lernsprache: ${langName('de', c)}`,
+    progress: 'Fortschritt', assistTitle: 'Hilfe in deiner Sprache',
+    streakUnit: (n) => pde(n, { one: 'Tag', other: 'Tage' }),
+    streakLabel: (n, a) => `${n}\u00A0${pde(n, { one: 'Tag', other: 'Tage' })} in Folge gelernt${a ? '' : ', heute noch offen'}`,
+    locked: 'noch gesperrt', unlocked: 'freigeschaltet',
+  },
+  en: {
+    locale: 'en', answerPrefix: (l) => `Answer\u00A0${l}:`,
+    resultCorrect: 'Correct', resultIncorrect: 'Incorrect', yourAnswer: 'Your answer', correctAnswer: 'Correct answer',
+    questionOf: (i, n) => `Question\u00A0${i} of\u00A0${n}`, check: 'Check answer', next: 'Next', selectFirst: 'Choose an answer first.',
+    feedbackCorrect: 'Correct', feedbackIncorrect: 'Not quite', correctIs: (l) => `The correct answer is\u00A0${l}:`,
+    learningLanguage: (c) => `Learning language: ${langName('en', c)}`,
+    progress: 'Progress', assistTitle: 'Help in your language',
+    streakUnit: (n) => pen(n, { one: 'day', other: 'days' }),
+    streakLabel: (n, a) => `${n}\u00A0${pen(n, { one: 'day', other: 'days' })} in a row${a ? '' : ', not yet today'}`,
+    locked: 'locked', unlocked: 'unlocked',
+  },
+  ru: {
+    locale: 'ru', answerPrefix: (l) => `Ответ\u00A0${l}:`,
+    resultCorrect: 'Верно', resultIncorrect: 'Неверно', yourAnswer: 'Ваш ответ', correctAnswer: 'Правильный ответ',
+    questionOf: (i, n) => `Вопрос\u00A0${i} из\u00A0${n}`, check: 'Проверить ответ', next: 'Далее', selectFirst: 'Сначала выберите ответ.',
+    feedbackCorrect: 'Верно', feedbackIncorrect: 'Не совсем', correctIs: (l) => `Правильный ответ\u00A0— ${l}:`,
+    learningLanguage: (c) => `Язык обучения: ${langName('ru', c)}`,
+    progress: 'Прогресс', assistTitle: 'Помощь на вашем языке',
+    streakUnit: (n) => pru(n, { one: 'день', few: 'дня', many: 'дней', other: 'дня' }),
+    streakLabel: (n, a) => `${n}\u00A0${pru(n, { one: 'день', few: 'дня', many: 'дней', other: 'дня' })} подряд${a ? '' : ', сегодня ещё не занимались'}`,
+    locked: 'ещё заблокировано', unlocked: 'получено',
+  },
+  uk: {
+    locale: 'uk', answerPrefix: (l) => `Відповідь\u00A0${l}:`,
+    resultCorrect: 'Правильно', resultIncorrect: 'Неправильно', yourAnswer: 'Ваша відповідь', correctAnswer: 'Правильна відповідь',
+    questionOf: (i, n) => `Питання\u00A0${i} з\u00A0${n}`, check: 'Перевірити відповідь', next: 'Далі', selectFirst: 'Спочатку виберіть відповідь.',
+    feedbackCorrect: 'Правильно', feedbackIncorrect: 'Не зовсім', correctIs: (l) => `Правильна відповідь\u00A0— ${l}:`,
+    learningLanguage: (c) => `Мова навчання: ${langName('uk', c)}`,
+    progress: 'Прогрес', assistTitle: 'Допомога вашою мовою',
+    streakUnit: (n) => puk(n, { one: 'день', few: 'дні', many: 'днів', other: 'дня' }),
+    streakLabel: (n, a) => `${n}\u00A0${puk(n, { one: 'день', few: 'дні', many: 'днів', other: 'дня' })} поспіль${a ? '' : ', сьогодні ще не займалися'}`,
+    locked: 'ще заблоковано', unlocked: 'отримано',
+  },
+};
+
+const RTL = ['ar', 'fa', 'he', 'ur', 'ps', 'ckb', 'yi'];
+export const getDir = (locale: string): Dir => (RTL.includes(locale.toLowerCase().split('-')[0]) ? 'rtl' : 'ltr');
+
+/** Messages for a locale, German for anything missing, `labels` on top. Server-safe. */
+export function resolveMessages(locale = 'de', labels?: KlarLabels): KlarMessages {
+  const base = messages[locale.split('-')[0] as KlarLocale] ?? messages.de;
+  return { ...messages.de, ...base, ...labels };
+}

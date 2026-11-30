@@ -2,6 +2,8 @@
 
 Stack: Next.js 16.4 (App Router) + React 19, TypeScript, Tailwind 4, Vitest,
 Playwright — see `docs/adr/0001-default-stack.md` (DB/auth/email added per slice).
+Design system: **Klar** — read `docs/design-system.md` before any UI work; tokens via
+Tailwind utilities only, never hex (ADR-0003).
 
 <!-- BEGIN:nextjs-agent-rules -->
 

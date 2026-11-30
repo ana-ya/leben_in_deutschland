@@ -1,1 +1,8 @@
 @import "tailwindcss";
+/* Klar design system (ADR-0003). Generated from design/klar/tokens.json; never edit
+   the theme by hand. Run `npm run tokens:build` after updating tokens.json. */
+@import "../design/klar/klar-theme.css";
+
+/* design/ holds the design-system snapshot and non-compiled reference ports: keep
+   their class names out of the generated CSS. */
+@source not "../design";

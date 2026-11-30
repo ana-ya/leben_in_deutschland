@@ -29,7 +29,9 @@
     "test:run": "node scripts/run-tests.mjs unit",
     "test:integration": "node scripts/run-tests.mjs integration",
     "test:e2e": "node scripts/run-tests.mjs e2e",
-    "test:coverage": "node scripts/run-tests.mjs unit --coverage"
+    "test:coverage": "node scripts/run-tests.mjs unit --coverage",
+    "tokens:build": "node scripts/build-tokens.mjs design/klar/tokens.json --out design/klar",
+    "check:tokens": "node scripts/build-tokens.mjs design/klar/tokens.json --out design/klar --check"
   },
   "engines": {
     "node": ">=18"

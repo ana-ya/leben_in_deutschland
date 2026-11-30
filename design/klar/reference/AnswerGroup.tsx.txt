@@ -1,0 +1,132 @@
+// klar/AnswerGroup.tsx — client component: WAI-ARIA radio group for exam answers.
+// One tab stop (roving tabindex) · arrows move AND select · Home/End · Space/Enter select.
+// revealed=true locks the choice (aria-readonly): arrows still move focus for review and
+// the learner's answer stays aria-checked, so it is never lost after reveal.
+'use client';
+import * as React from 'react';
+import { Check, X } from 'lucide-react';
+import { cn } from './cn';
+import { useKlar } from './KlarProvider';
+import type { KlarLabels, KlarMessages } from './messages';
+
+export type AnswerValue = string | number;
+type State = 'default' | 'selected' | 'correct' | 'incorrect' | 'dimmed';
+
+interface GroupCtx {
+  value: AnswerValue | null; select: (v: AnswerValue) => void; revealed: boolean; correctValue?: AnswerValue;
+  tabbable: AnswerValue | undefined; register: (v: AnswerValue, el: HTMLButtonElement | null) => void; messages: KlarMessages;
+}
+const Ctx = React.createContext<GroupCtx | null>(null);
+
+export interface AnswerGroupProps {
+  value?: AnswerValue | null;
+  defaultValue?: AnswerValue | null;
+  onChange?: (value: AnswerValue) => void;
+  revealed?: boolean;
+  correctValue?: AnswerValue;
+  labelledBy?: string;
+  label?: string;
+  describedBy?: string;
+  required?: boolean;
+  contentLang?: string;
+  letterShortcuts?: boolean;
+  labels?: KlarLabels;
+  className?: string;
+  children: React.ReactNode;
+}
+
+export function AnswerGroup({ value: controlled, defaultValue = null, onChange, revealed = false, correctValue, labelledBy, label, describedBy, required, contentLang, letterShortcuts = false, labels, className, children }: AnswerGroupProps) {
+  const k = useKlar(labels);
+  const [inner, setInner] = React.useState<AnswerValue | null>(defaultValue);
+  const value = controlled !== undefined ? controlled : inner;
+  const refs = React.useRef(new Map<AnswerValue, HTMLButtonElement>());
+  const values = React.Children.toArray(children).filter(React.isValidElement).map((c) => (c.props as AnswerOptionProps).value);
+
+  const select = (v: AnswerValue) => {
+    if (revealed || v === value) return;
+    if (controlled === undefined) setInner(v);
+    onChange?.(v);
+  };
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    const focused = values.find((v) => refs.current.get(v) === e.target);
+    let cur = focused !== undefined ? values.indexOf(focused) : Math.max(0, values.indexOf(value as AnswerValue));
+    const rtl = k.dir === 'rtl';
+    const step = ({ ArrowDown: 1, ArrowUp: -1, ArrowRight: rtl ? -1 : 1, ArrowLeft: rtl ? 1 : -1 } as Record<string, number>)[e.key];
+    let target: AnswerValue | undefined;
+    if (step) target = values[(cur + step + values.length) % values.length];
+    else if (e.key === 'Home') target = values[0];
+    else if (e.key === 'End') target = values[values.length - 1];
+    else if (letterShortcuts && !e.altKey && !e.ctrlKey && !e.metaKey) {
+      const i = 'abcd'.indexOf(e.key.toLowerCase()) > -1 ? 'abcd'.indexOf(e.key.toLowerCase()) : '1234'.indexOf(e.key);
+      if (i > -1 && i < values.length) target = values[i];
+    }
+    if (target === undefined) return;
+    e.preventDefault();
+    refs.current.get(target)?.focus();
+    select(target);
+  };
+
+  const ctx: GroupCtx = {
+    value, select, revealed, correctValue, messages: k.messages,
+    tabbable: value !== null && values.includes(value) ? value : values[0],
+    register: (v, el) => { if (el) refs.current.set(v, el); else refs.current.delete(v); },
+  };
+  return (
+    <Ctx.Provider value={ctx}>
+      <div role="radiogroup" aria-labelledby={labelledBy} aria-label={label} aria-describedby={describedBy}
+        aria-readonly={revealed || undefined} aria-required={required || undefined}
+        lang={contentLang ?? k.contentLang} onKeyDown={onKeyDown} className={cn('flex min-w-0 flex-col gap-3', className)}>
+        {children}
+      </div>
+    </Ctx.Provider>
+  );
+}
+
+const box: Record<State, string> = {
+  default: 'border-b-4 bg-surface-card border-ink-400 hover:border-ink-900 hover:bg-surface-page active:translate-y-0.5',
+  selected: 'border-b-4 bg-surface-page border-ink-900',
+  correct: 'border-b-4 bg-success-100 border-success-600 text-success-800',
+  incorrect: 'border-b-4 bg-danger-100 border-danger-600 text-danger-800',
+  dimmed: 'border-b-2 bg-surface-card border-line-200 text-text-secondary',
+};
+const keyTile: Record<State, string> = {
+  default: 'bg-surface-sunken text-text-primary', selected: 'bg-ink-900 text-text-on-inverse',
+  correct: 'bg-success-600 text-text-on-inverse', incorrect: 'bg-danger-600 text-text-on-inverse', dimmed: 'bg-surface-sunken text-text-primary',
+};
+
+export interface AnswerOptionProps { value: AnswerValue; letter: string; children: React.ReactNode; className?: string }
+
+export function AnswerOption({ value, letter, children, className }: AnswerOptionProps) {
+  const g = React.useContext(Ctx);
+  if (!g) throw new Error('AnswerOption must be rendered inside AnswerGroup');
+  const m = g.messages;
+  const selected = g.value === value;
+  const state: State = !g.revealed ? (selected ? 'selected' : 'default') : g.correctValue === value ? 'correct' : selected ? 'incorrect' : 'dimmed';
+  const tag = [
+    state === 'correct' ? (selected ? m.resultCorrect : m.correctAnswer) : null,
+    state === 'incorrect' ? m.resultIncorrect : null,
+    g.revealed && selected ? m.yourAnswer : null,
+  ].filter(Boolean).join(' · ');
+  return (
+    <button
+      ref={(el) => g.register(value, el)}
+      type="button" role="radio" aria-checked={selected} tabIndex={g.tabbable === value ? 0 : -1}
+      onClick={() => g.select(value)}
+      className={cn(
+        'flex w-full min-h-control-lg items-center gap-3 rounded-md border-2 py-3 ps-3 pe-4 text-start text-body-lg text-text-primary transition-[border-color,background-color,transform] duration-150',
+        g.revealed && 'cursor-default',
+        g.revealed && selected && 'outline-2 outline-offset-2 outline-ink-900',
+        box[state], className,
+      )}
+    >
+      <span aria-hidden className={cn('inline-flex size-9 shrink-0 items-center justify-center rounded-sm text-label', keyTile[state])}>
+        {state === 'correct' ? <Check className="size-5" strokeWidth={2.5} /> : state === 'incorrect' ? <X className="size-5" strokeWidth={2.5} /> : letter}
+      </span>
+      <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-1">
+        <span className="sr-only" lang={m.locale}>{m.answerPrefix(letter)} </span>
+        <span className="min-w-0 flex-[1_1_10rem] text-running">{children}</span>
+        {tag && <span className="ms-auto max-w-full shrink-0 text-caption font-bold text-label-wrap" lang={m.locale}><span className="sr-only">, </span>{tag}</span>}
+      </span>
+    </button>
+  );
+}

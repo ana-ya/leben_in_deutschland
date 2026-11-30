@@ -8,7 +8,7 @@
   This file maps the project to those sources. It does not restate them.
 - **Project-specific extensions:** [`docs/workflow-extensions.md`](workflow-extensions.md) (WX-1 adds the design foundation to Phase 0).
 
-**Overall Phase 0 verdict: OPEN.** The G0 engineering command set is green since the scaffold. G0 is still not earned because of **WX-1 (design foundation)**, a CI run that has never happened (needs push approval), and the open items E-07/E-20. See § 3.1.
+**Overall Phase 0 verdict: OPEN, ready for owner sign-off.** Engineering criteria and the design foundation (WX-1) are complete with evidence. G0 waits only on the human disposition of correction COR-1 and the owner's acceptance of CI's expected pre-Phase-1 red. See § 3.1.
 
 Status legend: **Done** = evidence attached · **Partial** = some sub-criteria still open ·
 **Pending** = not started; nothing blocks it · **Blocked** = waiting on an input named in the row ·
@@ -49,16 +49,18 @@ was not touched. Raw output is in `docs/qa/phase-0-audit/battery-2026-11-30.txt`
 | E-22 | Working tree clean | **Pending** (recurring) | the hooks append to `trace/ledger.jsonl` after every commit | Each commit leaves one telemetry line behind; commit it with the next change. |
 | E-23 | Personal-path guard in the pre-commit hook (project addition after V-07) | **Done** | `scripts/hooks-pre-commit.mjs`: rejects macOS/Linux/Windows home paths and the current OS username in staged text. Placeholders (`me`, `user`, `<you>`, `$HOME`), `~` and `/home/runner/` are allowed. Verified in a throwaway clone: 5 leaking samples blocked, 5 safe samples passed. | `scripts/hooks-pre-commit.mjs` is **not** covered by the integrity lock (only the `.githooks/*` wrappers are), which is the same gap as F-11. |
 
-## 2. Design foundation (extension WX-1; all items wait on the Claude Design handoff)
+## 2. Design foundation (extension WX-1; Klar, approved 2026-11-30)
 
 | ID | Item | Status | Evidence | Notes |
 |---|---|---|---|---|
-| D-01 | Receive the approved design-system handoff from Claude Design | **Blocked**: awaiting user | no design artifacts in the repo | Expected contents: typography, color palette, design tokens, component references, assets, plus the approval record. |
-| D-02 | Import typography, colors and tokens | **Blocked**: D-01 | — | Target: Tailwind 4 `@theme` tokens / CSS custom properties in `app/globals.css` (or an imported tokens file), from one token source. |
-| D-03 | Import component references and assets | **Blocked**: D-01 | — | References only. No product screens (D-06). |
-| D-04 | Document how implementation agents use the design system | **Pending**: drafted after D-02/D-03 | target: `docs/design-system.md` (dynamic layer) | Add one pointer line in AGENTS.md and one row in the `docs/context-architecture.md` dynamic-layer table. Do not inline token values in AGENTS.md (4k budget). |
-| D-05 | Decide on a pixel-fidelity requirement and `quality/visual-parity.config.json` | **Pending**: Phase 1/2 decision | config intentionally absent (init adaptation) | `check-visual-fidelity` renders NOT-EARNED once product code exists without a config. Decide during WX-3/WX-4. |
-| D-06 | No product-specific screens yet (guardrail) | **Done** (holding) | no `app/`, `src/`, `components/` | Keep it this way until Phase 4. |
+| D-01 | Receive the approved design-system handoff from Claude Design | **Done** | Klar artifact version `1796039733-09be`, approved by the owner 2026-11-30; provenance in `design/klar/README.md` | Export self-consistent: its `build-tokens.mjs --check` reproduces all 3 generated files from `tokens.json` (sha256 `085585794eeae0e0`). |
+| D-02 | Import typography, colors and tokens | **Done** | `design/klar/tokens.json` (canonical) → generated `klar-theme.css` imported by `app/globals.css`; fonts via `app/fonts.ts` (next/font: Bricolage Grotesque, Atkinson Hyperlegible Next, Golos Text Cyrillic); `npm run check:tokens` ok ×3. Rendered check: paper `#FBF8F2`, ink `#1B2A4A`, Atkinson 16/24, `lang=de`; probe build resolves 15/15 sampled Klar utilities (`docs/qa/phase-0-audit/design-integration-2026-11-30.txt`). | Build warns that next/font found no metric overrides for Atkinson. Expected: Klar requires `adjustFontFallback: false` on the Latin faces. |
+| D-03 | Import component references and assets | **Done** (references; components ported per slice) | Assets: `app/icon.svg`, `app/apple-icon.png`, `app/manifest.ts`, `public/icons/` (3), `public/brand/` (12 SVG), all HTTP 200 and scanned clean. Components: guidelines + API in `design/klar/components/`, TSX ports as non-compiled `design/klar/reference/*.txt`. In a scratch clone the ports type-check on React 19 / Next 16 / strict TS; 1 ESLint error (D-08). | ADR-0003: no component enters `app/` before a slice owns it test-first; no `lucide-react`, prototype bundle, previews or native icons imported. |
+| D-04 | Document how implementation agents use the design system | **Done** | `docs/design-system.md` (dynamic layer), `docs/adr/0003-klar-design-system.md`, `design/klar/README.md`; one pointer line in AGENTS.md (~3.6k/4k tokens); row added to `docs/context-architecture.md` | Update procedure and visual-validation DoD (WX-5) are in `docs/design-system.md`. |
+| D-05 | Decide on a pixel-fidelity requirement and `quality/visual-parity.config.json` | **Pending**: Phase 1/2 decision | config intentionally absent | Klar has no pixel reference screens yet (product screens come after G1, WX-3). Decide in WX-3/WX-4. |
+| D-06 | No product-specific screens yet (guardrail) | **Done** (holding) | `app/` has only the scaffold placeholder plus layout, fonts, icons and manifest; no Klar component or product copy in the app | Keep it this way until Phase 4. |
+| D-07 | `favicon.ico` | **Blocked**: missing from export | Klar `brand.md` says it ships in the "engineering handoff package", which was not provided; the design-system store accepts no `.ico` | `app/icon.svg` + `app/apple-icon.png` cover current browsers. Needs the `.ico` from the owner, or approval to generate it from `favicon-16/32/48.png`. |
+| D-08 | Design guards in CI | **Pending**: decision | `check:tokens` runs in the pre-commit hook when `design/klar/` or the script is staged; `check-a11y` passes on the running app (axe light+dark, 0 serious/critical) (`docs/qa/phase-0-audit/design-integration-2026-11-30.txt`) | CI does not yet run `check:tokens`: `ci.yml` is integrity-locked, so adding it needs a recorded lock reseal. Also: the `AnswerGroup` port has a `prefer-const` lint error, fixed when that slice ports it (lint rule only, no visual change). |
 
 ## 3. Verification
 
@@ -76,11 +78,16 @@ was not touched. Raw output is in `docs/qa/phase-0-audit/battery-2026-11-30.txt`
 | All `package.json` scripts wired | **PASS** (db:* deferred per ADR-0001) | E-12 |
 | `.env.example` documents every variable | **PASS** | E-18 |
 | Git initialized, initial commits | **PASS** | E-04 |
-| **WX-1:** design foundation integrated (D-01…D-04) | **Blocked** | § 2 |
+| **WX-1:** design foundation integrated (D-01…D-04) | **PASS** | § 2; open follow-ups D-07 (`favicon.ico`) and D-08 (CI guard) |
 
-**G0 verdict: NOT MET.** The command set and the engineering criteria are green. Still open:
-**WX-1 design foundation** (§ 2, waiting on the Claude Design handoff), a **first CI run**
-(push approved 2026-11-30; see E-15 for the result), and the human disposition of correction COR-1.
+**G0 verdict: NOT YET EARNED. All criteria have evidence; awaiting owner sign-off.** The G0 command set, the engineering
+criteria and WX-1 (design foundation, 2026-11-30) are green. What stands between this and an earned G0:
+1. **COR-1** ("G0 is not passed yet") is undispositioned. Only a human may set its disposition. Until then
+   `correct --check` and `gate-status` stay red by design.
+2. **CI** has run but is red at `check-traceability --release`, which needs Phase 1/3 artifacts. Its later steps
+   (tests, Playwright, build) are unproven in CI (E-15). This cannot be green before Phase 1. Accepting "CI runs and
+   fails only on the missing requirements" for G0 is the owner's call.
+Non-blocking follow-ups: D-07 (`favicon.ico`), D-08 (token check in CI, AnswerGroup lint fix at port time).
 
 > **Strict mode after the scaffold.** The scaffold's `app/` placeholder counts as product code
 > for the factory's heuristic. So `qa-verify` and `gate-status` now run in post-phase strict
@@ -144,7 +151,9 @@ First audit (scratch clone of `8867cc6`, before the scaffold):
 ## Next actions (in order; nothing past "pause" without the user)
 
 1. ~~ADR-0001, scaffold, scripts, `.env.example`, ESLint hook, G0 re-lock~~ (done 2026-11-30).
-2. **Pause:** wait for the Claude Design system handoff (D-01).
-3. ~~Decisions: skills (E-07), RULES-CHANGELOG (E-20), correction COR-1 recorded, push approved~~ (2026-11-30). Still open: human disposition of COR-1.
-4. Import the design system and write `docs/design-system.md` (D-02…D-04).
-5. Re-run § 3.3, update this file and `docs/current-state.md`, and earn G0 (including WX-1). Only then go to Phase 1.
+2. ~~Design system handoff and import (D-01…D-04)~~ (done 2026-11-30, ADR-0003).
+3. ~~Decisions: skills (E-07), RULES-CHANGELOG (E-20), correction COR-1 recorded, push approved~~ (2026-11-30).
+4. **Owner:** set COR-1's disposition and decide whether red-on-`--release` CI is acceptable at G0. Then mark G0
+   earned in `docs/current-state.md` (`Last completed gate: G0`) with this file as evidence.
+5. Optional before Phase 1: `favicon.ico` (D-07); token check in CI via a recorded lock reseal (D-08).
+6. Only then Phase 1 (WX-2: requirements-analyst on the product input).

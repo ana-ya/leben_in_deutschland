@@ -118,6 +118,11 @@ else if (lintable.length) {
 if (!hasTsc) requireTool("tsc", "install typescript + add tsconfig.json during stack setup.");
 else run("npx tsc --noEmit");
 
+// 3b — PROJECT ADDITION (ADR-0003): the Klar theme must match design/klar/tokens.json.
+if (existsSync("scripts/build-tokens.mjs") && staged.some((f) => f.startsWith("design/klar/") || f === "scripts/build-tokens.mjs")) {
+  run("node scripts/build-tokens.mjs design/klar/tokens.json --out design/klar --check");
+}
+
 // 4 — traceability (fails on broken FR chain / archived-but-unchecked tasks).
 // The validator regenerates the report + trace graph; stage them so the
 // commit always contains the fresh versions (otherwise the worktree is left
