@@ -1,0 +1,36 @@
+{
+  "createdAt": "2026-11-30T00:58:42.275Z",
+  "gitHead": null,
+  "files": {
+    ".claude/workflows/eval-suite.js": "f93c99d868b812cfa7412927f52b62d1042525396a9d0265f16cfe435b9c6098",
+    ".claude/workflows/review-gate.js": "7295d8e94ba347213120b9d190b9ebbb88dee373173cfc7daba2114b726ca76b",
+    ".claude/workflows/spec-pipeline.js": "00c689d129ecf8a9e6603d08fd1054976e2caea97a8929980d4fe3c3102fa3a3",
+    ".claude/workflows/trajectory-eval.js": "ea229b3a57f6e0723c27e9f3148fdd5df17181225349d8b0770dc346efe47715",
+    ".claude/workflows/uat-triage.js": "bcad8666cf3358fa37ece9c6c5096281520f516470675a9aabd8361cbdf45ad2",
+    ".claude/workflows/vision-verify.js": "84c893a066088a158d308a3a21cf7cd3b44fdefb4f503ef9bd85507b7364fc69",
+    ".githooks/commit-msg": "c6427b364dbc15da31235e4c0f9a8ac74639b7f0512cadce95f301637387fb5c",
+    ".githooks/pre-commit": "c64e18049003ddd126e8ac2c61c1ce759923977748f5f044ee34fc1c3212eaea",
+    ".github/workflows/ci.yml": "08a02289f19954ff8cccc7feb5b2bb8a9ec7efd047dd6dfd9ac30bd8d7b13834",
+    "quality/process-baseline.json": "c4138cf68d31420931034e59d580cc4db6fdd08550de95347c7396bd9b2923d5",
+    "quality/telemetry.config.json": "98276dbbd18f9d694f3378aed7ecc042439d99c8e292bb3caeed7a833005835b",
+    "scripts/check-a11y.mjs": "25930dd0eefb2b70c4ca9b2733e89b712def89120f1b41ff2a215cc52a480f51",
+    "scripts/check-acceptance-methods.mjs": "9262665a654c5c2e66d2fdae3829c77f8b6587bd7eca29ad79d9c6aa0ff77660",
+    "scripts/check-coverage-ratchet.mjs": "59c72ea1d727bc5f14009f29c5bf488c81fcf63275596d67ba78c1170633f46e",
+    "scripts/check-eval-ratchet.mjs": "0a996c69ee12d6cb14aebe240bbca1f3460f362430bc7fe71276fb4c87c4d4c8",
+    "scripts/check-factory-integrity.mjs": "fbd605f988b157a3454f85a3cf7cd4b9656614e4e25798efe5a6ae6ec72c1dc0",
+    "scripts/check-process-ratchet.mjs": "a824c3bf4a36e4c1979c09d899242dbe4ac1cdf6e08bf227fca5b4772f331a03",
+    "scripts/check-recordings.mjs": "447628eccba1a88860d5b2cfb8f4fff9b09050edd0141476a31bcddc66fe3a54",
+    "scripts/check-traceability.mjs": "10dfdb95743c685e31f0a1cdb2d4cbef0d728315097efd93544346330250fadf",
+    "scripts/check-trajectory.mjs": "425e584d4f3618871110440b65e05b3890aaff395fefc4697aa0b0ea1c166cfb",
+    "scripts/check-visual-fidelity.mjs": "f6fd0816f6293c0394c3cdb57232bb72b85cebe3b40ac6b88bf0628847722504",
+    "scripts/gate-status.mjs": "07617acbbd6ae513bcc7675478e920bd86ff2c765ae1b2ebc2ab27dad50e5fae",
+    "scripts/qa-verify.mjs": "fdcd0b3d4db03837702fc81e94ab27a1ce16aa235e4fb32413b563478243c2c0"
+  },
+  "adaptations": [
+    "pre-commit hook: eslint/tsc are SKIP-pending until the stack is installed (no eslint config/tsconfig); they FAIL with instructions once product code exists",
+    "package.json: lint, build, test:run, test:integration, test:e2e, test:coverage deliberately NOT defined pre-stack (no echo stubs); qa-verify renders them MISSING until stack setup defines them",
+    "qa-verify battery kept verbatim (stack-dependent npm members render MISSING explicitly rather than being removed)",
+    "OpenSpec 2.x layout via 'openspec init --tools none' (config.yaml) plus openspec/project.md for the handoff protocol",
+    "quality/visual-parity.config.json omitted: no pixel-fidelity requirement declared yet"
+  ]
+}

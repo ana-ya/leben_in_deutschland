@@ -1,0 +1,8 @@
+# Temp only. docs/qa/** is committed QA PROOF — never ignore it.
+node_modules/
+coverage/
+**/raw/
+.env
+.env.*
+!.env.example
+.DS_Store
