@@ -1,10 +1,17 @@
 # Leben in Deutschland — Agent Rules
 
-# This may NOT be the framework you know
+Stack: Next.js 16.4 (App Router) + React 19, TypeScript, Tailwind 4, Vitest,
+Playwright — see `docs/adr/0001-default-stack.md` (DB/auth/email added per slice).
 
-The installed version (TBD — stack not chosen yet) may differ from training data.
-Read the relevant guide in `node_modules/<framework-pkg>/dist/docs/` (or the
-package's bundled docs) before writing any code. Heed deprecation notices.
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
 
 Use `docs/requirements.md` to understand the requirements for the project.
 
@@ -135,7 +142,7 @@ clarity, empty-state usability, copy tone — scored 0-100 against a rubric.
 ## Environment notes
 
 - Dev machine: macOS (darwin), zsh, Node 24, npm 11.
-- Database: TBD — set at the Phase-1 stack decision (ADR).
+- Database: none yet — Postgres + Drizzle arrive with the first slice that needs persistence (ADR-0001).
 - Email: sandbox senders (e.g. `resend.dev`) deliver only to the provider
   account owner — verify a real domain before UAT.
 

@@ -4,6 +4,10 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
     "qa:verify": "node scripts/qa-verify.mjs",
     "qa:record-demos": "node scripts/record-demos.mjs",
     "qa:record-proof": "OUT_DIR=${OUT_DIR:-bugfix-recordings/$(date +%F)} node scripts/record-demos.mjs",
@@ -20,9 +24,34 @@
     "check:acceptance:artifact": "node scripts/check-acceptance-methods.mjs --mode=artifact",
     "check:process": "node scripts/check-process-ratchet.mjs",
     "check:integrity": "node scripts/check-factory-integrity.mjs",
-    "check:visual": "node scripts/check-visual-fidelity.mjs"
+    "check:visual": "node scripts/check-visual-fidelity.mjs",
+    "typecheck": "tsc --noEmit",
+    "test:run": "node scripts/run-tests.mjs unit",
+    "test:integration": "node scripts/run-tests.mjs integration",
+    "test:e2e": "node scripts/run-tests.mjs e2e",
+    "test:coverage": "node scripts/run-tests.mjs unit --coverage"
   },
   "engines": {
     "node": ">=18"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@fission-ai/openspec": "^2.1.1",
+    "@playwright/test": "^1.65.1",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
   }
 }

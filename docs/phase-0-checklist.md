@@ -1,14 +1,14 @@
 # Phase 0 Checklist — Leben in Deutschland
 
 - **Audit date:** 2026-11-30 (Europe/Berlin)
-- **Audited state:** commit `6d11b6c` plus uncommitted `trace/ledger.jsonl` telemetry
+- **Audited state:** commit `6d11b6c` (first audit) → **re-verified after the stack scaffold** (commit `chore(g0): scaffold default stack`, 2026-11-30)
 - **Plugin reference:** `tools/project-factory` @ `0d7286a` (vendored copy in `.project-factory/`)
 - **Normative sources:** Phase 0 in `.project-factory/MASTER-PROMPT.md` (§ "Phase 0 — Intake, stack decision, environment")
   and **G0** in `.project-factory/checklists/quality-gates.md` (§ "G0 — Scaffold & environment").
   This file maps the project to those sources. It does not restate them.
 - **Project-specific extensions:** [`docs/workflow-extensions.md`](workflow-extensions.md) (WX-1 adds the design foundation to Phase 0).
 
-**Overall Phase 0 verdict: OPEN. G0 is NOT met.** See § 3.1.
+**Overall Phase 0 verdict: OPEN.** The G0 engineering command set is green since the scaffold. G0 is still not earned because of **WX-1 (design foundation)**, a CI run that has never happened (needs push approval), and the open items E-07/E-20. See § 3.1.
 
 Status legend: **Done** = evidence attached · **Partial** = some sub-criteria still open ·
 **Pending** = not started; nothing blocks it · **Blocked** = waiting on an input named in the row ·
@@ -25,35 +25,35 @@ was not touched. Raw output is in `docs/qa/phase-0-audit/battery-2026-11-30.txt`
 
 | ID | Item (source) | Status | Command / evidence | Notes / gap |
 |---|---|---|---|---|
-| E-01 | Stack decision → ADR-0001 (MP P0 §2; G0 "stack ADR(s)") | **Pending**: decision made, ADR not written | `ls docs/adr/` → only `0002-context-architecture.md` | **Decided by the user (2026-11-30): the default stack, Next.js (App Router) + React** with the default companions (Postgres + Drizzle · Better Auth · Resend · Vitest · Playwright · OpenSpec · Vercel). Only a numbered requirement found later can justify a swap, through its own superseding ADR. This does not wait on product input. *Audit correction:* the first version of this row marked it "Blocked: needs product input", which misread the instruction. |
+| E-01 | Stack decision → ADR-0001 (MP P0 §2; G0 "stack ADR(s)") | **Done** | `docs/adr/0001-default-stack.md` (Accepted) | Default stack, Next.js (App Router) + React, decided by the user. DB/auth/email are installed by the first slice whose requirements need them. *Audit correction:* the first audit marked this "Blocked: needs product input", which misread the instruction. |
 | E-02 | Context architecture + ADR-0002 (MP P0 §4) | **Done** | `docs/context-architecture.md`, `docs/adr/0002-context-architecture.md` | Static budget is 4k tokens. AGENTS.md measured about 3.4k at G0, so headroom is small (see WX-6). |
-| E-03 | Scaffold: create-next-app or equivalent, with TS and ESLint (MP P0 §3; G0 "Project scaffolds") | **Pending**: after E-01 | absent: `tsconfig.json`, `package-lock.json`, `node_modules/`, `app/` | `/project-factory:init` is stack-agnostic by design, so the scaffold is still owed. |
+| E-03 | Scaffold: create-next-app or equivalent, with TS and ESLint (MP P0 §3; G0 "Project scaffolds") | **Done** | `create-next-app@16.4.6 --ts --tailwind --eslint --app --empty`, merged into the repo (generated in a scratch dir because the repo was not empty). Next 16.4.6, React 19.3.0, Tailwind 4.3.3, `@types/node` ^22 (Vitest peer). `npm run lint`/`typecheck`/`build` → exit 0 (`docs/qa/phase-0-audit/g0-battery-2026-11-30.txt`). | `app/` holds only the create-next-app placeholder (layout + "Hello world!"). No product screens (D-06). `LayoutProps` was swapped for an explicit props type so `tsc` passes before `next typegen` has run. |
 | E-04 | Git init + initial commits (MP P0 §3; G0) | **Done** | `git log` → `7e220df chore(g0): install Project Factory loop`, `6d11b6c chore: verify hooks` | Standalone repo on branch `main`, no remote. It is nested inside the untracked parent `~/Work` repo, which has no commits. |
-| E-05 | `AGENTS.md` + `CLAUDE.md` (MP P0 §4; G0) | **Partial** | both present; `CLAUDE.md` = `@AGENTS.md`; 6 lesson blocks in the managed region | Stack fields still say "TBD". *Module conventions* and *Correctness rules* assume Next.js/Drizzle/Better Auth, so re-check them against ADR-0001. |
-| E-06 | Read the installed framework's bundled docs before coding (MP P0 §4) | **N/A** until E-03 | no `node_modules/` | — |
-| E-07 | Vendor applicable skills into `.agents/skills/` + `skills-lock.json` (MP P0 §4) | **Pending**: after E-01 | both absent | Example: vercel-react-best-practices for Next.js. Offline fallback: distill the rules into AGENTS.md, within budget. |
+| E-05 | `AGENTS.md` + `CLAUDE.md` (MP P0 §4; G0) | **Done** | stack line and ADR pointer added; Next's own `<!-- BEGIN:nextjs-agent-rules -->` block replaced the template's generic "framework you know" section (`next dev` re-adds this block, so keeping it avoids churn); Database note updated | *Module conventions* still describe the default DB/auth patterns. They become relevant when those slices land. |
+| E-06 | Read the installed framework's bundled docs before coding (MP P0 §4) | **Pending**: before the first code | `node_modules/next/dist/docs/` now exists | Required of every implementer (AGENTS.md). Nothing beyond the scaffold has been written yet. |
+| E-07 | Vendor applicable skills into `.agents/skills/` + `skills-lock.json` (MP P0 §4) | **Pending**: awaiting user decision | both absent | Candidate: vercel-react-best-practices (third-party download, so ask first). Offline fallback: distill the rules into AGENTS.md (≈3.5k of 4k tokens used). |
 | E-08 | OpenSpec initialized (MP P0 §4; G0) | **Done** | `openspec/config.yaml`, `openspec/specs/`, `openspec/changes/archive/`, `openspec/project.md`; `npx openspec validate --all --strict` → exit 0, "No items found to validate." | `project.md` Purpose/Stack are TBD until Phase 1 and ADR-0001. OpenSpec CLI 2.1.1. |
 | E-09 | Agents & workflows installed (init §2) | **Done** | 12 agents in `.claude/agents/` and 6 workflows in `.claude/workflows/`, byte-identical to the plugin (`cmp`). Every workflow `agentType` resolves to a local agent. `process-auditor.md` is present. | — |
 | E-10 | Git hooks pre-commit + commit-msg (MP P0 §5b; G0) | **Done** | `git config core.hooksPath` → `.githooks`; `trace/ledger.jsonl` has `hook-run` pre-commit/commit-msg `exitCode:0` on both commits | The only file that differs from the plugin is `scripts/hooks-pre-commit.mjs`. ESLint/tsc are SKIP-pending pre-stack and FAIL once product code exists. This change is recorded in `factory-lock.json` `adaptations`. |
-| E-11 | Claude Code PostToolUse ESLint hook (MP P0 §5b; G0 "loop installed") | **Blocked**: on E-03 | merged into `.claude/settings.json`. Simulated run → **exit 2**: `npx` fetches eslint 10.16.0 ad hoc, then "couldn't find an eslint.config.* file" (`docs/qa/phase-0-audit/posttooluse-hook-2026-11-30.txt`) | It is installed but cannot work yet. In a fresh session it will reject every agent edit to `.ts/.tsx/.js/.jsx/.mjs` files until ESLint and its config are installed. Its firing inside a live session has not been observed. |
-| E-12 | `package.json` scripts wired (MP P0 §5; G0) | **Partial** | 17 node-backed scripts wired | Missing: `lint`, `build`, `test:run`, `test:integration`, `test:e2e`, `test:coverage`, `db:generate`, `db:migrate`, `db:seed-admin`. The scripts that check gates (the integrity lock and qa-verify) count echo-stub scripts as FAIL / NOT-EARNED, so G0's "placeholders allowed" cannot be met with stubs. Wire real commands at E-03. (Framework finding F-04.) |
-| E-13 | qa-verify battery adapted (MP P0 §5) | **Done** | `scripts/qa-verify.mjs` identical to the reference; stack members render `MISSING` explicitly | Revisit once the stack scripts exist. |
+| E-11 | Claude Code PostToolUse ESLint hook (MP P0 §5b; G0 "loop installed") | **Done** (simulated) | Hook command run with a hook payload: `app/page.tsx` → exit 0; a probe file with `@ts-ignore` + `any` → **exit 2** with the ESLint errors. The first audit's failure is in `docs/qa/phase-0-audit/posttooluse-hook-2026-11-30.txt`. | Firing inside a live Claude session is still not observed; settings load at session start. |
+| E-12 | `package.json` scripts wired (MP P0 §5; G0) | **Done** (db:* deferred) | `lint`, `build`, `typecheck`, `test:run`, `test:integration`, `test:e2e`, `test:coverage` plus the 17 factory scripts. Test layers go through `scripts/run-tests.mjs`: 0 tests → `Scope: 0` + `Result: SKIP-pending` (NOT-EARNED once product code exists), never a vacuous pass. Verified with throwaway probes: passing unit+coverage → 0 (`coverage-summary.json` produced), failing integration → **1**, passing Playwright e2e → 0. | `db:generate`/`db:migrate`/`db:seed-admin` are deferred to the first persistence slice (ADR-0001), not stubbed. |
+| E-13 | qa-verify battery adapted (MP P0 §5) | **Done** | `scripts/qa-verify.mjs` identical to the reference; every npm member is now defined | — |
 | E-14 | Deterministic and reflection scripts (init §3) | **Done** | 16 `scripts/*.mjs` identical to the plugin references; `scripts/automations/` present | — |
-| E-15 | CI workflow (MP P0 §5b; G0) | **Partial**: present but never run | `.github/workflows/ci.yml` (plugin template) | No remote, so it has never run. As written it would fail at `npm ci` (no lockfile) and `npm run lint`. It assumes default-stack secrets (`TEST_DATABASE_URL`, `BETTER_AUTH_SECRET`). **Do not push without explicit user approval.** |
+| E-15 | CI workflow (MP P0 §5b; G0) | **Partial**: adapted, never run | `.github/workflows/ci.yml` adapted: DB/auth env removed (ADR-0001); `--release` expression fixed (the template passed the literal `true` on `main`, finding F-09); typecheck via `npm run typecheck`. OpenSpec CLI pinned (`@fission-ai/openspec@2.1.1` devDependency) so `npx openspec` works on a clean runner. | No remote, never run. On `main` it runs traceability `--release`, which **fails until Phase 1 produces `docs/requirements.md`**. That is expected and honest. **No push without explicit approval.** |
 | E-16 | Automations (MP P0 §5b, optional) | **N/A** (ships OFF) | `automations/registry.json` present; `templates/ci/automations.yml` not installed | Opt-in only. |
-| E-17 | Vitest `json-summary` coverage reporter (MP P0 §5b) | **Pending**: after E-03 | — | The coverage baseline is created after the first slice. |
-| E-18 | `.env.example`, including the email-sandbox warning (MP P0 §6; G0) | **Pending**: after E-01 | absent | Secrets are requested only in Phase 4. |
-| E-19 | Integrity lock (init §11) | **Done**, with a caveat | `node scripts/check-factory-integrity.mjs` → `Scope: 23 locked file(s)`, `Result: PASS` (working repo: 0 warnings) | The lock was taken **before** the scaffold (`gitHead: null`). The stack scaffold will legitimately adapt `ci.yml` and possibly `qa-verify.mjs`, and changing a locked file needs a `Refs: PD-<n>` commit. Plan a reseal through an approved improvement at E-03 (framework finding F-03). |
+| E-17 | Vitest `json-summary` coverage reporter (MP P0 §5b) | **Done** | `vitest.config.mts` coverage `reporter: [text, json-summary]`; a probe run wrote `coverage/coverage-summary.json` | The baseline is created after the first slice (`check-coverage-ratchet --update`). |
+| E-18 | `.env.example`, including the email-sandbox warning (MP P0 §6; G0) | **Done** | `.env.example`: optional BASE_URL/PORT; DB/auth/email variables commented out per ADR-0001; Resend sandbox warning present | — |
+| E-19 | Integrity lock (init §11) | **Done** (re-locked at G0) | Before the re-lock, the adapted `ci.yml` was caught: `FAIL [.github/workflows/ci.yml] gate-bearing file drift`. That proves the lock works. Re-locked with `--init-lock` (gitHead `83dfd78`, 23 files, 8 adaptation notes); verify → `Result: PASS`. | Re-lock is legitimate because G0 had not been earned ("post-adaptation G0"), and the user approved it 2026-11-30. No `Refs: PD-<n>` is used: PD ids come only from the process-auditor. |
 | E-20 | `RULES-CHANGELOG.md` available to the checks | **Pending**: decision | absent in the project. `gate-status.mjs:395-399` looks in the project root, then next to the script, so it is not found and every check shows as `[experimental]`. | The waiver process (quality-gates preamble) also needs an owner-signed row in this file. Decide whether to vendor it. |
 | E-21 | `.gitignore` keeps `docs/qa/**` committed (init §1) | **Done** | `git check-ignore docs/qa/x.png` → not ignored | — |
-| E-22 | Working tree clean | **Pending** | `git status` → ` M trace/ledger.jsonl` (hook telemetry) | Commit it with the next change. |
+| E-22 | Working tree clean | **Pending** (recurring) | the hooks append to `trace/ledger.jsonl` after every commit | Each commit leaves one telemetry line behind; commit it with the next change. |
 
 ## 2. Design foundation (extension WX-1; all items wait on the Claude Design handoff)
 
 | ID | Item | Status | Evidence | Notes |
 |---|---|---|---|---|
 | D-01 | Receive the approved design-system handoff from Claude Design | **Blocked**: awaiting user | no design artifacts in the repo | Expected contents: typography, color palette, design tokens, component references, assets, plus the approval record. |
-| D-02 | Import typography, colors and tokens | **Blocked**: D-01; the target format depends on E-01 | — | For the default stack, CSS custom properties and/or a Tailwind theme come from one token source. The format is fixed in ADR-0001 or a follow-up ADR. |
+| D-02 | Import typography, colors and tokens | **Blocked**: D-01 | — | Target: Tailwind 4 `@theme` tokens / CSS custom properties in `app/globals.css` (or an imported tokens file), from one token source. |
 | D-03 | Import component references and assets | **Blocked**: D-01 | — | References only. No product screens (D-06). |
 | D-04 | Document how implementation agents use the design system | **Pending**: drafted after D-02/D-03 | target: `docs/design-system.md` (dynamic layer) | Add one pointer line in AGENTS.md and one row in the `docs/context-architecture.md` dynamic-layer table. Do not inline token values in AGENTS.md (4k budget). |
 | D-05 | Decide on a pixel-fidelity requirement and `quality/visual-parity.config.json` | **Pending**: Phase 1/2 decision | config intentionally absent (init adaptation) | `check-visual-fidelity` renders NOT-EARNED once product code exists without a config. Decide during WX-3/WX-4. |
@@ -65,20 +65,28 @@ was not touched. Raw output is in `docs/qa/phase-0-audit/battery-2026-11-30.txt`
 
 | G0 criterion | Status | Evidence / row |
 |---|---|---|
-| `npm run lint && npm run build` green | **FAIL** | both exit 1 with `Missing script` (battery file). Rows E-03, E-12. |
+| `npm run lint && npm run build` green | **PASS** | both exit 0 (`g0-battery-2026-11-30.txt`). The first audit had exit 1. |
 | `git config core.hooksPath` prints `.githooks` | **PASS** | E-10 |
 | Hooks fire on a test commit | **PASS** | `6d11b6c` plus ledger `hook-run` events (E-10) |
-| Project scaffolds | **Pending** | E-03 |
-| Loop installed (hooks, PostToolUse, CI file, trace/coverage/eval ratchets, `evals/`) | **Partial** | Files are all present. The PostToolUse hook is not yet effective (E-11) and CI has never run (E-15). |
-| `AGENTS.md` + `CLAUDE.md`; stack ADR(s) | **Partial** | E-05 done-ish; ADR-0001 missing (E-01) |
+| Project scaffolds | **PASS** | E-03 |
+| Loop installed (hooks, PostToolUse, CI file, trace/coverage/eval ratchets, `evals/`) | **Partial** | everything present and the PostToolUse hook works (E-11). CI has never run (E-15; needs push approval). |
+| `AGENTS.md` + `CLAUDE.md`; stack ADR(s) | **PASS** | E-01, E-05 |
 | OpenSpec initialized | **PASS** | E-08 |
-| All `package.json` scripts wired | **Partial** | E-12 |
-| `.env.example` documents every variable | **Pending** | E-18 |
+| All `package.json` scripts wired | **PASS** (db:* deferred per ADR-0001) | E-12 |
+| `.env.example` documents every variable | **PASS** | E-18 |
 | Git initialized, initial commits | **PASS** | E-04 |
 | **WX-1:** design foundation integrated (D-01…D-04) | **Blocked** | § 2 |
 
-**G0 verdict: NOT MET.** Earning it needs E-01, E-03, E-11, E-12 and E-18, plus a CI run
-(only with approval), plus the design foundation.
+**G0 verdict: NOT MET.** The command set and the engineering criteria are green. Still open:
+**WX-1 design foundation** (§ 2, waiting on the Claude Design handoff), a **first CI run**
+(needs push approval), and E-07 (skills) / E-20 (RULES-CHANGELOG) decisions.
+
+> **Strict mode after the scaffold.** The scaffold's `app/` placeholder counts as product code
+> for the factory's heuristic. So `qa-verify` and `gate-status` now run in post-phase strict
+> mode: G4–G8 and the evidence checks render **NOT-EARNED**, `qa-verify` reports
+> `Overall result: NOT-EARNED`, and `gate-status` exits 1. Neither is part of the G0 command
+> set. This is the factory's intended pressure, but it fires on a placeholder page (finding
+> F-08). Do not weaken it.
 
 ### 3.2 Existing evidence that is wrong or misleading
 
@@ -88,10 +96,15 @@ was not touched. Raw output is in `docs/qa/phase-0-audit/battery-2026-11-30.txt`
 | V-02 | `gate-status` prints **G0 PASS**, but it only tests that `scripts/check-traceability.mjs` and `.githooks` exist (`scripts/gate-status.mjs:190`). That is weaker than the G0 checklist, so do not cite it as G0 evidence. (Framework finding F-01.) | Noted |
 | V-03 | `gate-status` prints **G2 PASS** with zero specs, because traceability passes vacuously on 0 FRs. This is a vacuous pass of the kind the factory's own lesson `vacuous-pass-not-earned` forbids. (Framework finding F-02.) | Noted |
 | V-04 | `qa-verify` exits 1 with `NOT-EARNED (1 member(s) unearned)`. The cause is `process-ratchet`, whose baseline is still the template. This is by design: it is armed with `--update` after the first truthful green run. | Expected |
-| V-05 | `check-a11y` **crashes** with `ERR_MODULE_NOT_FOUND @playwright/test` instead of printing SKIP-pending or MISSING. It needs Playwright, which comes with E-03. (Framework finding F-05.) | Pending E-03 |
+| V-05 | *(first audit)* `check-a11y` **crashed** with `ERR_MODULE_NOT_FOUND @playwright/test` instead of printing SKIP-pending or MISSING. Its dependencies (`@playwright/test`, `@axe-core/playwright`, chromium) are now installed; it needs a running app and a UI to audit. (Framework finding F-05.) | Re-check with the first UI slice |
 | V-06 | `docs/current-state.md` was missing, although the handoff protocol requires it. | Fixed in this audit (created with header "Phase 0"; no gate claimed) |
 
-### 3.3 Command log (2026-11-30, scratch clone of `6d11b6c`)
+### 3.3 Command log
+
+Latest run, after the scaffold: `docs/qa/phase-0-audit/g0-battery-2026-11-30.txt`. lint, typecheck, build,
+hooksPath, the four test layers (SKIP-pending, Scope 0), OpenSpec and integrity all exit 0; `gate-status` and `qa-verify` exit 1 (strict mode, see § 3.1).
+
+First audit (scratch clone of `6d11b6c`, before the scaffold):
 
 | Command | Exit | Result line |
 |---|---|---|
@@ -117,14 +130,19 @@ was not touched. Raw output is in `docs/qa/phase-0-audit/battery-2026-11-30.txt`
 - **F-03** `init` §11 locks integrity before the stack scaffold, so the expected post-scaffold adaptations of locked files (ci.yml, qa-verify) need an improvement commit (`Refs: PD-<n>`).
 - **F-04** MASTER-PROMPT §5 and G0 allow placeholder scripts, but the stub scan treats echo placeholders as FAIL / NOT-EARNED. The documents contradict each other.
 - **F-05** `check-a11y` crashes instead of returning a three-valued result when Playwright is absent.
+- **F-07** The commit-msg hook requires a `Slice:`/`Refs: FR-…` trailer on any commit that touches `app/`, and there is no G0 path for the scaffold commit, which has no FR or slice. It was committed with `Slice: g0-scaffold`, explained in the commit body.
+- **F-08** The product-code heuristic (`qa-verify`, `gate-status`, `check-*`) cannot tell a create-next-app placeholder from product code, so post-phase strictness turns on during Phase 0.
+- **F-09** `templates/ci/github-actions.yml`: `a == 'main' || b == 'master' && '--release' || ''` evaluates to `true` on `main`, so the literal argument `true` is passed instead of `--release`.
+- **F-10** The battery calls `npx openspec`, but the npm package is `@fission-ai/openspec`. On a clean CI runner, without a devDependency, `npx openspec` does not resolve to the OpenSpec CLI.
+- **F-11** Test-layer runner scripts (here `scripts/run-tests.mjs`) are not covered by the integrity lock's file patterns, so a weakened runner would not be flagged.
 - **F-06** The PostToolUse hook template runs `npx eslint`, which silently downloads the latest ESLint when it is not installed. It also blocks on a missing config before any scaffold exists.
 
 ---
 
 ## Next actions (in order; nothing past "pause" without the user)
 
-1. **Pause:** wait for the Claude Design system handoff (D-01). The engineering items in steps 2–3 do not depend on it and can go first if the user says so.
-2. Write ADR-0001 for the default stack, Next.js + React (E-01).
-3. Scaffold and wire real scripts, `.env.example`, ESLint config and skills (E-03, E-07, E-11, E-12, E-18); reseal the integrity lock through an approved `Refs: PD-<n>` commit (E-19).
+1. ~~ADR-0001, scaffold, scripts, `.env.example`, ESLint hook, G0 re-lock~~ (done 2026-11-30).
+2. **Pause:** wait for the Claude Design system handoff (D-01).
+3. User decisions: skills vendoring (E-07), `RULES-CHANGELOG.md` (E-20), correction for V-01, approval for a first push/CI run (E-15).
 4. Import the design system and write `docs/design-system.md` (D-02…D-04).
 5. Re-run § 3.3, update this file and `docs/current-state.md`, and earn G0 (including WX-1). Only then go to Phase 1.

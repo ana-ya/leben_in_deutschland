@@ -6,3 +6,18 @@ coverage/
 .env.*
 !.env.example
 .DS_Store
+
+# Next.js / tooling (merged from create-next-app 16.4.6)
+/.next/
+/out/
+/build
+*.pem
+npm-debug.log*
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+# Playwright temp output (reports under docs/qa/** stay committed)
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/

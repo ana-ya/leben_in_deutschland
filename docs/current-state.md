@@ -6,15 +6,16 @@
 
 ## Last Updated
 
-- **Date and time:** 2026-11-30 10:45:00 (Europe/Berlin)
+- **Date and time:** 2026-11-30 11:30:00 (Europe/Berlin)
 - **Current phase:** Phase 0
 - **Last completed gate:** none — G0 is open (see `docs/phase-0-checklist.md` § 3.1)
 - **Active change:** none
-- **Progress:** The Project Factory loop is installed (agents, workflows, check scripts, git hooks, CI file, OpenSpec, integrity lock). A read-only Phase 0 audit found G0 not met: no stack ADR-0001, no scaffold, lint/build scripts missing, no `.env.example`, PostToolUse ESLint hook not yet effective, design foundation (WX-1) not started.
-- **Next task:** PAUSED, waiting for the design-system handoff from Claude Design (checklist D-01). Do NOT start Phase 1. Stack is decided: the default, Next.js (App Router) + React (ADR-0001 still to write). Remaining G0 work: ADR-0001, then the scaffold, then the design import (WX-1), then re-run the checklist § 3.3 to earn G0.
+- **Progress:** The loop is installed and the default stack (ADR-0001: Next.js 16.4 + React 19, Tailwind 4, Vitest, Playwright) is scaffolded. The G0 command set is green: lint, typecheck, build, hooks and all test layers (SKIP-pending, 0 tests). The integrity lock was re-taken after the CI adaptation. G0 stays open for the design foundation (WX-1), a first CI run (needs push approval) and decisions E-07/E-20.
+- **Next task:** PAUSED, waiting for the design-system handoff from Claude Design (checklist D-01). Do NOT start Phase 1. When it arrives, import the tokens/typography/components/assets into Tailwind `@theme` / `app/globals.css` and write `docs/design-system.md` (D-02…D-04). Then re-run checklist § 3.3.
 - **Claims:**
-  - Loop installed and git hooks fire — evidence: `trace/ledger.jsonl` (hook-run events), `docs/phase-0-checklist.md` rows E-09, E-10, E-14
-  - Phase 0 audit performed — evidence: `docs/phase-0-checklist.md`, `docs/qa/phase-0-audit/battery-2026-11-30.txt`
+  - Loop installed and git hooks fire — evidence: `trace/ledger.jsonl` (hook-run events), `docs/phase-0-checklist.md` rows E-09, E-10
+  - G0 command set green after scaffold — evidence: `docs/qa/phase-0-audit/g0-battery-2026-11-30.txt`
+  - Integrity lock re-taken and verifying — evidence: `factory-lock.json`, `docs/qa/phase-0-audit/g0-battery-2026-11-30.txt`
 
 > This header is machine-read: keep the exact formats `Phase <N>` and `G<N>`,
 > and give every done/verified claim an evidence path — `gate-status`
@@ -44,10 +45,10 @@ Archived changes: none.
 
 ## Validation Commands
 
-The stack is not scaffolded yet, so `lint`, `build` and `test:*` are not defined. See checklist E-12.
-
 ```bash
-node scripts/qa-verify.mjs
+npm run lint && npm run typecheck && npm run build
+npm run test:run && npm run test:integration && npm run test:e2e   # 0 tests → SKIP-pending
+node scripts/qa-verify.mjs   # NOT-EARNED until evidence exists (strict mode: app/ present)
 node scripts/gate-status.mjs
 npx openspec validate --all --strict
 ```
@@ -55,10 +56,12 @@ npx openspec validate --all --strict
 ## Environment / Deployment
 
 - Local only: standalone git repo on `main`, no remote. No push or deploy without explicit user approval.
-- Stack: the default, Next.js (App Router) + React, decided by the user on 2026-11-30. ADR-0001 is still to be written.
+- Stack: `docs/adr/0001-default-stack.md`. No DB/auth/email yet. Node 24 locally, Node 22 in CI.
 
 ## Agent Rules / Gotchas
 
 - `gate-status` prints G0 PASS and G2 PASS today; both are weaker than the gate checklist (checklist V-02, V-03). Do not cite them as gate evidence.
-- The PostToolUse ESLint hook exits 2 on `.ts/.js/.mjs` edits until ESLint and an `eslint.config.*` are installed (checklist E-11).
+- The PostToolUse ESLint hook exits 2 on ESLint *errors* in edited files. Fix them; never bypass.
+- `qa-verify`/`gate-status` run in strict mode because `app/` exists, so NOT-EARNED lines are expected until real evidence exists (checklist § 3.1, F-08).
+- `next dev` re-adds the Next.js agent-rules block to AGENTS.md. It is already committed there; keep it.
 - Do not archive OpenSpec changes before implementation and smoke test.
