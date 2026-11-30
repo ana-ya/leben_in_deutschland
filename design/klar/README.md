@@ -22,15 +22,21 @@ folder by hand. How to use it: [`docs/design-system.md`](../../docs/design-syste
 | `components/*.md`, `components/index.d.ts.txt` | component guidelines and the public API | guidance for ports |
 | `reference/*.txt` | the design system's Next.js/Tailwind TSX ports, stored as text so nothing compiles or ships them | source to port from, test-first, per slice |
 
-Brand assets copied to the app: `app/icon.svg` (favicon drawing), `app/apple-icon.png`,
+Brand assets copied to the app: `app/icon.svg` (favicon drawing), `app/favicon.ico` (see below), `app/apple-icon.png`,
 `public/icons/icon-{192,512,512-maskable}.png`, `public/brand/*.svg` (12 lockups, symbols, wordmarks).
 
 ## Deliberately not imported
 
 - `components/bundle.js` / `bundle.css` and the HTML previews: React 18 prototype runtime for the design-system page.
 - Native app icons (`app-icon-1024.png`, Android adaptive foreground): no native app in scope.
-- Favicon PNGs 16/32/48: `app/icon.svg` plus `apple-icon.png` cover current browsers.
-- `favicon.ico`: **not in the artifact**. Klar says it ships in the "engineering handoff package", which we have not received (Phase 0 checklist D-07).
+- Favicon PNGs 16/32/48 as separate files: they are packed into `app/favicon.ico` instead.
+
+## Derived asset
+
+`app/favicon.ico` was not in the artifact (Klar ships it in an "engineering handoff package" we did not receive).
+On the owner's approval (2026-11-30, checklist D-07) it was packed from the artifact's own `favicon-16.png`, `favicon-32.png`
+and `favicon-48.png`. It is a PNG-in-ICO container holding those three files byte for byte (entry sha256 prefixes
+`ac17ddb2fd6f03f1`, `e2bf78d285e6adad`, `fceb0e25a357193b`), so the pixels are unchanged. Replace it if the handoff `.ico` arrives.
 
 ## Integrity
 

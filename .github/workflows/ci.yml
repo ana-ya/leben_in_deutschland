@@ -31,14 +31,22 @@ jobs:
         run: npm run lint
       - name: Typecheck
         run: npm run typecheck
+      # PROJECT ADAPTATION (F-12): release hygiene is phase-aware. The selector prints
+      # "--release" once the capability plan or any OpenSpec change exists, or the
+      # handoff claims Phase >= 4; before that, traceability runs without it.
+      - name: Release mode (phase-aware)
+        id: release
+        run: echo "flag=$(node scripts/check-release-mode.mjs --explain)" >> "$GITHUB_OUTPUT"
       - name: Traceability chain (and freshness of generated report)
         run: |
           node scripts/check-traceability.mjs --check-fresh
-          node scripts/check-traceability.mjs ${{ (github.ref_name == 'main' || github.ref_name == 'master') && '--release' || '' }}
+          node scripts/check-traceability.mjs ${{ (github.ref_name == 'main' || github.ref_name == 'master') && steps.release.outputs.flag || '' }}
       - name: Trajectory process audit (and freshness)
         run: |
           node scripts/check-trajectory.mjs --check-fresh
-          node scripts/check-trajectory.mjs ${{ (github.ref_name == 'main' || github.ref_name == 'master') && '--release' || '' }}
+          node scripts/check-trajectory.mjs ${{ (github.ref_name == 'main' || github.ref_name == 'master') && steps.release.outputs.flag || '' }}
+      - name: Design tokens match design/klar/tokens.json (ADR-0003)
+        run: npm run check:tokens
       - name: OpenSpec strict validation
         run: npx openspec validate --all --strict
       - name: Dependency audit (fail on high+)
