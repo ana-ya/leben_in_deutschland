@@ -619,6 +619,20 @@
         "status": "mechanism-ok"
       }
     ],
+    "FR-81": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "mechanism-ok"
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "mechanism-ok"
+      }
+    ],
     "FR-48": [
       {
         "method": "e2e",
@@ -1213,6 +1227,20 @@
         "status": "mechanism-ok"
       }
     ],
+    "NFR-39": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "mechanism-ok"
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "mechanism-ok"
+      }
+    ],
     "NFR-18": [
       {
         "method": "a11y",
@@ -1279,6 +1307,14 @@
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "mechanism-ok"
+      }
+    ],
+    "NFR-40": [
+      {
+        "method": "a11y",
+        "mechanism": "npm:check:a11y",
         "artifact": null,
         "status": "mechanism-ok"
       }
@@ -1396,6 +1432,14 @@
       }
     ],
     "NFR-34": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "mechanism-ok"
+      }
+    ],
+    "NFR-41": [
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",

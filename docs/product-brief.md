@@ -1,12 +1,12 @@
-Status: DRAFT, pending Checkpoint 1 (amended 2026-11-30 with the owner's first answers)
+Status: DRAFT, pending Checkpoint 1 (amended 2026-11-30 with the owner's first and second rounds of answers)
 
 # Product brief: Leben in Deutschland
 
 > Narrative companion to `docs/requirements.md` (numbered FR/NFR/TC/BC) and
-> `docs/clarifications.md` (questions Q-1 to Q-34; 9 answered on 2026-11-30, 25 open). Source:
-> the owner's input `docs/input/product-input.md`, the owner's answers, and the verified source
-> facts and reuse decisions in `docs/input/sources/README.md`. Where this brief states a default
-> that depends on an open question, the question is named.
+> `docs/clarifications.md` (questions Q-1 to Q-34: 17 answered, 5 partly answered, 12 open).
+> Source: the owner's input `docs/input/product-input.md`, the owner's answers of 2026-11-30, and
+> the verified source facts and reuse decisions in `docs/input/sources/README.md`. Where this
+> brief states a default that depends on an open question, the question is named.
 
 ## 1. Who it is for and why
 
@@ -25,9 +25,11 @@ catalogue of 460 questions (300 general and 10 for each of the 16 Bundesländer)
 **What the MVP is (owner 2026-11-30).** The MVP is a **non-commercial portfolio and study
 project**. It is published as source code on GitHub and **runs locally** (`npm run dev`, or
 `npm run build` then `npm run start`). It is **not a publicly deployed application**. A public
-deployment is a separate, later milestone that needs a rights re-check and a legal review first
-(BC-3, BC-10). The owner wants the app accessible, private by design and free to run, built fast
-on the Project Factory engineering foundation, with the approved **Klar** design system.
+deployment is a separate, later milestone. It needs a rights re-check, a legal review and an
+independent answer verification first (BC-3, BC-10). The owner wants the app accessible, private
+by design and free, built fast on the Project Factory engineering foundation, with the approved
+**Klar** design system. The owner's principle for the MVP: keep the Project Factory quality gates
+as they are, and keep the product-specific obligations those gates enforce small.
 
 ## 2. The learners and their situation today
 
@@ -47,104 +49,119 @@ see the correct answer after each one. Commercial apps and independent learning 
 
 1. **Language barrier.** Official tools are German only, including all navigation and help.
 2. **No sense of where they stand.** The PDF has no answers. The Testcenter shows the answer
-   after each question but does not keep track of what you got wrong or how ready you are.
+   after each question but does not keep track of what you got wrong.
 3. **No focus.** It is hard to practise one area, or to repeat only the questions you got wrong.
 4. **No realistic dress rehearsal** of the 33-question, 60-minute format with a score against
-   the right pass mark.
+   the pass marks.
 5. **Privacy and cost.** Many apps want accounts, show ads or track behaviour.
 
 ## 3. What the platform must do, end to end
 
-**First visit.** The learner opens the app. It speaks their browser language if that is German,
-English or Russian, and they can switch at any time. They choose their **Bundesland** and their
-**target test** (Leben in Deutschland test or Einbürgerungstest). That choice sets the 310
-relevant questions and the pass mark (Q-10). No account is needed. The start screen says the app
-is not an official BAMF offering.
+**First visit.** The app opens in German. The learner can switch to English or Russian at any
+time, and the choice is remembered on the device. They choose their **Bundesland**, which sets
+the 310 relevant questions. There is no account and no target-test choice. The start screen
+says the app is not an official BAMF offering.
 
 **Learning.** From the overview the learner can:
 
 - **Practise all questions:** the 300 general questions plus the 10 of their Bundesland, in
-  catalogue order, continuing where they stopped (Q-17, Q-18).
+  catalogue order, continuing where they stopped, or restarting from question 1 (Q-17, Q-18).
 - **Practise by topic,** using BAMF's official topic names: "Leben in der Demokratie" (Life in a
   democracy), "Geschichte und Verantwortung" (History and responsibility), "Mensch und
   Gesellschaft" (People and society), and "Bundesland" (Federal state).
-- **Review mistakes:** only the questions whose latest answer was wrong, until each is answered
-  correctly (Q-19).
+- **Review mistakes:** every question whose latest answer was wrong. A question drops out as
+  soon as it is answered correctly.
 
 Every practice question works the same way: the German question (always in German, never
-translated), the catalogue image if it has one, four options, pick one, **check**, and see at
-once whether it was right and which option is correct. There is no time limit while learning.
+translated), the catalogue image if it has one, four options, pick one, **check** (the check
+button only becomes active once an option is picked), and see at once whether it was right and
+which option is correct. There is no time limit while learning.
 
 **Exam simulation.** The learner starts a simulation: 33 random questions (30 general, 3 from
-their Bundesland), a 60-minute countdown, no feedback until they hand in. They can move between
-questions and change answers, as in the real paper test (Q-14). For accessibility the timer can
-be paused, or the exam taken without a time limit (Q-12). When time runs out, the exam is scored
-(Q-13). The result shows the score out of 33, the pass mark of their target test, pass or not,
-and every question with their answer and the correct one (Q-16). Wrong answers feed the mistakes
-list.
+their Bundesland), a 60-minute countdown, no feedback until they hand in. Before starting they
+can choose to take it **without a time limit**, which is the accessibility measure for timing
+(WCAG 2.2.1). They can move between questions and change answers, as in the real paper test
+(Q-14). When time runs out, the exam is scored (Q-13). The result shows the score out of 33 and
+**both pass marks**, with pass or fail for each: the Leben in Deutschland test (15) and the
+Einbürgerungstest (17). It also lists every question with the learner's answer and the correct
+one (Q-16). Wrong answers feed the mistakes list. A running exam is not saved: leaving it inside
+the app asks for confirmation, and a reload or closed tab discards it.
 
-**Progress.** Progress screens show how many of the 310 questions are not yet answered, answered
-correctly, or answered wrongly, overall and per topic, plus the exam history. An exam-readiness
-view combines the share of questions answered correctly with the last 3 exam results against the
-pass mark (Q-20). It shows facts, not a predicted pass chance.
+**Progress.** A progress screen shows how many of the 310 questions are not yet answered,
+answered correctly, or answered wrongly, overall and per topic, plus the size of the mistakes
+list. There is no exam history and no separate readiness view in the MVP.
 
-**Across sessions.** Everything is kept in the learner's browser on their device and restored
-next time. Settings (and the README) say that data stays on this device and is lost if browser
-data is cleared, and the learner can delete it all (Q-21).
+**Across sessions.** The app keeps only two things in the learner's browser: the status of each
+question and the preferences (Bundesland, app language). The mistakes list and the progress
+counts are worked out from the question status. Settings (and the README) say that data stays
+on this device and is lost if browser data is cleared, and the learner can delete it all. If
+the browser blocks storage, the app still works for that visit and warns that progress will not
+be saved.
 
 ## 4. Actors and their goals
 
 | Actor | Goal |
 |---|---|
-| **Learner** (primary) | Learn the relevant questions, find and close knowledge gaps, rehearse the exam, know when they are ready, in a language they understand, without an account. |
-| **Owner / content steward** | Ship an accurate, well-attributed portfolio project. Verify every answer against the Online-Testcenter. Keep content current with BAMF catalogue versions. Keep costs at zero. Decide later whether to deploy publicly. |
-| **Repository visitor** (portfolio reader, developer) | Understand what the project is, where the content comes from, under which terms, and how to run it locally (README, FR-80). |
-| **BAMF** (external, not a user) | Authoritative source of the catalogue, the correct answers (Online-Testcenter), the pass marks, and the rights to the images. The app is not affiliated with BAMF and must not look official. |
-| **lid-einbuergerung.de** (external, third party) | Its answer PDF is a drafting aid for the answer key only, never an authority. |
+| **Learner** (primary) | Learn the relevant questions, find and close knowledge gaps, rehearse the exam, see their progress, in a language they understand, without an account. |
+| **Owner / content steward** | Ship a well-attributed portfolio project. Accept and own the content baseline and its accuracy risk (BC-12). Keep content current with BAMF catalogue versions. Keep costs at zero. Decide later whether to deploy publicly. |
+| **Repository visitor** (portfolio reader, developer) | Understand what the project is, where the content comes from and how reliable it is, under which terms it is used, and how to run it locally (README, FR-80). |
+| **BAMF** (external, not a user) | Authoritative source of the catalogue, the official reference for correct answers (Online-Testcenter), the pass marks, and the rights to the images. The app is not affiliated with BAMF and must not look official. |
+| **lid-einbuergerung.de** (external, third party) | Its answer compilation is the source of the MVP answer key. It states its answers were checked against the Online-Testcenter on 02.11.2026; this project has not checked them independently. |
 | **Native-speaker reviewer** (supporting) | Checks the English and Russian UI copy (Q-23). |
 
 There is no administrator role and no admin interface (out of scope).
 
 ## 5. Key workflows
 
-1. **Set up:** choose app language (optional), Bundesland, target test. Change any of them
-   later in settings. Changing the Bundesland keeps general progress and keeps each
-   Bundesland's progress separately (Q-22).
+1. **Set up:** choose Bundesland; optionally switch the app language. Change either later in
+   settings. Changing the Bundesland keeps general progress and keeps each Bundesland's
+   progress separately (Q-22).
 2. **Practise a set:** all questions, one topic, or mistakes. Pick, check, see feedback, next.
    Leave at any time; checked answers are kept.
-3. **Simulate the exam:** start, answer 33 questions in any order, pause if needed, submit
-   (with a warning about unanswered questions) or time out, read the result and the per-question
-   review. An unfinished exam can be continued later or discarded (Q-15).
-4. **Check progress:** overall and per-topic counts, mistakes count, readiness, exam history.
+3. **Simulate the exam:** start (timed or without a time limit), answer 33 questions in any
+   order, submit (with a warning about unanswered questions) or time out, then read the score,
+   both pass marks and the per-question review. Abandoning asks for confirmation; nothing of an
+   abandoned exam is kept.
+4. **Check progress:** overall and per-topic counts, mistakes count.
 5. **Manage my data:** read where data is stored, delete all data.
-6. **Learn about the app:** an in-app sources page with the catalogue version, the public BAMF
-   PDF and Testcenter links, and the "unofficial" note. The repository README has the full
+6. **Learn about the app:** an in-app **About** section with the catalogue version, the BAMF
+   source, the public PDF and Testcenter links, the note that the answers come from a
+   third-party compilation, and the "unofficial" note. The repository README has the full
    attribution, licensing and disclaimer.
 7. **Run the project (repository visitor):** clone, install, `npm run dev` or build and start,
    following the README.
 
 ## 6. MVP and Future boundary
 
-**MVP** is the owner's list and nothing more, plus what the source facts, the design system and
-the owner's answers make necessary:
+**MVP** is the owner's list, cut down where the owner chose to keep it simple, plus what the
+sources, the design system and the owner's answers make necessary:
 
-- Bundesland selection; practice all (310); practice by four topics; immediate validation in
-  learning mode; review and repeat mistakes; exam simulation (33 questions, 60 minutes);
-  results and scoring; progress tracking; persistence of progress and preferences.
-- Added because the sources require it: target test choice (two pass marks); a verified answer
-  key; a question-to-topic mapping; catalogue version and source attribution; the 21 catalogue
+- Bundesland selection; practice all (310) with restart; practice by four topics; immediate
+  validation in learning mode; mistakes review (derived from question status); exam simulation
+  (33 questions, 60 minutes, optional untimed mode); immediate result with both pass marks and
+  per-question review; basic progress tracking; persistence of question status and preferences.
+- Added because the sources require it: the answer key (third-party baseline); a question-to-topic
+  mapping; catalogue version and source attribution in an About section; the 21 catalogue
   images with text alternatives.
-- Added because the design system requires it: timer pause and untimed option (WCAG 2.2.1 as
-  set by Klar); in-app "not an official BAMF offering" note.
-- Added by the owner (2026-11-30): README with content attribution, licensing information and
-  BAMF non-affiliation disclaimer (FR-80).
-- UI in German, English and Russian; exam content always German. Light theme, mobile-first.
+- Added because the design system requires it: the untimed exam option (WCAG 2.2.1 as set by
+  Klar); the in-app "not an official BAMF offering" note.
+- Added by the owner: README with content attribution, licensing information and BAMF
+  non-affiliation disclaimer (FR-80).
+- UI in German (default), English and Russian; exam content always German. Light theme,
+  mobile-first. Tested in Chromium and WebKit. Automated content and accessibility checks.
   Locally runnable; no deployment.
 
-**Future: public-deployment milestone** (only after a rights re-check and a legal review,
-BC-3): Impressum and privacy policy pages; hosting (Vercel per ADR-0001); live performance,
-availability and security-header checks; leaving out image questions if image rights are
-refused then.
+**Deferred by the owner in round 2** (Future): target-test choice; browser-language detection;
+pausing the exam timer; resuming an unfinished exam; persistent exam history; exam-readiness
+view; the strict per-interaction performance budgets (replaced by one 1-second baseline) and the
+JS size limit (now measured only); the wider browser matrix; manual screen-reader testing on real
+devices; independent answer verification.
+
+**Future: public-deployment milestone** (BC-3): rights re-check and legal review; Impressum and
+privacy policy; hosting (Vercel per ADR-0001); independent verification of all 460 answers in the
+Online-Testcenter with records; live performance, availability and security-header checks; the
+wider browser matrix and manual screen-reader checks; leaving out the image questions if image
+rights are refused then.
 
 **Future: product** (recorded as `Future` rows, not built now): export/import of progress;
 offline/PWA; explanations; learning-language assistance (translations beside the German);
@@ -161,30 +178,35 @@ Klar shows streaks, medals, a segmented exam tracker, read-aloud, translation an
 
 ## 7. Content provenance
 
-The app's value depends on correct, current content used on a clear basis. What we know
-(verified 2026-11-30) and what the owner decided:
+What we know (verified 2026-11-30) and what the owner decided:
 
 - **Source:** BAMF Gesamtfragenkatalog, **Stand 07.05.2025**, 460 questions, 4 options each,
   publicly downloadable at
   https://www.bamf.de/SharedDocs/Anlagen/DE/Integration/Einbuergerung/gesamtfragenkatalog-lebenindeutschland.pdf?__blob=publicationFile.
   The PDF itself is not committed; the extracted dataset is (TC-9).
-- **No answers in the BAMF PDF.** The answer key is **drafted** from a third-party answer PDF by
-  lid-einbuergerung.de, whose answers are stated as checked in the Online-Testcenter on
-  02.11.2026. Automated matching resolved 414 of 460 entries; 46 are resolved by hand. **Every
-  entry is then verified in the BAMF Online-Testcenter**, which stays the authority, and a
-  verification log records it (FR-3, NFR-33). The third-party PDF is not committed, and it is
-  named only in the README as a drafting aid.
+- **No answers in the BAMF PDF.** The MVP answer key is taken from a **third-party compilation**
+  by lid-einbuergerung.de, which states its answers were checked in the BAMF Online-Testcenter on
+  02.11.2026. Automated matching resolved 414 of 460 entries; the other 46 are resolved by hand
+  from the same PDF.
+- **Accepted risk (owner, BC-12).** The owner accepts this dataset as the MVP content baseline.
+  This project does **not** verify the answers independently, and nothing in the app, README or
+  docs may claim that it did. The attribution says where the answers come from. Independent
+  verification in the Online-Testcenter, with records, is required before any public deployment
+  (NFR-33, BC-3). This keeps the owner's original rule ("verified before publication"), because
+  the MVP is not published.
+- **What is checked in the MVP (automated):** 460 questions (300 + 16 × 10), 4 options and
+  exactly one correct answer each, text matching the official catalogue word for word, and
+  attribution present in the README and About section (NFR-32, NFR-34, NFR-41).
 - **No topics in the PDF.** BAMF names three areas but does not assign questions to them. The
   app uses BAMF's names; the mapping is the app's own work, drafted and then reviewed by the
   owner (Q-8, still open).
 - **21 image questions** (5 general and 1 coat-of-arms question per Bundesland). Uncredited BAMF
   images belong exclusively to BAMF. The owner decided to use them with attribution in this
   non-commercial study project (FR-4).
-- **Reuse basis (owner 2026-11-30):** non-commercial, study purpose; texts, answer key and images
-  are used with content attribution, licensing information and a BAMF non-affiliation disclaimer
-  in the README (BC-11, FR-80). **Recorded risk:** a public GitHub repository still
-  redistributes what it contains. Rights are re-checked before any public deployment or wider
-  distribution (BC-3).
+- **Reuse basis (owner):** non-commercial, study purpose; texts, answer key and images are used
+  with content attribution, licensing information and a BAMF non-affiliation disclaimer in the
+  README (BC-11, FR-80). **Recorded risk:** a public GitHub repository still redistributes what
+  it contains. Rights are re-checked before any public deployment or wider distribution (BC-3).
 - **Versions change.** The app shows which catalogue version it uses, stores it with learner
   data, and the owner checks BAMF for updates (Q-6).
 - **Wording.** The catalogue notes that real test wording can differ slightly. The app shows the
@@ -193,30 +215,32 @@ The app's value depends on correct, current content used on a clear basis. What 
 ## 8. Principles that shape the product
 
 - **Privacy by design:** no accounts, no personal data, no analytics, no cookies, no third-party
-  requests; data stays on the device.
+  requests; only question status and preferences are kept, on the device.
 - **Accessible:** WCAG 2.2 AA, 320 px and up, never colour alone, exam content marked German
-  for screen readers.
+  for screen readers, an untimed exam option. One deliberate owner decision departs from Klar:
+  the check button is disabled until an option is picked, instead of an inline error (FR-18).
 - **Two languages, kept apart:** the app language (UI) is translated; the learning language
   (exam content) is always German. Help in the learner's language is a separate, Future
   capability.
-- **Not official:** the app never borrows federal or state symbols for its own brand and says
-  it is not a BAMF offering, in the app and in the README.
+- **Not official, and honest about content:** the app never borrows federal or state symbols for
+  its own brand, says it is not a BAMF offering, and never claims answers were verified by us.
 - **Small and free:** default stack, no database, no hosting in the MVP, no paid services.
 
 ## 9. Success criteria (from the owner)
 
 A learner can independently select their Bundesland, practise relevant questions, review
 mistakes, complete a realistic exam simulation and monitor their progress across sessions. The
-app shows accurate content, works on mobile and desktop, and passes the engineering and
-accessibility quality gates. For the MVP, "works" means it works when run locally from source.
+app shows content that matches the official catalogue and is attributed honestly, works on
+mobile and desktop, and passes the engineering and accessibility quality gates. For the MVP,
+"works" means it works when run locally from source, in Chromium and WebKit.
 
 ## 10. What happens next
 
-1. **Checkpoint 1:** the owner answers the 25 open questions in `docs/clarifications.md` (or
-   "use defaults") and signs off the scope; answers are applied to `docs/requirements.md` as
-   amendments, leading to **G1**.
+1. **Checkpoint 1:** the owner answers the 12 open and 5 partly answered questions in
+   `docs/clarifications.md` (or "use defaults") and signs off the scope; answers are applied to
+   `docs/requirements.md` as amendments, leading to **G1**.
 2. **Design pause (WX-3):** the owner designs the screens and an interactive prototype in
    Claude Design.
 3. **Phase 2:** specs bring the approved designs into acceptance criteria (WX-4).
-4. Content work can start in parallel: resolving the 46 unmatched answer-key entries,
-   Online-Testcenter verification of all 460 (Q-1), and the topic mapping (Q-8).
+4. Content work can start in parallel: resolving the 46 unmatched answer-key entries from the
+   third-party PDF and drafting the topic mapping (Q-8).

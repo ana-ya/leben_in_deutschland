@@ -1,4 +1,4 @@
-Status: DRAFT, pending Checkpoint 1 clarifications (amended 2026-11-30 with the owner's first answers; open questions still need answers or "use defaults")
+Status: DRAFT, pending Checkpoint 1 clarifications (amended 2026-11-30 with the owner's first and second rounds of answers; open questions still need answers or "use defaults")
 
 # Requirements: Leben in Deutschland
 
@@ -32,8 +32,10 @@ Status: DRAFT, pending Checkpoint 1 clarifications (amended 2026-11-30 with the 
   behaviour stays as written here unless a row is amended.
 - **Vocabulary:** "learner" = the person preparing. "Bundesland" = the learner's federal state.
   "Relevant questions" = the 300 general questions plus the 10 questions of the chosen
-  Bundesland (310 in total). "Target test" = *Leben in Deutschland* test (integration course,
-  pass at 15 of 33) or *Einbürgerungstest* (naturalization, pass at 17 of 33). Topic names
+  Bundesland (310 in total). "Pass thresholds" = *Leben in Deutschland* test (integration
+  course, pass at 15 of 33) and *Einbürgerungstest* (naturalization, pass at 17 of 33); the
+  result shows both, and the learner does not choose a target test in the MVP (owner
+  2026-11-30, Q-10). Topic names
   are BAMF's official names (owner 2026-11-30, Q-9): "Leben in der Demokratie" / "Life in a
   democracy", "Geschichte und Verantwortung" / "History and responsibility", "Mensch und
   Gesellschaft" / "People and society", plus "Bundesland" / "Federal state".
@@ -46,10 +48,10 @@ Status: DRAFT, pending Checkpoint 1 clarifications (amended 2026-11-30 with the 
 |---|---|---|---|---|
 | FR-1 | MVP | Content | The app contains all 300 general questions (Teil I) of the BAMF Gesamtfragenkatalog, Stand 07.05.2025, each with its catalogue number, German question text and 4 answer options in catalogue wording and order. The dataset is kept in the repository with attribution (Q-7). (owner 2026-11-30: reuse allowed for this non-commercial study project; dataset in repo, Q-2/Q-4 answered) | verify: local-verifiable |
 | FR-2 | MVP | Content | The app contains all 160 Bundesland questions (Teil II), 10 for each of the 16 Bundesländer, with catalogue number, German text and 4 answer options in catalogue wording and order. The dataset is kept in the repository with attribution (Q-7). (owner 2026-11-30: as FR-1) | verify: local-verifiable |
-| FR-3 | MVP | Content | Every question has exactly one correct answer. The answer key is drafted from the third-party answer PDF (lid-einbuergerung.de): 414 of 460 entries by automated matching, the other 46 by hand. Every entry is then verified against the BAMF Online-Testcenter, which stays the authority (NFR-33) (Q-7). (owner 2026-11-30: Q-1 answered) | verify: local-verifiable |
+| FR-3 | MVP | Content | Every question has exactly one correct answer, taken from the third-party answer PDF (lid-einbuergerung.de): 414 of 460 entries by automated matching, the other 46 resolved by hand from the same PDF. This key is the accepted MVP content baseline. It is **not** independently verified against the BAMF Online-Testcenter (accepted risk, BC-12); that verification is part of the public-deployment gate (NFR-33, BC-3). (owner 2026-11-30: Q-1 answered; round 2: baseline accepted without independent verification) | verify: local-verifiable |
 | FR-4 | MVP | Content | Each of the 21 image questions shows the catalogue image together with a text alternative based on the catalogue's image description. (owner 2026-11-30: catalogue images may be used, with attribution; Q-3 answered) | verify: local-verifiable, vision-verify, a11y |
 | FR-5 | Future | Content | If image use is not granted before a public deployment, the 21 image questions are left out of every mode (practice, topics, mistakes, exam), and the app says that these questions are not included. (owner 2026-11-30: deferred; only relevant if rights are refused at the public-deployment milestone, BC-3) | verify: local-verifiable, e2e |
-| FR-6 | MVP | Content | A sources page in the app states the catalogue version shown (Stand 07.05.2025), names BAMF as the source, and links to the public catalogue PDF (https://www.bamf.de/SharedDocs/Anlagen/DE/Integration/Einbuergerung/gesamtfragenkatalog-lebenindeutschland.pdf?__blob=publicationFile) and to the Online-Testcenter (https://oet.bamf.de/ords/oetut/f?p=534:1). (owner 2026-11-30: public source URL added) | verify: local-verifiable, e2e |
+| FR-6 | MVP | Content | An About section in the app states the catalogue version shown (Stand 07.05.2025), names BAMF as the source, states that the answers come from a third-party compilation (FR-80), and links to the public catalogue PDF (https://www.bamf.de/SharedDocs/Anlagen/DE/Integration/Einbuergerung/gesamtfragenkatalog-lebenindeutschland.pdf?__blob=publicationFile) and to the Online-Testcenter (https://oet.bamf.de/ords/oetut/f?p=534:1). (owner 2026-11-30: public source URL added; round 2: an About section, not a dedicated sources page) | verify: local-verifiable, e2e |
 | FR-7 | MVP | Content | Each general question belongs to exactly one of the three BAMF topics "Leben in der Demokratie", "Geschichte und Verantwortung" and "Mensch und Gesellschaft", following the reviewed question-to-topic mapping (Q-8). (owner 2026-11-30: official BAMF names, Q-9 answered) | verify: local-verifiable |
 | FR-8 | MVP | Content | Each Bundesland question belongs to the topic "Bundesland" ("Federal state" in English) of its own Bundesland. (owner 2026-11-30: topic name, Q-9) | verify: local-verifiable |
 | FR-9 | MVP | Content | Exam content (question text, answer options, image text alternatives) is always shown in German and marked `lang="de"`, whatever the app language. It is never translated. | verify: local-verifiable, a11y |
@@ -59,11 +61,11 @@ Status: DRAFT, pending Checkpoint 1 clarifications (amended 2026-11-30 with the 
 | ID | Phase | Area | Description | Verification |
 |---|---|---|---|---|
 | FR-10 | MVP | Setup | On first use, before any practice or exam, the learner chooses their Bundesland from a list of all 16 Bundesländer. | verify: e2e, local-verifiable |
-| FR-11 | MVP | Setup | On first use, the learner chooses their target test: *Leben in Deutschland* test (pass at 15 of 33) or *Einbürgerungstest* (pass at 17 of 33) (Q-10). | verify: e2e, local-verifiable |
+| FR-11 | Future | Setup | On first use, the learner chooses their target test: *Leben in Deutschland* test (pass at 15 of 33) or *Einbürgerungstest* (pass at 17 of 33). (owner 2026-11-30: deferred; the result shows both thresholds instead, FR-48; Q-10 answered) | verify: e2e, local-verifiable |
 | FR-12 | MVP | Setup | The learner can change their Bundesland at any time in settings; effects on progress follow FR-56 (Q-22). | verify: e2e, local-verifiable |
-| FR-13 | MVP | Setup | The learner can change their target test at any time in settings; later exam results use the new pass mark, earlier results keep theirs. | verify: e2e, local-verifiable |
-| FR-14 | MVP | Setup | The learner can switch the app language between German, English and Russian at any time, and the change applies at once without losing progress (Q-23, Q-24). | verify: e2e, local-verifiable |
-| FR-15 | MVP | Setup | On the first visit, the app language is the browser's preferred language if it is German, English or Russian, otherwise German (Q-24). | verify: local-verifiable |
+| FR-13 | Future | Setup | The learner can change their target test at any time in settings; later exam results use the new pass mark. (owner 2026-11-30: deferred with FR-11; no exam history exists in the MVP, FR-50; Q-10 answered) | verify: e2e, local-verifiable |
+| FR-14 | MVP | Setup | The app language is German by default. The learner can switch it manually between German, English and Russian at any time; the change applies at once without losing progress and is stored on the device (FR-59). The language is not part of the URL (Q-23). (owner 2026-11-30: German default, manual switch; Q-24 answered) | verify: e2e, local-verifiable |
+| FR-15 | Future | Setup | On the first visit, the app language is the browser's preferred language if it is German, English or Russian, otherwise German. (owner 2026-11-30: deferred; German default plus the manual switch in FR-14 is enough; Q-24 answered) | verify: local-verifiable |
 
 ### 2.3 Learning mode (shared by all practice modes)
 
@@ -71,7 +73,7 @@ Status: DRAFT, pending Checkpoint 1 clarifications (amended 2026-11-30 with the 
 |---|---|---|---|---|
 | FR-16 | MVP | Learning mode | A practice question shows its position in the current set (e.g. "Frage 12 von 310"), its catalogue number, its topic, the German question text, the image if any, and the 4 answer options. | verify: e2e, vision-verify, local-verifiable |
 | FR-17 | MVP | Learning mode | The learner selects one option and confirms with a check action ("Antwort prüfen"). | verify: e2e, local-verifiable |
-| FR-18 | MVP | Learning mode | Confirming the check without a selected option shows an inline error and does not count as an answer. | verify: e2e, local-verifiable, a11y |
+| FR-18 | MVP | Learning mode | The check action is disabled until an option is selected. It uses `aria-disabled`, so it stays focusable and is announced as unavailable (Klar Button guidance). There is no inline empty-check error. (owner 2026-11-30: simplified; this deliberately departs from the inline-error pattern in Klar `accessibility.md` by owner decision) | verify: e2e, local-verifiable, a11y |
 | FR-19 | MVP | Learning mode | Immediately after the check, the app shows whether the answer was correct and marks the correct option; correct and wrong are shown by icon and word, not by colour alone. No explanation text is shown in the MVP (Q-5). | verify: e2e, vision-verify, local-verifiable |
 | FR-20 | MVP | Learning mode | After the check the answer is locked, and a next action ("Weiter") moves to the next question of the set. | verify: e2e, local-verifiable |
 | FR-21 | MVP | Learning mode | The learner can leave a practice set at any time; every answer already checked is kept (FR-53). | verify: e2e, local-verifiable |
@@ -100,9 +102,9 @@ Status: DRAFT, pending Checkpoint 1 clarifications (amended 2026-11-30 with the 
 
 | ID | Phase | Area | Description | Verification |
 |---|---|---|---|---|
-| FR-32 | MVP | Mistakes | A relevant question whose latest answer was incorrect, in practice or in an exam simulation, is in the learner's mistakes list (Q-19). | verify: local-verifiable |
+| FR-32 | MVP | Mistakes | The mistakes list is derived from question status (FR-52) and is not stored separately: it contains every relevant question whose latest answer, in practice or in a scored exam, was incorrect (Q-19). (owner 2026-11-30: mistakes list is a derived view) | verify: local-verifiable |
 | FR-33 | MVP | Mistakes | "Repeat mistakes" starts a practice set containing only the questions in the mistakes list, using the learning mode (2.3). | verify: e2e, local-verifiable |
-| FR-34 | MVP | Mistakes | A question leaves the mistakes list as soon as it is answered correctly in any mode (Q-19). | verify: local-verifiable |
+| FR-34 | MVP | Mistakes | A question leaves the mistakes list as soon as it is answered correctly in any mode, because its latest status is then "correct" (FR-32) (Q-19). (owner 2026-11-30: follows from the derived view) | verify: local-verifiable |
 | FR-35 | MVP | Mistakes | The overview shows how many questions are in the mistakes list. | verify: e2e, local-verifiable |
 | FR-36 | MVP | Mistakes | When the mistakes list is empty, the app says there is nothing to repeat and offers another practice mode. | verify: e2e, local-verifiable |
 
@@ -116,19 +118,20 @@ Status: DRAFT, pending Checkpoint 1 clarifications (amended 2026-11-30 with the 
 | FR-40 | MVP | Exam | During the exam the learner can move freely between the 33 questions, change any answer and leave questions unanswered until submitting (Q-14). | verify: e2e, local-verifiable |
 | FR-41 | MVP | Exam | The learner can see which of the 33 questions are answered and which are not. | verify: e2e, local-verifiable |
 | FR-42 | MVP | Exam | Submitting asks for confirmation and states how many questions are still unanswered (Q-14). | verify: e2e, local-verifiable |
-| FR-43 | MVP | Exam | The learner can pause the countdown; while paused, the questions are hidden (WCAG 2.2.1) (Q-12). | verify: e2e, local-verifiable, a11y |
-| FR-44 | MVP | Exam | Before starting, the learner can choose an exam without time limit; its result is labelled "without time limit" (WCAG 2.2.1) (Q-12). | verify: e2e, local-verifiable |
+| FR-43 | Future | Exam | The learner can pause the countdown; while paused, the questions are hidden. (owner 2026-11-30: deferred; FR-44 is the WCAG 2.2.1 measure; Q-12 answered) | verify: e2e, local-verifiable, a11y |
+| FR-44 | MVP | Exam | Before starting, the learner can choose an exam without time limit; its result is labelled "without time limit". This is the MVP's WCAG 2.2.1 Timing Adjustable measure: turning the limit off before it starts is one of the allowed options. (owner 2026-11-30: sole timing measure in the MVP; Q-12 answered) | verify: e2e, local-verifiable |
 | FR-45 | MVP | Exam | When the countdown reaches zero, the exam ends and is scored automatically; unanswered questions count as incorrect (Q-13). | verify: local-verifiable, e2e |
-| FR-46 | MVP | Exam | An unfinished exam is kept on the device. On return the learner can continue it, with the remaining time as it was when they left, or discard it. Only one unfinished exam exists at a time (Q-15). | verify: e2e, local-verifiable |
-| FR-47 | MVP | Exam | The learner can abandon a running exam after confirmation; an abandoned exam is not scored and not added to the exam history. | verify: e2e, local-verifiable |
+| FR-46 | Future | Exam | An unfinished exam is kept on the device. On return the learner can continue it, with the remaining time as it was when they left, or discard it. Only one unfinished exam exists at a time. (owner 2026-11-30: deferred, complex timer and session persistence; in the MVP an unfinished exam is not kept, FR-81; Q-15 answered) | verify: e2e, local-verifiable |
+| FR-47 | MVP | Exam | The learner can abandon a running exam after a confirmation step. The same confirmation appears when the learner navigates away inside the app during an exam. An abandoned exam is not scored and changes no question status. (owner 2026-11-30: also covers in-app navigation away; exam history removed, FR-50 deferred) | verify: e2e, local-verifiable |
+| FR-81 | MVP | Exam | An unfinished exam is not persisted. Reloading or closing the page during an exam discards it; it is not scored and changes no question status. (owner 2026-11-30: new; replaces FR-46 for the MVP; Q-15 answered) | verify: e2e, local-verifiable |
 
 ### 2.8 Exam results
 
 | ID | Phase | Area | Description | Verification |
 |---|---|---|---|---|
-| FR-48 | MVP | Exam results | The result shows the number of correct answers out of 33, the pass mark of the learner's target test, and whether the simulation is passed (Q-10). | verify: e2e, local-verifiable |
+| FR-48 | MVP | Exam results | The result shows the number of correct answers out of 33 and both pass thresholds, with passed/not passed for each: *Leben in Deutschland* test (at least 15) and *Einbürgerungstest* (at least 17). (owner 2026-11-30: both thresholds instead of a chosen target test; Q-10 answered) | verify: e2e, local-verifiable |
 | FR-49 | MVP | Exam results | The result lists all 33 questions with the learner's answer (or "not answered") and the correct answer (Q-16). | verify: e2e, local-verifiable |
-| FR-50 | MVP | Exam results | Each completed exam is saved in the exam history with date, score, pass mark, target test, Bundesland, and whether it was timed. | verify: local-verifiable |
+| FR-50 | Future | Exam results | Each completed exam is saved in a persistent exam history with date, score, Bundesland, and whether it was timed. (owner 2026-11-30: deferred; the immediate result, FR-48 and FR-49, is enough) | verify: local-verifiable |
 | FR-51 | Future | Exam results | The result breaks the score down by topic (Q-16). | verify: local-verifiable |
 
 ### 2.9 Learning progress
@@ -140,17 +143,17 @@ Status: DRAFT, pending Checkpoint 1 clarifications (amended 2026-11-30 with the 
 | FR-54 | MVP | Progress | A progress overview shows, for the 310 relevant questions, how many are not answered yet, latest correct and latest incorrect. | verify: e2e, local-verifiable |
 | FR-55 | MVP | Progress | The progress overview shows the same three counts for each of the four topics. | verify: e2e, local-verifiable |
 | FR-56 | MVP | Progress | After a Bundesland change, progress on general questions is kept, progress on each Bundesland's questions is kept per Bundesland, and all views show only the general questions plus the current Bundesland's questions (Q-22). | verify: local-verifiable, e2e |
-| FR-57 | MVP | Progress | An exam-readiness view shows the share of relevant questions whose latest answer is correct and the results of the last 3 exam simulations against the current pass mark. It makes no pass prediction (Q-20). | verify: e2e, local-verifiable |
-| FR-58 | MVP | Progress | An exam history lists completed exam simulations, newest first, with the data saved in FR-50. | verify: e2e, local-verifiable |
+| FR-57 | Future | Progress | An exam-readiness view shows the share of relevant questions whose latest answer is correct and the results of the last 3 exam simulations against the pass thresholds. It makes no pass prediction. (owner 2026-11-30: deferred; basic progress tracking, FR-54 and FR-55, is enough) | verify: e2e, local-verifiable |
+| FR-58 | Future | Progress | An exam history lists completed exam simulations, newest first, with the data saved in FR-50. (owner 2026-11-30: deferred with FR-50) | verify: e2e, local-verifiable |
 
 ### 2.10 Device data and privacy
 
 | ID | Phase | Area | Description | Verification |
 |---|---|---|---|---|
-| FR-59 | MVP | Device data | Progress, mistakes list, exam history, unfinished exam and preferences (Bundesland, target test, app language) are stored only in the learner's browser on this device and restored on the next visit (Q-21). | verify: e2e, local-verifiable |
+| FR-59 | MVP | Device data | Only the per-question status (FR-52) and the preferences (Bundesland, app language) are stored, only in the learner's browser on this device, and restored on the next visit. The mistakes list is derived from question status (FR-32). No exam history and no unfinished exam are stored (Q-21). (owner 2026-11-30: stored data reduced) | verify: e2e, local-verifiable |
 | FR-60 | MVP | Device data | The app tells the learner in settings that their data stays on this device and browser and is lost if browser data is cleared; the repository README states the same (Q-21). (owner 2026-11-30: privacy page reference removed, FR-65 deferred) | verify: e2e, local-verifiable |
 | FR-61 | MVP | Device data | The learner can delete all stored progress and preferences after a confirmation step; the app then starts again at setup (FR-10) (Q-21). | verify: e2e, local-verifiable |
-| FR-62 | MVP | Device data | If browser storage is unavailable (e.g. blocked or full), the app still works for the current visit and tells the learner that progress will not be saved. | verify: local-verifiable, e2e |
+| FR-62 | MVP | Device data | If browser storage is unavailable, the app keeps status and preferences in memory for the current visit and shows a warning that progress will not be saved. (owner 2026-11-30: simplified to a basic in-memory fallback) | verify: local-verifiable, e2e |
 | FR-63 | MVP | Device data | Stored data records the catalogue version it belongs to (Stand 07.05.2025), so a later catalogue change can be detected (Q-6). | verify: local-verifiable |
 
 ### 2.11 Information and legal
@@ -159,8 +162,8 @@ Status: DRAFT, pending Checkpoint 1 clarifications (amended 2026-11-30 with the 
 |---|---|---|---|---|
 | FR-64 | Future | Legal | An Impressum page is reachable from every screen; its content is supplied by the owner. (owner 2026-11-30: deferred to the public-deployment milestone, subject to legal review, BC-3; Q-25 answered) | verify: e2e, local-verifiable |
 | FR-65 | Future | Legal | A Datenschutzerklärung (privacy policy) page is reachable from every screen; its content is supplied by the owner and matches the actual data handling (FR-59, NFR-1 to NFR-3). (owner 2026-11-30: deferred to the public-deployment milestone, subject to legal review, BC-3; Q-25 answered) | verify: e2e, local-verifiable |
-| FR-66 | MVP | Legal | The start screen and the sources page state that the app is not an official BAMF offering and is not affiliated with BAMF. (owner 2026-11-30: stays MVP; Klar brand rule, the app must never look official, BC-5) | verify: e2e, local-verifiable |
-| FR-80 | MVP | Legal | The repository README contains: (a) content attribution: BAMF Gesamtfragenkatalog, Stand 07.05.2025, the public source URL, the BAMF Online-Testcenter as the authority for correct answers, and the third-party answer PDF (lid-einbuergerung.de) named as a drafting aid only; (b) licensing information: the licence of the source code, and that the catalogue texts and images remain BAMF's and are used non-commercially for study purposes, not under the code licence (Q-34); (c) a BAMF non-affiliation disclaimer. (owner 2026-11-30: new) | verify: local-verifiable |
+| FR-66 | MVP | Legal | The start screen and the About section (FR-6) state that the app is not an official BAMF offering and is not affiliated with BAMF. (owner 2026-11-30: stays MVP; Klar brand rule, the app must never look official, BC-5; round 2: About section instead of a sources page) | verify: e2e, local-verifiable |
+| FR-80 | MVP | Legal | The repository README contains: (a) content attribution: BAMF Gesamtfragenkatalog, Stand 07.05.2025, and the public source URL; the answers come from the third-party compilation by lid-einbuergerung.de, which states it was checked against the BAMF Online-Testcenter on 02.11.2026; the answers were not independently verified by this project; the Online-Testcenter is named as the official reference; (b) licensing information: the licence of the source code, and that the catalogue texts and images remain BAMF's and are used non-commercially for study purposes, not under the code licence (Q-34); (c) a BAMF non-affiliation disclaimer. (owner 2026-11-30: new; round 2: attribution of the answers changed, BC-12) | verify: local-verifiable |
 
 ### 2.12 Future phase
 
@@ -191,17 +194,17 @@ Status: DRAFT, pending Checkpoint 1 clarifications (amended 2026-11-30 with the 
 | NFR-3 | MVP | Privacy | No analytics, tracking, advertising or other third-party requests at runtime, and no cookies; fonts and assets are served from the app's own origin. (owner 2026-11-30: privacy by design kept; Q-26 answered) | verify: local-verifiable, e2e |
 | NFR-4 | MVP | Security | A local production build (`npm run build` then `npm run start`) sends security headers: a Content-Security-Policy limited to the app's own origin, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, and framing denied. (owner 2026-11-30: live check moved to NFR-38) | verify: local-verifiable |
 | NFR-5 | MVP | Security | A release has no known high or critical vulnerability in its production dependencies (`npm audit --omit=dev`). | verify: local-verifiable |
-| NFR-6 | MVP | Security | Password policy, session timeout and link expiry are not applicable in the MVP (no accounts, no email). They must be defined as new NFRs before any account feature (FR-74) is planned. | verify: local-verifiable |
+| NFR-6 | Future | Security | Not applicable in the MVP (no accounts, no email). Password policy, session timeout and link expiry must be defined as new NFRs before any account feature (FR-74) is planned. (owner 2026-11-30: not an MVP verification obligation) | verify: local-verifiable |
 | NFR-38 | Future | Security | On the live site, the security headers of NFR-4 are present on every response. (owner 2026-11-30: new; public-deployment milestone, BC-3) | verify: deploy-gated |
 
 ### 3.2 Performance
 
 | ID | Phase | Category | Description | Verification |
 |---|---|---|---|---|
-| NFR-7 | MVP | Performance | Feedback appears within 100 ms of the check action, measured locally on a production build with 4x CPU throttling (Q-29). | verify: local-verifiable, e2e |
-| NFR-8 | MVP | Performance | Moving to the next question renders within 200 ms, measured as in NFR-7 (Q-29). | verify: local-verifiable, e2e |
-| NFR-9 | MVP | Performance | Exam scoring and the result screen appear within 500 ms of submitting, measured as in NFR-7 (Q-29). | verify: local-verifiable, e2e |
-| NFR-10 | MVP | Performance | First-load JavaScript is at most 200 KB (gzip) per route, from the production build report (Q-29). | verify: local-verifiable |
+| NFR-7 | MVP | Performance | Responsiveness baseline: on a local production build with 4x CPU throttling, an e2e test measures that answer feedback after the check action and the move to the next question each complete within 1 s. (owner 2026-11-30: one baseline replaces the three budgets of NFR-7, NFR-8, NFR-9; Q-29 answered) | verify: e2e, local-verifiable |
+| NFR-8 | Future | Performance | Moving to the next question renders within 200 ms, measured as in NFR-7. (owner 2026-11-30: merged into NFR-7) | verify: local-verifiable, e2e |
+| NFR-9 | Future | Performance | Exam scoring and the result screen appear within 500 ms of submitting, measured as in NFR-7. (owner 2026-11-30: merged into NFR-7) | verify: local-verifiable, e2e |
+| NFR-10 | MVP | Performance | First-load JavaScript per route is measured from the production build report and recorded as a baseline. No threshold is enforced in the MVP; the baseline may become a ratchet later. (owner 2026-11-30: measure and record only; Q-29 answered) | verify: local-verifiable |
 | NFR-11 | Future | Performance | On the live site, Largest Contentful Paint is at most 2.5 s at the 75th percentile on a mobile profile, and the Lighthouse mobile performance score is at least 90. (owner 2026-11-30: no public deployment in the MVP; public-deployment milestone, BC-3) | verify: deploy-gated |
 | NFR-12 | Future | Performance | On the live site, time to first byte is at most 800 ms at the 95th percentile. (owner 2026-11-30: as NFR-11) | verify: deploy-gated |
 
@@ -216,9 +219,10 @@ Status: DRAFT, pending Checkpoint 1 clarifications (amended 2026-11-30 with the 
 
 | ID | Phase | Category | Description | Verification |
 |---|---|---|---|---|
-| NFR-15 | MVP | Compatibility | Supported browsers: the last 2 major versions of Chrome, Edge, Firefox, Safari and Samsung Internet; Safari on iOS 16+; Chrome on Android 10+. Automated flows run in Chromium and WebKit; the rest get a manual smoke test against the local build before release (Q-30). | verify: e2e, local-verifiable |
+| NFR-15 | MVP | Compatibility | The supported and tested browser matrix for the MVP is Chromium and WebKit, both run by Playwright. Other browser families come later (NFR-39). (owner 2026-11-30: matrix reduced; Q-30 answered) | verify: e2e, local-verifiable |
 | NFR-16 | MVP | Compatibility | Layouts work from 320 px to 1440 px wide (phone, tablet, desktop), in portrait and landscape, with no horizontal scrolling, in all three app languages (Q-30). | verify: e2e, vision-verify |
 | NFR-17 | MVP | Compatibility | Every flow works with touch, mouse and keyboard; nothing depends on hover or dragging. | verify: e2e, local-verifiable |
+| NFR-39 | Future | Compatibility | Before an external release, also support and test the last 2 major versions of Chrome, Edge, Firefox, Safari and Samsung Internet, Safari on iOS 16+ and Chrome on Android 10+. (owner 2026-11-30: new; moved out of NFR-15) | verify: e2e, local-verifiable |
 
 ### 3.5 Accessibility
 
@@ -228,8 +232,9 @@ Status: DRAFT, pending Checkpoint 1 clarifications (amended 2026-11-30 with the 
 | NFR-19 | MVP | Accessibility | All flows are keyboard-operable with visible focus that sticky bars never hide; focus moves as defined in Klar `accessibility.md` (to "Weiter" after a check, to the page heading after navigation). | verify: e2e, a11y, local-verifiable |
 | NFR-20 | MVP | Accessibility | At 320 px width and 200% zoom, and with WCAG text-spacing overrides, there is no horizontal scroll and no clipped or truncated exam content. | verify: vision-verify, local-verifiable |
 | NFR-21 | MVP | Accessibility | Correct, wrong, selected and unselected states stay distinguishable in greyscale. | verify: vision-verify |
-| NFR-22 | MVP | Accessibility | Page language follows the app language and exam content carries `lang="de"`. Before each release, the owner runs the Klar manual screen-reader check (VoiceOver on iOS, TalkBack on Android) on the core flows against the local build (Q-32). | verify: a11y, local-verifiable |
-| NFR-23 | MVP | Accessibility | Learning modes have no time limit; the exam countdown can be paused or switched off (FR-43, FR-44; WCAG 2.2.1) (Q-12). | verify: local-verifiable, e2e |
+| NFR-22 | MVP | Accessibility | Page language follows the app language and exam content carries `lang="de"`, checked by automated tests and the automated accessibility scan. (owner 2026-11-30: the manual screen-reader check moves to NFR-40; Q-32 answered) | verify: a11y, local-verifiable |
+| NFR-40 | Future | Accessibility | Before an external release, the core flows get a manual screen-reader check on real devices (VoiceOver on iOS, TalkBack on Android), as in the Klar testing checklist. (owner 2026-11-30: new; moved out of NFR-22) | verify: a11y |
+| NFR-23 | MVP | Accessibility | Learning modes have no time limit; the exam time limit can be switched off before the exam starts (FR-44; WCAG 2.2.1 Timing Adjustable). (owner 2026-11-30: pause deferred, FR-43; Q-12 answered) | verify: local-verifiable, e2e |
 | NFR-24 | MVP | Accessibility | With `prefers-reduced-motion`, all transitions are instant; nothing flashes. | verify: local-verifiable |
 | NFR-25 | MVP | Accessibility | Every interactive target is at least 48 px, and answer options are at least 56 px tall. | verify: local-verifiable, vision-verify |
 
@@ -254,8 +259,9 @@ Status: DRAFT, pending Checkpoint 1 clarifications (amended 2026-11-30 with the 
 | ID | Phase | Category | Description | Verification |
 |---|---|---|---|---|
 | NFR-32 | MVP | Content accuracy | An automated dataset check passes: 460 questions; 300 general; 16 × 10 Bundesland; 4 options each; exactly one correct answer each; a topic for every general question; an image and a text alternative for every image question. | verify: local-verifiable |
-| NFR-33 | MVP | Content accuracy | All 460 answer-key entries, whether drafted automatically or by hand from the third-party PDF, are verified against the BAMF Online-Testcenter before MVP sign-off. A verification log in the repo records who checked each entry and when; an automated check fails if any entry lacks a log record (Q-7). (owner 2026-11-30: Q-1 answered; "before publication" changed to "before MVP sign-off") | verify: local-verifiable |
-| NFR-34 | MVP | Content accuracy | Question and option texts match the catalogue PDF (Stand 07.05.2025) word for word. A local comparison script checks them against the git-ignored PDF, which can be downloaded again from the public BAMF URL (FR-6) (Q-7). | verify: local-verifiable |
+| NFR-33 | Future | Content accuracy | Before any public deployment, all 460 answer-key entries are independently verified against the BAMF Online-Testcenter, and a verification log in the repo records who checked each entry and when. (owner 2026-11-30: not required for MVP sign-off; part of the public-deployment gate, BC-3; Q-1, Q-7 answered) | verify: local-verifiable |
+| NFR-34 | MVP | Content accuracy | Question and option texts match the official catalogue PDF (Stand 07.05.2025) word for word. An automated local comparison script checks them against the git-ignored PDF, which can be downloaded again from the public BAMF URL (FR-6). (owner 2026-11-30: one of the MVP's automated content checks; Q-7 answered) | verify: local-verifiable |
+| NFR-41 | MVP | Content accuracy | An automated check confirms that the README (FR-80) and the in-app About section (FR-6) contain the required source attribution. No text in the app, README or docs claims that the answers were independently verified by this project (BC-12). (owner 2026-11-30: new; automated content check) | verify: local-verifiable |
 
 ### 3.9 Data and maintainability
 
@@ -263,7 +269,7 @@ Status: DRAFT, pending Checkpoint 1 clarifications (amended 2026-11-30 with the 
 |---|---|---|---|---|
 | NFR-35 | MVP | Data | Learner data is kept only on the device, until the learner deletes it (FR-61) or clears browser data. The MVP has no server that stores anything; server-side logs only become relevant at the public-deployment milestone (FR-65). (owner 2026-11-30: reference to host logs and the privacy page removed) | verify: local-verifiable |
 | NFR-36 | MVP | Data | Stored data has a schema version; missing, outdated or corrupt stored data never crashes the app; it is reset with a message to the learner. | verify: local-verifiable |
-| NFR-37 | MVP | Maintainability | Catalogue content (questions, answer key, topic mapping, images, verification log) lives in versioned data files in the repository, separate from UI code, so a catalogue update needs no component change. (owner 2026-11-30: dataset in repo) | verify: local-verifiable |
+| NFR-37 | MVP | Maintainability | Catalogue content (questions, answer key, topic mapping, images) lives in versioned data files in the repository, separate from UI code, so a catalogue update needs no component change. (owner 2026-11-30: dataset in repo; round 2: no verification log in the MVP) | verify: local-verifiable |
 
 ## 4 Constraints
 
@@ -278,8 +284,8 @@ Status: DRAFT, pending Checkpoint 1 clarifications (amended 2026-11-30 with the 
 | TC-5 | MVP | Mobile-first responsive web application from 320 px width, with tablet and desktop support. No native mobile apps. |
 | TC-6 | Future | Hosting: Vercel free tier (ADR-0001) for a public deployment. (owner 2026-11-30: no hosting in the MVP; this applies only at the public-deployment milestone, BC-3; Q-27 answered) |
 | TC-7 | MVP | No paid services or paid infrastructure. |
-| TC-8 | MVP | Content sources: the BAMF Gesamtfragenkatalog (Stand 07.05.2025) for questions, options and images, and the BAMF Online-Testcenter as the authority for correct answers. The third-party answer PDF (lid-einbuergerung.de) is used only to draft the answer key (FR-3). No other question collections. (owner 2026-11-30: drafting aid added) |
-| TC-9 | MVP | The repository is public. The extracted dataset (questions, options, answer key, topic mapping, 21 catalogue images, verification log) is committed with attribution (FR-80). The source PDFs (BAMF catalogue, third-party answer PDF) are not committed. (owner 2026-11-30: dataset in repo, Q-4 answered) |
+| TC-8 | MVP | Content sources: the BAMF Gesamtfragenkatalog (Stand 07.05.2025) for questions, options and images. The MVP answer key comes from the third-party answer PDF (lid-einbuergerung.de) and is not independently verified (FR-3, BC-12). The BAMF Online-Testcenter stays the official reference, used for the verification at the public-deployment gate (NFR-33, BC-3). No other question collections. (owner 2026-11-30: drafting aid added; round 2: third-party key accepted as the MVP baseline) |
+| TC-9 | MVP | The repository is public. The extracted dataset (questions, options, answer key, topic mapping, 21 catalogue images) is committed with attribution (FR-80). The source PDFs (BAMF catalogue, third-party answer PDF) are not committed. (owner 2026-11-30: dataset in repo, Q-4 answered; round 2: no verification log in the MVP) |
 | TC-10 | MVP | Explicitly out of scope (owner input § 4): user registration and authentication; cross-device sync; AI-generated explanations; question and answer translations; read-aloud; advanced gamification, achievements and leaderboards; native mobile apps; payments and subscriptions; administration interface. |
 | TC-11 | MVP | Fonts are self-hosted through `next/font`; the browser makes no requests to Google Fonts or other font CDNs. |
 | TC-12 | MVP | Project Factory foundation and quality gates (G0–G8) apply: tests first, `@trace` annotations, OpenSpec specs per capability. |
@@ -291,15 +297,16 @@ Status: DRAFT, pending Checkpoint 1 clarifications (amended 2026-11-30 with the 
 |---|---|---|
 | BC-1 | MVP | Small MVP: anything not in the owner's MVP list is Future or a question; when in doubt, Future (`docs/workflow-extensions.md`). |
 | BC-2 | MVP | Short development timeline; no fixed date has been given (Q-33). |
-| BC-3 | Future | Public-deployment gate: before any public deployment, (a) re-check reuse rights for the texts and the BAMF-owned images, (b) complete a legal review, (c) supply the Impressum and privacy policy (FR-64, FR-65), (d) decide hosting (TC-6), and (e) measure the live NFRs (NFR-11, NFR-12, NFR-13, NFR-38). (owner 2026-11-30: rewritten; the earlier gate blocked the MVP on rights clearance and now applies only to a future public deployment) |
+| BC-3 | Future | Public-deployment gate: before any public deployment, (a) re-check reuse rights for the texts and the BAMF-owned images, (b) complete a legal review, (c) supply the Impressum and privacy policy (FR-64, FR-65), (d) decide hosting (TC-6), (e) measure the live NFRs (NFR-11, NFR-12, NFR-13, NFR-38), (f) independently verify all 460 answers against the BAMF Online-Testcenter, with records (NFR-33), and (g) complete the browser matrix and the manual screen-reader check (NFR-39, NFR-40). Owner input § 6 ("must be verified before publication") is met here: the MVP is not published (BC-10). (owner 2026-11-30: rewritten; the earlier gate blocked the MVP on rights clearance and now applies only to a future public deployment; round 2: items f and g added) |
 | BC-4 | MVP | No push to GitHub and no deploy without the owner's explicit approval for that action. |
 | BC-5 | MVP | The app must not look official: no federal eagle, federal colours or state symbols combined with the brand (Klar `brand.md`), plus the in-app disclaimer (FR-66). Coats of arms appear only as exam content inside image questions (FR-4). |
 | BC-6 | MVP | Change control: IDs are never renumbered. Changes append new IDs or mark changed rows. Checkpoint 1 answers are applied as amendments to this document. |
 | BC-7 | MVP | Phase order: G1, then the design pause (WX-3), then Phase 2. The approved designs refine acceptance criteria (WX-4); this document fixes behaviour, not layout. |
-| BC-8 | MVP | The owner is accountable for content accuracy (verification against the Online-Testcenter, NFR-33) and for checking BAMF for new catalogue versions (Q-6). |
+| BC-8 | MVP | The owner is accountable for content accuracy and has accepted the accuracy risk of the MVP baseline (BC-12). The owner checks BAMF for new catalogue versions (Q-6). (owner 2026-11-30: Testcenter verification moved to the public-deployment gate, NFR-33) |
 | BC-9 | MVP | Discovery process: these requirements come from the owner's input, the owner's answers and the verified source facts; open points are batched in `docs/clarifications.md` for Checkpoint 1. |
 | BC-10 | MVP | MVP scope boundary: a non-commercial, locally runnable portfolio project published as source code on GitHub. It runs from source (`npm run dev`, or `npm run build` then `npm run start`). There is no public deployment in the MVP, and no deploy of any kind without the owner's explicit approval (BC-4). (owner 2026-11-30: new) |
 | BC-11 | MVP | Content reuse basis: the question texts, answer key and 21 catalogue images are used for non-commercial study purposes, with content attribution, licensing information and a BAMF non-affiliation disclaimer in the README (FR-80). Rights are re-checked before any public deployment or wider distribution (BC-3). (owner 2026-11-30: new) |
+| BC-12 | MVP | Accepted content-accuracy risk: the owner accepts the existing answer dataset (FR-3) as the MVP content baseline. Question-by-question verification against the BAMF Online-Testcenter, with individual records, is not required for MVP sign-off. The project must not claim anywhere (app, README, docs) that it verified the answers itself. Attribution states that the answers come from the third-party compilation by lid-einbuergerung.de, which states it was checked against the BAMF Online-Testcenter on 02.11.2026 (FR-80, NFR-41). (owner 2026-11-30: new) |
 
 ## 5 Assumptions & Notes
 
@@ -309,10 +316,10 @@ Checkpoint 1 confirms or corrects it.
 - **A-1** "Practice all available questions" means the 310 questions relevant to the learner (as in the Online-Testcenter), not all 460 (FR-24, Q-17).
 - **A-2** The owner's four topics map to BAMF's three areas plus the Bundesland questions. BAMF publishes no per-question assignment, so the mapping is the app's own and must be built and reviewed (FR-7, Q-8).
 - **A-3** "Immediate answer validation" means: the learner picks an option and checks it, then sees correct/incorrect and the correct option. It does not include explanations (FR-19, Q-5).
-- **A-4** "Exam results and scoring" includes the pass mark of the learner's target test, because BAMF uses two different pass marks (FR-48, Q-10).
+- **A-4** *Resolved (owner 2026-11-30, Q-10):* "Exam results and scoring" shows both BAMF pass thresholds (15 and 17 of 33) with pass/fail for each; there is no target-test choice in the MVP (FR-48; FR-11, FR-13 Future).
 - **A-5** "Persist progress and preferences between sessions" with no registration means device-local browser storage. Data does not move between devices or browsers (FR-59, TC-10).
-- **A-6** "Track exam readiness" is defined as visible facts (share of relevant questions answered correctly, recent exam results against the pass mark), not a predicted pass probability (FR-57, Q-20).
-- **A-7** A "realistic" exam simulation conflicts with Klar's rule that a timer can be paused or switched off (WCAG 2.2.1). The default keeps the realistic 60-minute countdown and adds pause and untimed options (FR-43, FR-44, Q-12).
+- **A-6** *Superseded (owner 2026-11-30):* the exam-readiness view is deferred (FR-57 Future). In the MVP, "track their exam readiness" is covered by basic progress tracking (FR-54, FR-55) and the immediate exam result against both thresholds (FR-48).
+- **A-7** *Resolved (owner 2026-11-30, Q-12):* the realistic 60-minute countdown runs by default. The WCAG 2.2.1 Timing Adjustable measure is the option to switch the time limit off before starting (FR-44). Pausing (FR-43) is Future.
 - **A-8** The real test lets candidates move between questions and change answers before handing in, so the simulation does too (FR-40, Q-14).
 - **A-9** *Superseded (owner 2026-11-30):* Impressum and privacy policy are no longer MVP. They are only legally required for a public website, and the MVP is not publicly deployed (BC-10). They move to the public-deployment milestone (FR-64, FR-65, BC-3).
 - **A-10** "Privacy by design" means no analytics, no cookies and no third-party requests (NFR-3). Owner confirmed 2026-11-30.
@@ -325,12 +332,16 @@ Checkpoint 1 confirms or corrects it.
 - **A-17** BAMF's Testcenter shows short background information only for the sample test sheet, not per catalogue question. So there is no official explanation source for all 460 questions (Q-5).
 - **A-18** *Superseded (owner 2026-11-30):* the owner decided on reuse for the non-commercial study project (BC-11). The § 5 UrhG question returns only at the public-deployment milestone (BC-3).
 - **A-19** *Superseded (owner 2026-11-30):* there are no legal pages in the MVP. When they come (FR-64, FR-65), German only is the expected default.
-- **A-20** Local performance budgets (NFR-7 to NFR-10) and compatibility (NFR-15) are proposed defaults; the input gives no numbers (Q-29, Q-30). The live budgets (NFR-11 to NFR-13) are deferred with the deployment.
+- **A-20** *Resolved (owner 2026-11-30, Q-29, Q-30):* the MVP has one responsiveness baseline (NFR-7, 1 s), records first-load JS without a threshold (NFR-10), and tests Chromium and WebKit only (NFR-15). Stricter budgets (NFR-8, NFR-9), the wider browser matrix (NFR-39) and the live budgets (NFR-11 to NFR-13) are Future.
 - **A-21 (tooling note)** Verification cells use the form `verify: <tags>`, so `scripts/check-acceptance-methods.mjs` recognises every tag (`e2e`, `a11y`, `eval`, `recording` are only parsed after a `verify:`/`verification:` keyword). `deploy-gated` now appears only on Future rows.
 - **A-22 (owner-recorded risk)** A public GitHub repository still redistributes what it contains, including BAMF texts and BAMF-owned images. The owner accepted this for the non-commercial study project. Rights are re-checked before any public deployment or wider distribution (BC-3, BC-11).
-- **A-23** The third-party answer PDF is not a source of truth. It is named only in the README (FR-80), not in the app; the in-app sources page (FR-6) cites BAMF only. The PDF is not committed.
-- **A-24** The 46 answer-key entries that did not match automatically (wording, hyphenation, image options) are resolved by hand. Like all others, they count as verified only after the Online-Testcenter check (FR-3, NFR-33).
+- **A-23** *Amended (owner 2026-11-30, round 2):* the third-party answer PDF is the source of the MVP answer key but not an authority. The README (FR-80) and the in-app About section (FR-6) both say that the answers come from this compilation. The PDF is not committed.
+- **A-24** *Amended (owner 2026-11-30, round 2):* the 46 answer-key entries that did not match automatically (wording, hyphenation, image options) are resolved by hand from the same third-party PDF. Neither these nor the 414 automatic matches are independently verified in the MVP (FR-3, BC-12); verification happens at the public-deployment gate (NFR-33, BC-3).
 - **A-25** "Licensing information" (FR-80) needs a licence choice for the source code; the catalogue content is excluded from that licence (Q-34).
+- **A-26 (owner 2026-11-30)** Owner input § 6 says answers "must be verified before publication". This still holds: the MVP is not published (BC-10), and independent verification is part of the public-deployment gate (BC-3, NFR-33).
+- **A-27 (owner 2026-11-30)** FR-18 (check action disabled until an option is selected, using `aria-disabled`) deliberately departs from the inline empty-check error pattern in Klar `accessibility.md`. It is an owner decision, not an oversight. The Phase 2 specs should cite it, so the design pause (WX-3) uses the disabled-button pattern.
+- **A-28 (owner 2026-11-30)** Leaving a running exam discards it: in-app navigation asks first (FR-47); a reload or tab close does not (FR-81). The MVP adds no browser "leave page?" prompt.
+- **A-29 (owner principle, 2026-11-30)** "Do not weaken the existing Project Factory quality gates. Simplify the product-specific verification obligations that those gates enforce." Round 2 changed requirement wording and obligations only; gate mechanics are untouched.
 
 ## 6 Change history
 
@@ -338,3 +349,4 @@ Checkpoint 1 confirms or corrects it.
 |---|---|
 | 2026-11-30 | Initial DRAFT (FR-1 to FR-79, NFR-1 to NFR-37, TC-1 to TC-13, BC-1 to BC-9). |
 | 2026-11-30 | Owner's first answers applied: Q-1, Q-2, Q-3, Q-4, Q-9, Q-25, Q-26, Q-27, Q-31 answered. MVP redefined as a locally runnable portfolio project (BC-10). Changed: FR-1, FR-2, FR-3, FR-4, FR-6, FR-7, FR-8, FR-28, FR-60, FR-66 (note only), NFR-3, NFR-4, NFR-33, NFR-35, NFR-37, TC-8, TC-9. Moved to Future: FR-5, FR-64, FR-65, NFR-11, NFR-12, NFR-13, TC-6, BC-3 (rewritten as the public-deployment gate). Added: FR-80, NFR-38, BC-10, BC-11, A-22 to A-25, Q-34. Phase column added to the TC and BC tables. All Verification cells now use the `verify:` prefix. |
+| 2026-11-30 | Owner's second round applied (principle A-29): Q-7, Q-10, Q-12, Q-15, Q-24, Q-29, Q-30, Q-32 answered; Q-1 revised; Q-16, Q-20, Q-21 partly answered. Moved to Future: FR-11, FR-13, FR-15, FR-43, FR-46, FR-50, FR-57, FR-58, NFR-6 (N/A), NFR-8, NFR-9 (merged into NFR-7), NFR-33 (now part of the public-deployment gate). Changed: FR-3 (third-party key accepted as baseline, not independently verified), FR-6 (About section), FR-14 (German default, manual switch), FR-18 (disabled check, no inline error), FR-32, FR-34 (mistakes list derived), FR-44 (WCAG 2.2.1 measure), FR-47 (covers in-app navigation away), FR-48 (both thresholds), FR-59 (stores status and preferences only), FR-62 (in-memory fallback), FR-66 (About section), FR-80 (answer attribution), NFR-7 (single 1 s baseline), NFR-10 (record, no threshold), NFR-15 (Chromium and WebKit), NFR-22 (automated only), NFR-23, NFR-34, NFR-37, TC-8, TC-9, BC-3 (items f and g), BC-8; A-4, A-6, A-7, A-20, A-23, A-24 amended. Added: FR-81 (unfinished exam not persisted), NFR-39 (wider browser matrix, Future), NFR-40 (manual screen-reader check, Future), NFR-41 (attribution and no-verification-claim check), BC-12 (accepted content-accuracy risk), A-26 to A-29. |
