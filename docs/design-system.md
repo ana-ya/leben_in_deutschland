@@ -13,8 +13,10 @@ Decision record: [ADR-0003](adr/0003-klar-design-system.md). Snapshot and proven
 | Generated theme | `design/klar/klar-theme.css` (+ `tokens.css`, `klar-tokens.json`) | never; run `npm run tokens:build` |
 | App wiring | `app/globals.css` (imports the theme), `app/fonts.ts`, `app/layout.tsx` | yes |
 | Brand assets | `app/icon.svg`, `app/apple-icon.png`, `app/manifest.ts`, `public/icons/`, `public/brand/` | only by re-import |
-| Guidelines | `design/klar/docs/*.md`, `design/klar/components/*.md` | read-only |
-| Component port sources | `design/klar/reference/*.txt` | read-only; port from them |
+| Guidelines | `design/klar/docs/*.md`, `design/klar/components/README.md` (all components, boundary table) | read-only |
+| Component API contract | `design/klar/reference/index.d.ts.txt` | read-only |
+| Component port sources | `design/klar/reference/*.tsx.txt`, `*.ts.txt` (typed ports), `bundle.js.txt` / `bundle.css.txt` (reference implementation of all components) | read-only; port from them |
+| Approved product design | `design/product/` (spec, prototype, validation, reconciliation brief); see its README | read-only; specs cite it (WX-4) |
 
 `design/` is excluded from TypeScript, ESLint and Tailwind's class scan, so nothing in it compiles or ships.
 
@@ -40,8 +42,9 @@ Decision record: [ADR-0003](adr/0003-klar-design-system.md). Snapshot and proven
 ## Language
 
 - `<html lang="de" dir="ltr">` today. Klar separates the **app language** (UI chrome) from the
-  **learning language** (exam content, always German). If Phase 1 adds app languages, the layout
-  takes the locale from the route and the port of `KlarProvider` (`design/klar/reference/`) lands with it.
+  **learning language** (exam content, always German). Phase 1 added the app languages de/en/ru
+  (FR-14: switchable from the main screens only, not stored in the URL), so the port of `KlarProvider`
+  (`design/klar/reference/`) lands with the first UI slice.
 - Exam content always carries `lang="de"`, even inside a German UI, so hyphenation and screen-reader
   voices are right. Official terms (*Bundestag*, *Grundgesetz*) are never paraphrased.
 - German UI copy: *du*, sentence case, verb-first buttons ("Weiter", "Antwort prüfen"), digits for
@@ -51,10 +54,14 @@ Decision record: [ADR-0003](adr/0003-klar-design-system.md). Snapshot and proven
 
 ## Components
 
-Klar defines 15 components plus KlarProvider (guidelines in `design/klar/components/`, API in
-`index.d.ts.txt`). **None are in the app yet.** A slice that needs one:
+Klar 1.2 defines 23 components including KlarProvider (guidelines in `design/klar/components/README.md`, API in
+`design/klar/reference/index.d.ts.txt`). 1.2 added TabBar, SideNav, Dialog (dialog and sheet), RadioList,
+StatusBreakdown, QuestionNavigator and Countdown (owner decision F-7): the product uses these instead of
+app-local versions. Practice composes AnswerGroup, Button and Feedback; QuestionCard is a learn-mode
+reference only and is not used for the FR-18/FR-19 flow. **None are in the app yet.** A slice that needs one:
 
-1. ports it from `design/klar/reference/` (or from the guideline + API if no port exists) into the
+1. ports it from `design/klar/reference/` (typed port if one exists, otherwise `bundle.js.txt` plus the
+   guideline and `index.d.ts.txt`), keeping the client boundary from the components README, into the
    slice's module, keeping props, classes and accessibility attributes as designed;
 2. writes its tests first (Factory test-first rule), including the keyboard and ARIA behaviour in
    `design/klar/docs/accessibility.md`;
@@ -74,7 +81,8 @@ a numbered requirement asks for them after Phase 1.
   grounds, `…-reversed.svg` on ink. If the name is visible beside the symbol, use `alt=""`.
 - Minimum sizes, clear space and don'ts: `design/klar/docs/brand.md`. Never combine the mark with
   federal colours, the eagle or anything that looks official.
-- `app/icon.svg`, `app/apple-icon.png` and `app/manifest.ts` are wired. `favicon.ico` is pending (checklist D-07).
+- `app/icon.svg`, `app/favicon.ico`, `app/apple-icon.png` and `app/manifest.ts` are wired. Since 1.2, `favicon.ico` is the
+  official handoff file (it replaced the one packed under D-07).
 
 ## Verification (visual validation, WX-5)
 

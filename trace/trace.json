@@ -33,6 +33,7 @@
     "FR-29": "MVP",
     "FR-30": "MVP",
     "FR-31": "MVP",
+    "FR-90": "MVP",
     "FR-32": "MVP",
     "FR-33": "MVP",
     "FR-34": "MVP",
@@ -349,6 +350,13 @@
     },
     {
       "id": "FR-31",
+      "specs": [],
+      "planned": null,
+      "tests": [],
+      "recordings": []
+    },
+    {
+      "id": "FR-90",
       "specs": [],
       "planned": null,
       "tests": [],
@@ -716,6 +724,10 @@
     },
     {
       "check": "spec-mention",
+      "msg": "FR-90 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
+    },
+    {
+      "check": "spec-mention",
       "msg": "FR-32 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
     },
     {
@@ -972,6 +984,10 @@
     },
     {
       "check": "test-trace",
+      "msg": "FR-90 has no test annotated \"@trace FR-90\""
+    },
+    {
+      "check": "test-trace",
       "msg": "FR-32 has no test annotated \"@trace FR-32\""
     },
     {
@@ -1221,6 +1237,10 @@
     {
       "check": "recording-evidence",
       "msg": "FR-31 is not referenced by any recording manifest under docs/qa/"
+    },
+    {
+      "check": "recording-evidence",
+      "msg": "FR-90 is not referenced by any recording manifest under docs/qa/"
     },
     {
       "check": "recording-evidence",

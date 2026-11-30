@@ -28,6 +28,16 @@ export interface KlarMessages {
   streakLabel: (days: number, active: boolean) => string;
   locked: string;
   unlocked: string;
+  /* Klar 1.2 */
+  close: string;
+  statusCorrect: string; statusWrong: string; statusOpen: string;
+  statusCorrectLong: string; statusWrongLong: string; statusOpenLong: string;
+  timeLeft: (mmss: string) => string;
+  noTimeLimit: string;
+  timeWarning: (minutes: number) => string;
+  navigatorTile: (n: number, answered: boolean) => string;
+  navigatorAnswered: (answered: number, total: number) => string;
+  navigatorDone: string; navigatorOpen: string; navigatorCurrent: string;
 }
 export type KlarLabels = Partial<KlarMessages>;
 export type KlarLocale = 'de' | 'en' | 'ru' | 'uk';
@@ -45,6 +55,11 @@ const pde = plural('de'), pen = plural('en'), pru = plural('ru'), puk = plural('
 
 export const messages: Record<KlarLocale, KlarMessages> = {
   de: {
+    close: 'Schließen', statusCorrect: 'Richtig', statusWrong: 'Falsch', statusOpen: 'Offen',
+    statusCorrectLong: 'Zuletzt richtig', statusWrongLong: 'Zuletzt falsch', statusOpenLong: 'Noch nicht beantwortet',
+    timeLeft: (t) => `Restzeit ${t}`, noTimeLimit: 'Ohne Zeitlimit', timeWarning: (m) => `Noch ${m}\u00A0${pde(m, { one: 'Minute', other: 'Minuten' })}.`,
+    navigatorTile: (n, d) => `Frage ${n}, ${d ? 'beantwortet' : 'offen'}`, navigatorAnswered: (a, n) => `${a} von ${n} beantwortet`,
+    navigatorDone: 'Beantwortet', navigatorOpen: 'Offen', navigatorCurrent: 'Aktuelle Frage',
     locale: 'de', answerPrefix: (l) => `Antwort\u00A0${l}:`,
     resultCorrect: 'Richtig', resultIncorrect: 'Falsch', yourAnswer: 'Deine Antwort', correctAnswer: 'Richtige Antwort',
     questionOf: (i, n) => `Frage\u00A0${i} von\u00A0${n}`, check: 'Antwort prüfen', next: 'Weiter', selectFirst: 'Wähle zuerst eine Antwort aus.',
@@ -56,6 +71,11 @@ export const messages: Record<KlarLocale, KlarMessages> = {
     locked: 'noch gesperrt', unlocked: 'freigeschaltet',
   },
   en: {
+    close: 'Close', statusCorrect: 'Correct', statusWrong: 'Wrong', statusOpen: 'Open',
+    statusCorrectLong: 'Last answered correctly', statusWrongLong: 'Last answered wrong', statusOpenLong: 'Not answered yet',
+    timeLeft: (t) => `Time left ${t}`, noTimeLimit: 'No time limit', timeWarning: (m) => `${m}\u00A0${pen(m, { one: 'minute', other: 'minutes' })} left.`,
+    navigatorTile: (n, d) => `Question ${n}, ${d ? 'answered' : 'open'}`, navigatorAnswered: (a, n) => `${a} of ${n} answered`,
+    navigatorDone: 'Answered', navigatorOpen: 'Open', navigatorCurrent: 'Current question',
     locale: 'en', answerPrefix: (l) => `Answer\u00A0${l}:`,
     resultCorrect: 'Correct', resultIncorrect: 'Incorrect', yourAnswer: 'Your answer', correctAnswer: 'Correct answer',
     questionOf: (i, n) => `Question\u00A0${i} of\u00A0${n}`, check: 'Check answer', next: 'Next', selectFirst: 'Choose an answer first.',
@@ -67,6 +87,11 @@ export const messages: Record<KlarLocale, KlarMessages> = {
     locked: 'locked', unlocked: 'unlocked',
   },
   ru: {
+    close: 'Закрыть', statusCorrect: 'Верно', statusWrong: 'Неверно', statusOpen: 'Нет ответа',
+    statusCorrectLong: 'Последний ответ верный', statusWrongLong: 'Последний ответ неверный', statusOpenLong: 'Ещё без ответа',
+    timeLeft: (t) => `Осталось ${t}`, noTimeLimit: 'Без ограничения', timeWarning: (m) => `Осталось ${m}\u00A0${pru(m, { one: 'минута', few: 'минуты', many: 'минут', other: 'минуты' })}.`,
+    navigatorTile: (n, d) => `Вопрос ${n}, ${d ? 'есть ответ' : 'нет ответа'}`, navigatorAnswered: (a, n) => `Отвечено: ${a} из ${n}`,
+    navigatorDone: 'Есть ответ', navigatorOpen: 'Нет ответа', navigatorCurrent: 'Текущий вопрос',
     locale: 'ru', answerPrefix: (l) => `Ответ\u00A0${l}:`,
     resultCorrect: 'Верно', resultIncorrect: 'Неверно', yourAnswer: 'Ваш ответ', correctAnswer: 'Правильный ответ',
     questionOf: (i, n) => `Вопрос\u00A0${i} из\u00A0${n}`, check: 'Проверить ответ', next: 'Далее', selectFirst: 'Сначала выберите ответ.',
@@ -78,6 +103,11 @@ export const messages: Record<KlarLocale, KlarMessages> = {
     locked: 'ещё заблокировано', unlocked: 'получено',
   },
   uk: {
+    close: 'Закрити', statusCorrect: 'Правильно', statusWrong: 'Неправильно', statusOpen: 'Без відповіді',
+    statusCorrectLong: 'Остання відповідь правильна', statusWrongLong: 'Остання відповідь неправильна', statusOpenLong: 'Ще без відповіді',
+    timeLeft: (t) => `Залишилось ${t}`, noTimeLimit: 'Без обмеження', timeWarning: (m) => `Залишилось ${m}\u00A0${puk(m, { one: 'хвилина', few: 'хвилини', many: 'хвилин', other: 'хвилини' })}.`,
+    navigatorTile: (n, d) => `Питання ${n}, ${d ? 'є відповідь' : 'без відповіді'}`, navigatorAnswered: (a, n) => `Відповіли: ${a} з ${n}`,
+    navigatorDone: 'Є відповідь', navigatorOpen: 'Без відповіді', navigatorCurrent: 'Поточне питання',
     locale: 'uk', answerPrefix: (l) => `Відповідь\u00A0${l}:`,
     resultCorrect: 'Правильно', resultIncorrect: 'Неправильно', yourAnswer: 'Ваша відповідь', correctAnswer: 'Правильна відповідь',
     questionOf: (i, n) => `Питання\u00A0${i} з\u00A0${n}`, check: 'Перевірити відповідь', next: 'Далі', selectFirst: 'Спочатку виберіть відповідь.',

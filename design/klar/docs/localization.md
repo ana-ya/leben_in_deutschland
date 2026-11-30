@@ -27,6 +27,8 @@ Every string a component renders by itself lives in a `KlarMessages` object (`Kl
 | `streakUnit(n)` | Tag, Tage | day, days | день, дня, дней | день, дні, днів |
 | `learningLanguage('de')` | Lernsprache: Deutsch | Learning language: German | Язык обучения: немецкий | Мова навчання: німецька |
 
+Klar 1.2 adds the strings its new patterns render: `close`, the six status labels (`statusCorrect` … `statusOpenLong`), `timeLeft`, `noTimeLimit`, `timeWarning`, and the navigator labels (`navigatorTile`, `navigatorAnswered`, `navigatorDone`, `navigatorOpen`, `navigatorCurrent`), in all four sets.
+
 Address form: German uses *du*, matching the learning-app convention. Russian and Ukrainian use the polite *вы* / *ви* for adult learners. Revisit this with native-speaking reviewers.
 
 The language name in `learningLanguage` comes from `Intl.DisplayNames` in the app language. It always names the learning language (German) and is always written in the app language, so it carries the app's `lang`, not `lang="de"`. It is lowercase in Russian and Ukrainian, as those languages write language names.

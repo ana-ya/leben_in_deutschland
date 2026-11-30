@@ -1,0 +1,538 @@
+/* @ds-bundle: {"format":4,"namespace":"Klar","components":[{"name":"KlarProvider"},{"name":"Button"},{"name":"IconButton"},{"name":"Card"},{"name":"TextField"},{"name":"AnswerGroup"},{"name":"AnswerOption"},{"name":"Feedback"},{"name":"Badge"},{"name":"Chip"},{"name":"ProgressBar"},{"name":"ProgressRing"},{"name":"QuestionCard"},{"name":"StreakCounter"},{"name":"Achievement"},{"name":"Icon"},{"name":"TabBar"},{"name":"SideNav"},{"name":"Dialog"},{"name":"RadioList"},{"name":"StatusBreakdown"},{"name":"QuestionNavigator"},{"name":"Countdown"}]} */
+(function () {
+  var React = window.React;
+  var h = React.createElement;
+  var useState = React.useState, useRef = React.useRef, useContext = React.useContext, useEffect = React.useEffect;
+  var useId = React.useId || function () { var r = useRef('k' + Math.random().toString(36).slice(2, 8)); return r.current; };
+
+  function cx() { var out = []; for (var i = 0; i < arguments.length; i++) { if (arguments[i]) out.push(arguments[i]); } return out.join(' '); }
+  function omit(o, keys) { var r = {}; for (var k in o) { if (keys.indexOf(k) < 0) r[k] = o[k]; } return r; }
+  function assign() { return Object.assign.apply(null, [{}].concat([].slice.call(arguments).filter(Boolean))); }
+
+  /* ================= Messages: every built-in string, per app language ================= */
+  function pl(locale) { var pr = new Intl.PluralRules(locale); return function (n, forms) { return forms[pr.select(n)] || forms.other; }; }
+  var pde = pl('de'), pen = pl('en'), pru = pl('ru'), puk = pl('uk'), NB = '\u00A0';
+  /* Language names come from Intl.DisplayNames in the app language: Deutsch, German, немецкий, німецька */
+  function langName(display, code) { try { return new Intl.DisplayNames([display], { type: 'language' }).of(code) || code; } catch (e) { return code; } }
+  var RTL = ['ar', 'fa', 'he', 'ur', 'ps', 'ckb', 'yi'];
+  function getDir(locale) { return RTL.indexOf(String(locale || '').toLowerCase().split('-')[0]) > -1 ? 'rtl' : 'ltr'; }
+
+  var messages = {
+    de: {
+      close: 'Schließen', statusCorrect: 'Richtig', statusWrong: 'Falsch', statusOpen: 'Offen',
+      statusCorrectLong: 'Zuletzt richtig', statusWrongLong: 'Zuletzt falsch', statusOpenLong: 'Noch nicht beantwortet',
+      timeLeft: function (t) { return 'Restzeit ' + t; }, noTimeLimit: 'Ohne Zeitlimit', timeWarning: function (m) { return 'Noch ' + m + NB + pde(m, { one: 'Minute', other: 'Minuten' }) + '.'; },
+      navigatorTile: function (n, done) { return 'Frage ' + n + ', ' + (done ? 'beantwortet' : 'offen'); }, navigatorAnswered: function (a, n) { return a + ' von ' + n + ' beantwortet'; },
+      navigatorDone: 'Beantwortet', navigatorOpen: 'Offen', navigatorCurrent: 'Aktuelle Frage',
+      locale: 'de', answerPrefix: function (l) { return 'Antwort\u00A0' + l + ':'; },
+      resultCorrect: 'Richtig', resultIncorrect: 'Falsch', yourAnswer: 'Deine Antwort', correctAnswer: 'Richtige Antwort',
+      questionOf: function (i, n) { return 'Frage\u00A0' + i + ' von\u00A0' + n; },
+      check: 'Antwort prüfen', next: 'Weiter', selectFirst: 'Wähle zuerst eine Antwort aus.',
+      feedbackCorrect: 'Richtig', feedbackIncorrect: 'Nicht ganz', correctIs: function (l) { return 'Richtig ist\u00A0' + l + ':'; },
+      learningLanguage: function (code) { return 'Lernsprache: ' + langName('de', code); },
+      progress: 'Fortschritt', assistTitle: 'Hilfe in deiner Sprache',
+      streakUnit: function (n) { return pde(n, { one: 'Tag', other: 'Tage' }); },
+      streakLabel: function (n, active) { return n + '\u00A0' + pde(n, { one: 'Tag', other: 'Tage' }) + ' in Folge gelernt' + (active ? '' : ', heute noch offen'); },
+      locked: 'noch gesperrt', unlocked: 'freigeschaltet'
+    },
+    en: {
+      close: 'Close', statusCorrect: 'Correct', statusWrong: 'Wrong', statusOpen: 'Open',
+      statusCorrectLong: 'Last answered correctly', statusWrongLong: 'Last answered wrong', statusOpenLong: 'Not answered yet',
+      timeLeft: function (t) { return 'Time left ' + t; }, noTimeLimit: 'No time limit', timeWarning: function (m) { return m + NB + pen(m, { one: 'minute', other: 'minutes' }) + ' left.'; },
+      navigatorTile: function (n, done) { return 'Question ' + n + ', ' + (done ? 'answered' : 'open'); }, navigatorAnswered: function (a, n) { return a + ' of ' + n + ' answered'; },
+      navigatorDone: 'Answered', navigatorOpen: 'Open', navigatorCurrent: 'Current question',
+      locale: 'en', answerPrefix: function (l) { return 'Answer\u00A0' + l + ':'; },
+      resultCorrect: 'Correct', resultIncorrect: 'Incorrect', yourAnswer: 'Your answer', correctAnswer: 'Correct answer',
+      questionOf: function (i, n) { return 'Question\u00A0' + i + ' of\u00A0' + n; },
+      check: 'Check answer', next: 'Next', selectFirst: 'Choose an answer first.',
+      feedbackCorrect: 'Correct', feedbackIncorrect: 'Not quite', correctIs: function (l) { return 'The correct answer is\u00A0' + l + ':'; },
+      learningLanguage: function (code) { return 'Learning language: ' + langName('en', code); },
+      progress: 'Progress', assistTitle: 'Help in your language',
+      streakUnit: function (n) { return pen(n, { one: 'day', other: 'days' }); },
+      streakLabel: function (n, active) { return n + '\u00A0' + pen(n, { one: 'day', other: 'days' }) + ' in a row' + (active ? '' : ', not yet today'); },
+      locked: 'locked', unlocked: 'unlocked'
+    },
+    ru: {
+      close: 'Закрыть', statusCorrect: 'Верно', statusWrong: 'Неверно', statusOpen: 'Нет ответа',
+      statusCorrectLong: 'Последний ответ верный', statusWrongLong: 'Последний ответ неверный', statusOpenLong: 'Ещё без ответа',
+      timeLeft: function (t) { return 'Осталось ' + t; }, noTimeLimit: 'Без ограничения', timeWarning: function (m) { return 'Осталось ' + m + NB + pru(m, { one: 'минута', few: 'минуты', many: 'минут', other: 'минуты' }) + '.'; },
+      navigatorTile: function (n, done) { return 'Вопрос ' + n + ', ' + (done ? 'есть ответ' : 'нет ответа'); }, navigatorAnswered: function (a, n) { return 'Отвечено: ' + a + ' из ' + n; },
+      navigatorDone: 'Есть ответ', navigatorOpen: 'Нет ответа', navigatorCurrent: 'Текущий вопрос',
+      locale: 'ru', answerPrefix: function (l) { return 'Ответ\u00A0' + l + ':'; },
+      resultCorrect: 'Верно', resultIncorrect: 'Неверно', yourAnswer: 'Ваш ответ', correctAnswer: 'Правильный ответ',
+      questionOf: function (i, n) { return 'Вопрос\u00A0' + i + ' из\u00A0' + n; },
+      check: 'Проверить ответ', next: 'Далее', selectFirst: 'Сначала выберите ответ.',
+      feedbackCorrect: 'Верно', feedbackIncorrect: 'Не совсем', correctIs: function (l) { return 'Правильный ответ\u00A0— ' + l + ':'; },
+      learningLanguage: function (code) { return 'Язык обучения: ' + langName('ru', code); },
+      progress: 'Прогресс', assistTitle: 'Помощь на вашем языке',
+      streakUnit: function (n) { return pru(n, { one: 'день', few: 'дня', many: 'дней', other: 'дня' }); },
+      streakLabel: function (n, active) { return n + '\u00A0' + pru(n, { one: 'день', few: 'дня', many: 'дней', other: 'дня' }) + ' подряд' + (active ? '' : ', сегодня ещё не занимались'); },
+      locked: 'ещё заблокировано', unlocked: 'получено'
+    },
+    uk: {
+      close: 'Закрити', statusCorrect: 'Правильно', statusWrong: 'Неправильно', statusOpen: 'Без відповіді',
+      statusCorrectLong: 'Остання відповідь правильна', statusWrongLong: 'Остання відповідь неправильна', statusOpenLong: 'Ще без відповіді',
+      timeLeft: function (t) { return 'Залишилось ' + t; }, noTimeLimit: 'Без обмеження', timeWarning: function (m) { return 'Залишилось ' + m + NB + puk(m, { one: 'хвилина', few: 'хвилини', many: 'хвилин', other: 'хвилини' }) + '.'; },
+      navigatorTile: function (n, done) { return 'Питання ' + n + ', ' + (done ? 'є відповідь' : 'без відповіді'); }, navigatorAnswered: function (a, n) { return 'Відповіли: ' + a + ' з ' + n; },
+      navigatorDone: 'Є відповідь', navigatorOpen: 'Без відповіді', navigatorCurrent: 'Поточне питання',
+      locale: 'uk', answerPrefix: function (l) { return 'Відповідь\u00A0' + l + ':'; },
+      resultCorrect: 'Правильно', resultIncorrect: 'Неправильно', yourAnswer: 'Ваша відповідь', correctAnswer: 'Правильна відповідь',
+      questionOf: function (i, n) { return 'Питання\u00A0' + i + ' з\u00A0' + n; },
+      check: 'Перевірити відповідь', next: 'Далі', selectFirst: 'Спочатку виберіть відповідь.',
+      feedbackCorrect: 'Правильно', feedbackIncorrect: 'Не зовсім', correctIs: function (l) { return 'Правильна відповідь\u00A0— ' + l + ':'; },
+      learningLanguage: function (code) { return 'Мова навчання: ' + langName('uk', code); },
+      progress: 'Прогрес', assistTitle: 'Допомога вашою мовою',
+      streakUnit: function (n) { return puk(n, { one: 'день', few: 'дні', many: 'днів', other: 'дня' }); },
+      streakLabel: function (n, active) { return n + '\u00A0' + puk(n, { one: 'день', few: 'дні', many: 'днів', other: 'дня' }) + ' поспіль' + (active ? '' : ', сьогодні ще не займалися'); },
+      locked: 'ще заблоковано', unlocked: 'отримано'
+    }
+  };
+
+  /* KlarProvider: app language (UI chrome) and learning language (exam content) are separate */
+  var KlarContext = React.createContext(null);
+  function KlarProvider(props) {
+    var locale = props.locale || 'de';
+    var base = messages[String(locale).split('-')[0]] || messages.de;
+    var value = { locale: locale, dir: props.dir || getDir(locale), contentLang: props.contentLang || 'de', messages: assign(messages.de, base, props.messages) };
+    return h(KlarContext.Provider, { value: value }, props.children);
+  }
+  /* Client components read the provider; server-safe components take `labels` and `locale` props only */
+  function useKlar(labels) {
+    var ctx = useContext(KlarContext) || { locale: 'de', dir: 'ltr', contentLang: 'de', messages: messages.de };
+    return labels ? assign(ctx, { messages: assign(ctx.messages, labels) }) : ctx;
+  }
+  function staticMessages(labels) { return labels ? assign(messages.de, labels) : messages.de; }
+
+  /* ================= Icons: 24px grid, 2px stroke, Lucide-compatible geometry ================= */
+  var ICONS = {
+    check: ['M5 12.5l4.5 4.5L19 7.5'],
+    x: ['M6 6l12 12', 'M18 6L6 18'],
+    volume: ['M4 9.5v5h3.5L12 18V6L7.5 9.5H4z', 'M15.5 9a4 4 0 0 1 0 6', 'M18.5 6.5a7.5 7.5 0 0 1 0 11'],
+    translate: ['M3 5.5h9', 'M7.5 3.5v2', 'M5 5.5c.9 3 3 5.4 6 6.8', 'M10 5.5c-.9 3-3 5.4-6 6.8', 'M12.5 20.5l4-9 4 9', 'M14 17.2h5'],
+    bookmark: ['M7 3.5h10v17l-5-3.6-5 3.6z'],
+    flame: ['M12 3c.8 3 5 5.2 5 10.2a5 5 0 0 1-10 0c0-2.4 1.1-4 2.4-5 .1 1.8.9 2.9 2 3.1-.2-3.1-.4-5.5.6-8.3z'],
+    info: ['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z', 'M12 11v5.5', 'M12 7.6v.4'],
+    alert: ['M10.3 4.2L2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z', 'M12 9.5v4', 'M12 16.8v.4'],
+    arrowRight: ['M5 12h14', 'M13 6l6 6-6 6'],
+    search: ['M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z', 'M20.5 20.5l-4.5-4.5'],
+    trophy: ['M8 3.5h8v6a4 4 0 0 1-8 0z', 'M8 5.5H5a3 3 0 0 0 3 4.5', 'M16 5.5h3a3 3 0 0 1-3 4.5', 'M12 13.5v4', 'M8.5 20.5h7'],
+    lock: ['M6 11h12v9.5H6z', 'M8.5 11V8a3.5 3.5 0 0 1 7 0v3'],
+    star: ['M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z'],
+    mapPin: ['M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z', 'M12 12.2a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4z'],
+    landmark: ['M3.5 20.5h17', 'M5 17.5h14', 'M6 10.5v7', 'M10 10.5v7', 'M14 10.5v7', 'M18 10.5v7', 'M3.5 9.5L12 4l8.5 5.5z'],
+    book: ['M4 5.5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z', 'M4 20.5a2 2 0 0 1 2-2h13v2H6'],
+    users: ['M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z', 'M2.5 20c.6-3.4 3.2-5.5 6.5-5.5s5.9 2.1 6.5 5.5', 'M16 4.4a3.5 3.5 0 0 1 0 6.3', 'M18.5 14.9c1.6.9 2.7 2.6 3 5.1'],
+    target: ['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z', 'M12 16.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z', 'M12 12.5a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1z'],
+    refresh: ['M20 11a8 8 0 0 0-14.6-4.5L4 8', 'M4 3.5V8h4.5', 'M4 13a8 8 0 0 0 14.6 4.5L20 16', 'M20 20.5V16h-4.5'],
+    clock: ['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z', 'M12 7v5l3 2'],
+    home: ['M3 10.5 12 3l9 7.5', 'M5 9v11h5v-6h4v6h5V9'],
+    layers: ['M12 3 2.5 8 12 13l9.5-5z', 'M2.5 12.5 12 17.5l9.5-5', 'M2.5 16.5 12 21.5l9.5-5'],
+    barChart: ['M4 20V10', 'M10 20V4', 'M16 20v-7', 'M22 20H2'],
+    settings: ['M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z', 'M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z'],
+    chevronRight: ['M9 6l6 6-6 6'],
+    grid: ['M4 4h6v6H4z', 'M14 4h6v6h-6z', 'M4 14h6v6H4z', 'M14 14h6v6h-6z'],
+    externalLink: ['M14 4h6v6', 'M20 4 11 13', 'M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5'],
+    minus: ['M6 12h12'],
+    globe: ['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z', 'M3.5 12h17', 'M12 3c2.4 2.5 3.5 5.5 3.5 9s-1.1 6.5-3.5 9c-2.4-2.5-3.5-5.5-3.5-9S9.6 5.5 12 3z']
+  };
+  var DIRECTIONAL = { arrowRight: 1, chevronRight: 1, externalLink: 1 };
+  function Icon(props) {
+    var paths = ICONS[props.name] || [];
+    return h('svg', { className: cx('k-icon', props.size === 'lg' && 'k-icon-lg', DIRECTIONAL[props.name] && 'k-icon-dir', props.className), viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: props.strokeWidth || 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': props.label ? undefined : 'true', role: props.label ? 'img' : undefined, 'aria-label': props.label, focusable: 'false' },
+      paths.map(function (d, i) { return h('path', { key: i, d: d }); }));
+  }
+
+  /* ================= Button (shared: no hooks, no built-in strings) ================= */
+  function Button(props) {
+    var variant = props.variant || 'primary';
+    var rest = omit(props, ['variant', 'size', 'fullWidth', 'loading', 'iconLeft', 'iconRight', 'disabled', 'className', 'children', 'onClick', 'type']);
+    var blocked = props.disabled || props.loading;
+    var Tag = props.href ? 'a' : 'button';
+    return h(Tag, assign(rest, {
+      type: Tag === 'button' ? (props.type || 'button') : undefined,
+      className: cx('k-btn', 'k-btn-' + variant, props.size === 'lg' && 'k-btn-lg', props.fullWidth && 'k-btn-full', props.className),
+      'aria-disabled': props.disabled ? 'true' : undefined,
+      'aria-busy': props.loading ? 'true' : undefined,
+      onClick: function (e) { if (blocked) { e.preventDefault(); return; } if (props.onClick) props.onClick(e); }
+    }),
+      props.loading ? h('span', { className: 'k-spin', 'aria-hidden': 'true' }) : (props.iconLeft ? h(Icon, { name: props.iconLeft }) : null),
+      h('span', { className: 'k-btn-text' }, props.children),
+      props.iconRight && !props.loading ? h(Icon, { name: props.iconRight }) : null);
+  }
+
+  /* ================= IconButton (shared) ================= */
+  function IconButton(props) {
+    var rest = omit(props, ['icon', 'label', 'pressed', 'variant', 'className']);
+    return h('button', assign({ type: 'button' }, rest, {
+      className: cx('k-iconbtn', props.variant && props.variant !== 'quiet' && 'k-iconbtn-' + props.variant, props.className),
+      'aria-label': props.label, title: props.label,
+      'aria-pressed': typeof props.pressed === 'boolean' ? String(props.pressed) : undefined
+    }), h(Icon, { name: props.icon, size: 'lg' }));
+  }
+
+  /* ================= Card (server-safe when static or href) ================= */
+  function Card(props) {
+    var interactive = !!(props.onClick || props.href);
+    var Tag = props.href ? 'a' : (props.onClick ? 'button' : 'div');
+    var rest = omit(props, ['variant', 'size', 'title', 'description', 'className', 'children', 'eyebrow', 'aside']);
+    return h(Tag, assign(rest, {
+      type: Tag === 'button' ? 'button' : undefined,
+      className: cx('k-card', props.variant && props.variant !== 'default' && 'k-card-' + props.variant, props.size === 'lg' && 'k-card-lg', interactive && 'k-card-i', props.variant === 'inverse' && 'k-on-inverse', props.className)
+    }),
+      (props.title || props.aside || props.eyebrow) ? h('div', { className: 'k-card-head' },
+        h('div', { className: 'k-card-headtext' },
+          props.eyebrow ? h('div', { className: 'k-card-eyebrow' }, props.eyebrow) : null,
+          props.title ? h('h3', { className: 'k-card-title' }, props.title) : null,
+          props.description ? h('p', { className: 'k-card-desc' }, props.description) : null),
+        props.aside ? h('div', { className: 'k-card-aside' }, props.aside) : null) : null,
+      props.children);
+  }
+
+  /* ================= TextField (client: useId) ================= */
+  function TextField(props) {
+    var auto = useId();
+    var id = props.id || auto;
+    var hintId = id + '-hint', errId = id + '-err';
+    var rest = omit(props, ['label', 'hint', 'error', 'icon', 'id', 'className']);
+    var described = [props.hint ? hintId : null, props.error ? errId : null].filter(Boolean).join(' ') || undefined;
+    return h('div', { className: cx('k-field', props.className) },
+      h('label', { className: 'k-field-label', htmlFor: id }, props.label),
+      props.hint ? h('span', { className: 'k-field-hint', id: hintId }, props.hint) : null,
+      h('div', { className: 'k-inputwrap' },
+        props.icon ? h(Icon, { name: props.icon }) : null,
+        h('input', assign({ type: 'text' }, rest, { id: id, className: cx('k-input', props.icon && 'has-icon'), 'aria-invalid': props.error ? 'true' : undefined, 'aria-describedby': described }))),
+      props.error ? h('span', { className: 'k-field-error', id: errId }, h(Icon, { name: 'alert' }), h('span', null, props.error)) : null);
+  }
+
+  /* ================= AnswerGroup + AnswerOption (client) =================
+     WAI-ARIA radio group: one tab stop (roving tabindex), arrows move AND select,
+     Home/End jump, Space/Enter select. After reveal the group is read-only:
+     arrows still move focus for review, the learner's choice stays aria-checked. */
+  var GroupContext = React.createContext(null);
+  function AnswerGroup(props) {
+    var isControlled = props.value !== undefined;
+    var _v = useState(props.defaultValue === undefined ? null : props.defaultValue);
+    var value = isControlled ? props.value : _v[0];
+    var refs = useRef({});
+    var values = React.Children.toArray(props.children).filter(React.isValidElement).map(function (c) { return c.props.value; });
+    var k = useKlar(props.labels);
+    function select(v) {
+      if (props.revealed || v === value) return;
+      if (!isControlled) _v[1](v);
+      if (props.onChange) props.onChange(v);
+    }
+    function focusValue(v) { var el = refs.current[String(v)]; if (el) el.focus(); }
+    function onKeyDown(e) {
+      var i = values.indexOf(value);
+      var cur = values.indexOf(e.target && e.target.getAttribute ? (function () { for (var key in refs.current) { if (refs.current[key] === e.target) return values.filter(function (x) { return String(x) === key; })[0]; } })() : undefined);
+      if (cur < 0) cur = i < 0 ? 0 : i;
+      var rtl = k.dir === 'rtl';
+      var step = { ArrowDown: 1, ArrowUp: -1, ArrowRight: rtl ? -1 : 1, ArrowLeft: rtl ? 1 : -1 }[e.key];
+      var target = null;
+      if (step) target = values[(cur + step + values.length) % values.length];
+      else if (e.key === 'Home') target = values[0];
+      else if (e.key === 'End') target = values[values.length - 1];
+      else if (props.letterShortcuts && !e.altKey && !e.ctrlKey && !e.metaKey) {
+        var idx = { a: 0, b: 1, c: 2, d: 3, '1': 0, '2': 1, '3': 2, '4': 3 }[String(e.key).toLowerCase()];
+        if (idx !== undefined && idx < values.length) target = values[idx];
+      }
+      if (target === null || target === undefined) return;
+      e.preventDefault();
+      focusValue(target);
+      select(target);
+    }
+    var tabbable = values.indexOf(value) > -1 ? value : values[0];
+    var ctx = { value: value, select: select, revealed: !!props.revealed, correctValue: props.correctValue, tabbable: tabbable, refs: refs, messages: k.messages, contentLang: props.contentLang || k.contentLang };
+    return h(GroupContext.Provider, { value: ctx },
+      h('div', {
+        role: 'radiogroup', 'aria-label': props.label, 'aria-labelledby': props.labelledBy,
+        'aria-readonly': props.revealed ? 'true' : undefined, 'aria-required': props.required ? 'true' : undefined,
+        'aria-describedby': props.describedBy, lang: props.contentLang || k.contentLang,
+        className: cx('k-answers', props.className), onKeyDown: onKeyDown
+      }, props.children));
+  }
+  function AnswerOption(props) {
+    var g = useContext(GroupContext);
+    if (!g) throw new Error('Klar.AnswerOption must be rendered inside Klar.AnswerGroup');
+    var m = g.messages;
+    var selected = g.value === props.value;
+    var isCorrect = g.revealed && g.correctValue === props.value;
+    var state = !g.revealed ? (selected ? 'selected' : 'default') : (isCorrect ? 'correct' : (selected ? 'incorrect' : 'dimmed'));
+    var tagParts = [];
+    if (state === 'correct') tagParts.push(selected ? m.resultCorrect : m.correctAnswer);
+    if (state === 'incorrect') tagParts.push(m.resultIncorrect);
+    if (g.revealed && selected) tagParts.push(m.yourAnswer);
+    var keyContent = state === 'correct' ? h(Icon, { name: 'check', strokeWidth: 2.5 }) : state === 'incorrect' ? h(Icon, { name: 'x', strokeWidth: 2.5 }) : props.letter;
+    return h('button', {
+      type: 'button', role: 'radio',
+      ref: function (el) { g.refs.current[String(props.value)] = el; },
+      tabIndex: g.tabbable === props.value ? 0 : -1,
+      'aria-checked': selected ? 'true' : 'false',
+      className: cx('k-answer', 'is-' + state, g.revealed && 'is-revealed', g.revealed && selected && 'is-chosen', props.className),
+      onClick: function () { g.select(props.value); }
+    },
+      h('span', { className: 'k-answer-key', 'aria-hidden': 'true' }, keyContent),
+      h('span', { className: 'k-answer-body' },
+        h('span', { className: 'k-sr', lang: m.locale }, m.answerPrefix(props.letter) + ' '),
+        h('span', { className: 'k-answer-text' }, props.children),
+        tagParts.length ? h('span', { className: 'k-answer-tag', lang: m.locale }, h('span', { className: 'k-sr' }, ', '), tagParts.join(' · ')) : null));
+  }
+
+  /* ================= Feedback (server-safe) ================= */
+  var FB_ICON = { success: 'check', danger: 'x', info: 'info', warning: 'alert' };
+  function Feedback(props) {
+    var tone = props.tone || 'info';
+    return h('div', { className: cx('k-feedback', 'k-feedback-' + tone, props.className), role: props.role || 'status', 'aria-live': props.live === false ? undefined : 'polite', lang: props.lang, dir: props.dir },
+      h('span', { className: 'k-feedback-icon', 'aria-hidden': 'true' }, h(Icon, { name: props.icon || FB_ICON[tone], strokeWidth: 2.5 })),
+      h('div', { className: 'k-feedback-main' },
+        props.title ? h('p', { className: 'k-feedback-title' }, props.title) : null,
+        props.children ? h('div', { className: 'k-feedback-body' }, props.children) : null,
+        props.action ? h('div', { className: 'k-feedback-action' }, props.action) : null));
+  }
+
+  /* ================= Badge (server-safe) ================= */
+  var CAT_ICON = { politik: 'landmark', geschichte: 'book', gesellschaft: 'users', land: 'mapPin' };
+  function Badge(props) {
+    var tone = props.tone || 'neutral';
+    var icon = props.icon === undefined ? CAT_ICON[tone] : props.icon;
+    return h('span', { className: cx('k-badge', 'k-badge-' + tone, props.className), lang: props.lang }, icon ? h(Icon, { name: icon }) : null, h('span', null, props.children));
+  }
+
+  /* ================= Chip (shared) ================= */
+  function Chip(props) {
+    var rest = omit(props, ['selected', 'onToggle', 'icon', 'count', 'className', 'children']);
+    return h('button', assign({ type: 'button' }, rest, {
+      className: cx('k-chip', props.className), 'aria-pressed': props.selected ? 'true' : 'false',
+      onClick: function () { if (props.onToggle) props.onToggle(!props.selected); }
+    }),
+      props.selected ? h(Icon, { name: 'check' }) : (props.icon ? h(Icon, { name: props.icon }) : null),
+      h('span', { className: 'k-chip-text' }, props.children),
+      props.count !== undefined ? h('span', { className: 'k-chip-count' }, props.count) : null);
+  }
+
+  /* ================= ProgressBar (server-safe) ================= */
+  function ProgressBar(props) {
+    var m = staticMessages(props.labels);
+    var max = props.max || 100, value = Math.max(0, Math.min(props.value || 0, max));
+    var pct = Math.round((value / max) * 100);
+    var nf = new Intl.NumberFormat(props.locale || m.locale, { style: 'percent' });
+    var shown = props.valueDisplay || (props.segments ? value + '/' + max : nf.format(value / max));
+    var head = (!props.hideLabel && (props.label || props.showValue !== false)) ? h('div', { className: 'k-progress-head' },
+      h('span', { className: 'k-progress-label' }, props.label),
+      props.showValue === false ? null : h('strong', { 'aria-hidden': 'true' }, shown)) : null;
+    var bar = props.segments
+      ? h('div', { className: 'k-progress-seg' }, props.segments.map(function (s, i) { return h('span', { key: i, className: s && s !== 'todo' ? 'is-' + s : undefined }); }))
+      : h('div', { className: 'k-progress-track' }, h('div', { className: 'k-progress-fill', style: { inlineSize: pct + '%' } }));
+    return h('div', { className: cx('k-progress', props.tone === 'success' && 'k-progress-success', props.className) },
+      head,
+      h('div', { role: 'progressbar', 'aria-label': props.label || m.progress, 'aria-valuemin': 0, 'aria-valuemax': max, 'aria-valuenow': value, 'aria-valuetext': props.valueText || shown }, bar));
+  }
+
+  /* ================= ProgressRing (server-safe) ================= */
+  function ProgressRing(props) {
+    var m = staticMessages(props.labels);
+    var size = props.size || 96, stroke = props.stroke || Math.max(8, Math.round(size / 10));
+    var r = (size - stroke) / 2, c = 2 * Math.PI * r;
+    var v = Math.max(0, Math.min(100, Math.round(props.value || 0)));
+    var pctText = new Intl.NumberFormat(props.locale || m.locale, { style: 'percent' }).format(v / 100);
+    return h('div', { className: cx('k-ring', v >= 100 && 'is-done', props.className) },
+      h('div', { className: 'k-ring-box', role: 'img', 'aria-label': (props.label ? props.label + ': ' : '') + pctText },
+        h('svg', { width: size, height: size, viewBox: '0 0 ' + size + ' ' + size, 'aria-hidden': 'true' },
+          h('circle', { className: 'k-ring-track', cx: size / 2, cy: size / 2, r: r, fill: 'none', strokeWidth: stroke }),
+          h('circle', { className: 'k-ring-fill', cx: size / 2, cy: size / 2, r: r, fill: 'none', strokeWidth: stroke, strokeLinecap: 'round', strokeDasharray: c, strokeDashoffset: c * (1 - v / 100) })),
+        h('span', { className: 'k-ring-value', 'aria-hidden': 'true', style: { fontSize: Math.round(size / 4.6) + 'px' } }, v >= 100 ? h(Icon, { name: 'check', strokeWidth: 3, className: 'k-icon-lg' }) : pctText)),
+      props.label ? h('span', { className: 'k-ring-label', 'aria-hidden': 'true' }, props.label) : null);
+  }
+
+  /* ================= StreakCounter (server-safe · exploratory) ================= */
+  function StreakCounter(props) {
+    var m = staticMessages(props.labels);
+    var days = props.days || 0;
+    var active = !(props.active === false || days === 0);
+    return h('div', { className: cx('k-streak', !active && 'is-idle', props.className), role: 'img', 'aria-label': m.streakLabel(days, active) },
+      h('span', { className: 'k-streak-flame', 'aria-hidden': 'true' }, h(Icon, { name: 'flame' })),
+      h('span', { className: 'k-streak-num', 'aria-hidden': 'true' }, days),
+      h('span', { className: 'k-streak-unit', 'aria-hidden': 'true' }, m.streakUnit(days)));
+  }
+
+  /* ================= Achievement (server-safe · exploratory) ================= */
+  function Achievement(props) {
+    var m = staticMessages(props.labels);
+    var locked = !props.unlocked;
+    return h('div', { className: cx('k-ach', locked && 'is-locked', props.className) },
+      h('span', { className: 'k-ach-medal', 'aria-hidden': 'true' }, h(Icon, { name: locked ? 'lock' : (props.icon || 'trophy'), size: 'lg' })),
+      h('div', { className: 'k-ach-main' },
+        h('p', { className: 'k-ach-title' }, props.title, h('span', { className: 'k-sr' }, ' (' + (locked ? m.locked : m.unlocked) + ')')),
+        props.description ? h('p', { className: 'k-ach-desc' }, props.description) : null,
+        locked && props.progress ? h(ProgressBar, { value: props.progress[0], max: props.progress[1], label: props.progressLabel || m.progress, valueDisplay: props.progress[0] + '/' + props.progress[1], labels: props.labels }) : null));
+  }
+
+  /* ================= QuestionCard (client · reference composition) =================
+     Exam content renders in contentLang (default "de"); all chrome in the app language.
+     Optional `assist` shows learning-language help with its own lang/dir.
+     `tools` is a free slot: no tool (read-aloud, bookmark, translation) is built in. */
+  var LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+  function QuestionCard(props) {
+    var k = useKlar(props.labels), m = k.messages;
+    var contentLang = props.contentLang || k.contentLang;
+    var _s = useState(null), sel = _s[0], setSel = _s[1];
+    var _c = useState(false), checked = _c[0], setChecked = _c[1];
+    var _e = useState(false), err = _e[0], setErr = _e[1];
+    var stemId = useId(), errId = stemId + '-err';
+    var rootRef = useRef(null);
+    useEffect(function () { if (checked && rootRef.current) { var b = rootRef.current.querySelector('.k-q-foot .k-btn'); if (b) b.focus(); } }, [checked]);
+    var correct = props.correctIndex;
+    function check() {
+      if (sel === null) { setErr(true); var first = rootRef.current && rootRef.current.querySelector('[role="radio"][tabindex="0"]'); if (first) first.focus(); return; }
+      setErr(false); setChecked(true); if (props.onAnswer) props.onAnswer(sel === correct, sel);
+    }
+    function next() { setSel(null); setChecked(false); if (props.onNext) props.onNext(); }
+    var right = checked && sel === correct;
+    var assist = props.assist;
+    return h('section', { ref: rootRef, className: cx('k-q', props.className), 'aria-labelledby': stemId },
+      h('div', { className: 'k-q-meta' },
+        props.categoryLabel ? h(Badge, { tone: props.category || 'politik' }, props.categoryLabel) : h('span'),
+        props.total ? h('span', { className: 'k-label-sm' }, m.questionOf(props.index || 1, props.total)) : null),
+      props.total ? h(ProgressBar, { value: props.index || 1, max: props.total, label: m.progress, hideLabel: true, valueText: m.questionOf(props.index || 1, props.total) }) : null,
+      h('h2', { className: 'k-q-stem', id: stemId, lang: contentLang }, props.question),
+      props.tools ? h('div', { className: 'k-q-tools' }, props.tools) : null,
+      assist ? h('div', { className: 'k-q-assist', lang: assist.lang, dir: assist.dir || getDir(assist.lang) },
+        h('span', { className: 'k-q-assist-title', lang: m.locale, dir: k.dir }, h(Icon, { name: 'globe' }), assist.title || m.assistTitle),
+        h('div', null, assist.content)) : null,
+      h(AnswerGroup, { labelledBy: stemId, value: sel, onChange: function (v) { setSel(v); setErr(false); }, revealed: checked, correctValue: correct, contentLang: contentLang, required: true, describedBy: err ? errId : undefined, letterShortcuts: props.letterShortcuts, labels: props.labels },
+        (props.options || []).map(function (o, i) { return h(AnswerOption, { key: i, value: i, letter: LETTERS[i] }, o); })),
+      h('div', { className: 'k-q-foot' },
+        err ? h('p', { className: 'k-q-error', id: errId, role: 'alert' }, h(Icon, { name: 'alert' }), h('span', null, m.selectFirst)) : null,
+        checked ? h(Feedback, { tone: right ? 'success' : 'danger', title: right ? m.feedbackCorrect : m.feedbackIncorrect },
+          right ? (props.explanation ? h('span', { lang: props.explanationLang || contentLang }, props.explanation) : null)
+            : h('span', null, m.correctIs(LETTERS[correct]), ' ', h('strong', { lang: contentLang }, props.options[correct]), '.', props.explanation ? h('span', null, ' ', h('span', { lang: props.explanationLang || contentLang }, props.explanation)) : null)) : null,
+        checked ? h(Button, { size: 'lg', fullWidth: true, iconRight: 'arrowRight', onClick: next }, m.next) : h(Button, { size: 'lg', fullWidth: true, onClick: check }, m.check)));
+  }
+
+
+  /* ================= Klar 1.2 patterns ================= */
+
+  /* TabBar (shared): bottom navigation for phones and tablets; hide it from 1024 px and use SideNav */
+  function TabBar(props) {
+    return h('nav', { className: cx('k-tabbar', props.className), 'aria-label': props.label },
+      h('ul', null, props.items.map(function (it) {
+        var cur = it.key === props.current;
+        return h('li', { key: it.key }, h('a', { href: it.href, onClick: it.onClick, 'aria-current': cur ? 'page' : undefined, className: cur ? 'is-active' : undefined },
+          h(Icon, { name: it.icon, size: 'lg' }), h('span', { className: 'k-tabbar-label' }, it.label)));
+      })));
+  }
+
+  /* SideNav (shared): the same destinations as TabBar, for 1024 px and up */
+  function SideNav(props) {
+    return h('div', { className: cx('k-sidenav', props.className) },
+      props.header ? h('div', { className: 'k-sidenav-head' }, props.header) : null,
+      h('nav', { 'aria-label': props.label }, h('ul', null, props.items.map(function (it) {
+        var cur = it.key === props.current;
+        return h('li', { key: it.key }, h('a', { href: it.href, onClick: it.onClick, 'aria-current': cur ? 'page' : undefined, className: cur ? 'is-active' : undefined },
+          h(Icon, { name: it.icon }), h('span', null, it.label)));
+      }))),
+      props.footer ? h('div', { className: 'k-sidenav-foot' }, props.footer) : null);
+  }
+
+  /* Dialog and Sheet (client): modal with focus trap, Escape, backdrop close, focus returned to the opener.
+     Mark the safe action with data-autofocus so it takes initial focus in destructive dialogs. */
+  var dialogSeq = 0;
+  function Dialog(props) {
+    var k = useKlar(props.labels);
+    var ref = useRef(null);
+    var idRef = useRef(null); if (!idRef.current) idRef.current = 'k-dlg-' + (++dialogSeq);
+    var onCloseRef = useRef(props.onClose); onCloseRef.current = props.onClose;
+    useEffect(function () {
+      if (!props.open) return;
+      var prev = document.activeElement, el = ref.current;
+      function items() { return Array.prototype.slice.call(el.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')).filter(function (x) { return !x.hasAttribute('disabled'); }); }
+      var first = el.querySelector('[data-autofocus]') || items()[0]; if (first) first.focus();
+      function key(e) {
+        if (e.key === 'Escape' && onCloseRef.current) { e.preventDefault(); onCloseRef.current(); }
+        if (e.key === 'Tab') { var f = items(); if (!f.length) return; var a = f[0], z = f[f.length - 1];
+          if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
+      }
+      el.addEventListener('keydown', key);
+      return function () { el.removeEventListener('keydown', key); if (prev && prev.focus) prev.focus(); };
+    }, [props.open]);
+    if (!props.open) return null;
+    var sheet = props.variant === 'sheet';
+    return h('div', { className: cx('k-overlay', sheet && 'is-sheet'), onMouseDown: function (e) { if (e.target === e.currentTarget && props.onClose) props.onClose(); } },
+      h('div', { ref: ref, className: cx('k-dialog', props.className), role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': idRef.current },
+        h('div', { className: 'k-dialog-head' }, h('h2', { id: idRef.current, className: 'k-dialog-title' }, props.title),
+          props.onClose ? h(IconButton, { icon: 'x', label: k.messages.close, onClick: props.onClose }) : null),
+        h('div', { className: 'k-dialog-body' }, props.children),
+        props.actions ? h('div', { className: 'k-dialog-actions' }, props.actions) : null));
+  }
+
+  /* RadioList (shared): native radios as 48 px rows; layout 'stack' | 'inline' | 'columns' */
+  function RadioList(props) {
+    var hintId = props.hint ? props.name + '-hint' : undefined;
+    return h('fieldset', { className: cx('k-radios', props.layout && props.layout !== 'stack' && 'is-' + props.layout, props.className) },
+      h('legend', { className: 'k-radios-legend' }, props.legend),
+      props.hint ? h('p', { className: 'k-radios-hint', id: hintId }, props.hint) : null,
+      h('div', { className: 'k-radios-list' }, props.options.map(function (o) {
+        var on = props.value === o.value;
+        return h('label', { key: o.value, className: cx('k-radio', on && 'is-checked'), lang: o.lang },
+          h('input', { type: 'radio', name: props.name, value: o.value, checked: on, onChange: function () { if (props.onChange) props.onChange(o.value); }, 'aria-describedby': hintId }),
+          h('span', { className: 'k-radio-mark', 'aria-hidden': 'true' }),
+          h('span', { className: 'k-radio-text' }, h('span', { className: 'k-radio-label' }, o.label), o.description ? h('span', { className: 'k-radio-desc' }, o.description) : null));
+      })));
+  }
+
+  /* StatusBreakdown (server-safe): correct / wrong / open as a segmented bar plus icon, word and number for each */
+  function StatusBreakdown(props) {
+    var m = staticMessages(props.labels);
+    var total = props.correct + props.wrong + props.open, nf = new Intl.NumberFormat(props.locale || m.locale);
+    var compact = props.variant !== 'full';
+    var seg = function (n) { return (total ? (n / total) * 100 : 0) + '%'; };
+    var rows = [['c', compact ? m.statusCorrect : m.statusCorrectLong, props.correct, 'check'], ['w', compact ? m.statusWrong : m.statusWrongLong, props.wrong, 'x'], ['o', compact ? m.statusOpen : m.statusOpenLong, props.open, 'minus']];
+    return h('div', { className: cx('k-status', compact ? 'is-compact' : 'is-full', props.className) },
+      h('div', { className: 'k-status-bar', 'aria-hidden': 'true' }, h('span', { className: 's-c', style: { inlineSize: seg(props.correct) } }), h('span', { className: 's-w', style: { inlineSize: seg(props.wrong) } }), h('span', { className: 's-o', style: { inlineSize: seg(props.open) } })),
+      h('ul', { className: 'k-status-legend' }, rows.map(function (r) {
+        return h('li', { key: r[0], className: 'is-' + r[0] }, h('span', { className: 'k-status-key', 'aria-hidden': 'true' }, h(Icon, { name: r[3], strokeWidth: 3 })),
+          h('span', { className: 'k-status-name' }, r[1]), h('strong', { className: 'k-status-n' }, nf.format(r[2])));
+      })));
+  }
+
+  /* QuestionNavigator (client): numbered tiles to jump between questions, answered / open / current */
+  function QuestionNavigator(props) {
+    var k = useKlar(props.labels), m = k.messages;
+    var total = props.answered.length, a = props.answered.filter(Boolean).length;
+    return h('div', { className: cx('k-qnav', props.className) },
+      h('p', { className: 'k-qnav-count' }, m.navigatorAnswered(a, total)),
+      h('ul', { className: 'k-qnav-tiles' }, props.answered.map(function (done, i) {
+        var cur = i === props.current;
+        return h('li', { key: i }, h('button', { type: 'button', className: cx('k-qnav-tile', done && 'is-done', cur && 'is-current'), 'aria-current': cur ? 'step' : undefined, 'aria-label': m.navigatorTile(i + 1, done), onClick: function () { if (props.onSelect) props.onSelect(i); } },
+          h('span', { 'aria-hidden': 'true' }, i + 1), done ? h(Icon, { name: 'check', strokeWidth: 3, className: 'k-qnav-check' }) : null));
+      })),
+      h('ul', { className: 'k-qnav-legend', 'aria-hidden': 'true' },
+        h('li', null, h('span', { className: 'k-qnav-tile is-done is-mini' }, h(Icon, { name: 'check', strokeWidth: 3, className: 'k-qnav-check' })), m.navigatorDone),
+        h('li', null, h('span', { className: 'k-qnav-tile is-mini' }), m.navigatorOpen),
+        h('li', null, h('span', { className: 'k-qnav-tile is-current is-mini' }), m.navigatorCurrent)),
+      props.children);
+  }
+
+  /* Countdown (client): mm:ss pill; warning style and ONE polite announcement when warnAt is crossed */
+  function Countdown(props) {
+    var k = useKlar(props.labels), m = k.messages;
+    var warnAt = props.warnAt === undefined ? 5 * 60 * 1000 : props.warnAt;
+    var said = useRef(false); var _a = useState(''), say = _a[0], setSay = _a[1];
+    var timed = props.remainingMs !== null && props.remainingMs !== undefined;
+    var warn = timed && props.remainingMs <= warnAt;
+    useEffect(function () { if (warn && !said.current) { said.current = true; setSay(m.timeWarning(Math.round(warnAt / 60000))); } if (!warn) said.current = false; }, [warn]);
+    var s = timed ? Math.max(0, Math.ceil(props.remainingMs / 1000)) : 0;
+    var text = timed ? String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0') : m.noTimeLimit;
+    return h('div', { className: cx('k-countdown', warn && 'is-warn', !timed && 'is-untimed', props.className) },
+      h('span', { role: 'timer', 'aria-label': timed ? m.timeLeft(text) : m.noTimeLimit, className: 'k-countdown-in' }, h(Icon, { name: 'clock' }), h('span', { 'aria-hidden': 'true' }, text)),
+      h('span', { className: 'k-sr', 'aria-live': 'polite' }, say));
+  }
+
+  window.Klar = Object.assign(window.Klar || {}, {
+    KlarProvider: KlarProvider, useKlar: useKlar, messages: messages, getDir: getDir,
+    Button: Button, IconButton: IconButton, Card: Card, TextField: TextField, AnswerGroup: AnswerGroup, AnswerOption: AnswerOption,
+    Feedback: Feedback, Badge: Badge, Chip: Chip, ProgressBar: ProgressBar, ProgressRing: ProgressRing, QuestionCard: QuestionCard,
+    StreakCounter: StreakCounter, Achievement: Achievement, Icon: Icon, ICON_NAMES: Object.keys(ICONS),
+    TabBar: TabBar, SideNav: SideNav, Dialog: Dialog, RadioList: RadioList, StatusBreakdown: StatusBreakdown, QuestionNavigator: QuestionNavigator, Countdown: Countdown
+  });
+})();

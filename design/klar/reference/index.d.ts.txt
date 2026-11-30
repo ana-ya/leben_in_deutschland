@@ -9,11 +9,16 @@ import type * as React from 'react';
  *   shared       no hooks; client-only when given handlers:  Button, IconButton, Chip
  *   client       'use client' (state, effects, context):    KlarProvider, useKlar, TextField, AnswerGroup,
  *                                                           AnswerOption, QuestionCard
+ * Klar 1.2 additions:
+ *   server-safe  StatusBreakdown
+ *   shared       TabBar, SideNav, RadioList
+ *   client       Dialog (incl. variant "sheet"), QuestionNavigator, Countdown
  */
 
 export type IconName =
   | 'check' | 'x' | 'volume' | 'translate' | 'bookmark' | 'flame' | 'info' | 'alert' | 'arrowRight' | 'search'
-  | 'trophy' | 'lock' | 'star' | 'mapPin' | 'landmark' | 'book' | 'users' | 'target' | 'refresh' | 'clock' | 'globe';
+  | 'trophy' | 'lock' | 'star' | 'mapPin' | 'landmark' | 'book' | 'users' | 'target' | 'refresh' | 'clock' | 'globe'
+  | 'home' | 'layers' | 'barChart' | 'settings' | 'chevronRight' | 'grid' | 'externalLink' | 'minus';
 export type CategoryTone = 'politik' | 'geschichte' | 'gesellschaft' | 'land';
 export type Dir = 'ltr' | 'rtl';
 
@@ -46,6 +51,18 @@ export interface KlarMessages {
   streakLabel: (days: number, active: boolean) => string;
   locked: string;
   unlocked: string;
+  /* Klar 1.2 */
+  close: string;
+  statusCorrect: string; statusWrong: string; statusOpen: string;
+  statusCorrectLong: string; statusWrongLong: string; statusOpenLong: string;
+  /** Spoken countdown label: "Restzeit 04:59" */
+  timeLeft: (mmss: string) => string;
+  noTimeLimit: string;
+  /** One-time announcement when the warning threshold is crossed: "Noch 5 Minuten." */
+  timeWarning: (minutes: number) => string;
+  navigatorTile: (n: number, answered: boolean) => string;
+  navigatorAnswered: (answered: number, total: number) => string;
+  navigatorDone: string; navigatorOpen: string; navigatorCurrent: string;
 }
 export type KlarLabels = Partial<KlarMessages>;
 
@@ -272,6 +289,50 @@ export declare function StreakCounter(props: StreakCounterProps): React.ReactEle
 export interface AchievementProps { title: string; description?: string; icon?: IconName; unlocked?: boolean; progress?: [number, number]; progressLabel?: string; labels?: KlarLabels; className?: string }
 export declare function Achievement(props: AchievementProps): React.ReactElement;
 
+
+/* ---------- Klar 1.2: navigation, dialogs, choices, status ---------- */
+
+export interface NavItem { key: string; label: string; href: string; icon: IconName; onClick?: React.MouseEventHandler }
+/** shared · bottom navigation below 1024 px; 64 px cells; aria-current="page" on the current item */
+export interface TabBarProps { items: NavItem[]; current: string; /** Accessible name of the nav landmark */ label: string; className?: string }
+export declare function TabBar(props: TabBarProps): React.ReactElement;
+/** shared · the same destinations as TabBar, for 1024 px and up */
+export interface SideNavProps { items: NavItem[]; current: string; label: string; header?: React.ReactNode; footer?: React.ReactNode; className?: string }
+export declare function SideNav(props: SideNavProps): React.ReactElement;
+
+/** client · modal dialog or bottom sheet: focus trap, Escape, backdrop close, focus returns to the opener.
+ *  Put data-autofocus on the safe action (e.g. "Weiter bearbeiten") in destructive dialogs. */
+export interface DialogProps {
+  open: boolean;
+  title: React.ReactNode;
+  /** Omit to make the dialog non-dismissable by Escape, backdrop and close button */
+  onClose?: () => void;
+  actions?: React.ReactNode;
+  variant?: 'dialog' | 'sheet';
+  labels?: KlarLabels;
+  className?: string;
+  children?: React.ReactNode;
+}
+export declare function Dialog(props: DialogProps): React.ReactElement | null;
+
+/** shared · native radio inputs styled as 48 px rows */
+export interface RadioOption { value: string; label: React.ReactNode; description?: React.ReactNode; lang?: string }
+export interface RadioListProps { legend: React.ReactNode; hint?: React.ReactNode; name: string; options: RadioOption[]; value: string | null; onChange?: (value: string) => void; layout?: 'stack' | 'inline' | 'columns'; className?: string }
+export declare function RadioList(props: RadioListProps): React.ReactElement;
+
+/** server-safe · correct / wrong / open as a segmented bar + icon, word and number each (never colour alone) */
+export interface StatusBreakdownProps { correct: number; wrong: number; open: number; variant?: 'compact' | 'full'; locale?: string; labels?: KlarLabels; className?: string }
+export declare function StatusBreakdown(props: StatusBreakdownProps): React.ReactElement;
+
+/** client · numbered 48 px tiles to jump between questions; one entry per question in `answered` */
+export interface QuestionNavigatorProps { answered: boolean[]; current: number; onSelect?: (index: number) => void; labels?: KlarLabels; className?: string; /** e.g. the submit button */ children?: React.ReactNode }
+export declare function QuestionNavigator(props: QuestionNavigatorProps): React.ReactElement;
+
+/** client · mm:ss pill with role="timer"; warning style and one polite announcement when remainingMs crosses warnAt.
+ *  The consumer owns the clock and passes remainingMs; null = untimed ("Ohne Zeitlimit"). */
+export interface CountdownProps { remainingMs: number | null; /** default 300000 (5 minutes) */ warnAt?: number; labels?: KlarLabels; className?: string }
+export declare function Countdown(props: CountdownProps): React.ReactElement;
+
 declare global {
   interface Window {
     Klar: {
@@ -280,6 +341,7 @@ declare global {
       AnswerGroup: typeof AnswerGroup; AnswerOption: typeof AnswerOption; Feedback: typeof Feedback; Badge: typeof Badge;
       Chip: typeof Chip; ProgressBar: typeof ProgressBar; ProgressRing: typeof ProgressRing; QuestionCard: typeof QuestionCard;
       StreakCounter: typeof StreakCounter; Achievement: typeof Achievement; Icon: typeof Icon; ICON_NAMES: IconName[];
+      TabBar: typeof TabBar; SideNav: typeof SideNav; Dialog: typeof Dialog; RadioList: typeof RadioList; StatusBreakdown: typeof StatusBreakdown; QuestionNavigator: typeof QuestionNavigator; Countdown: typeof Countdown;
     };
   }
 }
