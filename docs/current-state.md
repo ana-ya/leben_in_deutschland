@@ -10,11 +10,12 @@
 - **Current phase:** Phase 0
 - **Last completed gate:** none — G0 is open (see `docs/phase-0-checklist.md` § 3.1)
 - **Active change:** none
-- **Progress:** The loop is installed and the default stack (ADR-0001: Next.js 16.4 + React 19, Tailwind 4, Vitest, Playwright) is scaffolded. The G0 command set is green: lint, typecheck, build, hooks and all test layers (SKIP-pending, 0 tests). The integrity lock was re-taken after the CI adaptation. G0 stays open for the design foundation (WX-1), a first CI run (needs push approval) and decisions E-07/E-20.
+- **Progress:** The loop is installed and the default stack (ADR-0001: Next.js 16.4 + React 19, Tailwind 4, Vitest, Playwright) is scaffolded. The G0 command set is green: lint, typecheck, build, hooks and all test layers (SKIP-pending, 0 tests). The integrity lock was re-taken after the CI adaptation. G0 stays open for the design foundation (WX-1), the first CI run result, and the human disposition of correction COR-1 ("G0 is not passed yet").
 - **Next task:** PAUSED, waiting for the design-system handoff from Claude Design (checklist D-01). Do NOT start Phase 1. When it arrives, import the tokens/typography/components/assets into Tailwind `@theme` / `app/globals.css` and write `docs/design-system.md` (D-02…D-04). Then re-run checklist § 3.3.
 - **Claims:**
   - Loop installed and git hooks fire — evidence: `trace/ledger.jsonl` (hook-run events), `docs/phase-0-checklist.md` rows E-09, E-10
   - G0 command set green after scaffold — evidence: `docs/qa/phase-0-audit/g0-battery-2026-11-30.txt`
+  - Vercel React skill vendored, RULES-CHANGELOG copied — evidence: `skills-lock.json`, `RULES-CHANGELOG.md`, checklist E-07/E-20
   - Integrity lock re-taken and verifying — evidence: `factory-lock.json`, `docs/qa/phase-0-audit/g0-battery-2026-11-30.txt`
 
 > This header is machine-read: keep the exact formats `Phase <N>` and `G<N>`,
@@ -64,4 +65,5 @@ npx openspec validate --all --strict
 - The PostToolUse ESLint hook exits 2 on ESLint *errors* in edited files. Fix them; never bypass.
 - `qa-verify`/`gate-status` run in strict mode because `app/` exists, so NOT-EARNED lines are expected until real evidence exists (checklist § 3.1, F-08).
 - `next dev` re-adds the Next.js agent-rules block to AGENTS.md. It is already committed there; keep it.
+- Open correction COR-1 makes `gate-status` and `correct --check` render red until a human dispositions it. That is intended.
 - Do not archive OpenSpec changes before implementation and smoke test.

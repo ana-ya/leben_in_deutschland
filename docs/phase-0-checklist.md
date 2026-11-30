@@ -31,7 +31,7 @@ was not touched. Raw output is in `docs/qa/phase-0-audit/battery-2026-11-30.txt`
 | E-04 | Git init + initial commits (MP P0 §3; G0) | **Done** | `git log` → `7e220df chore(g0): install Project Factory loop`, `6d11b6c chore: verify hooks` | Standalone repo on branch `main`, no remote. It is nested inside the untracked parent `~/Work` repo, which has no commits. |
 | E-05 | `AGENTS.md` + `CLAUDE.md` (MP P0 §4; G0) | **Done** | stack line and ADR pointer added; Next's own `<!-- BEGIN:nextjs-agent-rules -->` block replaced the template's generic "framework you know" section (`next dev` re-adds this block, so keeping it avoids churn); Database note updated | *Module conventions* still describe the default DB/auth patterns. They become relevant when those slices land. |
 | E-06 | Read the installed framework's bundled docs before coding (MP P0 §4) | **Pending**: before the first code | `node_modules/next/dist/docs/` now exists | Required of every implementer (AGENTS.md). Nothing beyond the scaffold has been written yet. |
-| E-07 | Vendor applicable skills into `.agents/skills/` + `skills-lock.json` (MP P0 §4) | **Pending**: awaiting user decision | both absent | Candidate: vercel-react-best-practices (third-party download, so ask first). Offline fallback: distill the rules into AGENTS.md (≈3.5k of 4k tokens used). |
+| E-07 | Vendor applicable skills into `.agents/skills/` + `skills-lock.json` (MP P0 §4) | **Done** | `vercel-react-best-practices` from `vercel-labs/agent-skills` @ `5a37a63` (MIT; 75 markdown files, no scripts; reviewed in a scratch install before vendoring, `diff -rq` identical). Universal `.agents/skills/` for Codex/Cursor/Copilot; Claude Code symlink at `.claude/skills/`. `skills-lock.json` pins source, commit and content hash. | Installed via `npx skills add … -y` with telemetry disabled. Restore with `npx skills experimental_install`. |
 | E-08 | OpenSpec initialized (MP P0 §4; G0) | **Done** | `openspec/config.yaml`, `openspec/specs/`, `openspec/changes/archive/`, `openspec/project.md`; `npx openspec validate --all --strict` → exit 0, "No items found to validate." | `project.md` Purpose/Stack are TBD until Phase 1 and ADR-0001. OpenSpec CLI 2.1.1. |
 | E-09 | Agents & workflows installed (init §2) | **Done** | 12 agents in `.claude/agents/` and 6 workflows in `.claude/workflows/`, byte-identical to the plugin (`cmp`). Every workflow `agentType` resolves to a local agent. `process-auditor.md` is present. | — |
 | E-10 | Git hooks pre-commit + commit-msg (MP P0 §5b; G0) | **Done** | `git config core.hooksPath` → `.githooks`; `trace/ledger.jsonl` has `hook-run` pre-commit/commit-msg `exitCode:0` on both commits | The only file that differs from the plugin is `scripts/hooks-pre-commit.mjs`. ESLint/tsc are SKIP-pending pre-stack and FAIL once product code exists. This change is recorded in `factory-lock.json` `adaptations`. |
@@ -44,7 +44,7 @@ was not touched. Raw output is in `docs/qa/phase-0-audit/battery-2026-11-30.txt`
 | E-17 | Vitest `json-summary` coverage reporter (MP P0 §5b) | **Done** | `vitest.config.mts` coverage `reporter: [text, json-summary]`; a probe run wrote `coverage/coverage-summary.json` | The baseline is created after the first slice (`check-coverage-ratchet --update`). |
 | E-18 | `.env.example`, including the email-sandbox warning (MP P0 §6; G0) | **Done** | `.env.example`: optional BASE_URL/PORT; DB/auth/email variables commented out per ADR-0001; Resend sandbox warning present | — |
 | E-19 | Integrity lock (init §11) | **Done** (re-locked at G0) | Before the re-lock, the adapted `ci.yml` was caught: `FAIL [.github/workflows/ci.yml] gate-bearing file drift`. That proves the lock works. Re-locked with `--init-lock` (gitHead `83dfd78`, 23 files, 8 adaptation notes); verify → `Result: PASS`. | Re-lock is legitimate because G0 had not been earned ("post-adaptation G0"), and the user approved it 2026-11-30. No `Refs: PD-<n>` is used: PD ids come only from the process-auditor. |
-| E-20 | `RULES-CHANGELOG.md` available to the checks | **Pending**: decision | absent in the project. `gate-status.mjs:395-399` looks in the project root, then next to the script, so it is not found and every check shows as `[experimental]`. | The waiver process (quality-gates preamble) also needs an owner-signed row in this file. Decide whether to vendor it. |
+| E-20 | `RULES-CHANGELOG.md` available to the checks | **Done** | copied from the plugin @ `0d7286a` with one history row recording the vendoring. `gate-status` now shows real rungs: traceability, trajectory, recordings, coverage, evals, acceptance and integrity are `[hard]`; visual-fidelity and process-ratchet are `[experimental]`. | Its links to `docs/field-reports/` and `lessons/` point into the plugin repo. |
 | E-21 | `.gitignore` keeps `docs/qa/**` committed (init §1) | **Done** | `git check-ignore docs/qa/x.png` → not ignored | — |
 | E-22 | Working tree clean | **Pending** (recurring) | the hooks append to `trace/ledger.jsonl` after every commit | Each commit leaves one telemetry line behind; commit it with the next change. |
 
@@ -79,7 +79,7 @@ was not touched. Raw output is in `docs/qa/phase-0-audit/battery-2026-11-30.txt`
 
 **G0 verdict: NOT MET.** The command set and the engineering criteria are green. Still open:
 **WX-1 design foundation** (§ 2, waiting on the Claude Design handoff), a **first CI run**
-(needs push approval), and E-07 (skills) / E-20 (RULES-CHANGELOG) decisions.
+(push approved 2026-11-30; see E-15 for the result), and the human disposition of correction COR-1.
 
 > **Strict mode after the scaffold.** The scaffold's `app/` placeholder counts as product code
 > for the factory's heuristic. So `qa-verify` and `gate-status` now run in post-phase strict
@@ -92,7 +92,7 @@ was not touched. Raw output is in `docs/qa/phase-0-audit/battery-2026-11-30.txt`
 
 | ID | Finding | Status |
 |---|---|---|
-| V-01 | **Overclaim in the init report.** The `/project-factory:init` summary said "Gate G0 is passed". Init only installs the loop and is stack-agnostic; G0 also requires the scaffold, green lint and build, a stack ADR and `.env.example`. The correct statement is "loop installed; G0 open". Recommendation: record this as a correction (`npm run correct -- "G0 was reported passed but lint/build/scaffold/ADR-0001/.env.example are missing"`). Not done yet, because this audit was read-only apart from these docs. | Pending, awaiting the user |
+| V-01 | **Overclaim in the init report.** The `/project-factory:init` summary said "Gate G0 is passed". Init only installs the loop and is stack-agnostic; G0 also requires the scaffold, green lint and build, a stack ADR and `.env.example`. The correct statement is "loop installed; G0 open". **Recorded** at the user's confirmation ("G0 is not passed yet") as `retro/corrections/001-g0-is-not-passed-yet.correction.json` (COR-1, gate G0, failureMode `wrong-claim`). It renders red OPEN-CORRECTION on every gate until a **human** sets its disposition. | Open: needs human disposition |
 | V-02 | `gate-status` prints **G0 PASS**, but it only tests that `scripts/check-traceability.mjs` and `.githooks` exist (`scripts/gate-status.mjs:190`). That is weaker than the G0 checklist, so do not cite it as G0 evidence. (Framework finding F-01.) | Noted |
 | V-03 | `gate-status` prints **G2 PASS** with zero specs, because traceability passes vacuously on 0 FRs. This is a vacuous pass of the kind the factory's own lesson `vacuous-pass-not-earned` forbids. (Framework finding F-02.) | Noted |
 | V-04 | `qa-verify` exits 1 with `NOT-EARNED (1 member(s) unearned)`. The cause is `process-ratchet`, whose baseline is still the template. This is by design: it is armed with `--update` after the first truthful green run. | Expected |
@@ -143,6 +143,6 @@ First audit (scratch clone of `6d11b6c`, before the scaffold):
 
 1. ~~ADR-0001, scaffold, scripts, `.env.example`, ESLint hook, G0 re-lock~~ (done 2026-11-30).
 2. **Pause:** wait for the Claude Design system handoff (D-01).
-3. User decisions: skills vendoring (E-07), `RULES-CHANGELOG.md` (E-20), correction for V-01, approval for a first push/CI run (E-15).
+3. ~~Decisions: skills (E-07), RULES-CHANGELOG (E-20), correction COR-1 recorded, push approved~~ (2026-11-30). Still open: human disposition of COR-1.
 4. Import the design system and write `docs/design-system.md` (D-02…D-04).
 5. Re-run § 3.3, update this file and `docs/current-state.md`, and earn G0 (including WX-1). Only then go to Phase 1.
