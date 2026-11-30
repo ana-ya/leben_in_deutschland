@@ -6,16 +6,17 @@
 
 ## Last Updated
 
-- **Date and time:** 2026-11-30 20:00:00 (Europe/Berlin)
-- **Current phase:** Phase 1
+- **Date and time:** 2026-11-30 23:30:00 (Europe/Berlin)
+- **Current phase:** Phase 2
 - **Last completed gate:** G1
 - **Active change:** none
-- **Progress:** G1 approved by the owner on 2026-11-30 with one condition: no third-party content (BAMF texts and images, third-party answer key) in the public repo. It is generated locally by `npm run content:ingest` (FR-83 to FR-89). Approved scope: FR 63 MVP / 26 Future, NFR 30 / 11, TC 12 / 1, BC 11 / 1; all 34 clarifications answered. The MVP is a locally runnable portfolio project (BC-10).
-- **Next task:** PAUSED at **WX-3**: the owner does the product design and an interactive prototype in Claude Design. Do NOT start Phase 2 (baseline specs) or any implementation until the owner says so. On resume: bring the approved design artifacts into the repo (approval note), then Phase 2 with design-aware specs (WX-4).
+- **Progress:** G1 approved 2026-11-30 (redistribution condition: third-party content is generated locally only, FR-83 to FR-89). WX-3 closed 2026-11-30: the owner approved the product design, the prototype and Klar 1.2; the handoff is in `design/product/` and `design/klar/` (1.2); the owner decisions F-1 to F-8 are reconciled into the requirements (FR-90 added; FR-14, FR-27, FR-28, FR-47, FR-53, NFR-25, NFR-27, TC-4 amended or annotated; § 5.1 design-derived acceptance criteria). Scope: FR 64 MVP / 26 Future, NFR 30 / 11, TC 12 / 1, BC 11 / 1. Work is on branch `docs/reconcile-f1-f8` (owner pushes and opens the PR).
+- **Next task:** Phase 2: design-aware baseline OpenSpec specs (WX-4) via the spec-pipeline. Scenarios cite `design/product/spec/product-design-specification.md` screens and the § 5.1 criteria; then G2. No implementation before G3 (capability plan) and the per-slice tests-first rule.
 - **Claims:**
   - G0 earned — evidence: `docs/phase-0-checklist.md` § 3.1; GitHub CI run 46441685399 green
   - G1 approved — evidence: `docs/qa/phase-1/g1-signoff.md`, `docs/qa/phase-1/g1-battery-2026-11-30.txt`
   - Klar design system integrated — evidence: `docs/qa/phase-0-audit/design-integration-2026-11-30.txt`
+  - WX-3 closed, design handoff integrated, F-1..F-8 reconciled with approvals preserved — evidence: `docs/qa/phase-1/design-reconciliation.md`, `docs/qa/phase-1/design-reconciliation-battery-2026-11-30.txt`
 
 > This header is machine-read: keep the exact formats `Phase <N>` and `G<N>`,
 > and give every done/verified claim an evidence path — `gate-status`
@@ -55,8 +56,8 @@ npx openspec validate --all --strict
 
 ## Environment / Deployment
 
-- Local only: standalone git repo on `main`, no remote. No push or deploy without explicit user approval.
-- Design system: Klar, `docs/design-system.md` (ADR-0003). Stack: `docs/adr/0001-default-stack.md`. No DB/auth/email yet. Node 24 locally, Node 22 in CI.
+- GitHub remote `origin` (the owner pushes; no push or deploy without explicit owner approval). Not deployed (BC-10).
+- Design system: Klar 1.2, `docs/design-system.md` (ADR-0003). Approved product design: `design/product/`. Stack: `docs/adr/0001-default-stack.md`. No DB/auth/email yet. Node 24 locally, Node 22 in CI.
 
 ## Agent Rules / Gotchas
 

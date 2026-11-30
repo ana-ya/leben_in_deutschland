@@ -1,0 +1,114 @@
+# Design reconciliation battery (F-1..F-8, Klar 1.2) — 2026-11-30, branch docs/reconcile-f1-f8 on top of b6696e6 (changes uncommitted)
+
+## Approval preservation: requirement rows vs the G1-approved commit b6696e6
+PASS no approved ID removed or renumbered (155 approved rows)
+PASS no approved row changed phase
+PASS every changed approved row carries an owner F-n mark; changed: FR-14, FR-27, FR-28, FR-47, FR-53, NFR-25, NFR-27, TC-4
+INFO FR-14: words removed from approved text: none
+INFO FR-27: words removed from approved text: none
+INFO FR-28: words removed from approved text: none
+INFO FR-47: words removed from approved text: none
+INFO FR-53: words removed from approved text: ['of']
+INFO NFR-25: words removed from approved text: none
+INFO NFR-27: words removed from approved text: none
+INFO TC-4: words removed from approved text: none
+INFO added IDs: FR-90 (MVP)
+Result: PASS
+exit 0
+
+## G1 document criteria (re-run; status line expected: APPROVED (G1))
+PASS docs/product-brief.md exists
+PASS docs/product-brief.md status line = APPROVED (G1)
+PASS docs/requirements.md exists
+PASS docs/requirements.md status line = APPROVED (G1)
+PASS docs/clarifications.md exists
+PASS docs/clarifications.md status line = APPROVED (G1)
+PASS every FR/NFR/TC/BC row numbered + phase-tagged; FR/NFR carry closed-vocabulary verify tags (156 rows)
+PASS FR ids unique and contiguous 1..90 (90)
+PASS NFR ids unique and contiguous 1..41 (41)
+PASS TC ids unique and contiguous 1..13 (13)
+PASS BC ids unique and contiguous 1..12 (12)
+PASS no MVP row is deploy-gated
+INFO counts: FR 64 MVP / 26 Future; NFR 30 / 11; TC 12 / 1; BC 11 / 1
+PASS clarifications Q-1..Q-34 present (34)
+PASS all clarification questions answered
+PASS no claim that the answers were verified by us
+G1 document criteria: PASS
+exit 0
+
+## Project Factory battery
+### node scripts/check-traceability.mjs
+WARN  [spec-mention] FR-90 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)
+WARN  [test-trace] FR-90 has no test annotated "@trace FR-90"
+WARN  [recording-evidence] FR-90 is not referenced by any recording manifest under docs/qa/
+traceability: 64 MVP FRs checked — 0 failure(s), 193 warning(s)
+→ exit 0
+### node scripts/check-traceability.mjs --check-fresh
+WARN  [spec-mention] FR-90 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)
+WARN  [test-trace] FR-90 has no test annotated "@trace FR-90"
+WARN  [recording-evidence] FR-90 is not referenced by any recording manifest under docs/qa/
+traceability: 64 MVP FRs checked — 0 failure(s), 193 warning(s)
+→ exit 0
+### node scripts/check-trajectory.mjs
+Scope: 0 archived slice(s)
+Result: PASS, 1 warning(s)
+→ exit 0
+### node scripts/check-release-mode.mjs --explain
+release mode OFF: no capability plan, no OpenSpec changes, phase < 4 (pre-release phases; FR-chain checks still run once requirements exist)
+→ exit 0
+### node scripts/check-acceptance-methods.mjs --mode=existence
+Scope: 131 tagged requirement(s)
+FAIL  [FR-4] vision-verify: declares vision-verify but no mechanism exists (looked for npm scripts [check:vision] and files [scripts/check-vision.*])
+FAIL  [FR-16] vision-verify: declares vision-verify but no mechanism exists (looked for npm scripts [check:vision] and files [scripts/check-vision.*])
+FAIL  [FR-19] vision-verify: declares vision-verify but no mechanism exists (looked for npm scripts [check:vision] and files [scripts/check-vision.*])
+FAIL  [FR-68] deploy-gated: declares deploy-gated but no mechanism exists (looked for npm scripts [deploy:verify, check:deploy] and files [scripts/check-deploy*.*, .github/workflows/*deploy*])
+FAIL  [NFR-38] deploy-gated: declares deploy-gated but no mechanism exists (looked for npm scripts [deploy:verify, check:deploy] and files [scripts/check-deploy*.*, .github/workflows/*deploy*])
+FAIL  [NFR-11] deploy-gated: declares deploy-gated but no mechanism exists (looked for npm scripts [deploy:verify, check:deploy] and files [scripts/check-deploy*.*, .github/workflows/*deploy*])
+FAIL  [NFR-12] deploy-gated: declares deploy-gated but no mechanism exists (looked for npm scripts [deploy:verify, check:deploy] and files [scripts/check-deploy*.*, .github/workflows/*deploy*])
+FAIL  [NFR-13] deploy-gated: declares deploy-gated but no mechanism exists (looked for npm scripts [deploy:verify, check:deploy] and files [scripts/check-deploy*.*, .github/workflows/*deploy*])
+FAIL  [NFR-14] deploy-gated: declares deploy-gated but no mechanism exists (looked for npm scripts [deploy:verify, check:deploy] and files [scripts/check-deploy*.*, .github/workflows/*deploy*])
+FAIL  [NFR-16] vision-verify: declares vision-verify but no mechanism exists (looked for npm scripts [check:vision] and files [scripts/check-vision.*])
+FAIL  [NFR-20] vision-verify: declares vision-verify but no mechanism exists (looked for npm scripts [check:vision] and files [scripts/check-vision.*])
+FAIL  [NFR-21] vision-verify: declares vision-verify but no mechanism exists (looked for npm scripts [check:vision] and files [scripts/check-vision.*])
+FAIL  [NFR-25] vision-verify: declares vision-verify but no mechanism exists (looked for npm scripts [check:vision] and files [scripts/check-vision.*])
+FAIL  [NFR-30] vision-verify: declares vision-verify but no mechanism exists (looked for npm scripts [check:vision] and files [scripts/check-vision.*])
+acceptance (existence): 215 contract(s) across 131 requirement(s) — 14 failure(s), 0 warning(s), 0 pending
+→ exit 1
+### node scripts/correct.mjs --check
+Scope: 1 correction signal(s)
+Result: PASS
+→ exit 0
+### node scripts/check-factory-integrity.mjs
+Scope: 24 locked file(s)
+Result: PASS
+→ exit 0
+### npm run -s check:tokens
+ok    design/klar/tokens.css
+ok    design/klar/klar-theme.css
+ok    design/klar/klar-tokens.json
+→ exit 0
+### npm run -s lint
+→ exit 0
+### npm run -s typecheck
+→ exit 0
+### npx openspec validate --all --strict
+No items found to validate.
+→ exit 0
+### node scripts/gate-status.mjs
+  G0  PASS           scaffold + loop installed
+  G1  needs sign-off requirements signed off
+  G2  PASS           baseline specs  [traceability]
+  G3  FAIL           capability plan + acceptance methods exist  [acceptance-methods --mode=existence]
+  G4  FAIL           per-slice  [traceability · trajectory · acceptance-methods --mode=artifact · factory-integrity]
+  G5  NOT-EARNED     hardening (coverage)  [coverage-ratchet]  (committed-evidence)
+  G6  FAIL           QA proof  [recordings · eval-ratchet · acceptance-methods --mode=artifact · visual-fidelity]
+  G7  FAIL           release  [traceability --release --strict-tests --strict-recordings · trajectory --release --check-fresh · recordings · acceptance-methods --mode=artifact · factory-integrity]
+  G8  NOT-EARNED     UAT (trace regressions)  [traceability]  (committed-evidence)
+  traceability         PASS           [hard]
+  trajectory           NOT-EARNED     [hard]  Scope: 0
+  recordings           NOT-EARNED     [hard]  Scope: 0
+  coverage             NOT-EARNED     [hard]  Scope: 0
+  evals                NOT-EARNED     [hard]  Scope: 0
+  acceptanceExistence  FAIL           [hard]  Scope: 131
+  acceptanceArtifact   FAIL           [hard]  Scope: 131
+→ exit 1

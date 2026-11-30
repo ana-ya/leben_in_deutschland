@@ -409,6 +409,20 @@
         "status": "missing-artifact"
       }
     ],
+    "FR-90": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "missing-artifact"
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "missing-artifact"
+      }
+    ],
     "FR-32": [
       {
         "method": "local-verifiable",
