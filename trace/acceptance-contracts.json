@@ -1,6 +1,6 @@
 {
   "generatedBy": "scripts/check-acceptance-methods.mjs",
-  "mode": "existence",
+  "mode": "artifact",
   "productCode": true,
   "contracts": {
     "FR-1": [
@@ -8,7 +8,7 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-2": [
@@ -16,7 +16,7 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-3": [
@@ -24,7 +24,7 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-4": [
@@ -32,19 +32,19 @@
         "method": "a11y",
         "mechanism": "npm:check:a11y",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "vision-verify",
         "mechanism": null,
         "artifact": null,
-        "status": "missing-mechanism"
+        "status": "missing-artifact"
       }
     ],
     "FR-5": [
@@ -52,13 +52,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-6": [
@@ -66,13 +66,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-7": [
@@ -80,7 +80,7 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-8": [
@@ -88,7 +88,15 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
+      }
+    ],
+    "FR-82": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "missing-artifact"
       }
     ],
     "FR-9": [
@@ -96,13 +104,13 @@
         "method": "a11y",
         "mechanism": "npm:check:a11y",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-10": [
@@ -110,13 +118,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-11": [
@@ -124,13 +132,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-12": [
@@ -138,13 +146,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-13": [
@@ -152,13 +160,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-14": [
@@ -166,13 +174,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-15": [
@@ -180,7 +188,7 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-16": [
@@ -188,19 +196,19 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "vision-verify",
         "mechanism": null,
         "artifact": null,
-        "status": "missing-mechanism"
+        "status": "missing-artifact"
       }
     ],
     "FR-17": [
@@ -208,13 +216,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-18": [
@@ -222,19 +230,19 @@
         "method": "a11y",
         "mechanism": "npm:check:a11y",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-19": [
@@ -242,19 +250,19 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "vision-verify",
         "mechanism": null,
         "artifact": null,
-        "status": "missing-mechanism"
+        "status": "missing-artifact"
       }
     ],
     "FR-20": [
@@ -262,13 +270,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-21": [
@@ -276,13 +284,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-22": [
@@ -290,13 +298,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-23": [
@@ -304,7 +312,7 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-24": [
@@ -312,13 +320,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-25": [
@@ -326,7 +334,7 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-26": [
@@ -334,13 +342,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-27": [
@@ -348,13 +356,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-28": [
@@ -362,13 +370,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-29": [
@@ -376,13 +384,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-30": [
@@ -390,7 +398,7 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-31": [
@@ -398,7 +406,7 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-32": [
@@ -406,7 +414,7 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-33": [
@@ -414,13 +422,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-34": [
@@ -428,7 +436,7 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-35": [
@@ -436,13 +444,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-36": [
@@ -450,13 +458,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-37": [
@@ -464,13 +472,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-38": [
@@ -478,13 +486,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-39": [
@@ -492,13 +500,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-40": [
@@ -506,13 +514,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-41": [
@@ -520,13 +528,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-42": [
@@ -534,13 +542,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-43": [
@@ -548,19 +556,19 @@
         "method": "a11y",
         "mechanism": "npm:check:a11y",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-44": [
@@ -568,13 +576,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-45": [
@@ -582,13 +590,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-46": [
@@ -596,13 +604,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-47": [
@@ -610,13 +618,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-81": [
@@ -624,13 +632,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-48": [
@@ -638,13 +646,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-49": [
@@ -652,13 +660,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-50": [
@@ -666,7 +674,7 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-51": [
@@ -674,7 +682,7 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-52": [
@@ -682,7 +690,7 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-53": [
@@ -690,7 +698,7 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-54": [
@@ -698,13 +706,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-55": [
@@ -712,13 +720,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-56": [
@@ -726,13 +734,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-57": [
@@ -740,13 +748,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-58": [
@@ -754,13 +762,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-59": [
@@ -768,13 +776,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-60": [
@@ -782,13 +790,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-61": [
@@ -796,13 +804,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-62": [
@@ -810,13 +818,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-63": [
@@ -824,7 +832,7 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-64": [
@@ -832,13 +840,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-65": [
@@ -846,13 +854,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-66": [
@@ -860,13 +868,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-80": [
@@ -874,7 +882,7 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-67": [
@@ -882,13 +890,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-68": [
@@ -896,13 +904,13 @@
         "method": "deploy-gated",
         "mechanism": null,
         "artifact": null,
-        "status": "missing-mechanism"
+        "status": "missing-artifact"
       },
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-69": [
@@ -910,7 +918,7 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-70": [
@@ -918,13 +926,13 @@
         "method": "a11y",
         "mechanism": "npm:check:a11y",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-71": [
@@ -932,13 +940,13 @@
         "method": "a11y",
         "mechanism": "npm:check:a11y",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-72": [
@@ -946,13 +954,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-73": [
@@ -960,7 +968,7 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-74": [
@@ -968,13 +976,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-75": [
@@ -982,7 +990,7 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-76": [
@@ -990,7 +998,7 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-77": [
@@ -998,7 +1006,7 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-78": [
@@ -1006,7 +1014,7 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "FR-79": [
@@ -1014,13 +1022,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "NFR-1": [
@@ -1028,13 +1036,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "NFR-2": [
@@ -1042,13 +1050,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "NFR-3": [
@@ -1056,13 +1064,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "NFR-4": [
@@ -1070,7 +1078,7 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "NFR-5": [
@@ -1078,7 +1086,7 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "NFR-6": [
@@ -1086,7 +1094,7 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "NFR-38": [
@@ -1094,7 +1102,7 @@
         "method": "deploy-gated",
         "mechanism": null,
         "artifact": null,
-        "status": "missing-mechanism"
+        "status": "missing-artifact"
       }
     ],
     "NFR-7": [
@@ -1102,13 +1110,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "NFR-8": [
@@ -1116,13 +1124,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "NFR-9": [
@@ -1130,13 +1138,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "NFR-10": [
@@ -1144,7 +1152,7 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "NFR-11": [
@@ -1152,7 +1160,7 @@
         "method": "deploy-gated",
         "mechanism": null,
         "artifact": null,
-        "status": "missing-mechanism"
+        "status": "missing-artifact"
       }
     ],
     "NFR-12": [
@@ -1160,7 +1168,7 @@
         "method": "deploy-gated",
         "mechanism": null,
         "artifact": null,
-        "status": "missing-mechanism"
+        "status": "missing-artifact"
       }
     ],
     "NFR-13": [
@@ -1168,7 +1176,7 @@
         "method": "deploy-gated",
         "mechanism": null,
         "artifact": null,
-        "status": "missing-mechanism"
+        "status": "missing-artifact"
       }
     ],
     "NFR-14": [
@@ -1176,13 +1184,13 @@
         "method": "deploy-gated",
         "mechanism": null,
         "artifact": null,
-        "status": "missing-mechanism"
+        "status": "missing-artifact"
       },
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "NFR-15": [
@@ -1190,13 +1198,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "NFR-16": [
@@ -1204,13 +1212,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "vision-verify",
         "mechanism": null,
         "artifact": null,
-        "status": "missing-mechanism"
+        "status": "missing-artifact"
       }
     ],
     "NFR-17": [
@@ -1218,13 +1226,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "NFR-39": [
@@ -1232,13 +1240,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "NFR-18": [
@@ -1246,13 +1254,13 @@
         "method": "a11y",
         "mechanism": "npm:check:a11y",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "NFR-19": [
@@ -1260,19 +1268,19 @@
         "method": "a11y",
         "mechanism": "npm:check:a11y",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "NFR-20": [
@@ -1280,13 +1288,13 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "vision-verify",
         "mechanism": null,
         "artifact": null,
-        "status": "missing-mechanism"
+        "status": "missing-artifact"
       }
     ],
     "NFR-21": [
@@ -1294,7 +1302,7 @@
         "method": "vision-verify",
         "mechanism": null,
         "artifact": null,
-        "status": "missing-mechanism"
+        "status": "missing-artifact"
       }
     ],
     "NFR-22": [
@@ -1302,13 +1310,13 @@
         "method": "a11y",
         "mechanism": "npm:check:a11y",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "NFR-40": [
@@ -1316,7 +1324,7 @@
         "method": "a11y",
         "mechanism": "npm:check:a11y",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "NFR-23": [
@@ -1324,13 +1332,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "NFR-24": [
@@ -1338,7 +1346,7 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "NFR-25": [
@@ -1346,13 +1354,13 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "vision-verify",
         "mechanism": null,
         "artifact": null,
-        "status": "missing-mechanism"
+        "status": "missing-artifact"
       }
     ],
     "NFR-26": [
@@ -1360,13 +1368,13 @@
         "method": "eval",
         "mechanism": "file:scripts/check-eval-ratchet.mjs",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "NFR-27": [
@@ -1374,7 +1382,7 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "NFR-28": [
@@ -1382,7 +1390,7 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "NFR-29": [
@@ -1390,7 +1398,7 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "NFR-30": [
@@ -1398,13 +1406,13 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       },
       {
         "method": "vision-verify",
         "mechanism": null,
         "artifact": null,
-        "status": "missing-mechanism"
+        "status": "missing-artifact"
       }
     ],
     "NFR-31": [
@@ -1412,7 +1420,7 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "NFR-32": [
@@ -1420,7 +1428,7 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "NFR-33": [
@@ -1428,7 +1436,7 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "NFR-34": [
@@ -1436,7 +1444,7 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "NFR-41": [
@@ -1444,7 +1452,7 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "NFR-35": [
@@ -1452,7 +1460,7 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "NFR-36": [
@@ -1460,7 +1468,7 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ],
     "NFR-37": [
@@ -1468,7 +1476,7 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": null,
-        "status": "mechanism-ok"
+        "status": "missing-artifact"
       }
     ]
   }

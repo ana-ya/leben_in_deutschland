@@ -1,12 +1,12 @@
-Status: DRAFT, pending Checkpoint 1 (amended 2026-11-30 with the owner's first and second rounds of answers)
+Status: COMPLETE, pending owner sign-off (G1)
 
 # Product brief: Leben in Deutschland
 
 > Narrative companion to `docs/requirements.md` (numbered FR/NFR/TC/BC) and
-> `docs/clarifications.md` (questions Q-1 to Q-34: 17 answered, 5 partly answered, 12 open).
-> Source: the owner's input `docs/input/product-input.md`, the owner's answers of 2026-11-30, and
-> the verified source facts and reuse decisions in `docs/input/sources/README.md`. Where this
-> brief states a default that depends on an open question, the question is named.
+> `docs/clarifications.md` (questions Q-1 to Q-34, all answered). Source: the owner's input
+> `docs/input/product-input.md`, the owner's three rounds of answers of 2026-11-30, and the
+> verified source facts and reuse decisions in `docs/input/sources/README.md`. A `(Q-n)`
+> reference names the clarification that decided a point.
 
 ## 1. Who it is for and why
 
@@ -103,11 +103,11 @@ be saved.
 | Actor | Goal |
 |---|---|
 | **Learner** (primary) | Learn the relevant questions, find and close knowledge gaps, rehearse the exam, see their progress, in a language they understand, without an account. |
-| **Owner / content steward** | Ship a well-attributed portfolio project. Accept and own the content baseline and its accuracy risk (BC-12). Keep content current with BAMF catalogue versions. Keep costs at zero. Decide later whether to deploy publicly. |
+| **Owner / content steward** | Ship a well-attributed portfolio project. Accept and own the content baseline and its accuracy risk (BC-12). Review the topic assignments that the AI-assisted classification flags as ambiguous (FR-82). No recurring catalogue maintenance (Q-6). Keep costs at zero. Decide later whether to deploy publicly. |
 | **Repository visitor** (portfolio reader, developer) | Understand what the project is, where the content comes from and how reliable it is, under which terms it is used, and how to run it locally (README, FR-80). |
 | **BAMF** (external, not a user) | Authoritative source of the catalogue, the official reference for correct answers (Online-Testcenter), the pass marks, and the rights to the images. The app is not affiliated with BAMF and must not look official. |
 | **lid-einbuergerung.de** (external, third party) | Its answer compilation is the source of the MVP answer key. It states its answers were checked against the Online-Testcenter on 02.11.2026; this project has not checked them independently. |
-| **Native-speaker reviewer** (supporting) | Checks the English and Russian UI copy (Q-23). |
+| **Native-speaker reviewer** (supporting, optional) | Would check the English and Russian UI copy. Desirable, but not an MVP blocker; until then the README states that this copy is machine-drafted (Q-23). |
 
 There is no administrator role and no admin interface (out of scope).
 
@@ -178,7 +178,7 @@ Klar shows streaks, medals, a segmented exam tracker, read-aloud, translation an
 
 ## 7. Content provenance
 
-What we know (verified 2026-11-30) and what the owner decided:
+What the sources show (catalogue structure examined 2026-11-30; the answers themselves were not checked by this project) and what the owner decided:
 
 - **Source:** BAMF Gesamtfragenkatalog, **Stand 07.05.2025**, 460 questions, 4 options each,
   publicly downloadable at
@@ -198,8 +198,10 @@ What we know (verified 2026-11-30) and what the owner decided:
   exactly one correct answer each, text matching the official catalogue word for word, and
   attribution present in the README and About section (NFR-32, NFR-34, NFR-41).
 - **No topics in the PDF.** BAMF names three areas but does not assign questions to them. The
-  app uses BAMF's names; the mapping is the app's own work, drafted and then reviewed by the
-  owner (Q-8, still open).
+  app uses BAMF's names. The mapping is the project's own **AI-assisted classification**: each
+  of the 300 general questions gets exactly one topic, each assignment carries a
+  confidence/ambiguity flag, and flagged items are listed for the owner's review (FR-7, FR-82,
+  Q-8). It is never presented as official BAMF data.
 - **21 image questions** (5 general and 1 coat-of-arms question per Bundesland). Uncredited BAMF
   images belong exclusively to BAMF. The owner decided to use them with attribution in this
   non-commercial study project (FR-4).
@@ -207,8 +209,15 @@ What we know (verified 2026-11-30) and what the owner decided:
   with content attribution, licensing information and a BAMF non-affiliation disclaimer in the
   README (BC-11, FR-80). **Recorded risk:** a public GitHub repository still redistributes what
   it contains. Rights are re-checked before any public deployment or wider distribution (BC-3).
-- **Versions change.** The app shows which catalogue version it uses, stores it with learner
-  data, and the owner checks BAMF for updates (Q-6).
+- **Versions change.** The app shows which catalogue version it uses (Stand 07.05.2025). There is
+  no recurring maintenance commitment for the portfolio project, so the content can fall behind
+  a newer BAMF catalogue; the displayed version makes that visible. A version check is part of
+  the public-deployment gate (Q-6, BC-3).
+- **Licensing (Q-34).** The MIT licence covers this project's own source code only. BAMF texts
+  and images and the third-party answer compilation are excluded from it, and their
+  redistribution rights must be respected (FR-80).
+- **Localization limitation (Q-23).** The English and Russian UI copy is machine-drafted and not
+  native-reviewed; the README says so. Exam content stays German.
 - **Wording.** The catalogue notes that real test wording can differ slightly. The app shows the
   catalogue wording exactly.
 
@@ -236,11 +245,11 @@ mobile and desktop, and passes the engineering and accessibility quality gates. 
 
 ## 10. What happens next
 
-1. **Checkpoint 1:** the owner answers the 12 open and 5 partly answered questions in
-   `docs/clarifications.md` (or "use defaults") and signs off the scope; answers are applied to
-   `docs/requirements.md` as amendments, leading to **G1**.
+1. **Checkpoint 1 sign-off:** all 34 questions are answered and applied. The owner signs off
+   the scope, leading to **G1**.
 2. **Design pause (WX-3):** the owner designs the screens and an interactive prototype in
    Claude Design.
 3. **Phase 2:** specs bring the approved designs into acceptance criteria (WX-4).
 4. Content work can start in parallel: resolving the 46 unmatched answer-key entries from the
-   third-party PDF and drafting the topic mapping (Q-8).
+   third-party PDF, and the AI-assisted topic classification with its review list of flagged
+   items (Q-8).

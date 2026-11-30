@@ -15,6 +15,7 @@ Result: PASS, 169 warning(s)
 | FR-6 | **MISSING** | n/a | - | - |
 | FR-7 | **MISSING** | n/a | - | - |
 | FR-8 | **MISSING** | n/a | - | - |
+| FR-82 | **MISSING** | n/a | - | - |
 | FR-9 | **MISSING** | n/a | - | - |
 | FR-10 | **MISSING** | n/a | - | - |
 | FR-12 | **MISSING** | n/a | - | - |
@@ -61,7 +62,6 @@ Result: PASS, 169 warning(s)
 | FR-60 | **MISSING** | n/a | - | - |
 | FR-61 | **MISSING** | n/a | - | - |
 | FR-62 | **MISSING** | n/a | - | - |
-| FR-63 | **MISSING** | n/a | - | - |
 | FR-66 | **MISSING** | n/a | - | - |
 | FR-80 | **MISSING** | n/a | - | - |
 
@@ -78,6 +78,7 @@ None.
 - **spec-mention**: FR-6 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)
 - **spec-mention**: FR-7 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)
 - **spec-mention**: FR-8 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)
+- **spec-mention**: FR-82 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)
 - **spec-mention**: FR-9 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)
 - **spec-mention**: FR-10 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)
 - **spec-mention**: FR-12 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)
@@ -124,7 +125,6 @@ None.
 - **spec-mention**: FR-60 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)
 - **spec-mention**: FR-61 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)
 - **spec-mention**: FR-62 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)
-- **spec-mention**: FR-63 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)
 - **spec-mention**: FR-66 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)
 - **spec-mention**: FR-80 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)
 - **plan-ownership**: docs/mvp-capability-plan.md not found - ownership check skipped (expected before Phase 3; mandatory at --release)
@@ -135,6 +135,7 @@ None.
 - **test-trace**: FR-6 has no test annotated "@trace FR-6"
 - **test-trace**: FR-7 has no test annotated "@trace FR-7"
 - **test-trace**: FR-8 has no test annotated "@trace FR-8"
+- **test-trace**: FR-82 has no test annotated "@trace FR-82"
 - **test-trace**: FR-9 has no test annotated "@trace FR-9"
 - **test-trace**: FR-10 has no test annotated "@trace FR-10"
 - **test-trace**: FR-12 has no test annotated "@trace FR-12"
@@ -181,7 +182,6 @@ None.
 - **test-trace**: FR-60 has no test annotated "@trace FR-60"
 - **test-trace**: FR-61 has no test annotated "@trace FR-61"
 - **test-trace**: FR-62 has no test annotated "@trace FR-62"
-- **test-trace**: FR-63 has no test annotated "@trace FR-63"
 - **test-trace**: FR-66 has no test annotated "@trace FR-66"
 - **test-trace**: FR-80 has no test annotated "@trace FR-80"
 - **recording-evidence**: FR-1 is not referenced by any recording manifest under docs/qa/
@@ -191,6 +191,7 @@ None.
 - **recording-evidence**: FR-6 is not referenced by any recording manifest under docs/qa/
 - **recording-evidence**: FR-7 is not referenced by any recording manifest under docs/qa/
 - **recording-evidence**: FR-8 is not referenced by any recording manifest under docs/qa/
+- **recording-evidence**: FR-82 is not referenced by any recording manifest under docs/qa/
 - **recording-evidence**: FR-9 is not referenced by any recording manifest under docs/qa/
 - **recording-evidence**: FR-10 is not referenced by any recording manifest under docs/qa/
 - **recording-evidence**: FR-12 is not referenced by any recording manifest under docs/qa/
@@ -237,6 +238,5 @@ None.
 - **recording-evidence**: FR-60 is not referenced by any recording manifest under docs/qa/
 - **recording-evidence**: FR-61 is not referenced by any recording manifest under docs/qa/
 - **recording-evidence**: FR-62 is not referenced by any recording manifest under docs/qa/
-- **recording-evidence**: FR-63 is not referenced by any recording manifest under docs/qa/
 - **recording-evidence**: FR-66 is not referenced by any recording manifest under docs/qa/
 - **recording-evidence**: FR-80 is not referenced by any recording manifest under docs/qa/

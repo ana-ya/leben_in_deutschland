@@ -1,0 +1,82 @@
+# G1 validation battery — 2026-11-30, working repo on top of dd55a90 (Phase 1 docs uncommitted)
+
+## G1 document criteria (quality-gates.md § G1, items 1–3; item 4 = owner sign-off)
+PASS docs/product-brief.md exists
+PASS docs/product-brief.md status line = COMPLETE, pending sign-off
+PASS docs/requirements.md exists
+PASS docs/requirements.md status line = COMPLETE, pending sign-off
+PASS docs/clarifications.md exists
+PASS docs/clarifications.md status line = COMPLETE, pending sign-off
+PASS every FR/NFR/TC/BC row numbered + phase-tagged; FR/NFR carry closed-vocabulary verify tags (148 rows)
+PASS FR ids unique and contiguous 1..82 (82)
+PASS NFR ids unique and contiguous 1..41 (41)
+PASS TC ids unique and contiguous 1..13 (13)
+PASS BC ids unique and contiguous 1..12 (12)
+PASS no MVP row is deploy-gated
+INFO counts: FR 56 MVP / 26 Future; NFR 30 / 11; TC 12 / 1; BC 11 / 1
+PASS clarifications Q-1..Q-34 present (34)
+PASS all clarification questions answered
+PASS no claim that the answers were verified by us
+G1 document criteria: PASS
+
+## Project Factory battery
+### node scripts/check-traceability.mjs  → exit 0
+traceability: 56 MVP FRs checked — 0 failure(s), 169 warning(s)
+### node scripts/check-traceability.mjs --check-fresh  → exit 0
+traceability: 56 MVP FRs checked — 0 failure(s), 169 warning(s)
+### node scripts/check-trajectory.mjs  → exit 0
+Scope: 0 archived slice(s)
+Result: PASS, 1 warning(s)
+### node scripts/check-release-mode.mjs --explain  → exit 0
+release mode OFF: no capability plan, no OpenSpec changes, phase < 4 (pre-release phases; FR-chain checks still run once requirements exist)
+### node scripts/check-acceptance-methods.mjs --mode=existence  → exit 1
+Scope: 123 tagged requirement(s)
+acceptance (existence): 205 contract(s) across 123 requirement(s) — 14 failure(s), 0 warning(s), 0 pending
+Result: FAIL
+### node scripts/correct.mjs --check  → exit 0
+Scope: 1 correction signal(s)
+Result: PASS
+### node scripts/check-factory-integrity.mjs  → exit 0
+Scope: 24 locked file(s)
+Result: PASS
+### npx openspec validate --all --strict  → exit 0
+No items found to validate.
+### npm run lint  → exit 0
+### npm run typecheck  → exit 0
+### npm run check:tokens  → exit 0
+### npm run build  → exit 0
+### npm run test:run  → exit 0
+Scope: 0 test file(s) in layer 'unit'
+Result: SKIP-pending
+### npm run test:integration  → exit 0
+Scope: 0 test file(s) in layer 'integration'
+Result: SKIP-pending
+### npm run test:e2e  → exit 0
+Scope: 0 test file(s) in layer 'e2e'
+Result: SKIP-pending
+### node scripts/gate-status.mjs  → exit 1
+  G0  PASS           scaffold + loop installed
+  G1  needs sign-off requirements signed off
+  G2  PASS           baseline specs  [traceability]
+  G3  FAIL           capability plan + acceptance methods exist  [acceptance-methods --mode=existence]
+  G4  FAIL           per-slice  [traceability · trajectory · acceptance-methods --mode=artifact · factory-integrity]
+  G5  NOT-EARNED     hardening (coverage)  [coverage-ratchet]
+  G6  FAIL           QA proof  [recordings · eval-ratchet · acceptance-methods --mode=artifact · visual-fidelity]
+  G7  FAIL           release  [traceability --release --strict-tests --strict-recordings · trajectory --release --check-fresh · recordings · acceptance-methods --mode=artifact · factory-integrity]
+  G8  PASS           UAT (trace regressions)  [traceability]
+  trajectory           NOT-EARNED     [hard]  Scope: 0
+  recordings           NOT-EARNED     [hard]  Scope: 0
+  coverage             NOT-EARNED     [hard]  Scope: 0
+  evals                NOT-EARNED     [hard]  Scope: 0
+  acceptanceExistence  FAIL           [hard]  Scope: 123
+### node scripts/qa-verify.mjs  → exit 1
+traceability: 56 MVP FRs checked — 0 failure(s), 169 warning(s)
+Scope: 0 archived slice(s)
+Result: PASS, 1 warning(s)
+Scope: 0 clip(s) across 0 manifest(s)
+Result: NOT-EARNED
+Scope: 123 tagged requirement(s)
+acceptance (artifact): 205 contract(s) across 123 requirement(s) — 205 failure(s), 0 warning(s), 0 pending
+Result: FAIL
+Scope: 4 battery member(s)
+Overall result: Fail
