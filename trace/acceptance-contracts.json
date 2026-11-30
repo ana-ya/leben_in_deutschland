@@ -1031,6 +1031,68 @@
         "status": "missing-artifact"
       }
     ],
+    "FR-83": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "missing-artifact"
+      }
+    ],
+    "FR-84": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "missing-artifact"
+      }
+    ],
+    "FR-85": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "missing-artifact"
+      }
+    ],
+    "FR-86": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "missing-artifact"
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "missing-artifact"
+      }
+    ],
+    "FR-87": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "missing-artifact"
+      }
+    ],
+    "FR-88": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "missing-artifact"
+      }
+    ],
+    "FR-89": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "missing-artifact"
+      }
+    ],
     "NFR-1": [
       {
         "method": "e2e",

@@ -83,6 +83,13 @@
     "FR-77": "Future",
     "FR-78": "Future",
     "FR-79": "Future",
+    "FR-83": "MVP",
+    "FR-84": "MVP",
+    "FR-85": "MVP",
+    "FR-86": "MVP",
+    "FR-87": "MVP",
+    "FR-88": "MVP",
+    "FR-89": "MVP",
     "NFR-1": "MVP",
     "NFR-2": "MVP",
     "NFR-3": "MVP",
@@ -542,6 +549,55 @@
       "planned": null,
       "tests": [],
       "recordings": []
+    },
+    {
+      "id": "FR-83",
+      "specs": [],
+      "planned": null,
+      "tests": [],
+      "recordings": []
+    },
+    {
+      "id": "FR-84",
+      "specs": [],
+      "planned": null,
+      "tests": [],
+      "recordings": []
+    },
+    {
+      "id": "FR-85",
+      "specs": [],
+      "planned": null,
+      "tests": [],
+      "recordings": []
+    },
+    {
+      "id": "FR-86",
+      "specs": [],
+      "planned": null,
+      "tests": [],
+      "recordings": []
+    },
+    {
+      "id": "FR-87",
+      "specs": [],
+      "planned": null,
+      "tests": [],
+      "recordings": []
+    },
+    {
+      "id": "FR-88",
+      "specs": [],
+      "planned": null,
+      "tests": [],
+      "recordings": []
+    },
+    {
+      "id": "FR-89",
+      "specs": [],
+      "planned": null,
+      "tests": [],
+      "recordings": []
     }
   ],
   "failures": [],
@@ -769,6 +825,34 @@
     {
       "check": "spec-mention",
       "msg": "FR-80 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
+    },
+    {
+      "check": "spec-mention",
+      "msg": "FR-83 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
+    },
+    {
+      "check": "spec-mention",
+      "msg": "FR-84 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
+    },
+    {
+      "check": "spec-mention",
+      "msg": "FR-85 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
+    },
+    {
+      "check": "spec-mention",
+      "msg": "FR-86 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
+    },
+    {
+      "check": "spec-mention",
+      "msg": "FR-87 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
+    },
+    {
+      "check": "spec-mention",
+      "msg": "FR-88 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
+    },
+    {
+      "check": "spec-mention",
+      "msg": "FR-89 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
     },
     {
       "check": "plan-ownership",
@@ -999,6 +1083,34 @@
       "msg": "FR-80 has no test annotated \"@trace FR-80\""
     },
     {
+      "check": "test-trace",
+      "msg": "FR-83 has no test annotated \"@trace FR-83\""
+    },
+    {
+      "check": "test-trace",
+      "msg": "FR-84 has no test annotated \"@trace FR-84\""
+    },
+    {
+      "check": "test-trace",
+      "msg": "FR-85 has no test annotated \"@trace FR-85\""
+    },
+    {
+      "check": "test-trace",
+      "msg": "FR-86 has no test annotated \"@trace FR-86\""
+    },
+    {
+      "check": "test-trace",
+      "msg": "FR-87 has no test annotated \"@trace FR-87\""
+    },
+    {
+      "check": "test-trace",
+      "msg": "FR-88 has no test annotated \"@trace FR-88\""
+    },
+    {
+      "check": "test-trace",
+      "msg": "FR-89 has no test annotated \"@trace FR-89\""
+    },
+    {
       "check": "recording-evidence",
       "msg": "FR-1 is not referenced by any recording manifest under docs/qa/"
     },
@@ -1221,6 +1333,34 @@
     {
       "check": "recording-evidence",
       "msg": "FR-80 is not referenced by any recording manifest under docs/qa/"
+    },
+    {
+      "check": "recording-evidence",
+      "msg": "FR-83 is not referenced by any recording manifest under docs/qa/"
+    },
+    {
+      "check": "recording-evidence",
+      "msg": "FR-84 is not referenced by any recording manifest under docs/qa/"
+    },
+    {
+      "check": "recording-evidence",
+      "msg": "FR-85 is not referenced by any recording manifest under docs/qa/"
+    },
+    {
+      "check": "recording-evidence",
+      "msg": "FR-86 is not referenced by any recording manifest under docs/qa/"
+    },
+    {
+      "check": "recording-evidence",
+      "msg": "FR-87 is not referenced by any recording manifest under docs/qa/"
+    },
+    {
+      "check": "recording-evidence",
+      "msg": "FR-88 is not referenced by any recording manifest under docs/qa/"
+    },
+    {
+      "check": "recording-evidence",
+      "msg": "FR-89 is not referenced by any recording manifest under docs/qa/"
     }
   ]
 }

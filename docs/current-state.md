@@ -6,17 +6,16 @@
 
 ## Last Updated
 
-- **Date and time:** 2026-11-30 16:00:00 (Europe/Berlin)
+- **Date and time:** 2026-11-30 20:00:00 (Europe/Berlin)
 - **Current phase:** Phase 1
-- **Last completed gate:** G0
+- **Last completed gate:** G1
 - **Active change:** none
-- **Progress:** G0 earned on 2026-11-30 with owner sign-off. Done so far: loop installed, default stack scaffolded (ADR-0001), Klar design system integrated (ADR-0003), CI made phase-aware (F-12) and green in a clean-clone replay, favicon.ico packed, correction COR-1 resolved. Phase 1 has started.
-- **Next task:** Phase 1 (WX-2). Run the requirements-analyst subagent on the owner's product input to produce `docs/product-brief.md`, `docs/requirements.md` and the batched clarification list, then Checkpoint 1. After G1: PAUSE for product design + prototype in Claude Design (WX-3).
+- **Progress:** G1 approved by the owner on 2026-11-30 with one condition: no third-party content (BAMF texts and images, third-party answer key) in the public repo. It is generated locally by `npm run content:ingest` (FR-83 to FR-89). Approved scope: FR 63 MVP / 26 Future, NFR 30 / 11, TC 12 / 1, BC 11 / 1; all 34 clarifications answered. The MVP is a locally runnable portfolio project (BC-10).
+- **Next task:** PAUSED at **WX-3**: the owner does the product design and an interactive prototype in Claude Design. Do NOT start Phase 2 (baseline specs) or any implementation until the owner says so. On resume: bring the approved design artifacts into the repo (approval note), then Phase 2 with design-aware specs (WX-4).
 - **Claims:**
-  - G0 earned — evidence: `docs/phase-0-checklist.md` § 3.1, `docs/qa/phase-0-audit/g0-battery-2026-11-30.txt`
-  - Klar design system integrated and verified — evidence: `docs/qa/phase-0-audit/design-integration-2026-11-30.txt`, `design/klar/README.md`
-  - CI green on Phase 0 (local replay) — evidence: `docs/qa/phase-0-audit/ci-replay-2026-11-30.txt`
-  - COR-1 resolved — evidence: `retro/corrections/001-g0-is-not-passed-yet.correction.json`
+  - G0 earned — evidence: `docs/phase-0-checklist.md` § 3.1; GitHub CI run 46441685399 green
+  - G1 approved — evidence: `docs/qa/phase-1/g1-signoff.md`, `docs/qa/phase-1/g1-battery-2026-11-30.txt`
+  - Klar design system integrated — evidence: `docs/qa/phase-0-audit/design-integration-2026-11-30.txt`
 
 > This header is machine-read: keep the exact formats `Phase <N>` and `G<N>`,
 > and give every done/verified claim an evidence path — `gate-status`
@@ -28,8 +27,8 @@
 2. `docs/workflow-extensions.md` — project-specific additions to the factory playbook (WX-1…WX-6).
 3. `docs/current-state.md` — this handoff.
 4. `docs/phase-0-checklist.md` — Phase 0 / G0 status with evidence.
-5. `docs/requirements.md` — canonical FR/NFR/TC/BC requirements (not yet written).
-6. `docs/product-brief.md` — product narrative (not yet written).
+5. `docs/requirements.md` — canonical FR/NFR/TC/BC requirements (approved at G1).
+6. `docs/product-brief.md` — product narrative; `docs/clarifications.md` — Checkpoint 1 answers; `docs/input/` — owner input and source facts.
 7. `docs/mvp-capability-plan.md` — change sequence and scope (Phase 3).
 8. `openspec/project.md` + `openspec/specs/` — accepted behavior.
 9. `docs/adr/` — architecture decisions.
@@ -66,5 +65,6 @@ npx openspec validate --all --strict
 - `qa-verify`/`gate-status` run in strict mode because `app/` exists, so NOT-EARNED lines are expected until real evidence exists (checklist § 3.1, F-08).
 - `next dev` re-adds the Next.js agent-rules block to AGENTS.md. It is already committed there; keep it.
 - CI release hygiene is phase-aware (`scripts/check-release-mode.mjs`): it switches on when the capability plan or any OpenSpec change exists. Don't delete either to dodge it.
+- Never commit third-party content (BAMF texts and images, the answer compilation, screenshots of the real dataset): it is generated locally only (G1 condition, TC-9, A-35).
 - Never commit absolute home paths or the OS username. The pre-commit hook blocks them (checklist E-23); write `~` instead. History was rewritten on 2026-11-30 to remove one (V-07).
 - Do not archive OpenSpec changes before implementation and smoke test.

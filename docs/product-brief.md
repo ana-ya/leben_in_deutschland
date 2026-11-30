@@ -1,4 +1,4 @@
-Status: COMPLETE, pending owner sign-off (G1)
+Status: APPROVED by the owner on 2026-11-30 (G1), with the redistribution condition applied (see docs/qa/phase-1/g1-signoff.md)
 
 # Product brief: Leben in Deutschland
 
@@ -128,8 +128,9 @@ There is no administrator role and no admin interface (out of scope).
    source, the public PDF and Testcenter links, the note that the answers come from a
    third-party compilation, and the "unofficial" note. The repository README has the full
    attribution, licensing and disclaimer.
-7. **Run the project (repository visitor):** clone, install, `npm run dev` or build and start,
-   following the README.
+7. **Run the project (repository visitor):** clone, install, download the two source PDFs into
+   the git-ignored source folder, run `npm run content:ingest`, then `npm run dev` or build and
+   start, following the README. Without the ingestion step the app shows a setup message.
 
 ## 6. MVP and Future boundary
 
@@ -150,6 +151,9 @@ sources, the design system and the owner's answers make necessary:
 - UI in German (default), English and Russian; exam content always German. Light theme,
   mobile-first. Tested in Chromium and WebKit. Automated content and accessibility checks.
   Locally runnable; no deployment.
+- Added as the owner's sign-off condition: local content ingestion with input validation, a
+  README setup guide, a setup message when the dataset is missing, a commit guard, and a
+  synthetic fixture for CI (FR-83 to FR-89). No third-party content in the repository.
 
 **Deferred by the owner in round 2** (Future): target-test choice; browser-language detection;
 pausing the exam timer; resuming an unfinished exam; persistent exam history; exam-readiness
@@ -183,7 +187,8 @@ What the sources show (catalogue structure examined 2026-11-30; the answers them
 - **Source:** BAMF Gesamtfragenkatalog, **Stand 07.05.2025**, 460 questions, 4 options each,
   publicly downloadable at
   https://www.bamf.de/SharedDocs/Anlagen/DE/Integration/Einbuergerung/gesamtfragenkatalog-lebenindeutschland.pdf?__blob=publicationFile.
-  The PDF itself is not committed; the extracted dataset is (TC-9).
+  Neither the PDF nor anything extracted from it is committed (TC-9); see "Local content
+  ingestion" below.
 - **No answers in the BAMF PDF.** The MVP answer key is taken from a **third-party compilation**
   by lid-einbuergerung.de, which states its answers were checked in the BAMF Online-Testcenter on
   02.11.2026. Automated matching resolved 414 of 460 entries; the other 46 are resolved by hand
@@ -194,21 +199,36 @@ What the sources show (catalogue structure examined 2026-11-30; the answers them
   verification in the Online-Testcenter, with records, is required before any public deployment
   (NFR-33, BC-3). This keeps the owner's original rule ("verified before publication"), because
   the MVP is not published.
-- **What is checked in the MVP (automated):** 460 questions (300 + 16 × 10), 4 options and
-  exactly one correct answer each, text matching the official catalogue word for word, and
-  attribution present in the README and About section (NFR-32, NFR-34, NFR-41).
+- **What is checked in the MVP (automated):** locally, on the generated dataset: 460 questions
+  (300 + 16 × 10), 4 options and exactly one correct answer each, and text matching the official
+  catalogue word for word (NFR-32, NFR-34), with a committed summary report that contains no
+  content text. In CI: the same structural checks on the synthetic fixture, and attribution
+  present in the README and About section (NFR-41).
 - **No topics in the PDF.** BAMF names three areas but does not assign questions to them. The
   app uses BAMF's names. The mapping is the project's own **AI-assisted classification**: each
   of the 300 general questions gets exactly one topic, each assignment carries a
   confidence/ambiguity flag, and flagged items are listed for the owner's review (FR-7, FR-82,
-  Q-8). It is never presented as official BAMF data.
+  Q-8). It is never presented as official BAMF data. The classification runs locally; only the
+  result is committed, by question ID, with no question text.
 - **21 image questions** (5 general and 1 coat-of-arms question per Bundesland). Uncredited BAMF
-  images belong exclusively to BAMF. The owner decided to use them with attribution in this
-  non-commercial study project (FR-4).
-- **Reuse basis (owner):** non-commercial, study purpose; texts, answer key and images are used
-  with content attribution, licensing information and a BAMF non-affiliation disclaimer in the
-  README (BC-11, FR-80). **Recorded risk:** a public GitHub repository still redistributes what
-  it contains. Rights are re-checked before any public deployment or wider distribution (BC-3).
+  images belong exclusively to BAMF. The owner decided to use them **locally**, with
+  attribution, in this non-commercial study project (FR-4). They are never committed.
+- **Reuse basis (owner):** local use only, non-commercial, study purpose; texts, answer key and
+  images are used with content attribution, licensing information and a BAMF non-affiliation
+  disclaimer in the README (BC-11, FR-80).
+- **Owner's sign-off condition: no redistribution without rights.** A public GitHub repository
+  redistributes what it contains. Redistribution rights are not established for the BAMF texts,
+  the BAMF images or the third-party answer compilation, so none of them goes into the public
+  repository (TC-9). Rights must be established before any public deployment (BC-3).
+- **Local content ingestion (FR-83 to FR-89).** Anyone running the project downloads the BAMF
+  catalogue (public URL) and the third-party answer PDF into a git-ignored folder and runs
+  `npm run content:ingest`. The command checks the files' hashes and the catalogue version,
+  stops with clear instructions if something is missing or different, and generates questions,
+  options, images, text alternatives and the answer key into a git-ignored folder that the app
+  reads. The hand resolutions for the unmatched answer entries are kept in a local git-ignored
+  file. A commit guard blocks generated content from being committed. Without the dataset, the
+  app shows a setup message instead of crashing. CI and automated tests use a synthetic fixture
+  with the same structure and no BAMF or third-party text.
 - **Versions change.** The app shows which catalogue version it uses (Stand 07.05.2025). There is
   no recurring maintenance commitment for the portfolio project, so the content can fall behind
   a newer BAMF catalogue; the displayed version makes that visible. A version check is part of
@@ -250,6 +270,7 @@ mobile and desktop, and passes the engineering and accessibility quality gates. 
 2. **Design pause (WX-3):** the owner designs the screens and an interactive prototype in
    Claude Design.
 3. **Phase 2:** specs bring the approved designs into acceptance criteria (WX-4).
-4. Content work can start in parallel: resolving the 46 unmatched answer-key entries from the
-   third-party PDF, and the AI-assisted topic classification with its review list of flagged
-   items (Q-8).
+4. Content work happens locally and stays out of git: building the ingestion, resolving the 46
+   unmatched answer-key entries from the third-party PDF into the local resolution file, and the
+   AI-assisted topic classification, whose ID-only result and review list of flagged items are
+   committed (Q-8).
