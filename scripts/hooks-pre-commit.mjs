@@ -7,6 +7,7 @@
 //   4. traceability validator (fast, pure file parsing)
 import { execSync, spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
+import { userInfo } from "node:os";
 
 // Fail-open process-health telemetry (reflection design, mechanism 1): append
 // a hook-run event with the final exit code to trace/ledger.jsonl. Ledger
@@ -57,6 +58,37 @@ for (const file of staged) {
       process.exit(1);
     }
   }
+  // PROJECT ADDITION (2026-11-30, after a local home path leaked into a
+  // committed evidence log): personal machine paths are PII. They name the
+  // OS account, often the person's real name. Reject absolute home-dir paths
+  // and the current OS username. Placeholder names (me, user, <you>…) and CI
+  // runner paths are allowed. Fix by replacing the prefix with `~`.
+  for (const { re, why } of homePathPatterns()) {
+    const m = content.match(re);
+    if (m) {
+      const line = content.slice(0, m.index).split("\n").length;
+      console.error(`pre-commit: personal path in ${file}:${line} (${why}): ${JSON.stringify(m[0])}. Replace the home prefix with "~" before committing.`);
+      process.exit(1);
+    }
+  }
+}
+
+function homePathPatterns() {
+  const placeholder = "(?!(?:me|user|username|you|your-?name|name|runner|Shared|example|<[^>/]+>|\\$[A-Z_]+|\\{[^}/]+\\})[\\\\/])";
+  const patterns = [
+    { re: new RegExp(`/Users/${placeholder}[A-Za-z0-9._-]+/`), why: "macOS home path" },
+    { re: new RegExp(`/home/${placeholder}[A-Za-z0-9._-]+/`), why: "Linux home path" },
+    { re: new RegExp(`[A-Za-z]:\\\\Users\\\\${placeholder}[A-Za-z0-9._ -]+\\\\`), why: "Windows home path" },
+  ];
+  try {
+    const user = userInfo().username;
+    if (user && user.length >= 4 && !/^(runner|root|user)$/i.test(user)) {
+      patterns.push({ re: new RegExp(user.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"), why: "current OS username" });
+    }
+  } catch {
+    /* no username available (CI sandbox) */
+  }
+  return patterns;
 }
 
 // PROJECT ADAPTATION (G0, pre-stack): ESLint/TypeScript arrive with the stack

@@ -66,4 +66,5 @@ npx openspec validate --all --strict
 - `qa-verify`/`gate-status` run in strict mode because `app/` exists, so NOT-EARNED lines are expected until real evidence exists (checklist § 3.1, F-08).
 - `next dev` re-adds the Next.js agent-rules block to AGENTS.md. It is already committed there; keep it.
 - Open correction COR-1 makes `gate-status` and `correct --check` render red until a human dispositions it. That is intended.
+- Never commit absolute home paths or the OS username. The pre-commit hook blocks them (checklist E-23); write `~` instead. History was rewritten on 2026-11-30 to remove one (V-07).
 - Do not archive OpenSpec changes before implementation and smoke test.
