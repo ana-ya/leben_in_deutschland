@@ -1,4 +1,4 @@
-# G0 battery after stack scaffold — 2026-11-30, working repo (uncommitted scaffold on top of 961074c, formerly 83dfd78 before the 2026-11-30 history rewrite)
+# G0 battery after stack scaffold — 2026-11-30, working repo (uncommitted scaffold on top of f7fda85, originally 83dfd78 before the 2026-11-30 history rewrites)
 ### npm run lint  → exit 0
 ### npm run typecheck  → exit 0
 ### npm run build  → exit 0

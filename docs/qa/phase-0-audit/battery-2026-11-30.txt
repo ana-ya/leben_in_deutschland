@@ -1,4 +1,4 @@
-# Phase 0 audit battery — run 2026-11-30 in a scratch clone of commit 6d11b6c (read-only w.r.t. the working repo)
+# Phase 0 audit battery — run 2026-11-30 in a scratch clone of commit 8867cc6 (originally 6d11b6c) (read-only w.r.t. the working repo)
 # Filtered to verdict lines; re-run each command to regenerate.
 ### npm run lint  → exit 1
 npm error Missing script: "lint"

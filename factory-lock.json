@@ -1,6 +1,6 @@
 {
   "createdAt": "2026-11-30T09:52:01.000Z",
-  "gitHead": "961074c22475afc7f25fd63fb3ea66f6e5a5768f",
+  "gitHead": "f7fda859ae1a00123400905770b0a9d7496c6bb2",
   "files": {
     ".claude/workflows/eval-suite.js": "f93c99d868b812cfa7412927f52b62d1042525396a9d0265f16cfe435b9c6098",
     ".claude/workflows/review-gate.js": "7295d8e94ba347213120b9d190b9ebbb88dee373173cfc7daba2114b726ca76b",
