@@ -1,0 +1,75 @@
+# Phase 0 audit battery — run 2026-11-30 in a scratch clone of commit 6d11b6c (read-only w.r.t. the working repo)
+# Filtered to verdict lines; re-run each command to regenerate.
+### npm run lint  → exit 1
+npm error Missing script: "lint"
+npm error
+npm error Did you mean this?
+npm error   npm link # Symlink a package folder
+npm error
+npm error To see a list of scripts, run:
+npm error   npm run
+npm error A complete log of this run can be found in: ~/.npm/_logs/2026-11-30T09_31_03_516Z-debug-0.log
+### npm run build  → exit 1
+npm error Missing script: "build"
+npm error
+npm error To see a list of scripts, run:
+npm error   npm run
+npm error A complete log of this run can be found in: ~/.npm/_logs/2026-11-30T09_31_04_006Z-debug-0.log
+### node scripts/check-traceability.mjs  → exit 0
+### node scripts/check-trajectory.mjs  → exit 0
+Scope: 0 archived slice(s)
+Result: PASS, 1 warning(s)
+### node scripts/check-factory-integrity.mjs  → exit 0
+Scope: 23 locked file(s)
+Result: PASS, 1 warning(s)
+### node scripts/gate-status.mjs  → exit 0
+  G0  PASS           scaffold + loop installed
+  G1  FAIL           requirements signed off
+  G2  PASS           baseline specs  [traceability]
+  G3  FAIL           capability plan + acceptance methods exist  [acceptance-methods --mode=existence]
+  G4  SKIP-pending   per-slice  [traceability · trajectory · acceptance-methods --mode=artifact · factory-integrity]
+  G5  SKIP-pending   hardening (coverage)  [coverage-ratchet]
+  G6  SKIP-pending   QA proof  [recordings · eval-ratchet · acceptance-methods --mode=artifact · visual-fidelity]
+  G7  SKIP-pending   release  [traceability --release --strict-tests --strict-recordings · trajectory --release --check-fresh · recordings · acceptance-methods --mode=artifact · factory-integrity]
+  G8  PASS           UAT (trace regressions)  [traceability]
+  trajectory           SKIP-pending   [experimental]  Scope: 0
+  recordings           SKIP-pending   [experimental]  Scope: 0
+  coverage             SKIP-pending   [experimental]  Scope: 0
+  evals                SKIP-pending   [experimental]  Scope: 0
+  acceptanceExistence  SKIP-pending   [experimental]  Scope: 0
+### node scripts/qa-verify.mjs  → exit 1
+qa-verify: product code absent; claimed phase unknown — pre-phase (emptiness renders SKIP-pending)
+Scope: 0 archived slice(s)
+Result: PASS, 1 warning(s)
+SKIP-pending trajectory: pre-phase emptiness — visible, never counted as PASS.
+Scope: 0 clip(s) across 0 manifest(s)
+Result: SKIP-pending, 1 warning(s)
+SKIP-pending recordings: pre-phase emptiness — visible, never counted as PASS.
+Scope: 0 tagged requirement(s)
+SKIP-pending [requirements] docs/requirements.md not found and no product code yet — nothing to audit (pending, NOT a pass)
+Result: SKIP-pending
+SKIP-pending acceptance-artifacts: pre-phase emptiness — visible, never counted as PASS.
+SKIP-pending: quality/visual-parity.config.json not found and no product code detected yet (expected before Phase 4 — the config becomes mandatory the moment implementation exists).
+Scope: 0 breakpoint(s)
+Result: SKIP-pending
+### npx openspec validate --all --strict  → exit 0
+No items found to validate.
+### node scripts/check-coverage-ratchet.mjs  → exit 0
+SKIP  coverage/coverage-summary.json not found — no coverage yet (run `npm run test:coverage`). Nothing to ratchet.
+Scope: 0 coverage metric(s)
+Result: SKIP-pending
+### node scripts/check-eval-ratchet.mjs  → exit 0
+SKIP  evals/results/latest.json not found — no eval results yet (run the eval-suite workflow). Nothing to ratchet.
+Scope: 0 eval case(s)
+Result: SKIP-pending
+### node scripts/check-a11y.mjs  → exit 1
+  throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@playwright/test' imported from <clone>/scripts/check-a11y.mjs
+  code: 'ERR_MODULE_NOT_FOUND'
+### node scripts/correct.mjs --check  → exit 0
+Scope: 0 correction signal(s)
+Result: PASS
+### node scripts/check-acceptance-methods.mjs --mode=existence  → exit 0
+Scope: 0 tagged requirement(s)
+SKIP-pending [requirements] docs/requirements.md not found and no product code yet — nothing to audit (pending, NOT a pass)
+Result: SKIP-pending

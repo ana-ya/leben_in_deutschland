@@ -30,7 +30,9 @@ with fresh context (maker ≠ checker). See `docs/portability.md`.
 
 Before planning or implementing any substantive change, read:
 
-1. `docs/current-state.md` for the latest persistent handoff and next-step guidance.
+1. `docs/current-state.md` for the latest persistent handoff and next-step guidance,
+   and `docs/workflow-extensions.md` for this project's added phase steps and
+   checkpoints (they extend, never replace, the factory gates).
 2. `docs/mvp-capability-plan.md` for the change sequence and capability scope.
 3. `openspec/project.md` and the relevant files under `openspec/specs/`.
 4. `docs/adr/` for accepted architecture decisions.
