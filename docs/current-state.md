@@ -6,16 +6,17 @@
 
 ## Last Updated
 
-- **Date and time:** 2026-12-01 10:00:00 (Europe/Berlin)
+- **Date and time:** 2026-12-01 03:00:00 (Europe/Berlin)
 - **Current phase:** Phase 2
 - **Last completed gate:** G2
 - **Active change:** none
 - **Progress:** G1 approved 2026-11-30 (redistribution condition: third-party content is generated locally only, FR-83 to FR-89). WX-3 closed 2026-11-30: the owner approved the product design, the prototype and Klar 1.2; the handoff is in `design/product/` and `design/klar/` (1.2); the owner decisions F-1 to F-8 are reconciled into the requirements (FR-90 added; FR-14, FR-27, FR-28, FR-47, FR-53, NFR-25, NFR-27, TC-4 amended or annotated; § 5.1 design-derived acceptance criteria). Scope: FR 64 MVP / 26 Future, NFR 30 / 11, TC 12 / 1, BC 11 / 1. Work is on branch `docs/reconcile-f1-f8` (owner pushes and opens the PR).
-- **Next task:** Phase 3, the capability plan (`docs/mvp-capability-plan.md`) → G3, once the owner says start. First steps: the owner decides on the `ci.yml` PR-gap fix (F-21; locked file, needs `Refs: PD-<n>` and a re-seal) before any slice branch exists; the plan states the slice branch policy (merge only after archive). Open: README legal wording (owner review), browser Back in practice, two copy fixes (`docs/qa/phase-2/baseline-specs.md`).
+- **Next task:** Phase 3, the capability plan (`docs/mvp-capability-plan.md`) → G3, once PR #1's CI is green and the owner says start. The plan states the slice branch policy: one PR per slice, merged only after `openspec archive` and the review gate. PR CI now enforces release hygiene (PD-1). Open owner items: README legal wording, browser Back in practice, two copy fixes (`docs/qa/phase-2/baseline-specs.md`).
 - **Claims:**
   - G0 earned — evidence: `docs/phase-0-checklist.md` § 3.1; GitHub CI run 46441685399 green
   - G1 approved — evidence: `docs/qa/phase-1/g1-signoff.md`, `docs/qa/phase-1/g1-battery-2026-11-30.txt`
   - Klar design system integrated — evidence: `docs/qa/phase-0-audit/design-integration-2026-11-30.txt`
+  - PD-1 landed (release hygiene on PRs into main; checkout fetch-depth 0; integrity re-sealed) — evidence: `docs/qa/improvements/PD-1/proposal.md` (red 5/9 → green 9/9), `docs/qa/improvements/PD-1/review-findings.json`
   - G2 earned: 9 baseline specs, every MVP FR/NFR owned once, strict validate 9/9 — evidence: `docs/qa/phase-2/baseline-specs.md`, `docs/qa/phase-2/g2-battery-2026-12-01.txt`
   - WX-3 closed, design handoff integrated, F-1..F-8 reconciled with approvals preserved — evidence: `docs/qa/phase-1/design-reconciliation.md`, `docs/qa/phase-1/design-reconciliation-battery-2026-11-30.txt`
 
@@ -66,7 +67,7 @@ npx openspec validate --all --strict
 - The PostToolUse ESLint hook exits 2 on ESLint *errors* in edited files. Fix them; never bypass.
 - `qa-verify`/`gate-status` run in strict mode because `app/` exists, so NOT-EARNED lines are expected until real evidence exists (checklist § 3.1, F-08).
 - `next dev` re-adds the Next.js agent-rules block to AGENTS.md. It is already committed there; keep it.
-- CI release hygiene is phase-aware (`scripts/check-release-mode.mjs`): it switches on when the capability plan or any OpenSpec change exists. Don't delete either to dodge it. From then on `main` must never hold an unarchived change: merge a slice only after `openspec archive`. PR runs don't apply the flag yet (F-21; `docs/qa/phase-2/release-mode-timing.md`).
+- CI release hygiene is phase-aware (`scripts/check-release-mode.mjs`): it switches on when the capability plan or any OpenSpec change exists. Don't delete either to dodge it. From then on `main` must never hold an unarchived change: merge a slice only after `openspec archive`. PR runs into main apply the same flag since PD-1; `npm run test:gates` guards it. Improvement proposals live in `docs/qa/improvements/PD-<n>/`, never in `openspec/changes/` (PD-4).
 - Never commit third-party content (BAMF texts and images, the answer compilation, screenshots of the real dataset): it is generated locally only (G1 condition, TC-9, A-35).
 - Never commit absolute home paths or the OS username. The pre-commit hook blocks them (checklist E-23); write `~` instead. History was rewritten on 2026-11-30 to remove one (V-07).
 - Do not archive OpenSpec changes before implementation and smoke test.
