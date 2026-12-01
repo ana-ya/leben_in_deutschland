@@ -85,6 +85,14 @@ const commands = [
     args: ["scripts/check-process-ratchet.mjs"],
   },
   {
+    // PROJECT ADDITION (PD-6): vision-verify evidence, judged LIVE (bound to the current
+    // screenshot, implementation and synthetic fixture). Its NOT-EARNED blocks the overall Pass,
+    // so a stale report whose top-level "met" is still true can never launder a pass here.
+    name: "vision-verify",
+    command: "npm",
+    args: ["run", "check:vision"],
+  },
+  {
     // Integrity lock (mechanism 8): gate-bearing script drift + stub scan.
     name: "factory-integrity",
     command: "node",

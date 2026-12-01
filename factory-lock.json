@@ -1,6 +1,6 @@
 {
-  "createdAt": "2026-12-01T02:16:35.615Z",
-  "gitHead": "1901bbabd98766ea05092a7ccf6151ed8aae3a85",
+  "createdAt": "2026-12-01T09:49:27.623Z",
+  "gitHead": "6af973e67b05b34cce4f9ef5a4743d23883f9360",
   "files": {
     ".claude/workflows/eval-suite.js": "f93c99d868b812cfa7412927f52b62d1042525396a9d0265f16cfe435b9c6098",
     ".claude/workflows/review-gate.js": "7295d8e94ba347213120b9d190b9ebbb88dee373173cfc7daba2114b726ca76b",
@@ -23,9 +23,10 @@
     "scripts/check-release-mode.mjs": "6ccc6a91bf49aea2bc6a06e482e2c3fbb3ac38fdb509c91557d703f21506a6b0",
     "scripts/check-traceability.mjs": "10dfdb95743c685e31f0a1cdb2d4cbef0d728315097efd93544346330250fadf",
     "scripts/check-trajectory.mjs": "425e584d4f3618871110440b65e05b3890aaff395fefc4697aa0b0ea1c166cfb",
+    "scripts/check-vision.mjs": "86e3870ff823bdc9823ef0fafa13aff0a41a71c2ddc25f9958d9acb876532fc6",
     "scripts/check-visual-fidelity.mjs": "f6fd0816f6293c0394c3cdb57232bb72b85cebe3b40ac6b88bf0628847722504",
     "scripts/gate-status.mjs": "07617acbbd6ae513bcc7675478e920bd86ff2c765ae1b2ebc2ab27dad50e5fae",
-    "scripts/qa-verify.mjs": "fdcd0b3d4db03837702fc81e94ab27a1ce16aa235e4fb32413b563478243c2c0"
+    "scripts/qa-verify.mjs": "0a8cc768910a5dc214faa73e3bc2540c6092d87b759dab1e38d7769fa53ed40f"
   },
   "adaptations": [
     "qa-verify battery kept verbatim (no members removed; every battery npm script is now defined)",
@@ -41,6 +42,7 @@
     "scripts/check-release-mode.mjs added (project addition) and locked as gate-bearing",
     "G0 re-lock #2 2026-11-30 (owner-approved: \"follow the integrity resealing process\"), still pre-G0-closure, post-adaptation",
     "ci.yml (PD-1 / F-21, owner-approved 2026-12-01): release flag keyed on github.base_ref || github.ref_name so pull requests into main/master get release hygiene; checkout fetch-depth: 0 so check-trajectory sees Slice: trailers; gate regression test (npm run test:gates, tests/ci-release-mode.test.mjs) runs before the gates. Proposal + executed red->green proof: docs/qa/improvements/PD-1/",
-    "scripts/check-release-mode.mjs + ci.yml release step (PD-12, owner-approved 2026-12-01): release mode cannot silently deactivate — triggers ever committed in the ancestry of HEAD (plan, OpenSpec change dir, Phase >= 4 header; bounded queries incl. merges) keep it ON; unreadable history (no work tree, shallow, failing git query, unresolvable HEAD with commits) fails closed (exit 2); the CI step propagates the exit code. Supersedes the earlier \"never switched back off\" wording above, which was false (COR-2). Proposal + red->green proof: docs/qa/improvements/PD-12/"
+    "scripts/check-release-mode.mjs + ci.yml release step (PD-12, owner-approved 2026-12-01): release mode cannot silently deactivate — triggers ever committed in the ancestry of HEAD (plan, OpenSpec change dir, Phase >= 4 header; bounded queries incl. merges) keep it ON; unreadable history (no work tree, shallow, failing git query, unresolvable HEAD with commits) fails closed (exit 2); the CI step propagates the exit code. Supersedes the earlier \"never switched back off\" wording above, which was false (COR-2). Proposal + red->green proof: docs/qa/improvements/PD-12/",
+    "scripts/check-vision.mjs added + qa-verify battery member vision-verify (PD-6, owner-approved 2026-12-01): G3 vision-verify mechanism — verdicts bound to the current screenshot (file + judge hash) and the whole product tree, synthetic-fixture-only captures (A-35), three-valued, never a false PASS. Proposal + red->green proof + 4 review rounds: docs/qa/improvements/PD-6/"
   ]
 }
