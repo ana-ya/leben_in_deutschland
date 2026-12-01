@@ -1,0 +1,409 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-01T02:00:00Z",
+  "auditedBy": "process-auditor (plain subagent)",
+  "trigger": "on-demand",
+  "boundary": "Phase 2 -> Phase 3",
+  "supersedes": "ledger-report-deterministic-fallback of 2026-12-01T01:16:11.908Z (PD-D1 -> PD-5, PD-D2 -> PD-6; substance kept, re-graded with evidence)",
+  "inputs": [
+    "docs/qa/process-health.md",
+    "trace/process-health.json",
+    "docs/qa/process-defects.json",
+    "retro/corrections/001-g0-is-not-passed-yet.correction.json",
+    "docs/qa/phase-2/release-mode-timing.md",
+    "docs/qa/phase-2/baseline-specs.md",
+    "docs/qa/phase-2/g2-battery-2026-12-01.txt",
+    "docs/qa/phase-1/design-reconciliation.md",
+    "docs/qa/phase-1/design-reconciliation-battery-2026-11-30.txt",
+    "templates/retro/improvement.template.md",
+    "templates/retro/process-defects.schema.json"
+  ],
+  "auditorNotes": [
+    "Not read (outside the read set): .github/workflows/ci.yml, scripts/*, package.json. Every claim about those files below is taken from the QA reports that describe them, not from the files themselves.",
+    "The owner approval for PD-1 ('Approve fixing F-21 before Phase 3') came to me from the orchestrator. It is not recorded in any file I read. Record it in a docs/qa file before landing."
+  ],
+  "defects": [
+    {
+      "id": "PD-1",
+      "class": "check-too-weak",
+      "severity": "P1",
+      "evidence": [
+        {
+          "pointer": "docs/qa/phase-2/release-mode-timing.md:7",
+          "quote": "`.github/workflows/ci.yml`, which passes the selector's output to `check-traceability` and `check-trajectory` on `main`/`master` only.",
+          "note": "The release-hygiene flag depends on the branch the workflow runs on."
+        },
+        {
+          "pointer": "docs/qa/phase-2/release-mode-timing.md:40",
+          "quote": "On a `pull_request` event `github.ref_name` is `<n>/merge`, so the CI",
+          "note": "This matches documented GitHub Actions behaviour: GITHUB_REF_NAME on pull_request is '<pr_number>/merge'."
+        },
+        {
+          "pointer": "docs/qa/phase-2/release-mode-timing.md:41",
+          "quote": "A PR that adds an active change is green, and `main` turns red only **after** the merge.",
+          "note": "The check exists but can be skipped on exactly the event that should block the merge. No false PASS has happened yet, because release mode is still OFF (g2-battery-2026-12-01.txt:30)."
+        },
+        {
+          "pointer": "docs/qa/phase-2/release-mode-timing.md:28",
+          "quote": "| C: plan + one active change (a Phase 4 slice in progress) | exit 0 | **exit 1** (`active change … is not archived`) | PASS | ON |",
+          "note": "State C is red under --release. On a PR it is currently reported green."
+        }
+      ],
+      "metric": {
+        "name": "release-hygiene coverage of pull_request runs (not in the digest yet; proxy: post-merge reds on main caused by unarchived changes)",
+        "current": "PR runs with the release flag applied: 0 (by construction); post-merge reds observed: 0 (release mode not yet ON)",
+        "expectedMovement": "PRs into main/master with the flag: 0% -> 100%; post-merge release-hygiene reds on main stay at 0 after Phase 3 begins"
+      },
+      "proposedFix": {
+        "targetFile": ".github/workflows/ci.yml",
+        "sketch": "Key the release flag on `github.base_ref || github.ref_name`, so PRs into main/master get the same hygiene as pushes to them (base_ref is empty on push, so push behaviour is unchanged). Owner-approved (F-21). Lands as one commit with a `Refs: PD-1` trailer plus an integrity re-seal.",
+        "proposalDir": "docs/qa/improvements/PD-1/ (moved out of openspec/changes because of PD-4)"
+      },
+      "status": "proposed",
+      "correctionIds": [],
+      "resolution": "Landed 2026-12-01 in the commit carrying `Refs: PD-1` (ci.yml keyed on github.base_ref || github.ref_name; regression tests/ci-release-mode.test.mjs, 8 scenarios, red 4 → green 8; integrity re-sealed). Upstream recommendation: docs/qa/improvements/PD-1/upstream-recommendation.md Status stays \"proposed\" until the next retro confirms the metric moved (schema: resolved = landed AND metric moved)."
+    },
+    {
+      "id": "PD-2",
+      "class": "vacuous-pass",
+      "severity": "P0",
+      "evidence": [
+        {
+          "pointer": "docs/qa/phase-1/design-reconciliation-battery-2026-11-30.txt:95",
+          "quote": "No items found to validate.",
+          "note": "`openspec validate --all --strict` found zero specs."
+        },
+        {
+          "pointer": "docs/qa/phase-1/design-reconciliation-battery-2026-11-30.txt:100",
+          "quote": "  G2  PASS           baseline specs  [traceability]",
+          "note": "The same run rendered G2 PASS with no baseline specs."
+        },
+        {
+          "pointer": "docs/qa/phase-1/design-reconciliation-battery-2026-11-30.txt:41",
+          "quote": "WARN  [spec-mention] FR-90 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)",
+          "note": "Traceability itself knew no specs existed, but reported it only as a warning, and G2 folds only traceability."
+        },
+        {
+          "pointer": "docs/qa/phase-2/baseline-specs.md:141",
+          "quote": "`gate-status` prints \"G2 PASS\", but that is computed from traceability alone (F-02), so the",
+          "note": "The maker worked around the gate with a hand-run ownership battery. That is the right call, but it means the gate verdict is decorative."
+        }
+      ],
+      "metric": {
+        "name": "vacuous gate PASS renders in gate-status (G2 with 0 specs)",
+        "current": 1,
+        "expectedMovement": "1 -> 0: G2 renders FAIL or NOT-EARNED while openspec/specs/ holds 0 specs or any MVP FR is uncited"
+      },
+      "proposedFix": {
+        "targetFile": "scripts/gate-status.mjs",
+        "sketch": "G2 must also fold a spec-presence and ownership check: at least 1 spec, `openspec validate --all --strict` with a nonzero item count, and every MVP FR cited exactly once. Otherwise G2 is NOT-EARNED, never PASS. Upstream framework recommendation only.",
+        "proposalDir": "deferred — upstream recommendation (no local change approved)"
+      },
+      "status": "open",
+      "correctionIds": []
+    },
+    {
+      "id": "PD-3",
+      "class": "vacuous-pass",
+      "severity": "P0",
+      "evidence": [
+        {
+          "pointer": "docs/qa/phase-2/g2-battery-2026-12-01.txt:58",
+          "quote": "  G8  PASS           UAT (trace regressions)  [traceability]",
+          "note": "G8 is UAT. No UAT has run in Phase 2."
+        },
+        {
+          "pointer": "docs/qa/phase-1/design-reconciliation-battery-2026-11-30.txt:106",
+          "quote": "  G8  NOT-EARNED     UAT (trace regressions)  [traceability]  (committed-evidence)",
+          "note": "One day earlier the same gate rendered NOT-EARNED. Between the runs nothing UAT-related changed; only the specs were added. The verdict flips on unrelated inputs."
+        },
+        {
+          "pointer": "docs/qa/phase-2/baseline-specs.md:142",
+          "quote": "It also now prints \"G8 PASS\" with no UAT run.",
+          "note": "The maker flagged it in narrative only. The gate output stays green."
+        }
+      ],
+      "metric": {
+        "name": "vacuous gate PASS renders in gate-status (G8 with no UAT)",
+        "current": 1,
+        "expectedMovement": "1 -> 0: G8 renders NOT-EARNED until a UAT record or bug file exists under docs/qa/"
+      },
+      "proposedFix": {
+        "targetFile": "scripts/gate-status.mjs",
+        "sketch": "G8 must require UAT evidence (a UAT sign-off record plus dispositioned UAT bug files) in addition to traceability. With no UAT evidence it renders NOT-EARNED in every evidence mode, so the 'committed-evidence' switch cannot flip it to PASS. Upstream framework recommendation only.",
+        "proposalDir": "deferred — upstream recommendation (no local change approved)"
+      },
+      "status": "open",
+      "correctionIds": []
+    },
+    {
+      "id": "PD-4",
+      "class": "check-too-weak",
+      "severity": "P1",
+      "evidence": [
+        {
+          "pointer": "templates/retro/improvement.template.md:4-5",
+          "quote": "`openspec/changes/improve-PD-<x>/proposal.md`. One proposal per accepted",
+          "note": "The improvement queue lives inside openspec/changes/."
+        },
+        {
+          "pointer": "docs/qa/phase-2/g2-battery-2026-12-01.txt:30",
+          "quote": "release mode OFF: no capability plan, no OpenSpec changes, phase < 4 (pre-release phases; FR-chain checks still run once requirements exist)",
+          "note": "Any OpenSpec change, including an improve-PD folder, is one of the triggers that turns release mode ON."
+        },
+        {
+          "pointer": "docs/qa/phase-2/release-mode-timing.md:16",
+          "quote": "| `check-traceability`, active OpenSpec changes | warn | **FAIL for every unarchived change** |",
+          "note": "An approved but not yet landed improvement proposal on main turns CI red."
+        },
+        {
+          "pointer": "docs/qa/phase-2/release-mode-timing.md:17",
+          "quote": "| `check-trajectory`, per archived slice | warn on missing review evidence, `design.md`/`tasks.md` or `Slice:` trailer | FAIL on each of these |",
+          "note": "If the improvement is archived instead, trajectory audits it as a product slice that has no design.md, tasks.md, review-findings or Slice: trailer, so CI is red again."
+        },
+        {
+          "pointer": "docs/qa/phase-2/release-mode-timing.md:26",
+          "quote": "| A: today, after G2 | exit 0 | exit 1 (plan missing) | PASS | OFF |",
+          "note": "Before the capability plan exists, release mode switched ON by an improve-PD folder also fails on 'plan missing'. This applies to openspec/changes/improve-PD-1/ written by this pass."
+        }
+      ],
+      "metric": {
+        "name": "false release-hygiene reds caused by process-improvement changes",
+        "current": "0 observed; certain on the first merge of openspec/changes/improve-PD-1/ to main (state A or C)",
+        "expectedMovement": "stays 0: improve-PD-* changes are excluded from the release-mode trigger and the active-change FAIL, and are audited by their own rule (proposal + Refs: PD-x commit), not as slices"
+      },
+      "proposedFix": {
+        "targetFile": "scripts/check-release-mode.mjs, scripts/check-traceability.mjs, scripts/check-trajectory.mjs (upstream; or relocate the queue in templates/retro/improvement.template.md)",
+        "sketch": "Give the improvement queue its own home or its own rule. Either move proposals out of openspec/changes/ (for example docs/qa/improvements/PD-<n>.md), or teach the release selector, traceability and trajectory to recognise `improve-PD-*` changes and audit them by proposal status and `Refs: PD-<n>` commit instead of slice evidence. Upstream framework recommendation only.",
+        "proposalDir": "deferred — upstream recommendation (no local change approved)"
+      },
+      "status": "open",
+      "correctionIds": []
+    },
+    {
+      "id": "PD-5",
+      "class": "vacuous-pass",
+      "severity": "P0",
+      "evidence": [
+        {
+          "pointer": "docs/qa/process-health.md:11",
+          "quote": "| Vacuous passes (exit 0, scope 0, product code) | **11** ⚠ |",
+          "note": "trajectory x3, unit-tests x2, db-integration-tests x2, browser-e2e-tests x2, eval-ratchet x2 (trace/process-health.json metrics.vacuousPasses.events)."
+        },
+        {
+          "pointer": "docs/qa/phase-2/g2-battery-2026-12-01.txt:26-27",
+          "quote": "Scope: 0 archived slice(s)",
+          "note": "It is followed directly by 'Result: PASS, 1 warning(s)' and '→ exit 0'. The check-level verdict is PASS over an empty scope while product code exists (trace/process-health.json productCodePresent: true)."
+        },
+        {
+          "pointer": "docs/qa/phase-2/g2-battery-2026-12-01.txt:59",
+          "quote": "  trajectory           NOT-EARNED     [hard]  Scope: 0",
+          "note": "This is a mitigation, not a fix. gate-status re-labels the result NOT-EARNED, but the check's own stdout and exit code still say PASS/0, and any consumer of the raw exit code (CI, hooks, batteries) reads a green."
+        },
+        {
+          "pointer": "docs/qa/process-health.md:7",
+          "quote": "Result: PASS, 2 warning(s)",
+          "note": "The digest itself headlines PASS while it reports 11 vacuous passes."
+        }
+      ],
+      "metric": {
+        "name": "vacuousPasses",
+        "current": 11,
+        "expectedMovement": "11 -> 0. Before Phase 4, empty scope prints SKIP-pending (or exits non-zero as NOT-EARNED) and is never 'Result: PASS'"
+      },
+      "proposedFix": {
+        "targetFile": "scripts/check-trajectory.mjs (and the wrappers emitting unit-tests / db-integration-tests / browser-e2e-tests / eval-ratchet ledger events)",
+        "sketch": "Use three-valued output at the check level, not just in gate-status. Scope 0 with product code present prints NOT-EARNED or SKIP-pending with a non-PASS result line, and never 'Result: PASS'. Test-layer wrappers must report scope 0 as NOT-EARNED and must not be echo stubs (package.json bodies were not inspected by this audit). Carries forward PD-D1 from the deterministic fallback. Upstream framework recommendation only.",
+        "proposalDir": "deferred — upstream recommendation (no local change approved)"
+      },
+      "status": "open",
+      "correctionIds": []
+    },
+    {
+      "id": "PD-6",
+      "class": "missing-check",
+      "severity": "P2",
+      "evidence": [
+        {
+          "pointer": "docs/qa/phase-1/design-reconciliation-battery-2026-11-30.txt:61",
+          "quote": "FAIL  [FR-4] vision-verify: declares vision-verify but no mechanism exists (looked for npm scripts [check:vision] and files [scripts/check-vision.*])",
+          "note": "Eight requirements declare vision-verify with no mechanism (FR-4, FR-16, FR-19, NFR-16, NFR-20, NFR-21, NFR-25, NFR-30)."
+        },
+        {
+          "pointer": "docs/qa/phase-1/design-reconciliation-battery-2026-11-30.txt:64",
+          "quote": "FAIL  [FR-68] deploy-gated: declares deploy-gated but no mechanism exists (looked for npm scripts [deploy:verify, check:deploy] and files [scripts/check-deploy*.*, .github/workflows/*deploy*])",
+          "note": "Six Future rows declare deploy-gated (F-14)."
+        },
+        {
+          "pointer": "docs/qa/phase-2/g2-battery-2026-12-01.txt:63",
+          "quote": "  acceptanceExistence  FAIL           [hard]  Scope: 133",
+          "note": "The gate correctly holds red, so this is not a false PASS. Graded P2 for that reason. It escalates to P0 if Phase 4 begins without a mechanism or a signed waiver for each of these."
+        },
+        {
+          "pointer": "docs/qa/process-health.md:14",
+          "quote": "| Claim divergence (events + unmet contracts) | 222 |",
+          "note": "The 222 artifact-mode unmet contracts (fallback PD-D2) are expected before the build and are not a defect on their own. Count drift across reports (215 contracts / 131 reqs on 11-30, 133 reqs on 12-01, 222 contracts in the digest) is unexplained in the record."
+        }
+      ],
+      "metric": {
+        "name": "acceptanceContractCoverage (existence mode)",
+        "current": "declared methods without mechanism: 14",
+        "expectedMovement": "14 -> 0 (mechanism or human waiver per row) before G3 is claimed"
+      },
+      "proposedFix": {
+        "targetFile": "docs/mvp-capability-plan.md (Phase 3 G3 items; no gate change needed)",
+        "sketch": "Phase 3 must deliver a `check:vision` mechanism and an F-14 waiver or fix for deploy-gated Future rows before G3. The existence check already enforces this, so no gate change is proposed. Carries forward the substance of PD-D2, narrowed to the existence-mode failures that are actionable at this boundary.",
+        "proposalDir": "deferred — upstream recommendation (no local change approved)"
+      },
+      "status": "open",
+      "correctionIds": []
+    },
+    {
+      "id": "PD-7",
+      "class": "label-drift",
+      "severity": "P2",
+      "evidence": [
+        {
+          "pointer": "docs/qa/process-health.md:14",
+          "quote": "| Claim divergence (events + unmet contracts) | 222 |",
+          "note": "The headline number is 100% unmet contracts."
+        },
+        {
+          "pointer": "docs/qa/process-health.md:63",
+          "quote": "- Divergence events in ledger: 0",
+          "note": "Real claim divergence is 0. Expected pre-build artifact gaps inflate the metric to 222, so a real divergence event (claimed phase > computed frontier) would be invisible in the headline."
+        }
+      ],
+      "metric": {
+        "name": "claimDivergence",
+        "current": "222 (0 events + 222 unmet contracts)",
+        "expectedMovement": "Headline reports claimDivergence = 0 and acceptance coverage as a separate row (0/222 covered)"
+      },
+      "proposedFix": {
+        "targetFile": "scripts/ledger-report.mjs",
+        "sketch": "Split the row. 'Claim divergence' counts only divergence events. Unmet acceptance contracts get their own 'Acceptance coverage covered/declared' row, which the JSON already carries as acceptanceCoverage. Upstream framework recommendation only.",
+        "proposalDir": "deferred — upstream recommendation (no local change approved)"
+      },
+      "status": "open",
+      "correctionIds": []
+    },
+    {
+      "id": "PD-8",
+      "class": "check-too-weak",
+      "severity": "P2",
+      "evidence": [
+        {
+          "pointer": "docs/qa/process-health.md:17",
+          "quote": "| Uncommitted-work age (trailing dirty streak) | 1446m 9s (119 event(s) since 2026-11-30T00:58:46.281Z) |",
+          "note": "The streak covers all 119 ledger events."
+        },
+        {
+          "pointer": "docs/qa/process-health.md:54",
+          "quote": "| commit-msg | 25 | 0 | 0 | - | no |",
+          "note": "25 commits passed commit-msg inside the same 119-event window, yet the dirty streak never reset. The metric cannot tell a committed tree from a dirty one. Hypothesis, unverified: the tracked trace/ledger.jsonl is appended by every check run, so the tree is always dirty."
+        }
+      ],
+      "metric": {
+        "name": "uncommittedWork.ageMs",
+        "current": 86768509,
+        "expectedMovement": "Resets to ~0 at each commit; stays monotonic only when real product or spec work is uncommitted"
+      },
+      "proposedFix": {
+        "targetFile": "scripts/ledger-report.mjs",
+        "sketch": "Compute dirtiness excluding the ledger's own output files (trace/ledger.jsonl, trace/process-health.json, docs/qa/process-health.md), and reset the streak at every commit-msg PASS event. Upstream framework recommendation only.",
+        "proposalDir": "deferred — upstream recommendation (no local change approved)"
+      },
+      "status": "open",
+      "correctionIds": []
+    },
+    {
+      "id": "PD-9",
+      "class": "label-drift",
+      "severity": "P2",
+      "evidence": [
+        {
+          "pointer": "docs/qa/phase-2/release-mode-timing.md:44",
+          "quote": "4. **The name is misleading.** The flag mixes per-merge hygiene (archived changes, slice evidence) with release-only",
+          "note": "`--release` is a merge-hygiene rule from Phase 3 on, while G7 release readiness is a separate run (line 19). Readers infer premature release gating."
+        },
+        {
+          "pointer": "docs/qa/phase-2/release-mode-timing.md:35",
+          "quote": "2. **What it really enforces from Phase 3 on is a merge rule, not release readiness:** `main` must never contain an",
+          "note": ""
+        }
+      ],
+      "metric": {
+        "name": "gate label vs executed semantics (no digest metric)",
+        "current": "1 mislabeled flag (--release used as merge hygiene)",
+        "expectedMovement": "1 -> 0 after a split into a merge-hygiene flag and the G7 release flags"
+      },
+      "proposedFix": {
+        "targetFile": "scripts/check-release-mode.mjs, scripts/check-traceability.mjs, scripts/check-trajectory.mjs (upstream)",
+        "sketch": "Split `--release` into `--merge-hygiene` (always on for main and PRs into it once a plan exists) and the G7 release flags, as recommended in release-mode-timing.md. Upstream framework recommendation only.",
+        "proposalDir": "deferred — upstream recommendation (no local change approved)"
+      },
+      "status": "open",
+      "correctionIds": []
+    },
+    {
+      "id": "PD-10",
+      "class": "skipped-convention",
+      "severity": "P2",
+      "evidence": [
+        {
+          "pointer": "docs/qa/phase-2/baseline-specs.md:13",
+          "quote": "The `spec-pipeline` workflow needs a workflow runner, which this session did not have. Its steps were run by hand with",
+          "note": "The governed workflow was bypassed out of necessity. The manual run kept maker != checker and is documented (lines 16-22), so no false PASS resulted."
+        },
+        {
+          "pointer": "docs/qa/phase-2/baseline-specs.md:24",
+          "quote": "Framework finding: the workflow runner is not available in every session, and Phase 2 has no documented fallback",
+          "note": "F-19."
+        }
+      ],
+      "metric": {
+        "name": "governed-workflow fallbacks without a documented procedure",
+        "current": 1,
+        "expectedMovement": "1 -> 0: a documented sequential fallback for spec-pipeline (author -> fresh critic -> revise -> fresh cross-check) exists, and its use leaves a ledger event"
+      },
+      "proposedFix": {
+        "targetFile": "framework docs (portability / MASTER-PROMPT Phase 2) — upstream",
+        "sketch": "Document the sequential spec-pipeline fallback this project improvised, and have it emit a ledger event so the digest can see when the governed path was not used. Upstream framework recommendation only.",
+        "proposalDir": "deferred — upstream recommendation (no local change approved)"
+      },
+      "status": "open",
+      "correctionIds": []
+    },
+    {
+      "id": "PD-11",
+      "class": "check-too-weak",
+      "severity": "P1",
+      "evidence": [
+        {
+          "pointer": "retro/corrections/001-g0-is-not-passed-yet.correction.json:16 (disposition.note)",
+          "quote": "Root causes logged as framework findings F-01 (gate-status G0 computed from 2 file checks)",
+          "note": "COR-1 was resolved by delivering the G0 evidence. The gate mechanism that produced the false 'G0 is passed' claim was not changed."
+        },
+        {
+          "pointer": "docs/qa/phase-2/g2-battery-2026-12-01.txt:50",
+          "quote": "  G0  PASS           scaffold + loop installed",
+          "note": "G0 is green now and also truly met per COR-1's evidence, but the verdict still comes from the same 2-file fold. This is the same pattern as PD-2 and PD-3: gate-status folds too few checks."
+        }
+      ],
+      "metric": {
+        "name": "gates whose PASS fold omits their checklist criteria (G0, G2, G8)",
+        "current": 3,
+        "expectedMovement": "3 -> 0"
+      },
+      "proposedFix": {
+        "targetFile": "scripts/gate-status.mjs",
+        "sketch": "G0 must fold its checklist criteria (scaffold present, lint and build exit 0, stack ADR, .env.example, design foundation), not just 2 file checks. Address this together with PD-2/PD-3 as one gate-status 'fold the checklist' upstream change. Upstream framework recommendation only.",
+        "proposalDir": "deferred — upstream recommendation (no local change approved)"
+      },
+      "status": "open",
+      "correctionIds": [
+        "COR-1"
+      ]
+    }
+  ]
+}
