@@ -274,6 +274,14 @@ Covers: NFR-36
 - **WHEN** the app is opened
 - **THEN** the first-run screen (Design: S1) is shown without the data reset notice
 
+#### Scenario: Removal of corrupt data fails
+
+- **GIVEN** the stored record is the truncated text `{"schema":1,"prefs":` and the browser rejects its removal (removal and writes throw)
+- **WHEN** the app is opened
+- **THEN** the app does not claim a reset: the data reset notice is NOT shown, and the storage fallback applies instead (FR-62): S1 is shown with the existing storage-unavailable warning "Dein Browser erlaubt kein Speichern. Die App funktioniert, aber dein Fortschritt geht verloren, wenn du sie schließt."
+- **AND** the app works in memory for the visit, no uncaught error is reported, and the corrupt record is ignored, never read as data
+- **AND** the reset notice remains reserved for a removal that succeeded (scenario "Corrupt data resets with a notice")
+
 #### Scenario: Corrupt data resets with a notice
 - **GIVEN** the stored record is the truncated text `{"schema":1,"prefs":`
 - **WHEN** the app is opened
@@ -318,7 +326,8 @@ Covers: NFR-2, NFR-35
 #### Scenario: Full learning flow sends no learner data
 - **GIVEN** Playwright records every network request of the page
 - **WHEN** the learner completes first run with Bundesland Hamburg and app language Русский, checks 3 practice answers, completes an exam and changes the Bundesland to Bremen
-- **THEN** no recorded request URL, body or app-set header contains the stored record, a question id paired with `"correct"` or `"incorrect"`, "Hamburg", "Bremen" or the stored Bundesland and language values
+- **THEN** no recorded request URL, body or app-set header contains the stored record, a question id paired with `"correct"` or `"incorrect"`, "Hamburg" or "Bremen"
+- **AND** the Bundesland and language preferences appear in no structured data-bearing field: no query parameter, form or JSON field, cookie or app-set header whose value equals a stored preference value (e.g. `lang=ru`, `"lang":"ru"`, `land=hh`). Plain substrings in other text, such as `ru` inside `/runtime.js`, are not learner data (derived)
 - **AND** browser-generated headers (`Accept-Language`, `User-Agent`, `Sec-CH-*`) are excluded from the check, because the browser sets them from its own settings (derived)
 
 #### Scenario: No network code in the progress module

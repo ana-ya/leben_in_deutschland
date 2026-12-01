@@ -237,7 +237,8 @@ Covers: NFR-41, FR-6, FR-80
 
 - **GIVEN** the check's maintained claim-pattern list, which contains at least "geprüft", "überprüft", "verifiziert" (de), "verified" (en) and "проверен", "проверено", "проверял" (ru)
 - **WHEN** a sentence in a scanned file contains a pattern
-- **THEN** the sentence is a violation unless "nicht" (de), "not" (en) or "не" (ru) occurs earlier in the same sentence
+- **THEN** the sentence is a violation unless a negation governs the matched claim: "nicht" (de), "not" (en) or "не" (ru) occurs at most two words before the claim word in the same clause (e.g. "not independently verified", "nicht selbst geprüft", "не проверял")
+- **AND** "not only" / "nicht nur" / "не только" is never a negation, so it does not exempt the sentence
 
 #### Scenario: Required negated statements pass the claim rule
 
@@ -256,6 +257,12 @@ Covers: NFR-41, FR-6, FR-80
 - **GIVEN** a fixture README under the check's test fixture directory containing "This project checked all answers." and another containing "We checked the answers against the Online-Testcenter."
 - **WHEN** the check runs with its root pointed at that directory
 - **THEN** both sentences are reported as violations: the claim-pattern list also contains "checked" when its subject is the project ("this project checked", "checked by this project", "we checked", and de "wir haben … geprüft", ru "мы проверили"), unless negated
+
+#### Scenario: "Not only" does not negate a claim
+
+- **GIVEN** a fixture README under the check's test fixture directory containing "We have not only verified all answers but also corrected them."
+- **WHEN** the check runs with its root pointed at that directory
+- **THEN** the sentence is reported as a violation
 
 #### Scenario: Affirmative claim fails
 

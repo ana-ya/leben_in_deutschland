@@ -86,8 +86,9 @@ The ports type-check against this stack (Next 16.4, React 19, strict TS) as deli
 
 The prototype (`design/product/prototype/`) is reference behaviour, not code to copy. Its `store.js` accepts stored
 shapes that crash it, and its `data.js` shuffles with a comparator, so its content is engine-dependent. The product
-follows the learning-progress spec (corrupt or invalid data → reset with a notice) and the committed static
-fixture (FR-88) instead.
+follows the learning-progress spec instead (corrupt or invalid data → reset with a notice). Its question data is the
+locally generated dataset (`content:ingest`, FR-83; read only by `lib/content/loader.ts`, NFR-37). The committed
+static synthetic fixture (FR-88) is for CI and automated tests only, never the product's dataset.
 
 Exploratory patterns in Klar (StreakCounter, Achievement, segmented exam tracker, QuestionCard
 tools/assist slots, read-aloud, bookmarks, translation) are **not requirements**. Build them only if

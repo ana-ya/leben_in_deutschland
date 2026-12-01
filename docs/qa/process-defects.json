@@ -429,6 +429,29 @@
       },
       "status": "proposed",
       "resolution": "Landing 2026-12-01 in the commit carrying `Refs: PD-12` (owner-approved): history-aware selector scoped to the ancestry of HEAD, bounded queries incl. merges, fail-closed on unreadable history; ci.yml release step propagates the exit code; regression 20 scenarios (red 9/20 on the locked files -> green 20/20); integrity re-sealed. Stays \"proposed\" until the next retro confirms the metric (schema: resolved = landed AND metric moved)."
+    },
+    {
+      "id": "PD-13",
+      "class": "check-too-weak",
+      "severity": "P2",
+      "evidence": [
+        {
+          "pointer": "scripts/check-release-mode.mjs (history pickaxe for the phase header)",
+          "quote": "-G … Phase[[:space:]]*([4-9]|[1-9][0-9]+)",
+          "note": "PR #1 CodeRabbit review (2026-12-01): the tree check parses `**Current phase:** Phase 04` as 4 (Number('04')) and gate-status does too, but the history pattern does not match a zero-prefixed number. If the only trigger ever committed was 'Phase 04' and the header is later lowered to Phase 3, the history check misses it and release mode turns OFF. Not reachable in this project's handoff format (it writes 'Phase N' without a leading zero); edge case only."
+        }
+      ],
+      "metric": {
+        "name": "phase-history false negatives for zero-prefixed numbers",
+        "current": "possible ('Phase 04' -> lowered -> OFF)",
+        "target": "0: leading zeros allowed, 'Phase 03' still non-triggering"
+      },
+      "proposedFix": {
+        "targetFile": "scripts/check-release-mode.mjs",
+        "sketch": "Allow leading zeros before the qualifying number, e.g. `Phase[[:space:]]*0*([4-9]|[1-9][0-9]+)`, and add regression scenarios 'Phase 04 -> Phase 3' (stays ON) and 'Phase 03' (stays OFF) to tests/ci-release-mode.test.mjs. Owner decision 2026-12-01: backlog only; PD-12 is not reopened.",
+        "proposalDir": "deferred — backlog (owner decision 2026-12-01: record, do not reopen PD-12)"
+      },
+      "status": "open"
     }
   ]
 }
