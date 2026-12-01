@@ -293,9 +293,93 @@ and FAIL when `CONTENT_LOCAL=1` is set and the dataset is missing.
   gaps.
 - [x] 5.3 `npm run check:integrity`: no integrity-locked file changed.
 - [ ] 5.4 The orchestrator updates `docs/current-state.md` with the active change, the claims and their evidence
-  paths. ADR-0004 is Accepted (owner 2026-12-01).
+  paths. ADR-0004 is Accepted (owner 2026-12-01). After review round 1 it also records the round 1 status,
+  COR-5 and the pending owner inputs (G-014, G-239, task 3.12) (CF-11).
+
+## 7. Review round 1 fixes (runs before §6; owner decisions S1-11 to S1-16)
+
+Scope: every finding in `review-findings.json` with disposition fix, amend or defer. Test-first: no §7.2 code
+before 7.1 is recorded red. `red-evidence.txt` (§2) stays as executed and is not rewritten (S1-15).
+
+- [ ] 7.1 Write the failing tests (RED), from the revised spec deltas and design, and record the executed output
+  in `openspec/changes/add-content-foundation/red-evidence-r1.txt` (home prefix replaced by `~`, no content
+  text). Each new case carries its `// @trace` ids. Cases:
+  - **Parser (F1–F4, F7, F8, F10):** hyphen joining keeps "- und"/"- oder" with a space and keeps the hyphen
+    before an upper-case or digit continuation and after an all-caps abbreviation, and removes it otherwise;
+    a stray line outside the gap/column tolerance is a parse error naming the ID; the answer parser rejects 459
+    entries, a duplicate, an unknown ID and 15 Land sections; one font-name error per page with a count; typographic
+    quotes, dashes and NFC fold for matching only (stored text unchanged); the Stand pattern accepts whitespace
+    inside the date, and a matching hash without the Stand line yields the "layout changed" message, distinct
+    from the wrong-file message. `@trace FR-83, FR-84, FR-3`
+  - **Numeric-answer rule (S1-14, CF-02):** options "1"–"4" and a marked text ending in "3" selects C; the 5
+    ambiguity cases of the spec (no equal option, two equal options, a non-single-digit option, "…12", digit not
+    at the end) stay unmatched; picture options ("Bild n") never use the rule; exact matching wins when it gives
+    one hit. `@trace FR-3, FR-89`
+  - **Resolutions (CF-06):** a hand description for an image that has a catalogue description is an error naming
+    the image key. `@trace FR-89, FR-4`
+  - **Comparator (F1, CF-09):** a line-end hyphen is optional on both sides; any other difference still
+    mismatches; option "7" does not match inside "17". `@trace NFR-34`
+  - **Check CLI (CF-03, F5, SEC-9):** an end-to-end run of `scripts/content/check.ts` on a dataset copy with an
+    altered option C prints the ID and "C" on the terminal and in the report and neither text; a malformed `id`
+    is referred to by position and never printed. `@trace NFR-34, NFR-32`
+  - **Schema (SEC-8):** `../outside.png` and `images/G-055.png/../../x.png` are rejected naming G-055, and the
+    loader makes no file-system call for them (spy on the injected I/O). `@trace FR-4`
+  - **Guard (SEC-1 to SEC-7, CF-04, CF-05, F6):** case-insensitive path rules; a blob with a README-pinned PDF hash
+    under any name is blocked by the pre-commit guard and by the repository check without a dataset; a copied
+    generated image is blocked with its image key; an 8-word run (re-cased, re-quoted, escaped, wrapped) is
+    blocked; a 2–7-word string of 20+ characters is blocked whole; strings under 20 characters, a single long
+    word and 7-word runs are not flagged; an answer-key dump (≥ 20 pairs, ≥ 90 % agreement) is blocked with path
+    and count only, while 5 agreeing pairs and 40 pairs at ≤ 50 % are not; absent dataset prints the skip and
+    exits 0; a corrupt or unreadable dataset (missing or unparseable `questions.json` / `answers.json`,
+    unreadable `images/`) fails closed with the path; binary and > 5 MiB files are listed with reason and
+    counted separately, and still hash-checked; the guard's normalisation equals `lib/content/normalize.ts` on a
+    shared sample set (parity, F6); after `npm ci` in a temporary clone `git config core.hooksPath` prints
+    `.githooks`. `@trace FR-87`
+  - **Integration (CF-10):** the ingestion integration case leaves exactly 2 IDs unresolved and asserts that
+    exactly those 2 are listed. `@trace FR-89`
+  - **README (CF-08):** the README check also requires the setup step that points to
+    `docs/content-preparation.md` for the root topic mapping and review. `@trace FR-85, FR-7`
+
+  Run `npm run test:run` and `npm run test:integration`: the new cases fail on assertions or missing exports,
+  never on syntax errors; previously green tests stay green.
+- [ ] 7.2 Implement until 7.1 is green, without weakening any test:
+  - `lib/content/normalize.ts` (F2, F8 matching key), `lib/content/ingest/parse-catalogue.ts` (F3, F7),
+    `parse-answers.ts` (F4), `match.ts` (numeric-answer rule), `resolutions.ts` (CF-06), `compare.ts` (F1, CF-09),
+    `sources.ts` and `messages.ts` (F10), `lib/content/schema.ts` and `loader.ts` (SEC-8);
+  - `scripts/content/check.ts` (CF-03, F5/SEC-9 output) and shared CLI helpers reusing `verifySources` (F11);
+  - `scripts/content/guard.mjs` (D3 rules 1–5, dataset states, skip reporting) and `scripts/hooks-pre-commit.mjs`
+    with `execFileSync` argument arrays (SEC-10);
+  - `package.json`: `prepare` hook installer (SEC-7), `engines.node` `>=22.18` (F12), `zod` pinned exactly (F15);
+  - `scripts/content/generate.ts` ignores dotfiles (F13); regenerate and confirm `generate --check` is clean;
+  - `README.md` and `docs/content-preparation.md`: root-mapping setup step (CF-08) and the list of local-only
+    versus CI guard checks (SEC-7).
+
+  Do not edit `.githooks/*`, `.github/workflows/*` or `scripts/check-*.mjs`.
+- [ ] 7.3 Battery: `npm run lint`, `npm run typecheck`, `npm run test:run`, `npm run test:coverage` with
+  `node scripts/check-coverage-ratchet.mjs`, `npm run test:integration`, `npm run test:gates`, `npm run build`,
+  `npx openspec validate add-content-foundation --strict`, `npx openspec validate --all --strict`,
+  `node scripts/check-traceability.mjs`, `npm run check:integrity`. Record the exit codes in the handoff.
+- [ ] 7.4 Re-review: run the `review-gate` workflow again (round 2) over the round 1 diff. Set each finding's
+  `status` in `review-findings.json` (fixed, amended, deferred, monitor) with its evidence path; any new
+  confirmed finding goes back through 7.1–7.3.
+- [ ] 7.5 Real-data measurement, local, on the owner's machine. Append to
+  `openspec/changes/add-content-foundation/smoke-evidence.txt` counts and IDs only (no text, home prefix `~`):
+  - move `content/local/answer-resolutions.json` aside, run `npm run content:ingest`, record the number of
+    automatic matches and the unmatched IDs (expected 458 and G-014, G-239; measured before the rule on
+    2026-12-01: 441 and 19). If the figures differ, update design D5 and task 6.10 with the new measurement and
+    file a correction; the spec scenarios stay count-agnostic;
+  - restore the file; the owner resolves G-014 and G-239 by hand (S1-16);
+  - run `npm run content:check` and record the word-for-word counts and mismatch count after F1; decide F9
+    (monitor) from it;
+  - run the guard once with the dataset present and once with `content/generated/` moved aside, and record the
+    rule counts and the skip line.
+- [x] 7.6 Record CF-07 (deferred) as a slice 2 task: CI build and e2e run with `CONTENT_DIR=content/fixture`,
+  completing the "CI runs without source PDFs" scenario. The orchestrator adds it to the slice 2 entry of
+  `docs/mvp-capability-plan.md` (or the slice 2 change when it is created) and cites the path in the handoff.
 
 ## 6. Validation battery, real-data smoke, review, archive
+
+§6 runs after §7.
 
 - [ ] 6.1 `npm run lint`
 - [ ] 6.2 `npm run typecheck`
@@ -310,11 +394,13 @@ and FAIL when `CONTENT_LOCAL=1` is set and the dataset is missing.
   `openspec/changes/add-content-foundation/smoke-evidence.txt`, with the home prefix replaced by `~`.
   1. Run `shasum -a 256 docs/input/sources/*.pdf`. Both hashes must equal `docs/input/sources/README.md`.
   2. Move `content/local/answer-resolutions.json` aside and run `npm run content:ingest`. Expect a non-zero exit
-     that lists every unmatched ID (46 expected) and every image ID without a catalogue description, and no
-     `content/generated/`. Restore the file.
+     that lists every unmatched ID and every image ID without a catalogue description, and no
+     `content/generated/`. Current figures, measured 2026-12-01: 19 unmatched without the numeric-answer rule;
+     2 expected with it (G-014, G-239), confirmed by task 7.5. Restore the file.
   3. Run `npm run content:ingest`. Expect exit 0 and the printed counts: 460 questions, 300 general, 16 × 10,
      43 image questions (24 question images, 19 picture-option questions), 100 image files, descriptions from
-     the catalogue plus by hand = 100, 414 automatic and 46 by hand. Then run
+     the catalogue plus by hand = 100, and N automatic plus 460 − N by hand (measured 2026-12-01: 441 + 19
+     before the numeric-answer rule; expected 458 + 2 with it). Then run
      `ls content/generated/images | wc -l` (expect 100).
   4. Run `git status --porcelain docs/input/sources content/generated content/local`. Expect empty output.
   5. Run `npm run content:check`. Expect exit 0. `docs/qa/content-check-report.md` lists every NFR-32 check as
@@ -338,16 +424,27 @@ and FAIL when `CONTENT_LOCAL=1` is set and the dataset is missing.
      - a source PDF;
      - `content/generated/questions.json`;
      - `content/local/answer-resolutions.json`.
-  9. Text guard: put one generated question text into an untracked `guard-smoke.txt` and stage it. The commit must
-     be refused, and the output names the path and question ID without the text. Then unstage the file and delete
-     it.
+  9. Content guard, each case staged alone, refused, output names path and ID or count only, then unstaged and
+     deleted:
+     - 8 consecutive words of one generated question text, re-cased, in an untracked `guard-smoke.txt`;
+     - a copy of the answer PDF renamed to `guard-smoke.bin`;
+     - a copy of `content/generated/images/G-055.png` renamed to `guard-smoke.png`;
+     - 20 or more `ID letter` lines copied from the generated key into `guard-smoke-key.txt` (output: path and
+       count only).
+     Then rename `content/generated/questions.json` aside and stage a harmless file: the commit must be refused
+     with "content scan NOT RUN" (fail closed). Restore the file.
   10. Run `CONTENT_LOCAL=1 npx vitest run lib/content/local-dataset.test.ts`. Expect all passing.
   11. Run `CONTENT_DIR=content/fixture npm run build`. Expect exit 0.
 - [ ] 6.11 Run the `review-gate` workflow (scope `add-content-foundation`, change `add-content-foundation`, baseRef
   the commit before this slice). Fix every confirmed finding, then re-run 6.1 to 6.8. The clean run persists
   `openspec/changes/add-content-foundation/review-findings.json`.
-- [ ] 6.12 Archive only after 6.1 to 6.11 pass, including the real-data smoke test and the complete, fully
-  decided real topic mapping and review (6.10 step 5, OD-2):
+
+  Round 1 ran 2026-12-01: 0 blockers; findings F1–F15, SEC-1–SEC-10, CF-01–CF-11 in `review-findings.json`,
+  owner decisions S1-11 to S1-16. The fixes are §7; 6.11 is done when the 7.4 re-review is clean.
+- [ ] 6.12 Archive only after §7 and 6.1 to 6.11 pass, including the real-data smoke test, the owner's hand
+  resolutions of the remaining unmatched IDs (G-014, G-239, S1-16), task 3.12 (the real topic classification
+  with every flagged row reviewed and decided by the owner) and the complete, fully decided real topic mapping
+  and review (6.10 step 5, OD-2). While any owner input is pending, stop before archiving:
   `npx openspec archive add-content-foundation --yes`. Then run `npx openspec validate --all --strict`,
   `node scripts/check-traceability.mjs` and `node scripts/check-trajectory.mjs`. The commit carries the trailers
   `Slice: add-content-foundation` and

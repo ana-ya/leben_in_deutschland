@@ -166,6 +166,9 @@ There is no pixel-fidelity requirement, so `check-visual-fidelity` is not used (
   **KP-7** (static spinner under reduced motion).
 - **Scope out:** screen content beyond placeholders for later slices.
 - **Definition of done:**
+  - CI's build and e2e run on the synthetic fixture (`CONTENT_DIR=content/fixture`, wired through the test scripts or
+    the Playwright webServer env, since workflows are integrity-locked), with a test pinning that wiring (slice 1
+    review CF-07, deferred here; owner 2026-12-01, S1-16);
   - `npm run vision:capture` (fixture-only capture writing bound `docs/qa/vision-report.json` entries, PD-6) works,
     and `npm run check:vision` passes for slice 2's due evidence;
   - **the live check is a mandatory, blocking CI check** (owner 2026-12-01). It runs in its own workflow,

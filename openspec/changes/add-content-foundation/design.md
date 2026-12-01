@@ -23,6 +23,22 @@ approved the amendment as recommended:
 | S1-8 | Slice 5 renders picture options as a Klar-derived 2×2 grid of selectable image cards, reviewed at its vision checks. |
 | S1-9 | Topic keys: `politik`, `geschichte`, `gesellschaft`. |
 
+**Owner decisions on review round 1 (2026-12-01, `docs/qa/phase-4/slice-1-owner-decisions.md`).** The review
+gate (code review F1–F15, security review SEC-1–SEC-10, spec audit CF-01–CF-11; consolidated in
+`review-findings.json`) found no blocker. The owner decided:
+
+| ID | Decision | Where in this design |
+|---|---|---|
+| S1-11 | Parser fixes F1–F4 and the smaller fixes are approved. | D5 "Parser and matching rules (review round 1)"; § Error handling |
+| S1-12 | Commit-guard improvements, proportionate to accidental disclosure: no unnecessary complexity, few false positives. | D3 |
+| S1-13 | An absent local dataset is a visible skip; an existing but corrupt or unreadable dataset fails closed. | D3 "Dataset states" |
+| S1-14 | A deterministic numeric-answer rule, with regression tests that prove it unambiguous. | D5 "Numeric-answer rule" |
+| S1-15 | Reconcile the measured answer counts everywhere through the amendment and correction procedures (COR-5); keep the executed RED/GREEN evidence. | D5 step 5; spec scenarios are count-agnostic |
+| S1-16 | Scope stays slice 1. The owner resolves G-014 and G-239 by hand and reviews the flagged topic cases; no archive while owner input is pending. | tasks 6.12, 7.5 |
+
+Dispositions not changed into code: F9 and F14 are **monitor** (§ Risks); CF-07 is **deferred** to slice 2 (§ D6).
+`red-evidence.txt` stays as executed; round 1 adds `red-evidence-r1.txt` (task 7.1).
+
 **How OD-2 reads the carried scenarios.** The requirement text is carried unchanged; only the test fixtures follow
 OD-2. Two scenarios name the root files literally:
 
@@ -84,7 +100,8 @@ UI scenarios are verified by the slice that builds the screen. This slice verifi
     Verantwortung") and `gesellschaft` ("Mensch und Gesellschaft") (S1-9). Land questions use the derived topic
     "Bundesland", which is never a mapping key (FR-8);
   - `images.ts`: the FR-4 image constants (the 24 question-image IDs and the 19 picture-option IDs, S1-5);
-  - `normalize.ts`: NBSP becomes a space, whitespace collapses, soft hyphens and line-break hyphenation are joined;
+  - `normalize.ts`: NBSP becomes a space, whitespace collapses, soft hyphens and line-break hyphenation are joined
+    (hyphen rule: D5 F2); a separate matching key adds the F8 folds;
   - `validate.ts`: the NFR-32 structural checks, I/O injected;
   - `topic-review.ts`: the review-file parser and checks;
   - `loader.ts`: the ONLY module that reads `CONTENT_DIR` and the topic mapping. If
@@ -143,30 +160,75 @@ Owner decision OD-1: ADR-0004 is accepted. `pdfjs-dist` is the fallback, and spi
 
 ### D3. Commit guard (FR-87): no integrity-locked file is touched
 
-- **`scripts/content/guard.mjs`:** plain ESM with JSDoc types, node built-ins only. It exports:
-  - `PATH_RULES`: `docs/input/sources/*.pdf`, `content/generated/**`, `content/local/**`. The
-    hand-resolution file is always blocked (T-4).
-  - `findPathViolations(paths)` returns `{path, rule}[]`.
-  - `findTextViolations(files, catalogue)` returns `{path, questionId}[]` and never the matched text. Strings are
-    normalised (D1). Only catalogue strings of at least **20 normalised characters** are scanned: short options
-    like "Bayern" or "1949" would block ordinary code (OD-3). Matching uses a set of 20-character
-    prefix windows, O(length of the file).
-  - `runPreCommitGuard()`: the staged list is `git diff --cached --name-only --diff-filter=ACMR`. It applies the
-    path rules. When `content/generated/questions.json` is readable, it also runs the text scan over staged blobs
-    outside the content folders and `content/fixture/`. Otherwise it prints `text scan skipped: no local
-    dataset`. An unreadable dataset prints `text scan NOT RUN: <reason>`. It never passes silently.
-- **Pre-commit:** `scripts/hooks-pre-commit.mjs` (not locked) gets a step "0 — content guard" before the
-  secrets scan. `.githooks/pre-commit` already execs this file.
-- **CI repository check:** `tests/content/repo-guard.test.ts` (Vitest unit layer, so it runs in CI through
-  `npm run test:coverage`) runs `git ls-files`.
-  - A violation fails the test, and the message names each path.
-  - On CI (no dataset) it logs that the text scan was skipped.
-  - Locally, with a dataset, it also text-scans the tracked files.
+**Proportionality (S1-12).** The guard protects against *accidental* disclosure by a developer or an agent: a
+force-added file, a copied PDF or image, a pasted passage, a dumped key. It is not a defence against a
+determined insider (who could paraphrase), so it uses exact hashes and exact normalised word runs, no fuzzy
+similarity, no allowlist machinery and no network.
 
-  This test is "the content check job" of the spec: CI workflows are integrity-locked, so there is no separate job.
+- **`scripts/content/guard.mjs`:** plain ESM with JSDoc types, node built-ins only. It exports pure rule functions
+  and `runPreCommitGuard()` / `runRepoCheck()`. Rules, in order:
+  1. **Path rules** (`PATH_RULES`): `docs/input/sources/*.pdf`, `content/generated/**`, `content/local/**`,
+     matched **case-insensitively** on the POSIX path (SEC-6), so `Content/Generated/x` cannot slip through a
+     case-insensitive file system. The hand-resolution file is always blocked (T-4). Dataset-free.
+  2. **Source PDF hash check** (SEC-1, CF-04): the SHA-256 of every staged (pre-commit) or tracked (CI) blob,
+     including binary and large files, is compared with the two hashes parsed from the committed
+     `docs/input/sources/README.md`. A hit names the path as a copy of a source PDF, whatever its name or
+     folder. Dataset-free, so it **runs in CI**. Cost: one streaming hash per blob; the repository is small.
+  3. **Generated image hash check** (SEC-1, local only): when the dataset is present, blobs are compared with the
+     SHA-256 of every file in `content/generated/images/`. A hit names the path and the image key.
+  4. **Text scan** (SEC-2, CF-05, local only): see "Text matching rule".
+  5. **Answer-key leak check** (SEC-3, local only): see "Answer-key rule".
+- **Scan scope:** staged (or tracked) files outside `docs/input/sources/`, `content/generated/`, `content/local/`
+  and `content/fixture/`. Files the text rules cannot read are **skipped visibly** (SEC-5): binary (known binary
+  extension, or a NUL byte in the first 8 KiB) or larger than 5 MiB. Each skipped path is printed with its reason
+  ("binary", "too large") and counted separately from the scanned count; the hash checks still apply to them.
+- **Text matching rule (SEC-2, OD-3 floor kept).** Both sides are normalised the same way (one shared function
+  with a parity test against `lib/content/normalize.ts`, F6): Unicode NFC; case-fold; typographic quotes and
+  dashes folded to ASCII; common escapes decoded (`\n`, `\t`, `\"`, `\'`, `\uXXXX`, `&quot;`, `&amp;`, `&nbsp;`);
+  every character that is not a letter or digit becomes a space; whitespace collapses. The result is a word list.
+  - A catalogue string (question, option or image description) with **8 or more words** contributes every run of
+    8 consecutive words (a "shingle") whose joined length is at least 20 characters.
+  - A string with **2 to 7 words** contributes itself as one key, only if it has at least **20 normalised
+    characters**; shorter strings ("Bayern", "1949", "Bild 1") are never scanned (OD-3). A single word is never a
+    key, however long: one long compound noun is ordinary German vocabulary, not a copied passage.
+  - A file matches when any window of its word list equals a key. Windows are word-aligned, so a key never
+    matches inside a longer word. Lookup is a hash set per window length (8 plus the short-key lengths 2–7),
+    O(7 × words in the file).
+  - **Why this keeps false positives low.** Eight consecutive words reproduced exactly from one specific
+    catalogue are very unlikely to arise independently in code, tests or docs, while any copy-paste of a passage
+    (even re-cased, re-quoted or wrapped in a string literal) contains such a run. The 20-character floor
+    and the single-word exclusion remove Land names, years and vocabulary, which ordinary code and docs do use. The residual risk is a short
+    whole option of 20+ characters that the project also writes itself (§ Risks); the output names the question
+    ID, so the developer can confirm and reword. Seven words of a longer string are deliberately not flagged.
+- **Answer-key rule (SEC-3).** In a scanned file, a *pair* is a question ID token (`G-001`…`G-300`,
+  `<Land>-01`…`-10`) followed, within 40 characters and before the next ID token, by a standalone answer token:
+  a letter A–D or a digit 0–3 (A=0 … D=3). Pairs are counted per distinct ID. A file is flagged when it has
+  **at least 20 pairs and at least 90 % of them equal the generated key**. By chance a pair agrees 25 % of the
+  time, so 18 or more agreements out of 20 is practically impossible without a copied key; a handful of
+  hand-written test pairs (< 20) never triggers. Output: path and pair count only, no ID and no answer.
+- **Dataset states (S1-13, SEC-4).**
+  - *Absent:* `content/generated/` does not exist. Rules 3–5 are skipped and the output says so ("text scan
+    skipped: no local dataset"); rules 1–2 run. Exit 0 on a clean tree. This is the CI and fresh-clone state.
+  - *Present:* `questions.json` and `answers.json` parse, and `images/` is readable. All rules run.
+  - *Corrupt or unreadable:* the directory exists but either file is missing, unparseable or unreadable, or
+    `images/` cannot be listed. The guard **fails closed**: exit non-zero, "content scan NOT RUN: local dataset
+    unreadable (<path>)". It never passes silently.
+- **Output** names paths, rule names, question or image IDs and counts, never matched text.
+- **Pre-commit:** `scripts/hooks-pre-commit.mjs` (not locked) gets a step "0 — content guard" before the
+  secrets scan; `.githooks/pre-commit` already execs this file. Its pre-existing shell-interpolated git calls are
+  replaced by `execFileSync` with argument arrays (SEC-10).
+- **Hook activation (SEC-7):** a `prepare` script runs a small Node helper that sets `git config core.hooksPath
+  .githooks` inside a git work tree and prints a notice (no failure) outside one. README and
+  `docs/content-preparation.md` state which checks are local only (rules 3–5) and which run in CI (rules 1–2).
+- **CI repository check:** `tests/content/repo-guard.test.ts` (Vitest unit layer, so it runs in CI through
+  `npm run test:coverage`) runs `git ls-files` and applies rules 1–2 to every tracked path and blob, and rules 3–5
+  when a dataset is present locally. A violation fails the test and names each path. CI workflows are
+  integrity-locked, so this test is "the content check job" of the spec. The baseline scenario name "CI check
+  enforces path rules only" is kept for archive matching; its body states that "only" means "no
+  dataset-dependent rule".
 - **Red/green fixtures (DoD):** `tests/content/guard.int.test.ts` creates a temporary git repository with a
-  hook that calls the guard. It force-adds a PDF, a generated file and the resolution file: each commit is refused
-  and names the path. A clean commit succeeds.
+  hook that calls the guard: force-added PDF, generated file, resolution file, a renamed PDF copy, a copied image,
+  a copied passage, a key dump, a corrupt dataset — each refused with the path named; a clean commit succeeds.
 
 ### D4. Synthetic fixture (FR-88, T-2)
 
@@ -215,8 +277,13 @@ Owner decision OD-1: ADR-0004 is accepted. `pdfjs-dist` is the fallback, and spi
    - the image descriptions, taken from the catalogue where the parser finds them;
    - the answer PDF: per (part, Land, number), the marked option text. For picture options this is the
      "Bild n" label, which matches like any option text.
-5. **Match:** after normalisation, the marked text must equal exactly 1 of the 4 catalogue options. Zero or
-   several matches make the entry unmatched. The feasibility run expects 414.
+5. **Match:** after the matching normalisation (F8), the marked text must equal exactly 1 of the 4 catalogue
+   options; if no option equals it, the numeric-answer rule (below) may select one. Zero or several matches make
+   the entry unmatched. **Current figures, measured 2026-12-01** on the verified PDFs: 441 of 460 match by exact
+   text and 19 are unmatched; with the numeric-answer rule 458 are expected to match and 2 to remain (G-014,
+   G-239), to be confirmed by the measurement in task 7.5. The spec scenarios are count-agnostic ("N match,
+   the hand-resolution file resolves the other 460 − N"); the figures live here and in the smoke evidence only
+   (S1-15, COR-5). The earlier figure 414/46 from the feasibility run was wrong.
 6. **Resolutions:** `content/local/answer-resolutions.json` is
    `{schemaVersion:1, resolutions:[{id, correct:"A"|"B"|"C"|"D"}]}` (zod, OD-5). The cases:
    - an unresolved ID: stop, exit 1, and list the IDs only;
@@ -227,14 +294,52 @@ Owner decision OD-1: ADR-0004 is accepted. `pdfjs-dist` is the fallback, and spi
    The same file carries the **image descriptions** the parser could not take from the catalogue (FR-89, S1-5):
    `imageDescriptions:[{image:"<id>"|"<id>-<n>", alt}]`, where the key equals the image file name without
    `.png`. An image with neither an extracted nor a hand description stops the ingestion (exit 1) and lists the
-   image keys only. A hand description for an image key that does not exist is an error. The descriptions are
-   written by the owner in German and stay git-ignored.
+   image keys only. A hand description for an image key that does not exist is an error. A hand description
+   for an image that already has a catalogue description is also an error naming the image key (CF-06,
+   consistent with OD-5: the hand file never silently overrides the catalogue). The descriptions are written by
+   the owner in German and stay git-ignored.
 7. **Assemble and validate** with the dataset-intrinsic checks: counts, options, answers, images. Topic checks are
    left out, because the mapping may not exist before the first classification.
 8. **Atomic write:** build `content/local/.staging/`, then rename it over `content/generated/`, and remove the old
    copy last. Every failure happens before the rename, so the previous dataset stays intact.
 9. **Print counts only:** questions, image questions (question images and picture-option questions), image
    files, descriptions from the catalogue and by hand, automatic matches and hand matches.
+
+**Parser and matching rules (review round 1, S1-11).**
+
+- **F2 hyphen joining** (`joinLines`): a line ending in letter + "-" is joined to the next line as follows.
+  The hyphen and a space are kept when the next line starts with a conjunction ("und", "oder", "bzw.",
+  "sowie"): an elliptical compound such as "Bundes- und Landes…". The hyphen is kept without a space when the next
+  line starts with an upper-case letter or a digit, or when the text before the hyphen is an all-caps
+  abbreviation or a digit (a hyphenated compound). Otherwise the hyphen is a line-break hyphen and is removed.
+- **F3 continuation lines:** a line continues the current option or question text only if its vertical gap to
+  the previous line is within the line-gap tolerance and it starts in that text's column (x within tolerance).
+  Any other line between a heading and the next heading is a parse error naming the question ID, never merged.
+- **F4 answer-section integrity:** the answer parser must yield exactly 460 entries, in the order of
+  `allQuestionIds`, with 16 Land sections of 10. Missing, duplicate and unknown IDs and a wrong section count are
+  each reported by ID or count, and stop the ingestion before matching.
+- **F7 font names:** a page without resolvable font names produces one error for that page with the count of
+  affected items, not one error per item.
+- **F8 matching normalisation:** for matching (and NFR-34 comparison) only, text is NFC-normalised and
+  typographic quotes („ “ ” ‚ ‘ ’ « ») and dashes (– — ‑) fold to ASCII. Stored dataset text is never changed. The
+  exactly-one-hit rule is unchanged.
+- **Numeric-answer rule (S1-14, CF-02).** Applied only when no option equals the marked text. It selects option
+  *k* when **all** of these hold, otherwise the entry stays unmatched:
+  1. each of the 4 options, after matching normalisation, is exactly one character `0`–`9`;
+  2. the marked text, after matching normalisation and with trailing whitespace removed, ends in a run of
+     digits of length exactly 1 (so "…12" ends in the run "12" and does not qualify);
+  3. that digit equals exactly one of the 4 options (0 or 2+ equal options: unmatched).
+
+  The rule is deterministic and has no tie-break; trailing punctuation after the digit disqualifies the entry
+  rather than being guessed away. Regression tests cover the 5 ambiguity cases of the spec (no option equal,
+  two equal options, a non-single-digit option, a digit inside a longer number, a digit not at the end), and
+  picture options ("Bild n") are not single digits, so the rule never applies to them.
+- **F10 version check:** the Stand pattern tolerates whitespace inside the date
+  (`/Stand\s*:?\s*07\s*\.\s*05\s*\.\s*2025/`). The messages separate the causes: a hash mismatch means the
+  wrong file; a matching hash without the Stand line means the extraction or layout changed (a parser problem,
+  not a download problem).
+- **SEC-8 image names:** the schema restricts `image.file` to `images/<ID>.png` or `images/<ID>-<1-4>.png` with
+  the ID pattern; the loader never probes the file system for a reference that failed this check.
 
 **Output layout** (shared with the fixture):
 
@@ -260,7 +365,7 @@ Owner decision OD-1: ADR-0004 is accepted. `pdfjs-dist` is the fallback, and spi
 **CI**
 
 - the unit and integration tests on `content/fixture`;
-- the repository path check;
+- the repository check: case-insensitive path rules and the source PDF hash check (D3 rules 1–2);
 - the schema and fixture drift tests;
 - the static checks:
   - NFR-37: `app/`, `components/` and `lib/` reference `CONTENT_DIR`, `content/generated` or `content/fixture`
@@ -340,6 +445,14 @@ The real mapping is at `content/topic-mapping.json`; the fixture's is at `conten
   never any content text, only IDs and positions.
 - `content:check` never reports "pass" over 0 questions. When the PDF is absent, the word-for-word step is
   "not run" (exit 1) and points to the README.
+- **Terminal and report carry the same facts (CF-03):** a word-for-word mismatch prints its question ID and
+  position on the terminal as well as in the report; an end-to-end test of `scripts/content/check.ts` asserts it.
+- **Labels only when they are IDs (F5, SEC-9):** the check prints a question or image label only if it matches
+  the ID schema; otherwise it refers to the entry by position ("question 17"), so a malformed dataset cannot
+  push content text into the output.
+- **NFR-34 comparison (F1, CF-09):** the catalogue stream records each line-end hyphen as optional, so a dataset
+  word matches with or without it; no other character is optional. Options shorter than 3 characters match only
+  as a whole token (bounded by non-letter, non-digit characters), so "7" never matches inside "17".
 - Guard output names paths and question IDs, never the matched strings.
 
 ## Risks and mitigations
@@ -352,5 +465,10 @@ The real mapping is at `content/topic-mapping.json`; the fixture's is at `conten
 | BAMF layout parsing: hyphenation, split questions (Aufgabe 248) | Pure parser tests on synthetic items; the hand-resolution fallback; the NFR-34 comparison. |
 | NFR-34 is partly circular (the same text layer) | `compare.ts` checks against the page text stream, independently of the parser's segmentation. The report names the method. |
 | The real classification and the owner's FR-82 decisions are not finished when the rest of the slice is | CI is independent of them (OD-2). Archiving is gated on `content:check` passing over the real files (task 6.10), and the decisions are requested early (task 3.12). |
-| The guard text scan gives false positives or misses short strings | The 20-character floor is documented, and the owner confirms it (A3). The path rules cover the sources fully. |
+| The guard text scan gives false positives or misses short strings | The 20-character floor (OD-3) and the 8-word shingle rule (D3) keep false positives low; a short whole option of 20+ characters that the project also writes itself is the residual risk, reported by ID so the developer can reword. Strings below the floor are deliberately missed; the path and hash rules cover the sources fully. |
+| A renamed copy of a source PDF or an extracted image is committed | Hash checks over every staged or tracked blob (D3 rules 2–3); the PDF rule needs no dataset and runs in CI. |
+| A corrupt local dataset silently disables the scan | Fail closed (S1-13); only an absent dataset is a skip, and it is printed. |
+| Item-split words in the catalogue text layer (F9, monitor) | Not fixed speculatively. Task 7.5 runs NFR-34 after F1; a fix follows only if mismatches of this kind are observed. |
+| An image key without any description (F14, monitor) | Never silent: the ingestion stops and lists the key. All 100 alt texts currently resolve from the catalogue. |
+| Slice 1 does not run the CI build and e2e on the fixture (CF-07, deferred) | Slice 2 must point the CI build and e2e run at `CONTENT_DIR=content/fixture` and prove "CI runs without source PDFs" in full; recorded as a slice 2 task (task 7.6). |
 | Committed evidence contains real content or home paths | Reports hold counts and IDs only, and a test checks this. The existing pre-commit home-path rule applies; RED and smoke logs replace the home prefix with `~`. |

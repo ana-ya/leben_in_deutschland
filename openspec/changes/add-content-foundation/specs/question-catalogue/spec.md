@@ -175,6 +175,12 @@ Covers: FR-4
 - **THEN** validation fails and names G-209
 - **AND** the app shows the dataset as incomplete instead of crashing (see FR-86, owned by `content-ingestion`)
 
+#### Scenario: Image file name outside the naming rule is rejected without a file probe (derived)
+- **GIVEN** a copy of the fixture in which the question image of G-055 references `../outside.png` or `images/G-055.png/../../x.png` instead of `images/G-055.png`
+- **WHEN** `lib/content/loader.ts` validates it
+- **THEN** schema validation fails and names G-055
+- **AND** the loader performs no file-existence check or read for the rejected reference
+
 #### Scenario: Image attribution is specified elsewhere
 - **GIVEN** the use of catalogue images
 - **WHEN** attribution is tested

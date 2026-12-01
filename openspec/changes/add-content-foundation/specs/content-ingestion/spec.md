@@ -22,6 +22,13 @@ Covers: FR-83, NFR-37
 - **THEN** the question text and options shown equal the entry with the same question ID in `content/generated/`
 - **AND** no network request goes to a BAMF host or any other content source
 
+#### Scenario: A stray catalogue line stops the ingestion instead of being merged
+
+- **GIVEN** synthetic catalogue text items in which, below option B of question G-010, a line sits neither in the option column nor within the continuation line gap of option B
+- **WHEN** the catalogue parser runs on them
+- **THEN** it reports a parse error naming G-010 and does not append the line to any option or question text
+- **AND** the ingestion exits with a non-zero code and writes nothing to `content/generated/`
+
 ### Requirement: Source files are verified before generation
 
 Before generating, the ingestion SHALL check each source file against its SHA-256 hash recorded in `docs/input/sources/README.md` and check that the catalogue reads "Stand 07.05.2025"; if a file is missing or differs, it MUST stop with a non-zero exit code without writing a dataset and print which file is affected, where to download it and where to place it.
@@ -52,15 +59,16 @@ Covers: FR-84
 
 ### Requirement: Hand resolutions for unmatched answers
 
-The answer-key entries that do not match automatically (46 at present) and the image text alternatives not taken from the catalogue SHALL be resolved from the git-ignored local file `content/local/answer-resolutions.json`, which the ingestion applies; if an answer-key entry or an image text alternative remains unresolved, the ingestion MUST stop with a non-zero exit code without writing a dataset and list the affected question or image IDs.
+The answer-key entries that do not match automatically (their number is measured per run; design D5 records the current figure) and the image text alternatives not taken from the catalogue SHALL be resolved from the git-ignored local file `content/local/answer-resolutions.json`, which the ingestion applies; if an entry or image text alternative remains unresolved, the ingestion MUST stop with a non-zero exit code, write no dataset and list the affected IDs.
 
 Covers: FR-89
 
 #### Scenario: All unmatched entries are resolved by hand (local only; CI uses the synthetic fixture, FR-88)
 
-- **GIVEN** 414 entries match automatically and `content/local/answer-resolutions.json` holds a resolution for each of the other 46 question IDs
+- **GIVEN** N of the 460 answer-key entries match automatically and `content/local/answer-resolutions.json` holds a resolution for each of the other 460 − N question IDs
 - **WHEN** the developer runs `npm run content:ingest`
 - **THEN** the generated answer key contains exactly one correct option for each of the 460 questions
+- **AND** the printed counts state N automatic matches and 460 − N hand resolutions, and the two add up to 460
 
 #### Scenario: Unresolved entries stop the ingestion
 
@@ -91,6 +99,13 @@ Covers: FR-89
 - **WHEN** the developer runs `npm run content:ingest` with all other entries resolved
 - **THEN** the command exits with code 0 and the question image of G-055 in `content/generated/` has that description as its text alternative
 
+#### Scenario: Hand description for an image the catalogue already describes is an error
+
+- **GIVEN** the catalogue yields a text alternative for image `G-070` and the hand-resolution file also holds a description for `G-070`
+- **WHEN** the developer runs `npm run content:ingest` with all other entries resolved
+- **THEN** the command exits with a non-zero code and lists the image ID `G-070` as already described by the catalogue, without printing either description
+- **AND** no file in `content/generated/` is created or modified
+
 #### Scenario: Hand-resolution file is git-ignored
 
 - **GIVEN** the committed `.gitignore`
@@ -107,7 +122,7 @@ Covers: FR-85
 
 - **GIVEN** the committed `README.md`
 - **WHEN** an automated README check reads it
-- **THEN** it finds the public BAMF catalogue URL recorded in `docs/input/sources/README.md`, the name lid-einbuergerung.de for the answer PDF, the path `docs/input/sources/`, the command `npm run content:ingest`, and a statement that the source files and the generated content must not be committed
+- **THEN** it finds the public BAMF catalogue URL recorded in `docs/input/sources/README.md`, the name lid-einbuergerung.de for the answer PDF, the path `docs/input/sources/`, the command `npm run content:ingest`, a statement that the source files and the generated content must not be committed, and a setup step that points to `docs/content-preparation.md` for creating the root `content/topic-mapping.json` and `content/topic-review.md`
 
 #### Scenario: README setup steps reach a working app (manual, local only)
 
@@ -118,7 +133,7 @@ Covers: FR-85
 
 ### Requirement: Commit guard against third-party content
 
-A commit guard SHALL consist of a pre-commit hook and a repository check that CI also runs; it MUST fail if source PDFs, generated content (question or option text, images, image descriptions, answer key) or the hand-resolution file are staged or tracked, and the source, generated and local folders MUST be listed in `.gitignore`. Screenshots or recordings (A-35) are outside its scope.
+A commit guard SHALL consist of a pre-commit hook and a repository check that CI also runs; it MUST fail if source PDFs, generated content (question or option text, images, image descriptions, answer key) or the hand-resolution file are staged or tracked, by path or by content, and the source, generated and local folders MUST be listed in `.gitignore`. Screenshots or recordings (A-35) are outside its scope.
 
 Covers: FR-87
 
@@ -140,12 +155,76 @@ Covers: FR-87
 - **WHEN** the developer runs `git commit`
 - **THEN** the pre-commit hook exits non-zero, no commit is created, and the output names `content/local/answer-resolutions.json`
 
+#### Scenario: Protected paths match regardless of letter case
+
+- **GIVEN** the paths `DOCS/Input/Sources/Katalog.PDF`, `Content/Generated/questions.json` and `content/LOCAL/answer-resolutions.json`
+- **WHEN** the guard's path rules are applied to them
+- **THEN** all 3 paths are reported as violations, each with its rule
+
+#### Scenario: Renamed source PDF is blocked by its hash, also in CI
+
+- **GIVEN** no local dataset and a file whose SHA-256 equals one of the two hashes recorded in `docs/input/sources/README.md`, staged as `tests/data/sample.bin`
+- **WHEN** the developer runs `git commit`, and separately the CI repository check runs on a tree that tracks the same blob
+- **THEN** both fail and name `tests/data/sample.bin` as a copy of a source PDF, and no commit is created
+
+#### Scenario: Copied generated image is blocked by its hash (local only; CI uses the synthetic fixture, FR-88)
+
+- **GIVEN** a complete generated dataset and a staged `public/picture.png` byte-identical to `content/generated/images/G-055.png`
+- **WHEN** the developer runs `git commit`
+- **THEN** the pre-commit hook exits non-zero, no commit is created, and the output names `public/picture.png` and the image key `G-055`
+
 #### Scenario: Catalogue text copied outside the content folders blocks the commit (local only; CI uses the synthetic fixture, FR-88)
 
-- **GIVEN** a complete generated dataset is present in `content/generated/`
-- **AND** a staged file outside `docs/input/sources/`, `content/generated/` and `content/local/` (for example a test file) contains the text of a generated question or option
+- **GIVEN** a complete generated dataset with a question text of at least 8 words
+- **AND** a staged file outside `docs/input/sources/`, `content/generated/`, `content/local/` and `content/fixture/` contains 8 consecutive words of that text, re-cased, with straight instead of typographic quotes and wrapped across lines inside an escaped string literal
 - **WHEN** the developer runs `git commit`
 - **THEN** the pre-commit hook exits non-zero, no commit is created, and the output names that file's path and the question ID, without printing the matched text
+
+#### Scenario: Short catalogue string copied whole blocks the commit (local only; CI uses the synthetic fixture, FR-88)
+
+- **GIVEN** a complete generated dataset with an option text of 2 to 7 words and at least 20 normalised characters
+- **AND** a staged file outside the content folders contains that whole option text, bounded by non-word characters
+- **WHEN** the developer runs `git commit`
+- **THEN** the pre-commit hook exits non-zero and the output names the path and the question ID, without the text
+
+#### Scenario: Strings below the 20-character floor and partial runs are not flagged (local only; CI uses the synthetic fixture, FR-88)
+
+- **GIVEN** a complete generated dataset and a staged file outside the content folders that contains (a) a whole option text of fewer than 20 normalised characters, (b) a whole one-word option text of 20 or more characters and (c) 7 consecutive words of a question text that has at least 8 words
+- **WHEN** the developer runs `git commit` with nothing else staged
+- **THEN** the text scan reports no violation for that file and the commit is created
+- **AND** a file under a protected path is still blocked by the path rules whatever its length or content
+
+#### Scenario: Answer-key dump blocks the commit (local only; CI uses the synthetic fixture, FR-88)
+
+- **GIVEN** a complete generated dataset and a staged file outside the content folders with at least 20 lines that each pair a question ID with an answer letter A–D or index 0–3, at least 90 % of which equal the generated answer key
+- **WHEN** the developer runs `git commit`
+- **THEN** the pre-commit hook exits non-zero, no commit is created, and the output names the path and the number of matching pairs only, with no question ID and no answer
+
+#### Scenario: A few ID–answer pairs are not an answer-key leak (local only; CI uses the synthetic fixture, FR-88)
+
+- **GIVEN** a complete generated dataset and a staged test file with 5 lines pairing question IDs with answers that equal the generated key, and a second staged file with 40 such pairs of which at most 50 % equal the key
+- **WHEN** the developer runs `git commit` with nothing else staged
+- **THEN** the answer-key check flags neither file and the commit is created
+
+#### Scenario: Absent dataset is a visible skip
+
+- **GIVEN** a clone with no `content/generated/` directory and a tree with no protected path and no source PDF blob
+- **WHEN** the pre-commit hook or the CI repository check runs
+- **THEN** it exits with code 0 and prints that the text scan, the answer-key check and the image-hash check were skipped because no local dataset is present
+- **AND** the path rules and the source PDF hash check still ran
+
+#### Scenario: Corrupt or unreadable dataset fails closed (local only)
+
+- **GIVEN** `content/generated/` exists but `questions.json` or `answers.json` in it is missing, not valid JSON or not readable
+- **WHEN** the developer runs `git commit`
+- **THEN** the pre-commit hook exits non-zero, no commit is created, and the output states that the content scan was NOT RUN because the local dataset is unreadable, naming the affected file path
+
+#### Scenario: Files the text scan skips are reported
+
+- **GIVEN** a complete generated dataset and a staged binary file `docs/diagram.png` and a staged text file larger than 5 MB
+- **WHEN** the developer runs `git commit`
+- **THEN** the output lists both paths with their skip reason ("binary" or "too large") and a skipped count separate from the scanned count
+- **AND** the binary file is still checked against the source PDF and generated image hashes
 
 #### Scenario: Tracked content fails the CI repository check
 
@@ -157,7 +236,15 @@ Covers: FR-87
 
 - **GIVEN** a CI runner with no generated dataset
 - **WHEN** the repository check runs
-- **THEN** it applies only the path and glob rules for `docs/input/sources/*.pdf`, `content/generated/**` and `content/local/**`, reports that the text scan was skipped because no local dataset is present, and exits with code 0 on a tree that tracks none of these paths
+- **THEN** it applies the case-insensitive path rules for `docs/input/sources/*.pdf`, `content/generated/**` and `content/local/**` and the source PDF hash check to every tracked blob
+- **AND** it reports the dataset-dependent checks as skipped because no local dataset is present, and exits with code 0 on a tree that tracks none of these paths or blobs
+- **AND** "path rules only" means no dataset-dependent rule runs in CI: the source PDF hash check needs only the hashes recorded in `docs/input/sources/README.md`
+
+#### Scenario: Installing dependencies activates the hook
+
+- **GIVEN** a fresh clone
+- **WHEN** the developer runs `npm ci` (or `npm install`)
+- **THEN** `git config core.hooksPath` prints `.githooks`, so the pre-commit guard runs on the next commit
 
 #### Scenario: Ignore rules cover source, output and local folders
 
@@ -211,6 +298,7 @@ Covers: FR-88
 - **GIVEN** a CI runner with no file under `docs/input/sources/*.pdf` and no `content/generated/`
 - **WHEN** CI runs lint, unit tests, e2e tests and the build with `CONTENT_DIR=content/fixture`
 - **THEN** all of them exit with code 0 and none reports a missing source PDF or generated dataset
+- **AND** verification is partial in slice 1 (lint and unit tests); slice 2 points the CI build and e2e run at the fixture (CF-07, deferred)
 
 ### Requirement: Automated dataset check
 
@@ -249,6 +337,12 @@ Covers: NFR-32
 - **WHEN** the developer runs `npm run content:check`
 - **THEN** it exits with a non-zero code and states that the dataset is missing; it never reports "pass" over 0 questions
 
+#### Scenario: Check output prints only labels that match the ID schema
+
+- **GIVEN** a copy of the synthetic fixture in which the `id` field of the 17th question holds a sentence instead of an ID matching `^(G-[0-9]{3}|[A-Z]{2}-(0[1-9]|10))$`, pointed to by `CONTENT_DIR`
+- **WHEN** the structural check runs on it
+- **THEN** it exits with a non-zero code, and both the terminal output and the report refer to that entry by its position (question 17) and contain no part of the `id` value
+
 #### Scenario: CI runs the structural checks on the fixture
 
 - **GIVEN** the CI pipeline
@@ -273,6 +367,19 @@ Covers: NFR-34
 - **WHEN** the developer runs `npm run content:check`
 - **THEN** it exits with a non-zero code
 - **AND** both the terminal output and `docs/qa/content-check-report.md` name only the question ID and the option position "C" for the mismatch, and contain neither the dataset text nor the catalogue text
+
+#### Scenario: Line-break hyphenation does not cause a mismatch (unit test on synthetic text)
+
+- **GIVEN** a synthetic catalogue text that breaks a word across two printed lines with a hyphen, and a dataset text holding the word joined without that hyphen, and a second pair in which the dataset holds the line-end hyphen and the catalogue does not
+- **WHEN** the comparison runs
+- **THEN** it reports 0 mismatches for both pairs
+- **AND** a dataset text that differs in any other character from the catalogue text still reports a mismatch with its ID and position
+
+#### Scenario: A short option matches only as a whole token (unit test on synthetic text)
+
+- **GIVEN** a synthetic question whose option C is "7" in the dataset while the catalogue window of that question contains "17" and no standalone "7"
+- **WHEN** the comparison runs
+- **THEN** it reports a mismatch for that question ID at position "C"
 
 #### Scenario: Catalogue PDF unavailable (derived)
 
@@ -316,3 +423,42 @@ Covers: NFR-37
 - **WHEN** `git ls-files content docs/qa/content-check-report.md` is run
 - **THEN** every listed path matches one of `content/schema/**`, `content/fixture/**`, `content/topic-mapping.json`, `content/topic-review.md` or `docs/qa/content-check-report.md`
 - **AND** no path under `content/generated/` or `content/local/` is listed
+
+## ADDED Requirements
+
+### Requirement: Deterministic automatic answer matching
+
+The ingestion SHALL treat an answer-key entry as matched automatically only when, after matching normalisation, the marked answer text equals exactly one of the question's 4 options, or the numeric-answer rule selects exactly one option; every other entry MUST stay unmatched for a hand resolution (FR-89), and the answer section MUST hold exactly one entry per catalogue question ID.
+
+Covers: FR-3, FR-83, FR-89
+
+#### Scenario: Marked text equals one option after normalisation
+
+- **GIVEN** a synthetic question whose option B differs from the marked answer text only by typographic versus straight quotes, a dash variant, a no-break space and Unicode composition (NFC)
+- **WHEN** the matcher runs
+- **THEN** the entry is matched automatically with option B
+
+#### Scenario: Marked text equal to two options stays unmatched
+
+- **GIVEN** a synthetic question whose options A and C both equal the marked answer text after normalisation
+- **WHEN** the matcher runs
+- **THEN** the entry is unmatched and its question ID is listed for a hand resolution
+
+#### Scenario: Numeric-answer rule selects the option the marked text ends in
+
+- **GIVEN** a synthetic question whose 4 options are exactly "1", "2", "3" and "4" after normalisation, and a marked answer text that equals no option and ends in the standalone digit "3"
+- **WHEN** the matcher runs
+- **THEN** the entry is matched automatically with option C and counted as an automatic match
+
+#### Scenario: Numeric-answer rule rejects ambiguous or non-numeric cases
+
+- **GIVEN** synthetic questions, each with a marked text that equals no option: (a) options "1" to "4", marked text ends in "7"; (b) options "2", "2", "3", "4", marked text ends in "2"; (c) options "1", "2", "3", "10", marked text ends in "3"; (d) options "1" to "4", marked text ends in "12"; (e) options "1" to "4", marked text contains "3" but ends in a letter
+- **WHEN** the matcher runs
+- **THEN** all 5 entries are unmatched and their question IDs are listed for a hand resolution
+
+#### Scenario: Answer section with a missing, duplicate or unknown entry stops the ingestion
+
+- **GIVEN** synthetic answer text items that yield 459 entries, or a duplicate entry for G-100, or an entry for an ID not in the catalogue, or 15 instead of 16 Land sections
+- **WHEN** the answer parser runs
+- **THEN** it reports an integrity error naming the missing, duplicate or unknown ID or the section count
+- **AND** the ingestion exits with a non-zero code and writes nothing to `content/generated/`

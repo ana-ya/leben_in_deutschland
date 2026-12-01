@@ -193,6 +193,7 @@
       "id": "FR-3",
       "specs": [
         "openspec/specs/question-catalogue/spec.md",
+        "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md",
         "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md"
       ],
       "planned": true,

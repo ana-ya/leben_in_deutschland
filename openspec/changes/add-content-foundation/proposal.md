@@ -30,7 +30,8 @@ needed now, so that "complete" and "incomplete" have one definition. Slice 2 use
   2. PDF text, bold and per-XObject image extraction (ADR-0004, accepted by the owner on 2026-12-01: `unpdf`
      2.2.3; amended and re-approved after the spike, S1-7: `fontExtraProperties: true`, header logo excluded,
      no canvas);
-  3. answer matching;
+  3. answer matching: exactly one option equal after normalisation, or the deterministic numeric-answer rule
+     (S1-14); everything else goes to hand resolution;
   4. hand resolutions from `content/local/answer-resolutions.json` (FR-89): answer-key entries and the image
      text alternatives not taken from the catalogue;
   5. an atomic write to `content/generated/` (FR-83).
@@ -41,12 +42,19 @@ needed now, so that "complete" and "incomplete" have one definition. Slice 2 use
   be complete, with every flagged entry decided, before the slice is archived (owner 2026-12-01). The local classification procedure is documented in
   `docs/content-preparation.md`.
 - **Commit guard (FR-87):**
-  - `scripts/content/guard.mjs` holds the path rules and the local text scan;
+  - `scripts/content/guard.mjs` holds the case-insensitive path rules and a source-PDF hash check over every
+    blob (both also in CI), and, with a local dataset, generated-image hashes, an 8-word normalised text-shingle
+    scan with the 20-character floor, and an answer-key leak check; an absent dataset is a visible skip, a
+    corrupt one fails closed (S1-12, S1-13);
   - `scripts/hooks-pre-commit.mjs` calls it (this file is not integrity-locked);
   - a Vitest repository check over `git ls-files` runs in CI;
   - `.gitignore` gets the rules for `content/generated/` and `content/local/`.
 - **README:** a new `README.md` with the content-setup section (FR-85). Slice 8 adds the legal parts.
 - **Evals:** 3 error-clarity eval cases in `evals/cases/content.eval.ts`.
+- **Review round 1 (owner decisions S1-11 to S1-16):** parser fixes F1–F4 and smaller fixes, the guard
+  improvements above, ID-only check output, and the reconciled answer counts. Spec scenarios are count-agnostic;
+  the measured figures (2026-12-01: 441 automatic / 19 unmatched; 458 / 2 expected with the numeric-answer rule)
+  live in design D5 and the smoke evidence. Work is in tasks §7, before the §6 archive steps.
 - No UI and no route. S0 is slice 2. Rendering FR-4, FR-8 and FR-9 on screens is slices 5 and 6.
 
 ## Impact
@@ -69,4 +77,7 @@ needed now, so that "complete" and "incomplete" have one definition. Slice 2 use
   2026-12-01 after the task 1.4 spike, S1-7, evidence `spike-evidence.txt`).
 - **Spike correction (COR-4):** the earlier claim of 21 image questions was wrong. The catalogue has 43 image
   questions and 100 images; the owner approved the FR-4 amendment (`docs/qa/phase-4/slice-1-owner-decisions.md`).
+- **Count correction (COR-5):** the 414/46 answer split was wrong; FR-3, FR-89 and A-24 are amended in
+  `docs/requirements.md` in parallel (S1-15). The archive waits for the owner's hand resolutions (G-014, G-239)
+  and the task 3.12 topic review (S1-16).
 - **Depends on:** nothing. Slices 2 to 8 read `lib/content/**` and the fixture as read-only (plan § 3.1).

@@ -23,3 +23,17 @@ Date: 2026-12-01 (Europe/Berlin). Context: the task 1.4 spike
 | S1-8 | Picture options in slice 5 use a Klar-derived layout (a 2×2 grid of selectable image cards) without a separate design input; they are reviewed at the slice 5 vision checks. |
 | S1-9 | Topic keys: `politik`, `geschichte`, `gesellschaft`. |
 | S1-10 | COR-4 is dispositioned `resolved` once the amendments land, with the amended FR-4 as evidence. |
+
+## Decisions on the slice 1 review gate (owner, 2026-12-01)
+
+Review findings: code review F1–F15, security review SEC-1–SEC-10, spec audit CF-01–CF-11
+(consolidated in `openspec/changes/add-content-foundation/review-findings.json`).
+
+| ID | Decision |
+|---|---|
+| S1-11 | Approve the parser fixes (F1 hyphenation-agnostic comparison, F2 hyphen joining, F3 option continuation lines, F4 answer-section integrity) and the smaller fixes. |
+| S1-12 | Approve the commit-guard improvements, kept proportionate to accidental disclosure: avoid unnecessary complexity and excessive false positives. |
+| S1-13 | An absent local dataset and an existing but corrupt or unreadable dataset are different states: absent stays a visible skip (fresh clones and CI work without real content); corrupt or unreadable fails closed. |
+| S1-14 | Approve a deterministic matching rule for the numeric-answer case (all 4 options a single digit; the marked answer ends in exactly one of them). Regression tests must prove the rule is unambiguous. |
+| S1-15 | Reconcile the measured answer counts across all affected requirements, specs, design and tasks, through the amendment and correction procedures; preserve executed RED/GREEN evidence. |
+| S1-16 | Scope stays limited to slice 1. The owner resolves G-014 and G-239 by hand and reviews the flagged topic-mapping cases; stop before archiving while owner input is pending. |
