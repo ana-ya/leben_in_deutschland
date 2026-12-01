@@ -198,12 +198,16 @@
       ],
       "planned": true,
       "tests": [
+        "lib/content/ingest/match.r1.test.ts",
         "lib/content/ingest/match.test.ts",
+        "lib/content/ingest/parse-answers.r1.test.ts",
         "lib/content/ingest/parse-answers.test.ts",
+        "lib/content/ingest/parse-catalogue.r1.test.ts",
         "lib/content/ingest/parse-catalogue.test.ts",
         "lib/content/ingest/resolutions.test.ts",
         "lib/content/loader.test.ts",
         "lib/content/local-dataset.test.ts",
+        "lib/content/normalize.test.ts",
         "lib/content/schema.test.ts",
         "lib/content/validate.test.ts"
       ],
@@ -219,9 +223,11 @@
       "planned": true,
       "tests": [
         "lib/content/ingest/parse-catalogue.test.ts",
+        "lib/content/ingest/resolutions.r1.test.ts",
         "lib/content/ingest/resolutions.test.ts",
         "lib/content/loader.test.ts",
         "lib/content/local-dataset.test.ts",
+        "lib/content/schema.r1.test.ts",
         "lib/content/schema.test.ts",
         "lib/content/validate.test.ts",
         "tests/content/ingest.int.test.ts"
@@ -255,6 +261,7 @@
         "lib/content/topic-review.test.ts",
         "lib/content/validate.test.ts",
         "tests/content/check.int.test.ts",
+        "tests/content/readme.r1.test.ts",
         "tests/content/readme.test.ts"
       ],
       "recordings": []
@@ -783,9 +790,13 @@
       ],
       "planned": true,
       "tests": [
+        "lib/content/ingest/match.r1.test.ts",
         "lib/content/ingest/match.test.ts",
+        "lib/content/ingest/parse-answers.r1.test.ts",
         "lib/content/ingest/parse-answers.test.ts",
+        "lib/content/ingest/parse-catalogue.r1.test.ts",
         "lib/content/ingest/parse-catalogue.test.ts",
+        "lib/content/normalize.test.ts",
         "tests/content/ingest.int.test.ts"
       ],
       "recordings": []
@@ -798,6 +809,7 @@
       ],
       "planned": true,
       "tests": [
+        "lib/content/ingest/sources.r1.test.ts",
         "lib/content/ingest/sources.test.ts",
         "tests/content/ingest.int.test.ts",
         "evals/cases/content.eval.ts"
@@ -813,6 +825,7 @@
       ],
       "planned": true,
       "tests": [
+        "tests/content/readme.r1.test.ts",
         "tests/content/readme.test.ts"
       ],
       "recordings": []
@@ -839,7 +852,10 @@
       "planned": true,
       "tests": [
         "tests/content/guard.int.test.ts",
+        "tests/content/guard.r1.int.test.ts",
+        "tests/content/guard.r1.test.ts",
         "tests/content/guard.test.ts",
+        "tests/content/hooks-install.int.test.ts",
         "tests/content/repo-guard.test.ts"
       ],
       "recordings": []
@@ -872,6 +888,8 @@
       ],
       "planned": true,
       "tests": [
+        "lib/content/ingest/match.r1.test.ts",
+        "lib/content/ingest/resolutions.r1.test.ts",
         "lib/content/ingest/resolutions.test.ts",
         "tests/content/guard.test.ts",
         "tests/content/ingest.int.test.ts",

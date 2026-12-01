@@ -10,10 +10,10 @@ Result: PASS, 116 warning(s)
 |---|---|---|---|---|
 | FR-1 | yes | yes | 4 | - |
 | FR-2 | yes | yes | 4 | - |
-| FR-3 | yes | yes | 8 | - |
-| FR-4 | yes | yes | 7 | - |
+| FR-3 | yes | yes | 12 | - |
+| FR-4 | yes | yes | 9 | - |
 | FR-6 | yes | yes | - | - |
-| FR-7 | yes | yes | 6 | - |
+| FR-7 | yes | yes | 7 | - |
 | FR-8 | yes | yes | 2 | - |
 | FR-82 | yes | yes | 2 | - |
 | FR-9 | yes | yes | - | - |
@@ -65,13 +65,13 @@ Result: PASS, 116 warning(s)
 | FR-62 | yes | yes | - | - |
 | FR-66 | yes | yes | - | - |
 | FR-80 | yes | yes | - | - |
-| FR-83 | yes | yes | 4 | - |
-| FR-84 | yes | yes | 3 | - |
-| FR-85 | yes | yes | 1 | - |
+| FR-83 | yes | yes | 8 | - |
+| FR-84 | yes | yes | 4 | - |
+| FR-85 | yes | yes | 2 | - |
 | FR-86 | yes | yes | - | - |
-| FR-87 | yes | yes | 3 | - |
+| FR-87 | yes | yes | 6 | - |
 | FR-88 | yes | yes | 3 | - |
-| FR-89 | yes | yes | 4 | - |
+| FR-89 | yes | yes | 6 | - |
 
 ## Failures
 

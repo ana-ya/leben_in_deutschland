@@ -1,0 +1,285 @@
+RED evidence: add-content-foundation, review round 1, task 7.1 (failing tests first, before any §7.2 code).
+Counts, test names and failure reasons only; no content text (all test strings are synthetic, T-2 pattern; the
+real PDFs and any real content/generated/ are never read). Home prefix replaced by "~".
+Date: 2026-12-01 23:35 CET (Europe/Berlin). Branch slice/1-content-foundation, HEAD dc71fae.
+Node v24.10.0, Vitest 5.1.2. red-evidence.txt (section 2 RED) is unchanged (S1-15).
+
+State at the time of the run: the round-0 implementation (green) is in place; no §7.2 change exists. No
+implementation file was modified (lib/content/*.ts non-test, lib/content/ingest/*.ts non-test,
+scripts/content/*, scripts/hooks-pre-commit.mjs, package.json untouched). The 22 round-0 test files still match
+their fingerprints in red-evidence.txt except the 2 deliberate edits listed in section 4.
+
+Baseline immediately before writing the tests (same tree, round-0 tests only):
+  npm run test:run          -> exit 0   Test Files 15 passed | 1 skipped (16); Tests 183 passed | 6 skipped (189)
+  npm run test:integration  -> exit 0   Test Files 3 passed (3);                 Tests 22 passed (22)
+
+======================================================================================================
+1. Executed commands (round-1 tests present)
+======================================================================================================
+
+$ npm run test:run                         -> exit 1
+  Scope: 26 test file(s) in layer 'unit'
+  Test Files  10 failed | 15 passed | 1 skipped (26)
+       Tests  116 failed | 252 passed | 6 skipped (374)
+  Round-0 unit tests: 183 passed, 6 skipped, 0 failed (unchanged; the 6 skips are the documented local-only skips).
+  New unit tests: 185 = 116 FAIL + 69 PASS (section 3 explains every pass).
+
+$ npm run test:integration                 -> exit 1
+  Scope: 6 test file(s) in layer 'integration'
+  Test Files  4 failed | 2 passed (6)
+       Tests  21 failed | 29 passed (50)
+  Round-0 integration tests: 22 passed, 0 failed (one of them deliberately edited, CF-10, section 4).
+  New integration tests: 28 = 21 FAIL + 7 PASS.
+
+  Transform / syntax / parse / import errors in any test file: 0 (grep for SyntaxError, "Transform failed",
+  "Failed to load", "Cannot find module" over both runs: 0 hits). Every failure is an assertion failure or a
+  missing round-1 export reported at runtime ("... does not export <name> (review round 1, not implemented)").
+
+$ npx tsc --noEmit -p .                    -> exit 0 (new exports are reached through typed namespace access,
+                                              so the pre-commit tsc stays green; no ts-expect-error used)
+$ npm run lint                             -> exit 0
+
+======================================================================================================
+2. Per-file census of the new cases (FAIL / PASS) and failure reasons
+======================================================================================================
+
+lib/content/normalize.test.ts (NEW, unit)                             13 FAIL / 7 PASS   @trace FR-83, FR-3
+  FAIL x6 F2 joinLines: "- und", "- oder", "- bzw.", "- sowie" kept with a space; hyphen after an all-caps
+          abbreviation (EU-weit) and after a digit (3-fache) kept. Reason: assertion, e.g. got "...Bundesund..."
+          for "...Bundes- und...", "...EUweite...", "...3- fache...".
+  FAIL x7 F8 matchingKey (quotes „“” ‚‘’ «», dashes – — ‑, NFC, NBSP/soft hyphen/whitespace, idempotent).
+          Reason: missing export "lib/content/normalize.ts does not export matchingKey".
+  PASS x7 see section 3 (A).
+
+lib/content/ingest/match.r1.test.ts (NEW, unit)                       10 FAIL / 22 PASS  @trace FR-3, FR-89, FR-83
+  FAIL F8: option B equal up to typographic quotes, en dash, NBSP and NFC -> B. Reason: got unmatched.
+  FAIL F8: options A and C both equal after normalisation -> unmatched. Reason: current matcher matched C only.
+  FAIL x6 numeric rule positives: options 1-4 + text ending in "3" -> C; trailing whitespace; "0" option;
+          NBSP-padded digit options; "...Zahl3"; option order 4,3,2,1. Reason: got unmatched.
+  FAIL deterministic repeat (options 1-4, ends in "1" -> A). Reason: got unmatched.
+  FAIL mixed batch (rule hit G-014, exact hit G-015, "...12" G-239 unmatched). Reason: G-014 unmatched.
+  PASS x22 see section 3 (B): the 5 spec ambiguity cases, 10 further non-match cases, picture options,
+          exact-precedence cases.
+
+lib/content/ingest/parse-catalogue.r1.test.ts (NEW, unit)             5 FAIL / 2 PASS    @trace FR-83, FR-3
+  FAIL x4 F3 stray line (spec scenario: outside column AND gap; in column beyond gap; within gap outside
+          column; between question text and first option) -> error naming G-010, never merged.
+          Reason: assertion, no error naming G-010 (the line was merged into option B / question text).
+  FAIL F2 in the parser ("Bundes-"+"und ...", "EU-"+"weite ..."). Reason: got "...Bundesund...".
+  PASS x2 see section 3 (C).
+
+lib/content/ingest/parse-answers.r1.test.ts (NEW, unit)               7 FAIL / 3 PASS    @trace FR-83, FR-3
+  FAIL F4 459 entries (G-100 missing), missing HE-05, duplicate G-100, unknown BY-11, 15 Land sections.
+          Reason: assertion; current errors are "question number 101 where 100 was expected" without the ID,
+          and BY-11 / 15 sections produce no error at all.
+  FAIL x2 F7 one font-name error per page with the count. Reason: one error per item (3 errors for page 2).
+  PASS x3 see section 3 (D).
+
+lib/content/ingest/sources.r1.test.ts (NEW, unit)                     5 FAIL / 7 PASS    @trace FR-84
+  FAIL x5 F10 checkStand accepts "Stand: 07. 05. 2025", "Stand 07 .05 .2025", "Stand : 07.05.2025",
+          "Stand:<LF>07.05.<LF>2025", NBSP variant. Reason: assertion, false.
+  PASS x7 see section 3 (E).
+
+lib/content/ingest/resolutions.r1.test.ts (NEW, unit)                 3 FAIL / 2 PASS    @trace FR-89, FR-4
+  FAIL CF-06 hand description for G-070 (catalogue-described) is an error naming G-070. Reason: no error.
+  FAIL the error contains neither description (requires an error first). Reason: no error to inspect.
+  FAIL not downgraded to a notice / hand text never replaces the catalogue text. Reason: notice emitted.
+  PASS x2 see section 3 (F).
+
+lib/content/ingest/compare.r1.test.ts (NEW, unit)                     7 FAIL / 6 PASS    @trace NFR-34
+  FAIL x4 F1 line-end hyphen optional on both sides (catalogue "Ant-<LF>wort" vs dataset "Antwort" and
+          "Ant-wort"; "Baden-<LF>Württemberg" vs "Baden-Württemberg"; both pairs in one stream).
+          Reason: assertion, mismatch reported.
+  FAIL x3 CF-09 whole-token rule ("7" inside "17" -> mismatch C; "Ab" inside "Abend" -> mismatch A; a
+          standalone "7" in the next question's window does not satisfy G-001). Reason: no mismatch reported.
+  PASS x6 see section 3 (G).
+
+lib/content/schema.r1.test.ts (NEW, unit)                             21 FAIL / 9 PASS   @trace FR-4
+  FAIL x2 questionSchema rejects G-055 with "../outside.png" / "images/G-055.png/../../x.png".
+  FAIL x16 imageSchema rejects malformed names (absolute, backslash, .PNG, lower-case ID, G-55, -5, -0,
+          BY-11, BY-00, sub-folder, .png.png, .svg, no folder, "./", NUL, trailing space).
+          Reason: assertion, safeParse succeeded.
+  FAIL x3 validate never probes a rejected reference (spy on the injected imageExists): G-055 x2 and option
+          C of BY-01. Reason: the spy was called with "../outside.png" etc.
+  PASS x9 see section 3 (H).
+
+tests/content/guard.r1.test.ts (NEW, unit; runs in CI)               43 FAIL / 10 PASS  @trace FR-87
+  FAIL x2 SEC-6 case-insensitive path rules (spec 3 paths; "content\Generated\x.json").
+          Reason: only DOCS/Input/Sources/Katalog.PDF reported.
+  FAIL x12 F6 parity guard normalize === matchingKey on 11 samples + 1 non-vacuity case.
+          Reason: missing export matchingKey (11); assertion "„x“ – Ä" vs "\"x\" - Ä" (1).
+  FAIL x4 SEC-2 text scan flags: 8-word run re-cased/re-quoted/escaped/wrapped; HTML entities; \t and \'
+          escapes; re-cased short option with NBSP. Reason: assertion, [] returned.
+  FAIL x2 SEC-2 false-positive control: one long word not flagged; short option inside longer words not
+          flagged. Reason: assertion, flagged by the current substring scan.
+  FAIL x11 SEC-3 answer-key leak (20 letter pairs, 20 index pairs, 18/20 flagged, 17/20 not, 19 not, 5 not,
+          40 at 50 % not, per-distinct-ID, standalone token, 40-char window, JSON dump).
+          Reason: missing export findAnswerKeyLeaks.
+  FAIL x5 SEC-1/CF-04/SEC-4 CI repository check without a dataset: renamed source-PDF blob flagged; clean
+          tree logs the 3 dataset checks as skipped; log states path rules and source PDF hash check ran;
+          other binary not flagged; this repository has no source-PDF blob. Reason: hashViolations undefined
+          (4); log lacks the "ran" lines (1).
+  FAIL x7 S1-13 pre-commit dataset states: absent -> skip line must also name the answer-key and image-hash
+          checks; questions.json missing / answers.json missing / questions.json invalid / answers.json
+          invalid / images not a directory / questions.json unreadable (chmod 000) -> non-zero with "content
+          scan NOT RUN" + path. Reason: exit 0 ("text scan skipped" or "text scan run ... clean" or "text scan
+          NOT RUN" logged without failing).
+  PASS x10 see section 3 (I).
+
+tests/content/readme.r1.test.ts (NEW, unit)                           2 FAIL / 1 PASS    @trace FR-85, FR-7
+  FAIL CF-08 a numbered setup step points to docs/content-preparation.md and names content/topic-mapping.json
+          and content/topic-review.md. Reason: the only mention is the trailing paragraph, not a step.
+  FAIL that step comes after the ingestion step. Reason: no such step (index -1).
+  PASS x1 see section 3 (J).
+
+tests/content/check.r1.int.test.ts (NEW, integration)                 4 FAIL / 1 PASS    @trace NFR-34, NFR-32
+  FAIL CF-03 end-to-end runCheck (fake extractor, synthetic catalogue bytes + hash-override README) with
+          option C of G-002 altered: terminal must name "G-002 C". Reason: the terminal line has the
+          mismatch count only.
+  FAIL x2 SEC-9/F5 malformed id of the 17th question (sentence; path/markup): terminal and report must say
+          "question 17" and contain no part of the id. Reason: terminal has no "question 17".
+  FAIL well-formed failing ID (G-007, 3 options) also named on the terminal. Reason: terminal lists check
+          names only.
+  PASS x1 see section 3 (K).
+
+tests/content/guard.r1.int.test.ts (NEW, integration; real git commits through a pre-commit hook)
+                                                                      9 FAIL / 5 PASS    @trace FR-87
+  FAIL renamed source PDF staged as tests/data/sample.bin, no dataset -> refused. Reason: commit created.
+  FAIL clean commit without dataset prints skip of the answer-key and image-hash checks. Reason: missing.
+  FAIL copied generated image public/picture.png -> refused naming G-055. Reason: commit created.
+  FAIL 8-word run re-cased/re-quoted/escaped/wrapped -> refused naming G-042. Reason: commit created.
+  FAIL below floor + single long word + 7-word run -> commit created. Reason: refused (long word flagged).
+  FAIL answer-key dump (20 pairs) -> refused with path and count only. Reason: commit created.
+  FAIL binary + > 5 MiB file listed with "binary" / "too large" and a skipped count. Reason: not listed.
+  FAIL x2 corrupt dataset (answers.json missing; questions.json invalid JSON) -> refused, "content scan NOT
+          RUN" + path. Reason: commit created.
+  PASS x5 see section 3 (L).
+
+tests/content/hooks-install.int.test.ts (NEW, integration)            2 FAIL / 1 PASS    @trace FR-87
+  FAIL package.json declares scripts.prepare. Reason: undefined.
+  FAIL after `npm ci` in a fresh git work tree (package.json copy without dependencies, scripts/ and
+          .githooks/ copied; real npm lifecycle, --offline) `git config core.hooksPath` prints .githooks.
+          Reason: empty output.
+  PASS x1 see section 3 (M).
+
+tests/content/ingest.int.test.ts (EDITED, integration; 6 appended round-1 cases)
+                                                                      6 FAIL / 8 PASS    @trace FR-83, FR-84, FR-89, FR-4
+  FAIL numeric rule end to end: G-012 with options 1-4 and a marked text ending in "1" -> exit 0 and
+          "answers: 458 matched automatically + 2 by hand = 460". Reason: exit 1, G-012 unresolved.
+  FAIL CF-06 hand description for G-070 -> non-zero, lists G-070, no description, nothing written. Reason: exit 0.
+  FAIL F3 stray line below option B of G-010 -> non-zero, names G-010, nothing written. Reason: exit 0.
+  FAIL F4 answer section without G-100 -> output names G-100. Reason: output names numbers only.
+  FAIL F10 matching hash without the Stand line -> "layout/extraction" message, no download instruction.
+          Reason: the current message is "Wrong catalogue version ... Download that version ...".
+  FAIL F10 "Stand: 07. 05. 2025" accepted -> exit 0. Reason: exit 1 (Stand not found).
+  PASS x8 = the 8 round-0 cases (one edited, section 4).
+
+======================================================================================================
+3. New cases that pass now, and why none is vacuous
+======================================================================================================
+They are controls (they prove the setup reaches the behaviour under test) or regression guards for
+behaviour that is already correct and must stay correct after §7.2. Each inspects real, non-empty input.
+  (A) normalize: upper-case and digit continuations keep the hyphen; "Synthe-"+"tische" and "Unter-"+"frage"
+      joined; "undenkbare" is not the conjunction "und"; mixed-case word is not an abbreviation; normalizeText
+      and joinLines keep typographic quotes/dashes (F8 "stored text unchanged").
+  (B) match: the 5 spec ambiguity cases (a)-(e) and 10 further non-match cases (trailing "." and ")", "Nr. 23",
+      "2,5", empty, whitespace-only, Arabic-Indic and superscript digits, "l" option, empty option), picture
+      options never use the rule, "Bild 3" exact, 0/2 marked texts, exact precedence (one hit wins; "3" exact;
+      exact conflict 2,2,3,4 not rescued), stored option text unchanged. The current matcher leaves all of these
+      unmatched / exact, which IS the specified result; they are the S1-14 regression proof that the rule is
+      unambiguous and must still pass once the rule exists (they cannot be red before it exists).
+  (C) parse-catalogue: legitimate same-column continuation lines are still joined (F3 must not over-reject);
+      typographic quotes kept in stored text.
+  (D) parse-answers: the complete document has no integrity error (control); errors carry no option text;
+      entries follow allQuestionIds order (460).
+  (E) sources: "Stand:07.05.2025" (already accepted) and 6 rejections that must stay rejected.
+  (F) resolutions: G-055 without catalogue description is filled by hand without error (control); a
+      whitespace-only catalogue description counts as none.
+  (G) compare: other differences still mismatch (dropped letter; mid-line hyphen not optional; "Antwortt";
+      question position); standalone "7" and "7." match (controls for CF-09).
+  (H) schema: 7 valid image names are accepted (controls for SEC-8); the loader marks both traversal copies
+      "incomplete" naming G-055 (already true via the naming check; kept as the spec's loader-level assertion).
+  (I) guard unit: look-alike paths not protected; text scan flags a whole short option, an image description,
+      several IDs once each; 7-word run, < 20 chars, reordered and altered runs, empty catalogue not flagged;
+      complete dataset + harmless file exits 0.
+  (J) readme: the content setup is a numbered list (setup check).
+  (K) check: the unaltered generated copy compares with 0 mismatches and exits 0 (proves the fake extractor
+      and hash-override README reach the word-for-word step, so the CF-03 failure is about the terminal).
+  (L) guard int: whole short option refused; protected path refused whatever its content; 5 pairs + 40 at
+      50 % create the commit; image description refused; whole long question refused.
+  (M) hooks-install: npm ci outside a git work tree succeeds (the helper must not fail there).
+
+======================================================================================================
+4. Deliberate edits to round-0 test files (each justified by the amended spec / design)
+======================================================================================================
+tests/content/ingest.int.test.ts
+  - Edit 1 (CF-10): "unresolved answers exit non-zero, list exactly the unresolved ID" (1 ID: BY-05) became
+    "... list exactly the 2 unresolved IDs ... (CF-10)". Justification: content-ingestion spec delta lines
+    73-79, "Unresolved entries stop the ingestion": GIVEN the file "lacks resolutions for 2 of the unmatched
+    question IDs", THEN "the output lists exactly those 2 question IDs". A third unmatched ID (HE-05, two bold
+    options) is resolved, and the assertion is the exact set of question-ID tokens in the output
+    ({BY-05, G-010}) — stronger than the old contains / not-contains pair. This is a test-only fix: it passes on
+    the round-0 implementation (the behaviour was right; the test did not match the scenario).
+  - Edit 2 (harness, no assertion change): the Env gained optional `answerOptions` (merged over the default
+    G-010/BY-05 marks) and `editCatalogue`; the import list gained `type AnswerOptions`. All 8 round-0 cases
+    behave identically (8/8 pass).
+  - Appended: the 6 round-1 cases of section 2, in one clearly marked block.
+tests/content/guard.int.test.ts
+  - "with a local dataset present, refuses a staged file containing a catalogue string": the synthetic temp
+    dataset gained content/generated/answers.json and content/generated/images/G-042.png. Justification:
+    S1-13 and content-ingestion spec delta lines 216-220 ("Corrupt or unreadable dataset fails closed": a
+    content/generated/ with answers.json missing must fail closed with "content scan NOT RUN") and design D3
+    "Dataset states" (*Present*: questions.json and answers.json parse and images/ is readable). With only
+    questions.json the amended guard would correctly refuse WITHOUT running the text scan, so the case would no
+    longer test the text scan. No assertion changed; it still passes (5/5).
+No other round-0 test file changed (shasum -c against the red-evidence.txt fingerprint: 20 OK, the 2 above differ).
+
+======================================================================================================
+5. Contracts the new tests define for §7.2 (from the spec deltas and design)
+======================================================================================================
+  lib/content/normalize.ts       matchingKey(s) (F8); joinLines F2 rule.
+  lib/content/ingest/match.ts    matchAnswers unchanged signature; F8 key; numeric-answer rule (D5).
+  lib/content/ingest/parse-*.ts  F3 errors name the ID; F4 errors name missing/duplicate/unknown ID or
+                                 "section" + 15 + 16; F7 one error per page with the count.
+  lib/content/ingest/sources.ts  checkStand with whitespace; ingest message for a matching hash without the
+                                 Stand line says layout/extraction, no download instruction (F10).
+  lib/content/schema.ts          imageSchema.file restricted (SEC-8); validate.ts never calls imageExists for
+                                 a name that fails the rule.
+  scripts/content/check.ts       terminal names "G-002 C" for a mismatch and failing IDs; "question 17" for a
+                                 malformed id (never its value), in terminal and report.
+  scripts/content/guard.mjs      case-insensitive PATH_RULES; normalize === matchingKey; findTextViolations
+                                 with D3 rules; findAnswerKeyLeaks(files, answers) -> {path, pairs, agreeing}[];
+                                 runRepoCheck(...).hashViolations: {path, kind: "source-pdf" |
+                                 "generated-image", key?}[]; skip/ran log lines; runPreCommitGuard fails
+                                 closed on a corrupt dataset with "content scan NOT RUN" + path; skipped files
+                                 listed with "binary" / "too large" and a skipped count.
+  package.json                   scripts.prepare; its helper under scripts/ (the hook-install test copies
+                                 scripts/ and .githooks/ only).
+
+Known gaps (deliberate, not in the 7.1 case list): SEC-10 (execFileSync in scripts/hooks-pre-commit.mjs),
+F11-F13 and F15 (CLI helper reuse, engines, generator dotfiles, zod pin) have no new tests here; F12/F15 are
+package.json pins checked at review, F13 is covered by the existing `generate --check` drift test once the
+generator changes. The loader's own fs probe is observed through validate's injected imageExists (the loader
+passes existsSync there); fs itself is not spied.
+
+======================================================================================================
+6. Test-file fingerprint at RED r1 (2026-12-01)
+======================================================================================================
+  shasum -a 256 <files below>
+
+b0240402a4ba84003489a7d17a2fd783a6cb52bdae73e8d530d4eb7528314566  lib/content/normalize.test.ts
+fe702eaadbbf3b55e93c85a57277f8393c6abb0e720e316ffaac4c33a1c8cfd2  lib/content/schema.r1.test.ts
+82ec58817bc1a3ee16b7a4467bc963a293308dedfdbef276703bca05e6adb9d9  lib/content/ingest/compare.r1.test.ts
+6fd4241db94afce129196b0fa41967d1348cd63198816a518074450347fd2c15  lib/content/ingest/match.r1.test.ts
+35d13d8494906667e5986f9ee80fb8ea3b34e59cce7115199938440861b001b4  lib/content/ingest/parse-answers.r1.test.ts
+f635d1e799c3115ffe2446e64b08c7944bc6f8ee8f3fa8bbbacb375ec2b0ee96  lib/content/ingest/parse-catalogue.r1.test.ts
+d39550756f6bfe36c512a9cc068c3ec89228ce894b4a5342ee58e035c52e0661  lib/content/ingest/resolutions.r1.test.ts
+156eef0f7a2cc08a50f581c4615a100a8917aa261bbacc7d58064b80539a939c  lib/content/ingest/sources.r1.test.ts
+a5ef79a5c67b4e8bb086327256990e399b249ad25a72855468dd5c6f417cbab0  tests/content/guard.r1.test.ts
+c047ddf95fbf06fb9e3132ede7f58e0c3eece3f4c74004be4c20c3eb02dd3e9d  tests/content/readme.r1.test.ts
+f4ef4eb46b047a62964ce7d50b518c636006b7307a510ce65cc1c9dd0c2a8099  tests/content/check.r1.int.test.ts
+67cc7e0c019c1d4588520741cb7c8e479c1954ecc43213e27426314cff4421e9  tests/content/guard.r1.int.test.ts
+65e03db051424ae43de9c463ec03f592ddb791951155447ca6d67fa9ecbf29ae  tests/content/hooks-install.int.test.ts
+f7bef638a595bd31e0b8364bed8c4bf93ed79119c6ce706fe77b8aca61c9fe45  tests/helpers/guard-dataset.ts
+5e92bf1c249124b2e9106c4ae3e008f7c31311f5ce202f52767f8a01a5b6348a  tests/content/ingest.int.test.ts
+c7617d2c7cfea55d8a63420091f92639698882b7752dd0def96d106496c32e3f  tests/content/guard.int.test.ts

@@ -100,6 +100,11 @@ describe("pre-commit guard in a temporary repository", () => {
         },
       ]),
     );
+    // Round 1 (S1-13, deliberate edit): a dataset is "present" only when questions.json and answers.json parse
+    // and images/ is readable; a questions.json alone is now a corrupt dataset that fails closed without a
+    // text scan. Complete the synthetic dataset so this case still exercises the text scan.
+    write("content/generated/answers.json", JSON.stringify([{ id: "G-042", correct: 0 }]));
+    write("content/generated/images/G-042.png", "synthetic image bytes G-042\0");
     write("notes/guard-smoke.txt", `copied by accident:\n${question}\n`);
     const out = expectRefused("notes/guard-smoke.txt");
     expect(out).toContain("G-042");

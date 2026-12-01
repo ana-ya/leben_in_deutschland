@@ -301,7 +301,7 @@ and FAIL when `CONTENT_LOCAL=1` is set and the dataset is missing.
 Scope: every finding in `review-findings.json` with disposition fix, amend or defer. Test-first: no §7.2 code
 before 7.1 is recorded red. `red-evidence.txt` (§2) stays as executed and is not rewritten (S1-15).
 
-- [ ] 7.1 Write the failing tests (RED), from the revised spec deltas and design, and record the executed output
+- [x] 7.1 Write the failing tests (RED), from the revised spec deltas and design, and record the executed output
   in `openspec/changes/add-content-foundation/red-evidence-r1.txt` (home prefix replaced by `~`, no content
   text). Each new case carries its `// @trace` ids. Cases:
   - **Parser (F1–F4, F7, F8, F10):** hyphen joining keeps "- und"/"- oder" with a space and keeps the hyphen
@@ -342,6 +342,10 @@ before 7.1 is recorded red. `red-evidence.txt` (§2) stays as executed and is no
 
   Run `npm run test:run` and `npm run test:integration`: the new cases fail on assertions or missing exports,
   never on syntax errors; previously green tests stay green.
+
+  Done 2026-12-01. Evidence: `openspec/changes/add-content-foundation/red-evidence-r1.txt` (unit 116 failed /
+  252 passed / 6 skipped of 374; integration 21 failed / 29 passed of 50; 0 syntax or import errors; round-0
+  tests all green; 2 deliberate round-0 test edits listed with spec lines).
 - [ ] 7.2 Implement until 7.1 is green, without weakening any test:
   - `lib/content/normalize.ts` (F2, F8 matching key), `lib/content/ingest/parse-catalogue.ts` (F3, F7),
     `parse-answers.ts` (F4), `match.ts` (numeric-answer rule), `resolutions.ts` (CF-06), `compare.ts` (F1, CF-09),
