@@ -1,0 +1,15 @@
+{
+  "id": "COR-4",
+  "ts": "2026-12-01T14:02:25.151Z",
+  "utterance": "Claim corrected (slice 1 spike): Phase 1 recorded '21 image questions (5 general + 1 per Land)' in docs/input/sources/README.md and FR-4; the catalogue has 43 image questions — 24 with one image (8 general + <Land>-08) and 19 whose four answer options are images (3 general + <Land>-01), 100 images in total.",
+  "contradictedClaim": "docs/input/sources/README.md:26",
+  "mappedReqIds": [
+    "FR-4"
+  ],
+  "gateThatShouldHaveCaught": null,
+  "failureMode": "wrong-claim",
+  "failureModeSource": "explicit",
+  "source": "human",
+  "autoKey": null,
+  "disposition": null
+}

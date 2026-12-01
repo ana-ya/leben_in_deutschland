@@ -1,12 +1,12 @@
 ## 1. Dependencies and dataset schema
 
-- [ ] 1.1 Install `zod` ^4 (dependency) and `unpdf` 2.2.3 (devDependency, exact pin), as decided in ADR-0004
+- [x] 1.1 Install `zod` ^4 (dependency) and `unpdf` 2.2.3 (devDependency, exact pin), as decided in ADR-0004
   (Accepted by the owner on 2026-12-01).
   Confirm that `npm audit --audit-level=high` stays clean.
-- [ ] 1.2 Add `"allowImportingTsExtensions": true` to `tsconfig.json`.
+- [x] 1.2 Add `"allowImportingTsExtensions": true` to `tsconfig.json`.
   - Add the ESLint rule `@typescript-eslint/consistent-type-imports` for `lib/content/**` and `scripts/content/**`.
   - Reason: design D1 (Node native type stripping).
-- [ ] 1.3 Add the npm scripts `content:ingest`, `content:check` and `content:generate`. Each runs
+- [x] 1.3 Add the npm scripts `content:ingest`, `content:check` and `content:generate`. Each runs
   `node scripts/content/<name>.ts`.
 - [ ] 1.4 Spike, local only, on the owner's machine (ADR-0004). Use `unpdf` to count:
   - the bold-font text items in the answer PDF;
@@ -15,7 +15,7 @@
   Record the counts only, no text, in `openspec/changes/add-content-foundation/spike-evidence.txt`. If bold is not
   detectable or an image question does not have exactly 1 XObject, stop and amend ADR-0004 first.
   This spike is the go/no-go (OD-1). The documented fallback is `pdfjs-dist`.
-- [ ] 1.5 Extend `.gitignore` with `content/generated/` and `content/local/`. `docs/input/sources/*.pdf` is already
+- [x] 1.5 Extend `.gitignore` with `content/generated/` and `content/local/`. `docs/input/sources/*.pdf` is already
   in it.
 - [ ] 1.6 Write the zod schemas in `lib/content/schema.ts`:
   - manifest, question, answers array, topic mapping (strict entries), answer resolutions;
