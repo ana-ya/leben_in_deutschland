@@ -128,7 +128,7 @@ From the project owner, in chat, 2026-12-01 (Europe/Berlin). Applied as follows:
 | Open question 3 (en/ru About may spell out the BAMF name as long as "BAMF" appears) | **Approved as recommended.** The PR #1 review asked to require the German name instead (NFR-27). The owner's explicit decision stands; the review point is recorded here for the owner, not applied. |
 | Open question 5 (every flagged FR-82 entry needs an owner decision before the content scope is claimed done) | **Approved as recommended** |
 | Open question 6 (after deleting all data the app language returns to German; saving an unchanged Bundesland shows no notice) | **Approved as recommended** |
-| Decision 17 and open question 7a: README legal wording (FR-80) | **Not approved. The owner will review it separately.** The `information-and-legal` scenarios that pin README headings and sentences stay provisional until then |
+| Decision 17 and open question 7a: README legal wording (FR-80) | **Approved 2026-12-01 with amendments** (`docs/qa/phase-3/readme-legal-approved.md`); the README scenarios are pinned to it |
 | Open question 1: browser Back during practice | **Decided 2026-12-01:** Back leaves like "Üben beenden" (no confirmation, checked answers kept), in `practice-session` FR-21 |
 | Open question 4: copy fixes | **Partly applied.** The singular "1 Frage ist noch nicht beantwortet. Sie zählt als falsch." is now in the exam spec: the PR #1 review flagged the spec as requiring a grammatical error. The Russian singular needs the same fix when the strings are ported. **Decided 2026-12-01:** the S9 progress note is hidden after a time-out with 0 given answers (`exam-simulation`) |
 

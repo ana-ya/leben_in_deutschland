@@ -45,7 +45,7 @@ Status: APPROVED by the owner on 2026-12-01 (Checkpoint 2). Phase 3.
 | 5 | `add-practice-session` | practice-session (+ question-catalogue FR-9) | FR-9, FR-16, FR-17, FR-18, FR-19, FR-20, FR-21, FR-22, FR-23 | NFR-21, NFR-23 (learning), NFR-25 | 2, 3 | parallel-safe with 4 |
 | 6 | `add-practice-modes` | practice-modes | FR-24, FR-25, FR-26, FR-27, FR-28, FR-29, FR-30, FR-31, FR-32, FR-33, FR-34, FR-35, FR-36, FR-90 | — | 5 | parallel-safe with 7 |
 | 7 | `add-exam-simulation` | exam-simulation | FR-37, FR-38, FR-39, FR-40, FR-41, FR-42, FR-44, FR-45, FR-47, FR-48, FR-49, FR-81 | NFR-23 (exam) | 3, 5 | parallel-safe with 6 |
-| 8 | `add-information-and-legal` | information-and-legal | FR-6, FR-66, FR-80 | NFR-41 | 2 (README wording: owner) | parallel-safe after 2 |
+| 8 | `add-information-and-legal` | information-and-legal | FR-6, FR-66, FR-80 | NFR-41 | 2 | parallel-safe after 2 |
 <!-- slice-table:end -->
 
 
@@ -85,7 +85,7 @@ The graph is acyclic.
 
 - 4 alongside 5, after 3;
 - 6 alongside 7, after 5;
-- 8 at any point after 2, once the owner has approved the README wording.
+- 8 at any point after 2.
 
 Each slice keeps its UI strings in its own message module, so the parallel pairs don't share files. Slices 1, 2 and 3
 stay serialized: they create the content, shell and storage modules every later slice reads.
@@ -168,6 +168,12 @@ There is no pixel-fidelity requirement, so `check-visual-fidelity` is not used (
 - **Definition of done:**
   - `npm run vision:capture` (fixture-only capture writing bound `docs/qa/vision-report.json` entries, PD-6) works,
     and `npm run check:vision` passes for slice 2's due evidence;
+  - **`npm run check:vision` is a mandatory, blocking CI step** (owner 2026-12-01). It is added to the integrity-locked
+    `ci.yml` through the improvement procedure (`Refs: PD-6` follow-up, executed red→green, re-seal).
+    `tests/ci-vision-wiring.test.mjs` fails CI once slice 2 is archived without it;
+  - **freshness overhead measured** (owner 2026-12-01: the conservative policy stays). Record in
+    `docs/qa/vision-overhead.md`: `check:vision` wall time in CI, and the re-capture plus re-judge time and screenshot
+    count per merge. Every product change stales all verdicts, so this is the cost to watch;
   - the harness runs in CI and is green on S0 and the shell in de, en and ru;
   - S11c's keyboard rule works (arrows move, Enter applies, Escape cancels);
   - the language never appears in the URL;
@@ -241,11 +247,11 @@ There is no pixel-fidelity requirement, so `check-visual-fidelity` is not used (
 
 - **Scope in:** S12 About (before and after setup), the non-affiliation notice on S1, S2 and S12, the README parts
   (a)–(d), `npm run check:attribution` (NFR-41).
-- **Blocked on the owner:** the README legal wording (FR-80) must be approved before this slice's README tasks start.
-  The About and notice tasks don't depend on it.
+- **README text:** approved by the owner on 2026-12-01 with amendments (`docs/qa/phase-3/readme-legal-approved.md`).
+  The README is written with exactly that text; the `information-and-legal` scenarios pin its sentences.
 - **Definition of done:** the attribution check passes on the README and the About strings and fails on its fixtures;
   external links are stubbed in tests.
-- **Risks:** the legal wording (pending).
+- **Risks:** none open. Any later change to the approved legal wording needs the owner.
 
 ## 5. FR coverage check
 
@@ -279,7 +285,7 @@ KP-5 → 7, KP-6 → only if a slice uses ProgressRing (the approved screens don
 
 | Method | Declared by | Proposal |
 |---|---|---|
-| `vision-verify` | FR-4, FR-16, FR-19, NFR-16, NFR-20, NFR-21, NFR-25, NFR-30. A prose line in the content-ingestion spec had also attributed it to FR-7, FR-80, FR-82, FR-87, NFR-33, TC-3 and BC-12; reworded, so it no longer does | **Approved and built in Phase 3** (PD-6, `docs/qa/improvements/PD-6/`): `npm run check:vision` → `scripts/check-vision.mjs` verifies `docs/qa/vision-report.json` live (also in the qa-verify battery). It enforces four things. (1) Every verdict is bound to the current screenshot: the file hash and the hash the `vision-judge` recorded for the image it judged. (2) Every verdict is bound to the current implementation: a digest of the entry's declared sources. (3) Screenshots come from the synthetic fixture only, the **A-35** guard: the dataset is the fixture, the fixture digest matches, the files sit inside `docs/qa/vision/` with no symlinks or strays. (4) There is never a false PASS: FAIL / NOT-EARNED / PASS, and SKIP-pending only before any product code. Until a slice owes evidence it reports NOT-EARNED [no-evidence-due]. The capture tool that writes the bound entries (`npm run vision:capture`: fixture-only app start, screenshots, digests) is built in slice 2, the first UI slice, and is part of its definition of done. 38 regression scenarios (`tests/check-vision.test.mjs`) run in CI via `npm run test:gates`. |
+| `vision-verify` | FR-4, FR-16, FR-19, NFR-16, NFR-20, NFR-21, NFR-25, NFR-30. A prose line in the content-ingestion spec had also attributed it to FR-7, FR-80, FR-82, FR-87, NFR-33, TC-3 and BC-12; reworded, so it no longer does | **Approved and built in Phase 3** (PD-6, `docs/qa/improvements/PD-6/`): `npm run check:vision` → `scripts/check-vision.mjs` verifies `docs/qa/vision-report.json` live (also in the qa-verify battery). It enforces four things. (1) Every verdict is bound to the current screenshot: the file hash and the hash the `vision-judge` recorded for the image it judged. (2) Every verdict is bound to the current implementation: a digest of the entry's declared sources. (3) Screenshots come from the synthetic fixture only, the **A-35** guard: the dataset is the fixture, the fixture digest matches, the files sit inside `docs/qa/vision/` with no symlinks or strays. (4) There is never a false PASS: FAIL / NOT-EARNED / PASS, and SKIP-pending only before any product code. Until a slice owes evidence it reports NOT-EARNED [no-evidence-due]. The capture tool that writes the bound entries (`npm run vision:capture`: fixture-only app start, screenshots, digests) is built in slice 2, the first UI slice, and is part of its definition of done. 60 regression scenarios (`tests/check-vision.test.mjs`) run in CI via `npm run test:gates`. From slice 2 on, the live `npm run check:vision` is also a **mandatory, blocking CI step** (owner 2026-12-01), enforced by `tests/ci-vision-wiring.test.mjs`. |
 | `deploy-gated` | FR-68, NFR-11 to NFR-14, NFR-38, all **Future** (public-deployment milestone) | **Approved waiver** `docs/qa/waivers/deploy-gated-future-rows.md`, scoped to these Future rows and expiring at the public-deployment milestone (F-14: the checker ignores phase). |
 
 Also tracked: the mechanisms the specs name are built inside their slices (`content:check` in 1; `check:audit` and

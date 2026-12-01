@@ -6,12 +6,12 @@
 
 ## Last Updated
 
-- **Date and time:** 2026-12-01 11:30:00 (Europe/Berlin)
+- **Date and time:** 2026-12-01 12:30:00 (Europe/Berlin)
 - **Current phase:** Phase 3
 - **Last completed gate:** G3
 - **Active change:** none
 - **Progress:** G1 approved 2026-11-30 (redistribution condition: third-party content is generated locally only, FR-83 to FR-89). WX-3 closed 2026-11-30: the owner approved the product design, the prototype and Klar 1.2; the handoff is in `design/product/` and `design/klar/` (1.2); the owner decisions F-1 to F-8 are reconciled into the requirements (FR-90 added; FR-14, FR-27, FR-28, FR-47, FR-53, NFR-25, NFR-27, TC-4 amended or annotated; § 5.1 design-derived acceptance criteria). Scope: FR 64 MVP / 26 Future, NFR 30 / 11, TC 12 / 1, BC 11 / 1. Work is on branch `docs/reconcile-f1-f8` (owner pushes and opens the PR).
-- **Next task:** the owner reviews the capability-plan PR (branch `phase-3/capability-plan`). After merge, Phase 4 starts with slice 1 `add-content-foundation` only when the owner says so (slices 1–3 sequential; executed RED evidence per slice). Pending owner review: the README legal text proposal (`docs/qa/phase-3/readme-legal-draft.md`, not approved). `npm run check:vision` and therefore `qa-verify` report NOT-EARNED [no-evidence-due] until slice 2 is archived — expected, not a regression.
+- **Next task:** the owner reviews and merges PR #2 (capability plan, G3). After merge, Phase 4 starts with slice 1 `add-content-foundation` only when the owner says so (slices 1–3 sequential; executed RED evidence per slice). README legal text approved 2026-12-01 (`docs/qa/phase-3/readme-legal-approved.md`). `npm run check:vision` and `qa-verify` report NOT-EARNED [no-evidence-due] until slice 2 is archived; from then on `check:vision` must be a blocking CI step (`tests/ci-vision-wiring.test.mjs`).
 - **Claims:**
   - G0 earned — evidence: `docs/phase-0-checklist.md` § 3.1; GitHub CI run 46441685399 green
   - G1 approved — evidence: `docs/qa/phase-1/g1-signoff.md`, `docs/qa/phase-1/g1-battery-2026-11-30.txt`
