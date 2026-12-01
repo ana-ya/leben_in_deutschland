@@ -81,6 +81,7 @@
 //   node scripts/check-acceptance-methods.mjs --mode=artifact --max-age-hours 24
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { spawnSync } from "node:child_process";
 
 const root = process.cwd();
 const argv = process.argv.slice(2);
@@ -443,7 +444,56 @@ function findTraceTest(id) {
   return null;
 }
 
+// PROJECT ADDITION (PD-6, PR #2 review): vision-verify is judged by the SAME live mechanism as
+// `npm run check:vision` (scripts/check-vision.mjs --json) — bound to the current screenshot,
+// implementation and synthetic fixture — never by the report's top-level "met" or its file age.
+// Phase-aware: a requirement whose evidence is not due yet (no scheduled slice archived) is a
+// visible warning, not a failure, so it does not block earlier slices. Evidence becomes due when the
+// owning slice is ARCHIVED: from then on artifact mode (G4/G6/G7), check:vision (qa-verify) and the
+// mandatory CI step (from slice 2) all reject missing or stale evidence. Output that is not a valid
+// result, or a result that disagrees with the exit code, fails closed.
+let liveVisionCache;
+function liveVision() {
+  if (liveVisionCache === undefined) {
+    if (!existsSync(join(root, "scripts", "check-vision.mjs"))) {
+      liveVisionCache = { error: "scripts/check-vision.mjs not found — the vision-verify mechanism is missing" };
+    } else {
+      const r = spawnSync(process.execPath, ["scripts/check-vision.mjs", "--json"], { cwd: root, encoding: "utf8", maxBuffer: 16 * 1024 * 1024 });
+      let v = null;
+      try {
+        v = JSON.parse(r.stdout);
+      } catch {
+        v = undefined;
+      }
+      if (v === undefined) liveVisionCache = { error: `check-vision --json produced no JSON (exit ${r.status}): ${(r.stdout + r.stderr).trim().split("\n").pop() ?? ""}` };
+      else if (!v || typeof v !== "object" || typeof v.result !== "string" || !v.requirements || typeof v.requirements !== "object" || !Array.isArray(v.failures) || !Array.isArray(v.notEarned))
+        liveVisionCache = { error: "check-vision --json output is not a valid result object" };
+      else if ((r.status === 0) !== (v.result === "PASS" || v.result === "SKIP-pending"))
+        liveVisionCache = { error: `check-vision --json result "${v.result}" disagrees with its exit code ${r.status}` };
+      else liveVisionCache = v;
+    }
+  }
+  return liveVisionCache;
+}
+function checkVisionLive(id) {
+  const v = liveVision();
+  if (v.error) return { artifact: null, status: "failing-artifact", msg: `live check:vision: ${v.error}` };
+  if (v.failures?.length) return { artifact: null, status: "failing-artifact", msg: `live check:vision FAIL: ${v.failures[0]}${v.failures.length > 1 ? ` (+${v.failures.length - 1} more)` : ""}` };
+  const req = v.requirements[id];
+  if (!req || typeof req.status !== "string") return { artifact: null, status: "failing-artifact", msg: `live check:vision does not know ${id} as a vision-verify declaration` };
+  if (req.status === "future") return { artifact: null, status: "not-due", msg: "Future-phase requirement — vision evidence is not due in the MVP" };
+  if (req.status === "not-due") return { artifact: null, status: "not-due", msg: `vision evidence not due yet (due with slice(s) ${(req.scheduledSlices ?? []).join(", ") || "—"}, none archived) — not a pass, not a failure` };
+  if (req.status === "pass") {
+    // The live check as a whole must agree: stale evidence anywhere (NOT-EARNED) is not accepted for any due requirement.
+    if (v.notEarned.some((m) => !/^\[no-evidence-due\]/.test(m))) return { artifact: null, status: "failing-artifact", msg: `live check:vision NOT-EARNED: ${v.notEarned[0]}` };
+    return { artifact: "docs/qa/vision-report.json", status: "artifact-ok", msg: `live check:vision: valid, bound evidence for slice(s) ${(req.dueSlices ?? []).join(", ")}` };
+  }
+  const why = (Array.isArray(req.reasons) && req.reasons[0]) || "due evidence missing or stale";
+  return { artifact: null, status: "failing-artifact", msg: `live check:vision: ${why}` };
+}
+
 function checkArtifact(id, method, spec) {
+  if ((spec.artifactCheck ?? "exists-passed") === "vision-met") return checkVisionLive(id);
   if ((spec.artifactCheck ?? "exists-passed") === "trace-test") {
     const hit = findTraceTest(id);
     return hit
@@ -506,7 +556,8 @@ for (const [id, c] of contracts) {
       const r = checkArtifact(id, method, spec);
       entry.artifact = r.artifact;
       entry.status = r.status;
-      if (r.status !== "artifact-ok") entry.problem = r.msg;
+      if (r.status === "not-due") warn(id, `${method}: ${r.msg}`);
+      else if (r.status !== "artifact-ok") entry.problem = r.msg;
     }
     entries.push(entry);
   }

@@ -32,7 +32,8 @@
     "test:coverage": "node scripts/run-tests.mjs unit --coverage",
     "tokens:build": "node scripts/build-tokens.mjs design/klar/tokens.json --out design/klar",
     "check:tokens": "node scripts/build-tokens.mjs design/klar/tokens.json --out design/klar --check",
-    "test:gates": "node tests/ci-release-mode.test.mjs"
+    "test:gates": "node tests/ci-release-mode.test.mjs && node tests/check-vision.test.mjs && node tests/acceptance-vision.test.mjs && node tests/waivers.test.mjs && node tests/ci-vision-wiring.test.mjs",
+    "check:vision": "node scripts/check-vision.mjs"
   },
   "engines": {
     "node": ">=18"

@@ -1,0 +1,70 @@
+# G3 battery — 2026-12-01, branch phase-3/capability-plan at 8f1108e
+
+## Plan structure
+PASS slice table: 8 slices
+PASS FR coverage: 64 MVP FRs, gaps=[], duplicates=[]
+PASS dependency graph acyclic (cycles=[]); critical path 1 → 2 → 3 → 5 → 6/7 (plan § 3)
+PASS per-slice scope/DoD/risks: sections 4.1–4.8 present
+PASS owner approval recorded (Checkpoint 2)
+
+## Commands
+### node scripts/check-acceptance-methods.mjs --mode=existence → exit 0
+Scope: 131 tagged requirement(s)
+WAIVED [FR-68] deploy-gated: declares deploy-gated but no mechanism exists 
+WAIVED [NFR-38] deploy-gated: declares deploy-gated but no mechanism exists 
+WAIVED [NFR-11] deploy-gated: declares deploy-gated but no mechanism exists 
+WAIVED [NFR-12] deploy-gated: declares deploy-gated but no mechanism exists 
+WAIVED [NFR-13] deploy-gated: declares deploy-gated but no mechanism exists 
+WAIVED [NFR-14] deploy-gated: declares deploy-gated but no mechanism exists 
+acceptance (existence): 215 contract(s) across 131 requirement(s) — 0 failure(s), 6 warning(s), 0 pending
+Result: PASS, 6 warning(s)
+### node scripts/check-release-mode.mjs --explain → exit 0
+--releaserelease mode ON: docs/mvp-capability-plan.md exists (G3)
+### node scripts/check-traceability.mjs --release → exit 0
+traceability: 64 MVP FRs checked — 0 failure(s), 128 warning(s)
+### node scripts/check-trajectory.mjs --release → exit 0
+Scope: 0 archived slice(s)
+Result: PASS, 1 warning(s)
+### npm run -s test:gates → exit 0
+PASS  PD-12: a plan on an UNMERGED branch does not switch release mode on for PRs into main
+Scope: 20 scenario(s)
+Result: PASS
+PASS  broken symlink in the archive: tagged FAIL with a Result line, no crash
+Scope: 60 scenario(s)
+Result: PASS
+Scope: 1 open waiver(s)
+Result: PASS
+### npm run -s check:vision → exit 1
+Scope: 8 declared requirement(s), 0 due (requirement, slice) pair(s), 0 report entries
+Result: NOT-EARNED
+### npx openspec validate --all --strict → exit 0
+Totals: 9 passed, 0 failed (9 items)
+### node scripts/check-factory-integrity.mjs → exit 0
+Scope: 25 locked file(s)
+Result: PASS
+### node scripts/correct.mjs --check → exit 1 (first run)
+Scope: 3 correction signal(s)
+FAIL  [waiver-created] docs/qa/waivers/deploy-gated-future-rows.md: auto-correction event has no correction artifact — run: node scripts/correct.mjs --detect
+Result: FAIL (1)
+### node scripts/correct.mjs --detect → recorded COR-3 (source auto-waiver); disposition set to `waived` per the owner's explicit approval of this waiver
+### node scripts/correct.mjs --check → exit 0 (after disposition)
+Result: PASS
+### npm run -s lint → exit 0
+### npm run -s typecheck → exit 0
+### npm audit --audit-level=high → exit 0
+found 0 vulnerabilities
+
+## G3 verdict
+
+| Criterion (`quality-gates.md` § G3) | Status |
+|---|---|
+| Plan complete: slice table, dependency graph, per-slice scope/DoD/risks, FR coverage (no gaps or duplicates) | PASS (structure checks above) |
+| Dependency graph acyclic; critical path identified | PASS |
+| Acceptance-contract existence check green | PASS: 0 failures; the six Future `deploy-gated` rows are visibly WAIVED (owner-approved, COR-3) |
+| User approved the plan (Checkpoint 2) | PASS: owner approval 2026-12-01, recorded in the plan |
+
+**G3 earned 2026-12-01** on branch `phase-3/capability-plan`; it reaches `main` when the plan PR merges.
+
+`check:vision` is NOT-EARNED [no-evidence-due] **by design**: product code exists but no slice owes vision evidence
+yet. It is a qa-verify (G6/G7) member, not a G3 criterion. G3 needs only the mechanism to exist, which existence mode
+confirms.

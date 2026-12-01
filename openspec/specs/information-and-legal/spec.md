@@ -180,37 +180,43 @@ Covers: FR-80, NFR-41
 
 #### Scenario: (a) Content attribution
 
-- **GIVEN** the committed `README.md`
-- **WHEN** the attribution check reads it
+- **GIVEN** the committed `README.md`, whose wording was approved by the owner on 2026-12-01 (`docs/qa/phase-3/readme-legal-approved.md`)
+- **WHEN** the attribution check reads it (whitespace normalised)
 - **THEN** it contains the heading `## Content sources and attribution`
-- **AND** it contains "BAMF Gesamtfragenkatalog, Stand 07.05.2025" and the URL `https://www.bamf.de/SharedDocs/Anlagen/DE/Integration/Einbuergerung/gesamtfragenkatalog-lebenindeutschland.pdf?__blob=publicationFile`
-- **AND** it contains the sentence "The answers come from the third-party compilation by lid-einbuergerung.de, which states that it was checked against the BAMF Online-Testcenter on 02.11.2026."
+- **AND** it contains "Bundesamt für Migration und Flüchtlinge (BAMF), Stand 07.05.2025" and the URL `https://www.bamf.de/SharedDocs/Anlagen/DE/Integration/Einbuergerung/gesamtfragenkatalog-lebenindeutschland.pdf?__blob=publicationFile`
+- **AND** it contains "taken from the third-party compilation by lid-einbuergerung.de" and the compilation's direct source link `https://lid-einbuergerung.de/downloads/leben-in-deutschland-fragen-und-antworten-de.pdf`
+- **AND** it contains "which states that it was checked against the BAMF Online-Testcenter on 02.11.2026."
 - **AND** it contains the sentence "The answers were not independently verified by this project."
-- **AND** it contains the sentence "The BAMF Online-Testcenter (https://oet.bamf.de/ords/oetut/f?p=534:1) is the official reference."
+- **AND** it contains "The official reference is the BAMF Online-Testcenter: https://oet.bamf.de/ords/oetut/f?p=534:1"
 
 #### Scenario: (b) Licensing information
 
 - **GIVEN** the committed `README.md`
-- **WHEN** the attribution check reads it
+- **WHEN** the attribution check reads it (whitespace normalised)
 - **THEN** it contains the heading `## Licence`
-- **AND** it contains "The MIT licence applies to this project's own source code only."
-- **AND** it contains "Third-party content (the BAMF catalogue texts and images, and the third-party answer compilation) is excluded from the MIT licence and is not contained in this repository."
-- **AND** it contains "Its redistribution rights must be respected. This content is used locally, non-commercially, for study purposes."
+- **AND** it contains "applies to this project's own source code only."
+- **AND** it contains "Third-party content is not covered by the MIT licence and is not contained in this repository."
+- **AND** it contains "This project does not claim any right to redistribute it."
+- **AND** it contains "The intended local, non-commercial study use does not grant any rights to third-party content."
 
-#### Scenario: (c) Non-affiliation disclaimer
+#### Scenario: (c) Non-affiliation disclaimer and official preparation materials
 
 - **GIVEN** the committed `README.md`
-- **WHEN** the attribution check reads it
-- **THEN** it contains the heading `## Disclaimer` and the sentence "This app is not an official BAMF offering and is not affiliated with BAMF."
+- **WHEN** the attribution check reads it (whitespace normalised)
+- **THEN** it contains the heading `## Disclaimer`
+- **AND** it contains "is not affiliated with or endorsed by BAMF."
+- **AND** it contains "Questions, answers and the catalogue version may be outdated or contain errors."
+- **AND** it contains "To prepare for the test, use BAMF's official materials" and the URL `https://www.bamf.de/DE/Themen/Integration/ZugewanderteTeilnehmende/OnlineTestcenter/online-testcenter-node.html`
 
 #### Scenario: (d) Known limitations
 
 - **GIVEN** the committed `README.md`
-- **WHEN** the attribution check reads it
+- **WHEN** the attribution check reads it (whitespace normalised)
 - **THEN** it contains the heading `## Known limitations`
-- **AND** it contains "The English and Russian UI copy is machine-drafted and not native-speaker reviewed."
-- **AND** it contains "Exam content stays German in every app language."
-- **AND** it contains "The topic mapping is the project's own AI-assisted classification, not official BAMF data."
+- **AND** it contains "The English and Russian interface texts are machine-drafted and have not been reviewed by native speakers."
+- **AND** it contains "Exam content (questions, answer options and image descriptions) is shown in German only."
+- **AND** it contains "Topics are the project's own AI-assisted grouping"
+- **AND** it contains "There is no commitment to update it when BAMF publishes a new version."
 
 #### Scenario: README missing a required statement fails
 
@@ -248,7 +254,7 @@ Covers: NFR-41, FR-6, FR-80
 
 #### Scenario: Required third-party attribution sentence passes
 
-- **GIVEN** the README sentence "The answers come from the third-party compilation by lid-einbuergerung.de, which states that it was checked against the BAMF Online-Testcenter on 02.11.2026."
+- **GIVEN** the approved README sentence "**Answers:** taken from the third-party compilation by lid-einbuergerung.de (https://lid-einbuergerung.de/downloads/leben-in-deutschland-fragen-und-antworten-de.pdf), which states that it was checked against the BAMF Online-Testcenter on 02.11.2026."
 - **WHEN** the check runs
 - **THEN** the sentence is not reported as a violation: "checked" counts only with the project as its subject (see the next scenario), and here the subject is the third-party compilation
 

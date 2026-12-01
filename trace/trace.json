@@ -164,7 +164,7 @@
       "specs": [
         "openspec/specs/question-catalogue/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -173,7 +173,7 @@
       "specs": [
         "openspec/specs/question-catalogue/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -182,7 +182,7 @@
       "specs": [
         "openspec/specs/question-catalogue/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -192,7 +192,7 @@
         "openspec/specs/practice-session/spec.md",
         "openspec/specs/question-catalogue/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -203,7 +203,7 @@
         "openspec/specs/onboarding-and-settings/spec.md",
         "openspec/specs/question-catalogue/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -214,7 +214,7 @@
         "openspec/specs/information-and-legal/spec.md",
         "openspec/specs/question-catalogue/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -223,7 +223,7 @@
       "specs": [
         "openspec/specs/question-catalogue/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -233,7 +233,7 @@
         "openspec/specs/content-ingestion/spec.md",
         "openspec/specs/question-catalogue/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -243,7 +243,7 @@
         "openspec/specs/app-shell/spec.md",
         "openspec/specs/question-catalogue/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -252,7 +252,7 @@
       "specs": [
         "openspec/specs/onboarding-and-settings/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -262,7 +262,7 @@
         "openspec/specs/learning-progress/spec.md",
         "openspec/specs/onboarding-and-settings/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -276,7 +276,7 @@
         "openspec/specs/practice-session/spec.md",
         "openspec/specs/question-catalogue/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -287,7 +287,7 @@
         "openspec/specs/practice-session/spec.md",
         "openspec/specs/question-catalogue/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -296,7 +296,7 @@
       "specs": [
         "openspec/specs/practice-session/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -305,7 +305,7 @@
       "specs": [
         "openspec/specs/practice-session/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -315,7 +315,7 @@
         "openspec/specs/practice-session/spec.md",
         "openspec/specs/question-catalogue/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -324,7 +324,7 @@
       "specs": [
         "openspec/specs/practice-session/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -333,7 +333,7 @@
       "specs": [
         "openspec/specs/practice-session/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -343,7 +343,7 @@
         "openspec/specs/practice-modes/spec.md",
         "openspec/specs/practice-session/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -353,7 +353,7 @@
         "openspec/specs/practice-modes/spec.md",
         "openspec/specs/practice-session/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -364,7 +364,7 @@
         "openspec/specs/practice-modes/spec.md",
         "openspec/specs/question-catalogue/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -374,7 +374,7 @@
         "openspec/specs/practice-modes/spec.md",
         "openspec/specs/question-catalogue/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -383,7 +383,7 @@
       "specs": [
         "openspec/specs/practice-modes/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -392,7 +392,7 @@
       "specs": [
         "openspec/specs/practice-modes/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -404,7 +404,7 @@
         "openspec/specs/practice-session/spec.md",
         "openspec/specs/question-catalogue/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -413,7 +413,7 @@
       "specs": [
         "openspec/specs/practice-modes/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -422,7 +422,7 @@
       "specs": [
         "openspec/specs/practice-modes/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -431,7 +431,7 @@
       "specs": [
         "openspec/specs/practice-modes/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -441,7 +441,7 @@
         "openspec/specs/practice-modes/spec.md",
         "openspec/specs/practice-session/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -451,7 +451,7 @@
         "openspec/specs/learning-progress/spec.md",
         "openspec/specs/practice-modes/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -460,7 +460,7 @@
       "specs": [
         "openspec/specs/practice-modes/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -470,7 +470,7 @@
         "openspec/specs/practice-modes/spec.md",
         "openspec/specs/practice-session/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -479,7 +479,7 @@
       "specs": [
         "openspec/specs/practice-modes/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -488,7 +488,7 @@
       "specs": [
         "openspec/specs/practice-modes/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -497,7 +497,7 @@
       "specs": [
         "openspec/specs/exam-simulation/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -506,7 +506,7 @@
       "specs": [
         "openspec/specs/exam-simulation/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -515,7 +515,7 @@
       "specs": [
         "openspec/specs/exam-simulation/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -524,7 +524,7 @@
       "specs": [
         "openspec/specs/exam-simulation/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -533,7 +533,7 @@
       "specs": [
         "openspec/specs/exam-simulation/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -542,7 +542,7 @@
       "specs": [
         "openspec/specs/exam-simulation/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -551,7 +551,7 @@
       "specs": [
         "openspec/specs/exam-simulation/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -561,7 +561,7 @@
         "openspec/specs/exam-simulation/spec.md",
         "openspec/specs/learning-progress/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -570,7 +570,7 @@
       "specs": [
         "openspec/specs/exam-simulation/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -579,7 +579,7 @@
       "specs": [
         "openspec/specs/exam-simulation/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -588,7 +588,7 @@
       "specs": [
         "openspec/specs/exam-simulation/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -597,7 +597,7 @@
       "specs": [
         "openspec/specs/exam-simulation/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -607,7 +607,7 @@
         "openspec/specs/learning-progress/spec.md",
         "openspec/specs/practice-modes/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -619,7 +619,7 @@
         "openspec/specs/practice-modes/spec.md",
         "openspec/specs/practice-session/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -628,7 +628,7 @@
       "specs": [
         "openspec/specs/learning-progress/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -637,7 +637,7 @@
       "specs": [
         "openspec/specs/learning-progress/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -648,7 +648,7 @@
         "openspec/specs/onboarding-and-settings/spec.md",
         "openspec/specs/practice-modes/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -662,7 +662,7 @@
         "openspec/specs/practice-modes/spec.md",
         "openspec/specs/practice-session/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -672,7 +672,7 @@
         "openspec/specs/information-and-legal/spec.md",
         "openspec/specs/onboarding-and-settings/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -682,7 +682,7 @@
         "openspec/specs/learning-progress/spec.md",
         "openspec/specs/onboarding-and-settings/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -694,7 +694,7 @@
         "openspec/specs/onboarding-and-settings/spec.md",
         "openspec/specs/practice-session/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -704,7 +704,7 @@
         "openspec/specs/information-and-legal/spec.md",
         "openspec/specs/onboarding-and-settings/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -715,7 +715,7 @@
         "openspec/specs/information-and-legal/spec.md",
         "openspec/specs/question-catalogue/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -725,7 +725,7 @@
         "openspec/specs/content-ingestion/spec.md",
         "openspec/specs/question-catalogue/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -734,7 +734,7 @@
       "specs": [
         "openspec/specs/content-ingestion/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -744,7 +744,7 @@
         "openspec/specs/content-ingestion/spec.md",
         "openspec/specs/information-and-legal/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -754,7 +754,7 @@
         "openspec/specs/content-ingestion/spec.md",
         "openspec/specs/question-catalogue/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -764,7 +764,7 @@
         "openspec/specs/content-ingestion/spec.md",
         "openspec/specs/question-catalogue/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -776,7 +776,7 @@
         "openspec/specs/learning-progress/spec.md",
         "openspec/specs/question-catalogue/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     },
@@ -786,17 +786,13 @@
         "openspec/specs/content-ingestion/spec.md",
         "openspec/specs/question-catalogue/spec.md"
       ],
-      "planned": null,
+      "planned": true,
       "tests": [],
       "recordings": []
     }
   ],
   "failures": [],
   "warnings": [
-    {
-      "check": "plan-ownership",
-      "msg": "docs/mvp-capability-plan.md not found - ownership check skipped (expected before Phase 3; mandatory at --release)"
-    },
     {
       "check": "test-trace",
       "msg": "FR-1 has no test annotated \"@trace FR-1\""

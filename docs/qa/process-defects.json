@@ -254,10 +254,11 @@
       "proposedFix": {
         "targetFile": "docs/mvp-capability-plan.md (Phase 3 G3 items; no gate change needed)",
         "sketch": "Phase 3 must deliver a `check:vision` mechanism and an F-14 waiver or fix for deploy-gated Future rows before G3. The existence check already enforces this, so no gate change is proposed. Carries forward the substance of PD-D2, narrowed to the existence-mode failures that are actionable at this boundary.",
-        "proposalDir": "deferred — upstream recommendation (no local change approved)"
+        "proposalDir": "docs/qa/improvements/PD-6/ (out of openspec/changes because of PD-4)"
       },
-      "status": "open",
-      "correctionIds": []
+      "status": "proposed",
+      "correctionIds": [],
+      "resolution": "Landing 2026-12-01 in the commit carrying `Refs: PD-6` (owner-approved): vision-verify mechanism scripts/check-vision.mjs (npm run check:vision, qa-verify battery member) with 60 regression scenarios, deploy-gated Future rows waived (docs/qa/waivers/deploy-gated-future-rows.md); G3 acceptance existence green. Stays \"proposed\" until the first slice with due vision evidence shows it working."
     },
     {
       "id": "PD-7",
