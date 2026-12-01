@@ -71,7 +71,7 @@ reference only and is not used for the FR-18/FR-19 flow. **None are in the app y
 
 The ports type-check against this stack (Next 16.4, React 19, strict TS) as delivered (verified 2026-11-30).
 
-**Known defects in the Klar reference: fix them when porting** (found by the PR #1 review, 2026-12-01, verified against
+**Known defects in the Klar reference: fix them when porting** (each is an acceptance check, KP-1 to KP-7, of the slice that first ports the component; see `docs/qa/phase-2/klar-port-acceptance-checks.md`) (found by the PR #1 review, 2026-12-01, verified against
 `design/klar/reference/`). The snapshot stays verbatim, so each port fixes its defect and adds a test for it:
 
 | Component | Defect in `bundle.js.txt` / `bundle.css.txt` | Port must |

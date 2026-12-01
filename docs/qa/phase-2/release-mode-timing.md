@@ -51,8 +51,8 @@ explicit run.
 ## Recommendation
 
 - **Keep the Phase 3 trigger.** It is safe (proven green in B). It does **not** protect against deleting the plan
-  (see the correction under finding 1). That protection is separate work, PD-12, which needs owner approval because
-  the selector is integrity-locked.
+  (see the correction under finding 1). That protection is now PD-12 (commit `c86087f`, owner-approved): release mode
+  stays ON once a trigger was ever committed, and fails closed when history is unreadable.
 - **Adopt the slice branch policy explicitly:** one branch and PR per slice, merged to `main` only after
   `openspec archive` and the review gate. Phase 3's capability plan should state it.
 - **Close the PR gap before the first slice (needs owner approval, because `ci.yml` is integrity-locked).** Also pass
