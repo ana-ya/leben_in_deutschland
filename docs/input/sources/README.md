@@ -22,7 +22,14 @@ Structure, from text extraction of every page:
 - **Total 460 questions, 4 answer options each.** All present; Aufgabe 248 is only split by the PDF text layer.
 - **No correct answers in the PDF.** All 1,840 options use the same checkbox glyph; nothing marks the solution.
 - **No topic labels per question.** The topic areas are not mentioned anywhere in the PDF.
-- **21 questions depend on images**: 5 in Teil I and 1 per state in Teil II (the coat-of-arms question).
+- **43 questions depend on images, 100 images in total** (corrected 2026-12-01 by the slice 1 spike,
+  `openspec/changes/add-content-foundation/spike-evidence.txt`; COR-4; the Phase 1 figure of 21 questions, "5 in Teil I
+  and 1 per state", was wrong):
+  - **24 questions show one question image**: 8 in Teil I (G-055, G-070, G-130, G-176, G-181, G-187, G-216, G-235)
+    and question 8 of every state in Teil II (`<Land>-08`, 16 questions).
+  - **19 questions have four picture answer options** (one image per option, labelled "Bild 1" to "Bild 4"):
+    3 in Teil I (G-021, G-209, G-226) and question 1 of every state in Teil II (`<Land>-01`, 16 questions).
+  - 24 × 1 + 19 × 4 = 100 images. Every catalogue page also carries one page-header logo, which is not content.
   The PDF carries image descriptions written "from the viewer's perspective" (useful alt text).
 - Cover note: wording "can differ slightly from the original questions used" in the real test.
 
@@ -57,7 +64,8 @@ stays authoritative (owner input § 6); every entry is verified there before use
 1. **An answer key must be built and verified** (460 entries) from the Online-Testcenter. It is not in the PDF.
 2. **Topic practice needs a question-to-topic mapping** that BAMF does not publish per question. Someone has to create and review it. Note also the naming difference: BAMF says "Leben in der Demokratie", while Klar and the owner's input say "Politik in der Demokratie" / "Politics and democracy".
 3. **Two pass marks (15 vs 17 of 33)** depend on which test the learner is preparing for.
-4. **Reuse rights**: images are explicitly BAMF-owned (21 questions); text reuse terms are unstated. This needs a decision before publication.
+4. **Reuse rights**: images are explicitly BAMF-owned (43 questions, 100 images; corrected 2026-12-01, see the
+   spike evidence above); text reuse terms are unstated. This needs a decision before publication.
 5. Catalogue **versioning**: BAMF updates the catalogue (Stand 07.05.2025). The app must state which version it shows.
 
 ## Owner decisions on reuse (2026-11-30)

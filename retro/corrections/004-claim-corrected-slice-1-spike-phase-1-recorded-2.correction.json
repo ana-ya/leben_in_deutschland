@@ -11,5 +11,10 @@
   "failureModeSource": "explicit",
   "source": "human",
   "autoKey": null,
-  "disposition": null
+  "disposition": {
+    "status": "resolved",
+    "by": "ana-ya (project owner; decision S1-10 given in chat 2026-12-01, recorded by the orchestrator)",
+    "ts": "2026-12-01T14:25:36Z",
+    "note": "The claim '21 image questions (5 general + 1 per Land)' was false; the catalogue has 43 image questions (24 single image, 19 with four picture options, 100 images). Corrected by evidence through the requirements amendment protocol: FR-4 rewritten and FR-5, FR-88, FR-89, NFR-32, BC-11 amended (docs/requirements.md changelog 2026-12-01); sources README, product brief, plan and clarifications corrected; ADR-0004 amended and re-approved (S1-7); slice 1 data model supports option images. Evidence: openspec/changes/add-content-foundation/spike-evidence.txt, docs/qa/phase-4/slice-1-owner-decisions.md."
+  }
 }

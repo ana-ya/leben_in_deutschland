@@ -1,6 +1,6 @@
 # ADR-0004: Use unpdf (bundled pdf.js) for local-only PDF text, bold and image extraction
 
-- **Status:** Accepted (owner 2026-12-01)
+- **Status:** Accepted (owner 2026-12-01; amended and re-approved 2026-12-01, S1-7, see the amendment below)
 - **Date:** 2026-12-01
 - **Deciders:** the project owner (approved 2026-12-01); proposed by the spec-writer for `add-content-foundation`
 
@@ -15,7 +15,8 @@ The tool must:
 
 - extract the question and option text with positions, to segment and match it;
 - detect bold, to build the answer key (FR-3, FR-89);
-- extract the images of the 21 image questions (FR-4).
+- extract the images of the image questions (FR-4). The original text said 21; the spike found 43 questions
+  with 100 images (see the amendment below, COR-4).
 
 It runs locally only, never in CI (FR-88, NFR-34), and needs no network (TC-3). The machines run Node 24; CI runs
 Node 22 but never executes the tool. The tool must not bring a high or critical vulnerability into `npm audit`
@@ -67,3 +68,42 @@ reporting counts only. If it fails, this ADR is amended before the ingestion is 
 - **Follow-ups:**
   - the spike result is recorded as counts in `openspec/changes/add-content-foundation/spike-evidence.txt`;
   - the owner accepted this ADR on 2026-12-01; any amendment after the spike needs the owner again.
+
+## Amendment 2026-12-01 (owner re-approved, S1-7)
+
+The task 1.4 spike (`openspec/changes/add-content-foundation/spike-evidence.txt`, counts and IDs only) returned
+bold detection GO and "one image per image question" NO-GO. The owner approved the amendment as recommended
+(`docs/qa/phase-4/slice-1-owner-decisions.md`, S1-5 to S1-9). The library decision (unpdf 2.2.3, exact pin, dev
+dependency, `isEvalSupported: false`) is unchanged. This amendment replaces the Decision text above where they
+conflict.
+
+1. **`fontExtraProperties: true` is required.** Every document is opened with
+   `getDocumentProxy(data, { isEvalSupported: false, fontExtraProperties: true })`. Without it the font object in
+   `page.commonObjs` carries no name: the spike resolved a font name for 0 of 3,591 text items. With it, every item
+   resolved to a regular or a bold font, and all 460 questions segmented with 4 options and exactly 1 bold option.
+   Bold is the primary signal; the tick glyph was not needed and is no longer a required corroboration.
+2. **Images are extracted per XObject.** The catalogue has 43 image questions and 100 image XObjects:
+   - 24 questions carry exactly 1 XObject, the **question image** (8 general, plus `<Land>-08` for all 16 Länder);
+   - 19 questions carry 4 XObjects, one per answer option, the **option images** (3 general, plus `<Land>-01` for
+     all 16 Länder). Their options are picture references ("Bild 1" to "Bild 4"), not text answers.
+
+   Each image XObject is assigned to the nearest question heading above its top edge on the same page, as in the
+   spike. On a picture-option question, each image is paired with its option through the "Bild n" label printed
+   with it. Each XObject's pixels come from `page.objs` and are encoded to PNG by `scripts/content/png.ts`
+   (`node:zlib`). Every image gets its own German text alternative: from the catalogue where the parser finds it,
+   otherwise from the local hand-resolution file (FR-89).
+3. **The page-header logo is excluded.** Each of the 191 catalogue pages paints one header logo XObject at an
+   identical placement. Rule: an image placement (XObject plus transform) that recurs on every page of the
+   catalogue is page furniture and is dropped before assignment. The ingestion checks that exactly one such
+   placement exists; if there are 0 or several, it stops with an error, because the layout has changed.
+4. **No canvas rendering.** Region rendering is not needed, so the optional native `@napi-rs/canvas` peer is
+   dropped from the plan. The "Consequences" line about region rendering no longer applies. `pdfjs-dist` stays the
+   documented fallback library.
+
+**Consequences of the amendment**
+
+- The dataset model gains option images (design `add-content-foundation` § Data model). The FR-4 counts are
+  43 image questions, 24 question images, 19 × 4 option images, 100 files.
+- The ingestion fails, without writing, if the image counts or the logo rule do not hold, so a future catalogue
+  layout change cannot silently drop or misplace an image.
+- No new dependency. `npm audit` is unaffected.

@@ -11,6 +11,18 @@
 | OD-5 | The hand-resolution file uses the letters A–D. A resolution that contradicts an automatic match is an error naming the ID. |
 | OD-6 | Slice 1 creates `README.md` with only the content-setup section (FR-85). Slice 8 adds the approved legal sections. |
 
+**Owner decisions on the spike finding (2026-12-01, `docs/qa/phase-4/slice-1-owner-decisions.md`).** The
+task 1.4 spike (`spike-evidence.txt`) returned bold GO and "one image per image question" NO-GO. The owner
+approved the amendment as recommended:
+
+| ID | Decision |
+|---|---|
+| S1-5 | FR-4 is amended: 43 image questions. 24 have one question image (8 general, `<Land>-08`); 19 have four picture options "Bild 1" to "Bild 4" (3 general, `<Land>-01`). 100 images, each with its own German text alternative. |
+| S1-6 | The data model carries an image on the question or on each answer option (§ Data model). |
+| S1-7 | ADR-0004 amended and re-approved: `fontExtraProperties: true`, per-XObject extraction, header logo excluded, no canvas. |
+| S1-8 | Slice 5 renders picture options as a Klar-derived 2×2 grid of selectable image cards, reviewed at its vision checks. |
+| S1-9 | Topic keys: `politik`, `geschichte`, `gesellschaft`. |
+
 **How OD-2 reads the carried scenarios.** The requirement text is carried unchanged; only the test fixtures follow
 OD-2. Two scenarios name the root files literally:
 
@@ -42,7 +54,7 @@ the fixture files and the root files, whenever the root files exist. Those check
 **Non-goals**
 
 - Any UI or route, including S0 (FR-86, slice 2).
-- Rendering `lang="de"` and image captions (FR-4, FR-9; slice 5).
+- Rendering `lang="de"`, image captions and picture options (FR-4, FR-9; slice 5, S1-8).
 - Topic labels and cards on screen (FR-28 and FR-8 UI; slice 6).
 - Serving images over HTTP (slice 5 adds a loader function for this).
 - Caching strategy inside Next (slice 2).
@@ -56,7 +68,7 @@ UI scenarios are verified by the slice that builds the screen. This slice verifi
 | FR-83 "App reads the generated dataset" (`npm run dev`, S4) | slice 5 |
 | FR-85 "README setup steps reach a working app" (S1) | slice 2 (S0 / S1 switch); README content verified here |
 | NFR-37 "Switching datasets needs no code change" (app runs) | slice 5; loader-level equivalent here |
-| FR-4 S4/S8 image rendering, caption language, axe | slices 5 and 7 |
+| FR-4 S4/S8 question-image and picture-option rendering, caption language, axe | slices 5 and 7 |
 | FR-7 S3 grouping note; FR-8 badge and card names | slices 5 and 6 |
 | FR-1 / FR-2 "rejected → app shows incomplete" | the "incomplete" result here; the S0 rendering in slice 2 |
 
@@ -68,7 +80,10 @@ UI scenarios are verified by the slice that builds the screen. This slice verifi
   - `schema.ts`: zod schemas, the single source of truth;
   - `types.ts`: `z.infer` types;
   - `lands.ts`: the 16 Länder with their ISO 3166-2 codes and German names;
-  - `topics.ts`: the 3 topic keys;
+  - `topics.ts`: the 3 general topic keys `politik` ("Leben in der Demokratie"), `geschichte` ("Geschichte und
+    Verantwortung") and `gesellschaft` ("Mensch und Gesellschaft") (S1-9). Land questions use the derived topic
+    "Bundesland", which is never a mapping key (FR-8);
+  - `images.ts`: the FR-4 image constants (the 24 question-image IDs and the 19 picture-option IDs, S1-5);
   - `normalize.ts`: NBSP becomes a space, whitespace collapses, soft hyphens and line-break hyphenation are joined;
   - `validate.ts`: the NFR-32 structural checks, I/O injected;
   - `topic-review.ts`: the review-file parser and checks;
@@ -110,10 +125,13 @@ The decision is **`unpdf` 2.2.3**:
 - it was published 2026-11-26.
 
 Text comes from `getTextContent()`, with a `transform` (position) and a `fontName` per item. Bold is read from the
-font's PostScript name in `page.commonObjs` after `getOperatorList()`. The tick glyph is a corroborating signal.
-Images come from the `paintImageXObject` operators plus the current transform (for the y position), and their
-pixels from `page.objs`. They are encoded to PNG locally. The library is a dev dependency, pinned exactly,
-with no network use, and it is called with `isEvalSupported: false`.
+font's PostScript name in `page.commonObjs` after `getOperatorList()`. This works **only** when the document is
+opened with `fontExtraProperties: true` (spike: 0 of 3,591 names resolvable without it; all resolvable with it).
+Images are extracted **per XObject** from the `paintImageXObject` (and inline / mask) operators, with the current
+transform tracked for the position, and their pixels from `page.objs`. They are encoded to PNG locally. The one
+page-header logo placement that recurs on every catalogue page is excluded before assignment. No canvas
+rendering is needed. The library is a dev dependency, pinned exactly, with no network use, and every document is
+opened with `{ isEvalSupported: false, fontExtraProperties: true }` (ADR-0004 amendment, S1-7).
 
 Two alternatives were compared:
 
@@ -160,9 +178,15 @@ Owner decision OD-1: ADR-0004 is accepted. `pdfjs-dist` is the fallback, and spi
 - **Texts:** `Synthetische Frage <ID>`, `Synthetische Antwort <ID> <A-D>` and `Synthetische Bildbeschreibung <ID>`.
   All of them match the pattern.
 - **Correct option:** `(n * 7 + landIndex) % 4`, so all 4 positions occur.
-- **Image questions:** the general questions 60, 120, 180, 240 and 300, plus question 08 of each Land.
-- **Images:** 64 × 48 RGB geometric PNGs, stored with deflate level 0. The bytes are then independent of the zlib
-  version across Node 22 and 24.
+- **Image questions:** the fixture mirrors the real structure and uses the same IDs as `lib/content/images.ts`
+  (IDs are structural, not content):
+  - 24 with one question image: 8 general questions plus `<Land>-08` for every Land;
+  - 19 with four picture options: 3 general questions plus `<Land>-01` for every Land.
+
+  Picture-option texts follow the pattern (`Synthetische Antwort <ID> <A-D>`); each option image's alt text is
+  `Synthetische Bildbeschreibung <ID> <A-D>`, a question image's alt text is `Synthetische Bildbeschreibung <ID>`.
+- **Images:** 100 synthetic PNGs (24 + 19 × 4), 64 × 48 RGB geometric patterns, each distinct, stored with deflate
+  level 0. The bytes are then independent of the zlib version across Node 22 and 24.
 - **Drift test:** a unit test asserts that `generate --check` output equals the committed files.
 - **Topics (OD-2):** the generator also writes two files:
   - `content/fixture/topic-mapping.json`: 300 general IDs, assigned to the 3 topics by `n % 3`, with a
@@ -180,10 +204,17 @@ Owner decision OD-1: ADR-0004 is accepted. `pdfjs-dist` is the fallback, and spi
 2. **Verify** each file: it exists, its sha256 matches (expected and actual are both printed), and the catalogue
    text matches `/Stand:?\s*07\.05\.2025/`; the PDF prints "Stand: …" (OD-4). Every failure is collected
    before exit, so both files can be reported. On failure: exit 1, and the output directory is untouched.
-3. **Extract** (ADR-0004): the catalogue's text items and images; the answer PDF's text items with a bold flag.
+3. **Extract** (ADR-0004 as amended): the catalogue's text items and image XObjects, minus the header logo
+   placement (exactly 1 must be found, otherwise stop: the layout changed); the answer PDF's text items with a
+   bold flag (`fontExtraProperties: true`).
 4. **Parse:**
-   - the catalogue: part, Land, number, text, 4 options, and the image plus its description;
-   - the answer PDF: per (part, Land, number), the marked option text.
+   - the catalogue: part, Land, number, text, 4 options; each image XObject is assigned to the nearest question
+     heading above it on the same page. A question with 1 image gets a question image. A question with 4 images
+     gets one per option, paired through the "Bild n" label printed with each picture. Any other count, or a
+     pairing that is not 1:1, stops the ingestion and names the ID;
+   - the image descriptions, taken from the catalogue where the parser finds them;
+   - the answer PDF: per (part, Land, number), the marked option text. For picture options this is the
+     "Bild n" label, which matches like any option text.
 5. **Match:** after normalisation, the marked text must equal exactly 1 of the 4 catalogue options. Zero or
    several matches make the entry unmatched. The feasibility run expects 414.
 6. **Resolutions:** `content/local/answer-resolutions.json` is
@@ -192,18 +223,27 @@ Owner decision OD-1: ADR-0004 is accepted. `pdfjs-dist` is the fallback, and spi
    - an unknown ID: an error;
    - a resolution that contradicts an automatic match: an error naming the ID;
    - a resolution that agrees with an automatic match: a notice.
+
+   The same file carries the **image descriptions** the parser could not take from the catalogue (FR-89, S1-5):
+   `imageDescriptions:[{image:"<id>"|"<id>-<n>", alt}]`, where the key equals the image file name without
+   `.png`. An image with neither an extracted nor a hand description stops the ingestion (exit 1) and lists the
+   image keys only. A hand description for an image key that does not exist is an error. The descriptions are
+   written by the owner in German and stay git-ignored.
 7. **Assemble and validate** with the dataset-intrinsic checks: counts, options, answers, images. Topic checks are
    left out, because the mapping may not exist before the first classification.
 8. **Atomic write:** build `content/local/.staging/`, then rename it over `content/generated/`, and remove the old
    copy last. Every failure happens before the rename, so the previous dataset stays intact.
-9. **Print counts only:** questions, images, automatic matches and hand matches.
+9. **Print counts only:** questions, image questions (question images and picture-option questions), image
+   files, descriptions from the catalogue and by hand, automatic matches and hand matches.
 
 **Output layout** (shared with the fixture):
 
 - `manifest.json`: `{schemaVersion, kind:"generated"|"fixture", catalogueStand, counts}`;
 - `questions.json`;
 - `answers.json`;
-- `images/<id>.png`.
+- `images/<id>.png` for a question image (for example `images/G-055.png`);
+- `images/<id>-<n>.png` for an option image, `<n>` = 1 to 4 for options A to D in catalogue order (for example
+  `images/BY-01-3.png` is option C of BY-01).
 
 ### D6. Local-only work vs CI
 
@@ -232,10 +272,26 @@ report has counts, pass/fail and IDs only.
 
 ## Data model
 
-**Question:** `{id, part:"general"|"bundesland", number, land?, text, options:[4 strings], image?:{file, alt}}`
+**Image:** `{file, alt}`. `file` is relative to the dataset directory (`images/…png`); `alt` is the non-empty
+German text alternative.
+
+**Option:** `{text, image?: Image}`.
+
+**Question:** `{id, part:"general"|"bundesland", number, land?, text, options:[4 Option], image?: Image}`
 
 - `number` is 1–300 for general questions and 1–10 for Land questions.
 - `land` is the German Land name.
+- A **picture-option question** has an image on all 4 options and no question image. A question never mixes
+  picture and plain options, and never has both a question image and option images (schema refinement).
+- For picture options, `text` holds the catalogue's option label ("Bild n"); answer matching, the word-for-word
+  comparison and the answer index work on it unchanged.
+
+**Why one option object, not a parallel `optionImages` array.** We considered keeping `options:[4 strings]` and
+adding `optionImages?:[4 Image]`. That keeps text-only consumers unchanged, but two arrays must stay aligned:
+the shuffle of slice 5 (FR-25) and the S4/S9 answer quotes would each have to reorder both. With one object per
+option, text and picture move together, and the answer key (`correct: 0..3`) still indexes one array. The cost is
+that every consumer reads `option.text` instead of a string; there are no consumers yet. A discriminated union
+(`kind:"text"|"picture"`) was rejected: it adds a field that the all-or-none refinement already implies.
 
 **Answer:** `[{id, correct:0..3}]`
 
@@ -260,7 +316,16 @@ The real mapping is at `content/topic-mapping.json`; the fixture's is at `conten
 
 - The checks are: manifest counts equal the constants; 460 questions; 300 general (1–300); 16 × 10 (1–10);
   4 non-empty options; exactly one correct answer; a topic for every general question (unmapped, unknown key,
-  duplicate, unknown ID, Land ID); 21 images (the file exists and the alt text is non-empty).
+  duplicate, unknown ID, Land ID); and the image checks (FR-4, S1-5):
+  - 43 image questions;
+  - 24 question images, on exactly the IDs of `images.ts` (8 general plus `<Land>-08` for each of the 16 Länder);
+  - 19 picture-option questions with 4 option images each, on exactly the IDs of `images.ts` (3 general plus
+    `<Land>-01` for each Land);
+  - 100 referenced image files, each existing, each referenced once, each named by the rule above, each with a
+    non-empty alt text;
+  - no question mixes picture and plain options or has both kinds of image.
+
+  A failed image check names the question ID and, for an option image, the option letter.
 - The fixture declares its counts in `manifest.json`. They are checked against the constants, not trusted.
 
 ## Error handling
@@ -281,8 +346,9 @@ The real mapping is at `content/topic-mapping.json`; the fixture's is at `conten
 
 | Risk | Mitigation |
 |---|---|
-| Bold detection does not work through the font names of the answer PDF | A local spike (task 1.4) reports counts only: bold items per page and matches. If it fails, the tick glyph becomes the primary signal, then pdfjs-dist with `fontExtraProperties`. ADR-0004 is amended. |
-| An image question carries more than one XObject (for example, image options) | The spike counts XObjects per image question. If any count is not 1, render the question region with `@napi-rs/canvas` (an optional peer) and amend ADR-0004. |
+| Bold detection does not work through the font names of the answer PDF | Resolved by the spike: it works with `fontExtraProperties: true` (460 of 460 questions with exactly 1 bold option). `pdf.ts` always sets the option; a parser test asserts that a document without resolvable font names is an error, not "0 bold". |
+| Image XObjects are misassigned: the page-header logo counted as content, or a picture paired with the wrong option | Resolved by the spike and the ADR-0004 amendment (S1-7): the logo is the single placement recurring on all 191 pages and is dropped (0 or 2+ such placements stop the ingestion); images are assigned per XObject to the nearest heading above; picture options are paired by their "Bild n" label, 1:1 or stop. The structural check pins the 24 + 19 IDs and the 100 files. Parser tests cover the rule on synthetic items. Residual: a wrong pairing within one question is not caught by counts; the owner's local vision review of the 19 picture-option questions in slice 5 covers it. |
+| The catalogue gives no usable description for some images (likely for option images) | The hand-resolution file carries `imageDescriptions` (FR-89). The ingestion stops and lists the image keys until each has one. |
 | BAMF layout parsing: hyphenation, split questions (Aufgabe 248) | Pure parser tests on synthetic items; the hand-resolution fallback; the NFR-34 comparison. |
 | NFR-34 is partly circular (the same text layer) | `compare.ts` checks against the page text stream, independently of the parser's segmentation. The report names the method. |
 | The real classification and the owner's FR-82 decisions are not finished when the rest of the slice is | CI is independent of them (OD-2). Archiving is gated on `content:check` passing over the real files (task 6.10), and the decisions are requested early (task 3.12). |

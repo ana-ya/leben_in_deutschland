@@ -124,7 +124,7 @@ Images and descriptions SHALL come from the dataset, not from committed files ot
 
 Covers: FR-4
 
-#### Scenario: Dataset has 21 image questions with descriptions
+#### Scenario: Dataset has image questions with descriptions
 - **GIVEN** the committed synthetic fixture (and, local only, the generated dataset)
 - **WHEN** `lib/content/loader.ts` reads it
 - **THEN** exactly 21 questions carry an image reference

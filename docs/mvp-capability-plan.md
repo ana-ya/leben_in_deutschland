@@ -142,7 +142,7 @@ There is no pixel-fidelity requirement, so `check-visual-fidelity` is not used (
 - **Definition of done:**
   - the CI fixture check and `content:check` on the fixture pass;
   - the guard blocks a staged PDF, generated content and the hand-resolution file (red/green fixtures);
-  - locally, ingestion reproduces 460 questions, 21 images and 414 + 46 resolved answers. This run is local only; its
+  - locally, ingestion reproduces 460 questions, 43 image questions (100 images) and 414 + 46 resolved answers. This run is local only; its
     report has counts only, no content.
 - **Risks (ADR-worthy):**
   - the PDF text-extraction library (Node, dev-only, no network);

@@ -13,9 +13,12 @@ needed now, so that "complete" and "incomplete" have one definition. Slice 2 use
 ## What Changes
 
 - **Dataset schema:** zod in `lib/content/schema.ts`, the source of truth. JSON Schema copies are generated into
-  `content/schema/` and drift-checked.
+  `content/schema/` and drift-checked. Each of the 4 options is an object `{text, image?}`, and a question may
+  carry `image?`, so an image sits on the question or on each option (FR-4 as amended, S1-5/S1-6). Topic keys:
+  `politik`, `geschichte`, `gesellschaft` (S1-9).
 - **Synthetic fixture:** `content/fixture/`, produced by a deterministic generator. It has 300 general questions,
-  16 × 10 Bundesland questions and 21 image questions with project-owned PNGs. All text matches the T-2 pattern.
+  16 × 10 Bundesland questions and 43 image questions mirroring the real structure: 24 with one question image
+  and 19 with four picture options, 100 project-owned PNGs. All text matches the T-2 pattern.
   The fixture carries its own synthetic topic mapping and review file, so CI does not depend on the real
   classification (owner 2026-12-01).
 - **Loader:** `lib/content/loader.ts`, the only reader of `CONTENT_DIR` (default `content/generated`). It returns
@@ -24,9 +27,12 @@ needed now, so that "complete" and "incomplete" have one definition. Slice 2 use
   `content:check`.
 - **`npm run content:ingest`** (local only), in this order:
   1. source hash and "Stand 07.05.2025" checks (FR-84);
-  2. PDF text, bold and image extraction (ADR-0004, accepted by the owner on 2026-12-01: `unpdf` 2.2.3);
+  2. PDF text, bold and per-XObject image extraction (ADR-0004, accepted by the owner on 2026-12-01: `unpdf`
+     2.2.3; amended and re-approved after the spike, S1-7: `fontExtraProperties: true`, header logo excluded,
+     no canvas);
   3. answer matching;
-  4. hand resolutions from `content/local/answer-resolutions.json` (FR-89);
+  4. hand resolutions from `content/local/answer-resolutions.json` (FR-89): answer-key entries and the image
+     text alternatives not taken from the catalogue;
   5. an atomic write to `content/generated/` (FR-83).
 - **`npm run content:check`:** the structural checks, plus the local-only word-for-word comparison (NFR-34). It
   writes the counts-only report `docs/qa/content-check-report.md`.
@@ -59,5 +65,8 @@ needed now, so that "complete" and "incomplete" have one definition. Slice 2 use
   - `zod` ^4 (runtime);
   - `unpdf` (dev, exact pin, run only on the owner's machine).
   - There is no PNG library; the PNG encoder is built on `node:zlib`.
-- **New ADR:** `docs/adr/0004-pdf-extraction.md` (Accepted by the owner on 2026-12-01).
+- **New ADR:** `docs/adr/0004-pdf-extraction.md` (Accepted by the owner on 2026-12-01; amended and re-approved
+  2026-12-01 after the task 1.4 spike, S1-7, evidence `spike-evidence.txt`).
+- **Spike correction (COR-4):** the earlier claim of 21 image questions was wrong. The catalogue has 43 image
+  questions and 100 images; the owner approved the FR-4 amendment (`docs/qa/phase-4/slice-1-owner-decisions.md`).
 - **Depends on:** nothing. Slices 2 to 8 read `lib/content/**` and the fixture as read-only (plan § 3.1).

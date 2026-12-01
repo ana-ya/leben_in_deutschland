@@ -8,19 +8,29 @@
   - Reason: design D1 (Node native type stripping).
 - [x] 1.3 Add the npm scripts `content:ingest`, `content:check` and `content:generate`. Each runs
   `node scripts/content/<name>.ts`.
-- [ ] 1.4 Spike, local only, on the owner's machine (ADR-0004). Use `unpdf` to count:
+- [x] 1.4 Spike, local only, on the owner's machine (ADR-0004). Use `unpdf` to count:
   - the bold-font text items in the answer PDF;
   - the image XObjects per image question in the catalogue.
 
   Record the counts only, no text, in `openspec/changes/add-content-foundation/spike-evidence.txt`. If bold is not
   detectable or an image question does not have exactly 1 XObject, stop and amend ADR-0004 first.
   This spike is the go/no-go (OD-1). The documented fallback is `pdfjs-dist`.
+
+  Done 2026-12-01. Evidence: `openspec/changes/add-content-foundation/spike-evidence.txt`. Result: bold GO (with
+  `fontExtraProperties: true`); one XObject per image question NO-GO (43 image questions: 24 × 1 XObject,
+  19 × 4 XObjects; 100 images; 1 header logo per page). ADR-0004 was amended and re-approved by the owner
+  ("Amendment 2026-12-01", S1-7; `docs/qa/phase-4/slice-1-owner-decisions.md` S1-5 to S1-9) before any
+  ingestion code is built.
 - [x] 1.5 Extend `.gitignore` with `content/generated/` and `content/local/`. `docs/input/sources/*.pdf` is already
   in it.
 - [ ] 1.6 Write the zod schemas in `lib/content/schema.ts`:
-  - manifest, question, answers array, topic mapping (strict entries), answer resolutions;
+  - manifest, image `{file, alt}`, option `{text, image?}`, question (4 option objects, `image?`, with the
+    refinements "all 4 options or none carry an image" and "never both a question image and option images"),
+    answers array, topic mapping (strict entries), answer resolutions with `imageDescriptions`;
   - the `z.infer` types in `lib/content/types.ts`;
-  - the constants in `lib/content/lands.ts` (16 ISO codes and German names) and `lib/content/topics.ts`.
+  - the constants in `lib/content/lands.ts` (16 ISO codes and German names), `lib/content/topics.ts` (`politik`,
+    `geschichte`, `gesellschaft`, S1-9) and `lib/content/images.ts` (the 24 question-image IDs and the 19
+    picture-option IDs, S1-5).
 
   Data model: design § Data model.
 
@@ -29,13 +39,22 @@
 Every test file carries its `// @trace` ids. Local-only suites skip with a printed reason when no dataset is present,
 and FAIL when `CONTENT_LOCAL=1` is set and the dataset is missing.
 
-- [ ] 2.1 `lib/content/schema.test.ts`. Schemas accept valid shapes and reject a mapping entry with an extra
-  field and an answer index of 4. `@trace FR-1, FR-2, FR-3, FR-4, FR-7, FR-88`
+- [ ] 2.1 `lib/content/schema.test.ts`. Schemas accept valid shapes (a plain question, a question-image question
+  and a picture-option question) and reject: a mapping entry with an extra field; an answer index of 4; a
+  question with images on only 3 of its 4 options; a question with both a question image and option images; an
+  image with an empty alt text; a topic key outside `politik`, `geschichte`, `gesellschaft`.
+  `@trace FR-1, FR-2, FR-3, FR-4, FR-7, FR-88`
 - [ ] 2.2 `lib/content/validate.test.ts`. One case for each derived scenario, on in-memory fixture copies:
   - 3 or 5 options (names question number 7);
   - Hessen with 9 questions (names Hessen and the expected 10);
   - no correct answer, two correct answers, index 4;
-  - an empty alt text or a missing image file;
+  - an empty alt text or a missing image file, on the question image of G-055 and on option C of BY-01 (names
+    the ID and, for the option, the letter);
+  - picture-option question G-209 with images on only 3 options (names G-209);
+  - a question image moved to an ID outside the FR-4 list, or removed from `<Land>-08` (names the ID);
+  - an image file referenced twice, or an image file name that breaks the `images/<id>.png` /
+    `images/<id>-<n>.png` rule;
+  - image totals other than 43 questions, 24 question images, 19 × 4 option images, 100 files;
   - 459 questions;
   - a mapping that is unmapped, has an unknown key, a duplicate ID, an unknown ID, or a Land ID with a general
     topic (each names the ID);
@@ -46,7 +65,9 @@ and FAIL when `CONTENT_LOCAL=1` is set and the dataset is missing.
 - [ ] 2.3 `lib/content/loader.test.ts`. Cases:
   - the fixture gives 300 general questions numbered 1–300, each once, with 4 non-empty options;
   - 160 Bundesland questions, 10 per Land, numbered 1–10 (Bayern has no 301–310);
-  - 21 image references that resolve;
+  - 24 question images and 19 picture-option questions on the FR-4 IDs, 100 image references that resolve to
+    distinct files with non-empty alt text;
+  - the answer index of each picture-option question points to an option that carries an image;
   - Land questions have topic "Bundesland" and their own Land;
   - Bayern selection gives 310 relevant questions;
   - `CONTENT_DIR` default and override;
@@ -61,7 +82,9 @@ and FAIL when `CONTENT_LOCAL=1` is set and the dataset is missing.
     `^Synthetische (Frage|Antwort|Bildbeschreibung) [A-Z0-9-]{1,12}( [A-D])?$`;
   - using `content/fixture/topic-mapping.json` (OD-2): the 300 general questions split into all 3 topics, each
     with at least 1;
-  - the 21 image files exist under `content/fixture/`;
+  - the 100 image files exist under `content/fixture/images/` (24 named `<id>.png`, 76 named `<id>-<n>.png`),
+    are pairwise distinct by hash, and no other file is in that folder;
+  - the fixture's image IDs equal those in `lib/content/images.ts`;
   - the generator output equals the committed files (drift check);
   - the generated JSON Schema equals `content/schema/*` (drift check).
 
@@ -91,7 +114,12 @@ and FAIL when `CONTENT_LOCAL=1` is set and the dataset is missing.
   - segmentation into Teil I, Teil II and the 16 Länder;
   - a question split by the text layer and joined back;
   - line-break hyphenation joined;
-  - image association by y position, with the description as alt text;
+  - the header logo rule: one placement recurring on every page is dropped; 0 or 2 such placements is an error;
+  - image assignment per XObject to the nearest question heading above it on the same page;
+  - 1 image gives a question image; 4 images give one image per option, paired by the "Bild n" label; 2, 3 or 5
+    images, or a pairing that is not 1:1, is an error naming the ID;
+  - the image description, where present, becomes the alt text; a missing one leaves the image unresolved;
+  - a document with no resolvable font names is an error ("open with `fontExtraProperties: true`"), not "0 bold";
   - bold gives the marked option;
   - zero or two bold options give unmatched;
   - NBSP is normalised.
@@ -103,9 +131,12 @@ and FAIL when `CONTENT_LOCAL=1` is set and the dataset is missing.
   - a missing file lists every unmatched ID;
   - an unknown ID is an error;
   - a resolution that contradicts an automatic match is an error naming the ID;
-  - a letter outside A–D is rejected (OD-5).
+  - a letter outside A–D is rejected (OD-5);
+  - `imageDescriptions` fill images without an extracted description (for example `G-055` and `BY-01-2`);
+  - an image still without a description lists exactly its image ID, never text;
+  - a description for an unknown image key is an error.
 
-  `@trace FR-89, FR-3`
+  `@trace FR-89, FR-3, FR-4`
 - [ ] 2.9 `lib/content/ingest/compare.test.ts` (NFR-34 comparator, synthetic catalogue text). Cases:
   - a match reports the count of questions and options compared and 0 mismatches;
   - an altered option C reports only the ID and "C";
@@ -118,12 +149,17 @@ and FAIL when `CONTENT_LOCAL=1` is set and the dataset is missing.
   - a different hash leaves the existing output files byte-identical;
   - a missing "Stand 07.05.2025" (test double with a hash override) exits non-zero and writes nothing;
   - unresolved answers exit non-zero and write nothing;
-  - success writes a dataset that passes `validate`, and nothing changes under the sources or local folders.
+  - an option image without any description (`BY-01-2`) exits non-zero, lists `BY-01-2` and writes nothing;
+  - success writes a dataset that passes `validate`, including `images/<id>.png` and `images/<id>-<n>.png`, and
+    nothing changes under the sources or local folders.
 
-  `@trace FR-83, FR-84, FR-89`
+  `@trace FR-83, FR-84, FR-89, FR-4`
 - [ ] 2.11 `scripts/content/check.int.test.ts`. Cases:
   - a fixture copy with 3 options and an unmapped general question exits non-zero, and the report marks both
     "fail" with the IDs;
+  - a fixture copy where option C of BY-01 has no image and option A of G-021 has an empty alt exits non-zero,
+    and the report names BY-01 / C and G-021 / A;
+  - on the fixture the report lists the image checks with 24, 19 × 4 and 100;
   - a missing dataset exits non-zero, says "missing" and never "pass";
   - on the fixture the structural checks pass and word-for-word is reported as not applicable (fixture);
   - the report contains no fixture strings;
@@ -171,7 +207,8 @@ and FAIL when `CONTENT_LOCAL=1` is set and the dataset is missing.
 
   It also checks that `docs/content-preparation.md` names the classification procedure. `@trace FR-85, FR-7`
 - [ ] 2.17 Local-only suite `lib/content/local-dataset.test.ts` (guarded by `CONTENT_LOCAL=1`). Cases:
-  - the generated dataset meets the FR-1 to FR-4 loader assertions;
+  - the generated dataset meets the FR-1 to FR-4 loader assertions (43 image questions, 24 question images,
+    19 × 4 option images, 100 files with non-empty alt text);
   - no image hash and no string is shared between the fixture and the generated dataset;
   - no generated string occurs in `app/`, `components/` or `lib/`;
   - the content-check report contains no generated string.
@@ -201,14 +238,17 @@ and FAIL when `CONTENT_LOCAL=1` is set and the dataset is missing.
   `content/topic-mapping.json`. It returns `ok | missing | incomplete` and never throws on content.
 - [ ] 3.5 `scripts/content/png.ts` (`node:zlib`) and `scripts/content/generate.ts`. The generator writes:
   - the JSON Schema to `content/schema/`;
-  - the deterministic fixture to `content/fixture/`, with 21 synthetic PNGs at deflate level 0;
+  - the deterministic fixture to `content/fixture/`, with 100 distinct synthetic PNGs at deflate level 0:
+    24 question images and 19 × 4 option images on the IDs of `lib/content/images.ts`;
   - its own `topic-mapping.json` and `topic-review.md` (OD-2).
 
   It also has a `--check` mode. Commit its output.
 - [ ] 3.6 `lib/content/ingest/sources.ts`, `parse-catalogue.ts`, `parse-answers.ts`, `match.ts`,
   `resolutions.ts`, `compare.ts` and `messages.ts`.
-- [ ] 3.7 `scripts/content/pdf.ts`: the unpdf wrapper with `isEvalSupported: false`. It provides text items with
-  position and a bold flag, and images with their y position.
+- [ ] 3.7 `scripts/content/pdf.ts`: the unpdf wrapper, opening every document with `{ isEvalSupported: false,
+  fontExtraProperties: true }` (ADR-0004 amendment). It provides text items with position and a bold flag, and
+  one entry per image XObject placement with its page, position and pixels. The header-logo exclusion and the
+  assignment live in the pure parser (3.6), so they are unit-tested.
 - [ ] 3.8 `scripts/content/ingest.ts`: verify, extract, parse, match, resolve, validate, then an atomic write
   through `content/local/.staging/`. It prints counts only. `--sources` and `--readme` exist for tests.
 - [ ] 3.9 `scripts/content/check.ts`: the structural checks plus word-for-word. It writes the counts-only
@@ -229,7 +269,8 @@ and FAIL when `CONTENT_LOCAL=1` is set and the dataset is missing.
 ## 4. UI
 
 - [ ] 4.1 Confirm that this slice adds no UI and no route. S0 (FR-86) belongs to slice 2. The S4, S8 and S3
-  rendering of FR-4, FR-7, FR-8 and FR-9 belongs to slices 5 and 6. There are no auth or role guards to wire,
+  rendering of FR-4 (question images and picture options as a 2×2 grid of selectable image cards, S1-8), FR-7,
+  FR-8 and FR-9 belongs to slices 5 and 6. There are no auth or role guards to wire,
   because the app has no accounts (ADR-0001).
 
 ## 5. Validation and docs
@@ -256,9 +297,12 @@ and FAIL when `CONTENT_LOCAL=1` is set and the dataset is missing.
   `openspec/changes/add-content-foundation/smoke-evidence.txt`, with the home prefix replaced by `~`.
   1. Run `shasum -a 256 docs/input/sources/*.pdf`. Both hashes must equal `docs/input/sources/README.md`.
   2. Move `content/local/answer-resolutions.json` aside and run `npm run content:ingest`. Expect a non-zero exit
-     that lists every unmatched ID (46 expected) and no `content/generated/`. Restore the file.
-  3. Run `npm run content:ingest`. Expect exit 0 and the printed counts: 460 questions, 300 general, 16 × 10, 21
-     images, 414 automatic and 46 by hand.
+     that lists every unmatched ID (46 expected) and every image ID without a catalogue description, and no
+     `content/generated/`. Restore the file.
+  3. Run `npm run content:ingest`. Expect exit 0 and the printed counts: 460 questions, 300 general, 16 × 10,
+     43 image questions (24 question images, 19 picture-option questions), 100 image files, descriptions from
+     the catalogue plus by hand = 100, 414 automatic and 46 by hand. Then run
+     `ls content/generated/images | wc -l` (expect 100).
   4. Run `git status --porcelain docs/input/sources content/generated content/local`. Expect empty output.
   5. Run `npm run content:check`. Expect exit 0. `docs/qa/content-check-report.md` lists every NFR-32 check as
      "pass", and word-for-word shows 460 questions, 1,840 options and 0 mismatches. The real `content/topic-mapping.json`
@@ -295,3 +339,6 @@ and FAIL when `CONTENT_LOCAL=1` is set and the dataset is missing.
   `node scripts/check-traceability.mjs` and `node scripts/check-trajectory.mjs`. The commit carries the trailers
   `Slice: add-content-foundation` and
   `Refs: FR-1, FR-2, FR-3, FR-4, FR-7, FR-8, FR-82, FR-83, FR-84, FR-85, FR-87, FR-88, FR-89`.
+- [ ] 6.13 After the archive, correct the `## Purpose` text of `openspec/specs/question-catalogue/spec.md`, which
+  still says "21 image questions" twice. Archive merges requirements only, not Purpose (COR-4, S1-5). Re-run
+  `npx openspec validate --all --strict`.

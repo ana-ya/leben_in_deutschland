@@ -12,7 +12,7 @@ Covers: FR-83, NFR-37
 - **AND** `content/local/answer-resolutions.json` resolves every answer-key entry that does not match automatically
 - **WHEN** the developer runs `npm run content:ingest`
 - **THEN** the command exits with code 0
-- **AND** `content/generated/` contains 460 questions (300 general, 16 × 10 Bundesland), each with 4 options and exactly one correct answer, and 21 image questions each with an image file and a text alternative
+- **AND** `content/generated/` contains 460 questions (300 general, 16 × 10 Bundesland), each with 4 options and exactly one correct answer, and 43 image questions: 24 with one question image and 19 with an image on each of their 4 options, 100 image files in total, each with a non-empty text alternative
 - **AND** `git status --porcelain` lists no new or modified path under `docs/input/sources/`, `content/generated/` or `content/local/`
 
 #### Scenario: App reads the generated dataset (local only; CI uses the synthetic fixture, FR-88)
@@ -52,7 +52,7 @@ Covers: FR-84
 
 ### Requirement: Hand resolutions for unmatched answers
 
-The answer-key entries that do not match automatically (46 at present) SHALL be resolved from the git-ignored local file `content/local/answer-resolutions.json`, which the ingestion applies; if any entry remains unresolved, the ingestion MUST stop with a non-zero exit code without writing a dataset and list the affected question IDs.
+The answer-key entries that do not match automatically (46 at present) and the image text alternatives not taken from the catalogue SHALL be resolved from the git-ignored local file `content/local/answer-resolutions.json`, which the ingestion applies; if an answer-key entry or an image text alternative remains unresolved, the ingestion MUST stop with a non-zero exit code without writing a dataset and list the affected question or image IDs.
 
 Covers: FR-89
 
@@ -76,6 +76,20 @@ Covers: FR-89
 - **WHEN** the developer runs `npm run content:ingest`
 - **THEN** the command exits with a non-zero code and lists every question ID that did not match automatically
 - **AND** no file in `content/generated/` is created
+
+#### Scenario: Image without a text alternative stops the ingestion
+
+- **GIVEN** the catalogue yields no text alternative for option image 2 of question BY-01 and the hand-resolution file has no description for image `BY-01-2`
+- **WHEN** the developer runs `npm run content:ingest`
+- **THEN** the command exits with a non-zero code
+- **AND** the output lists the image ID `BY-01-2` and no description text
+- **AND** no file in `content/generated/` is created or modified
+
+#### Scenario: Hand description fills a missing text alternative
+
+- **GIVEN** the catalogue yields no text alternative for image `G-055` and the hand-resolution file holds a non-empty German description for `G-055`
+- **WHEN** the developer runs `npm run content:ingest` with all other entries resolved
+- **THEN** the command exits with code 0 and the question image of G-055 in `content/generated/` has that description as its text alternative
 
 #### Scenario: Hand-resolution file is git-ignored
 
@@ -153,7 +167,7 @@ Covers: FR-87
 
 ### Requirement: Committed synthetic fixture for CI and tests
 
-CI and all automated tests SHALL use the committed synthetic fixture `content/fixture/` with the same structure and schema as the generated dataset (questions, options, answer key, image references with text alternatives, topic mapping by ID) and project-owned synthetic image files; it MUST contain no BAMF or third-party text or images, and CI MUST NOT need the source PDFs.
+CI and all automated tests SHALL use the committed synthetic fixture `content/fixture/` with the same structure and schema as the generated dataset (questions, options, answer key, image references with text alternatives, topic mapping by ID), including both image structures (question images and picture options), and project-owned synthetic image files; it MUST contain no BAMF or third-party text or images, and CI MUST NOT need the source PDFs.
 
 Covers: FR-88
 
@@ -163,7 +177,16 @@ Covers: FR-88
 - **WHEN** it is validated against the schema in `content/schema/`
 - **THEN** validation passes
 - **AND** it contains 460 questions: 300 general questions spread over the 3 general topics and 16 × 10 Bundesland questions, each with 4 options and exactly one correct answer
-- **AND** 21 image questions each reference an image file that exists under `content/fixture/` and carry a text alternative
+- **AND** 24 questions carry one question image and 19 questions carry an image on each of their 4 options, so 100 image references in total
+- **AND** each image reference resolves to a distinct project-owned PNG under `content/fixture/images/` and carries a non-empty text alternative
+
+#### Scenario: Fixture mirrors the real image question IDs
+
+- **GIVEN** the committed `content/fixture/`
+- **WHEN** a unit test lists the questions with a question image and the questions with picture options
+- **THEN** the question-image IDs are G-055, G-070, G-130, G-176, G-181, G-187, G-216, G-235 and `<Land>-08` for each of the 16 Länder
+- **AND** the picture-option IDs are G-021, G-209, G-226 and `<Land>-01` for each of the 16 Länder
+- **AND** no fixture question has both a question image and option images
 
 #### Scenario: Fixture text matches the synthetic pattern
 
@@ -200,7 +223,13 @@ Covers: NFR-32
 - **GIVEN** a complete dataset in `content/generated/`
 - **WHEN** the developer runs `npm run content:check`
 - **THEN** it exits with code 0 and writes `docs/qa/content-check-report.md` listing each check with its count and "pass"
-- **AND** the checks reported are: 460 questions; 300 general; 16 × 10 Bundesland; 4 options per question; exactly one correct answer per question; a topic for every general question; an image and a text alternative for every image question
+- **AND** the checks reported are: 460 questions; 300 general; 16 × 10 Bundesland; 4 options per question; exactly one correct answer per question; a topic for every general question; 24 question images each with a text alternative; 19 picture-option questions each with an image and a text alternative on all 4 options; 100 images and 100 text alternatives in total
+
+#### Scenario: Check fails on a broken picture-option question
+
+- **GIVEN** a copy of the synthetic fixture in which option C of BY-01 has no image and option A of G-021 has an empty text alternative, pointed to by `CONTENT_DIR`
+- **WHEN** the structural check runs on it
+- **THEN** it exits with a non-zero code and the report marks the image checks "fail", naming BY-01 with option C and G-021 with option A
 
 #### Scenario: Check fails on a broken dataset
 
