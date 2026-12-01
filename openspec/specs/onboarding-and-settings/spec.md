@@ -257,7 +257,8 @@ Covers: FR-61
 
 #### Scenario: Delete while browser storage is unavailable (derived)
 
-- **GIVEN** browser storage is unavailable, the app runs in memory (see FR-62, owned by learning-progress), Bundesland Bayern is chosen and 3 questions are answered
+- **GIVEN** browser storage has been unavailable since the start of the visit, so no stored record exists and the app runs in memory only (see FR-62, owned by learning-progress); Bundesland Bayern is chosen and 3 questions are answered
+- **AND** (if a stored record exists but cannot be removed, the scenario "Deletion that cannot remove the stored record" applies instead)
 - **WHEN** the learner confirms "Alles löschen"
 - **THEN** S1 is shown with no Bundesland option checked
 - **AND** S1 still shows the storage-unavailable warning "Dein Browser erlaubt kein Speichern. Die App funktioniert, aber dein Fortschritt geht verloren, wenn du sie schließt."
