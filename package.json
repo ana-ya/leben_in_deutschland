@@ -31,7 +31,8 @@
     "test:e2e": "node scripts/run-tests.mjs e2e",
     "test:coverage": "node scripts/run-tests.mjs unit --coverage",
     "tokens:build": "node scripts/build-tokens.mjs design/klar/tokens.json --out design/klar",
-    "check:tokens": "node scripts/build-tokens.mjs design/klar/tokens.json --out design/klar --check"
+    "check:tokens": "node scripts/build-tokens.mjs design/klar/tokens.json --out design/klar --check",
+    "test:gates": "node tests/ci-release-mode.test.mjs"
   },
   "engines": {
     "node": ">=18"
@@ -55,5 +56,10 @@
     "tailwindcss": "4.3.3",
     "typescript": "^5",
     "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "@fission-ai/openspec": {
+      "cross-spawn": "7.1.2"
+    }
   }
 }

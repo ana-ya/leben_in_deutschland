@@ -42,7 +42,7 @@ Every text token was checked against every ground it is allowed on:
 
 ## Targets and pointer (2.5.8, 2.5.7)
 
-- `target-min` is 48px: every button, chip and icon button meets it, beyond the 24px AA minimum and the 44px AAA target. Answer options are at least 56px tall.
+- `target-min` is 48px: every button, interactive chip, icon button, radio row, tab and navigator tile meets it (owner decision F-5: non-interactive chips such as Badge may be smaller), beyond the 24px AA minimum and the 44px AAA target. Answer options are at least 56px tall.
 - Space adjacent targets at least `space-2` apart.
 - Nothing requires dragging, and nothing depends on hover.
 

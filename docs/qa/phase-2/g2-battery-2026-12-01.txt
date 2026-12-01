@@ -1,0 +1,64 @@
+# G2 battery — 2026-12-01, branch docs/reconcile-f1-f8 (baseline specs uncommitted)
+
+## Ownership (Covers: lines vs MVP rows of docs/requirements.md)
+INFO app-shell                   21 requirements  70 scenarios
+INFO content-ingestion           10 requirements  42 scenarios
+INFO exam-simulation             12 requirements  50 scenarios
+INFO information-and-legal        6 requirements  30 scenarios
+INFO learning-progress            9 requirements  50 scenarios
+INFO onboarding-and-settings      7 requirements  28 scenarios
+INFO practice-modes              12 requirements  52 scenarios
+INFO practice-session            11 requirements  57 scenarios
+INFO question-catalogue           9 requirements  46 scenarios
+INFO total 97 requirements, 425 scenarios
+PASS every MVP FR (64) and MVP NFR (30) is covered
+PASS each MVP FR/NFR owned by exactly one spec (NFR-23 learning/exam split intended)
+PASS no Future row claimed
+
+## Commands
+### npx openspec validate --all --strict
+Totals: 9 passed, 0 failed (9 items)
+→ exit 0
+### node scripts/check-traceability.mjs
+traceability: 64 MVP FRs checked — 0 failure(s), 129 warning(s)
+→ exit 0
+### node scripts/check-trajectory.mjs
+Scope: 0 archived slice(s)
+Result: PASS, 1 warning(s)
+→ exit 0
+### node scripts/check-release-mode.mjs --explain
+release mode OFF: no capability plan, no OpenSpec changes, phase < 4 (pre-release phases; FR-chain checks still run once requirements exist)
+→ exit 0
+### node scripts/check-factory-integrity.mjs
+Scope: 24 locked file(s)
+Result: PASS
+→ exit 0
+### node scripts/correct.mjs --check
+Scope: 1 correction signal(s)
+Result: PASS
+→ exit 0
+### npm run -s check:tokens
+ok    design/klar/tokens.css
+ok    design/klar/klar-theme.css
+ok    design/klar/klar-tokens.json
+→ exit 0
+### npm run -s lint
+→ exit 0
+### npm run -s typecheck
+→ exit 0
+### node scripts/gate-status.mjs
+  G0  PASS           scaffold + loop installed
+  G1  needs sign-off requirements signed off
+  G2  PASS           baseline specs  [traceability]
+  G3  FAIL           capability plan + acceptance methods exist  [acceptance-methods --mode=existence]
+  G4  FAIL           per-slice  [traceability · trajectory · acceptance-methods --mode=artifact · factory-integrity]
+  G5  NOT-EARNED     hardening (coverage)  [coverage-ratchet]
+  G6  FAIL           QA proof  [recordings · eval-ratchet · acceptance-methods --mode=artifact · visual-fidelity]
+  G7  FAIL           release  [traceability --release --strict-tests --strict-recordings · trajectory --release --check-fresh · recordings · acceptance-methods --mode=artifact · factory-integrity]
+  G8  PASS           UAT (trace regressions)  [traceability]
+  trajectory           NOT-EARNED     [hard]  Scope: 0
+  recordings           NOT-EARNED     [hard]  Scope: 0
+  coverage             NOT-EARNED     [hard]  Scope: 0
+  evals                NOT-EARNED     [hard]  Scope: 0
+  acceptanceExistence  FAIL           [hard]  Scope: 133
+→ exit 1

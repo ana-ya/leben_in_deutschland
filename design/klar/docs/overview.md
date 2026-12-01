@@ -86,9 +86,12 @@ The components are in `components/bundle.js` as `window.Klar`, which needs React
 - **Actions:** Button, IconButton
 - **Quiz:** AnswerGroup, AnswerOption, QuestionCard (a reference composition)
 - **Feedback and status:** Feedback, Badge
-- **Forms:** TextField, Chip
+- **Forms:** TextField, Chip (48 px, interactive)
 - **Layout:** Card
 - **Progress:** ProgressBar, ProgressRing
+- **Navigation (1.2):** TabBar, SideNav
+- **Overlays (1.2):** Dialog (with a sheet variant)
+- **Choices and status (1.2):** RadioList, StatusBreakdown, QuestionNavigator, Countdown
 - **Brand:** a reference card showing the logo in use
 - **Exploratory:** StreakCounter, Achievement, the segmented exam tracker in ProgressBar, and the tools and assist slots in QuestionCard
 

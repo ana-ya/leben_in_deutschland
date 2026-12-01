@@ -13,8 +13,10 @@ Decision record: [ADR-0003](adr/0003-klar-design-system.md). Snapshot and proven
 | Generated theme | `design/klar/klar-theme.css` (+ `tokens.css`, `klar-tokens.json`) | never; run `npm run tokens:build` |
 | App wiring | `app/globals.css` (imports the theme), `app/fonts.ts`, `app/layout.tsx` | yes |
 | Brand assets | `app/icon.svg`, `app/apple-icon.png`, `app/manifest.ts`, `public/icons/`, `public/brand/` | only by re-import |
-| Guidelines | `design/klar/docs/*.md`, `design/klar/components/*.md` | read-only |
-| Component port sources | `design/klar/reference/*.txt` | read-only; port from them |
+| Guidelines | `design/klar/docs/*.md`, `design/klar/components/README.md` (all components, boundary table) | read-only |
+| Component API contract | `design/klar/reference/index.d.ts.txt` | read-only |
+| Component port sources | `design/klar/reference/*.tsx.txt`, `*.ts.txt` (typed ports), `bundle.js.txt` / `bundle.css.txt` (reference implementation of all components) | read-only; port from them |
+| Approved product design | `design/product/` (spec, prototype, validation, reconciliation brief); see its README | read-only; specs cite it (WX-4) |
 
 `design/` is excluded from TypeScript, ESLint and Tailwind's class scan, so nothing in it compiles or ships.
 
@@ -40,8 +42,9 @@ Decision record: [ADR-0003](adr/0003-klar-design-system.md). Snapshot and proven
 ## Language
 
 - `<html lang="de" dir="ltr">` today. Klar separates the **app language** (UI chrome) from the
-  **learning language** (exam content, always German). If Phase 1 adds app languages, the layout
-  takes the locale from the route and the port of `KlarProvider` (`design/klar/reference/`) lands with it.
+  **learning language** (exam content, always German). Phase 1 added the app languages de/en/ru
+  (FR-14: switchable from the main screens only, not stored in the URL), so the port of `KlarProvider`
+  (`design/klar/reference/`) lands with the first UI slice.
 - Exam content always carries `lang="de"`, even inside a German UI, so hyphenation and screen-reader
   voices are right. Official terms (*Bundestag*, *Grundgesetz*) are never paraphrased.
 - German UI copy: *du*, sentence case, verb-first buttons ("Weiter", "Antwort prüfen"), digits for
@@ -51,10 +54,14 @@ Decision record: [ADR-0003](adr/0003-klar-design-system.md). Snapshot and proven
 
 ## Components
 
-Klar defines 15 components plus KlarProvider (guidelines in `design/klar/components/`, API in
-`index.d.ts.txt`). **None are in the app yet.** A slice that needs one:
+Klar 1.2 defines 23 components including KlarProvider (guidelines in `design/klar/components/README.md`, API in
+`design/klar/reference/index.d.ts.txt`). 1.2 added TabBar, SideNav, Dialog (dialog and sheet), RadioList,
+StatusBreakdown, QuestionNavigator and Countdown (owner decision F-7): the product uses these instead of
+app-local versions. Practice composes AnswerGroup, Button and Feedback; QuestionCard is a learn-mode
+reference only and is not used for the FR-18/FR-19 flow. **None are in the app yet.** A slice that needs one:
 
-1. ports it from `design/klar/reference/` (or from the guideline + API if no port exists) into the
+1. ports it from `design/klar/reference/` (typed port if one exists, otherwise `bundle.js.txt` plus the
+   guideline and `index.d.ts.txt`), keeping the client boundary from the components README, into the
    slice's module, keeping props, classes and accessibility attributes as designed;
 2. writes its tests first (Factory test-first rule), including the keyboard and ARIA behaviour in
    `design/klar/docs/accessibility.md`;
@@ -63,6 +70,25 @@ Klar defines 15 components plus KlarProvider (guidelines in `design/klar/compone
    lint rule, not a visual or behaviour change.
 
 The ports type-check against this stack (Next 16.4, React 19, strict TS) as delivered (verified 2026-11-30).
+
+**Known defects in the Klar reference: fix them when porting** (each is an acceptance check, KP-1 to KP-7, of the slice that first ports the component; see `docs/qa/phase-2/klar-port-acceptance-checks.md`) (found by the PR #1 review, 2026-12-01, verified against
+`design/klar/reference/`). The snapshot stays verbatim, so each port fixes its defect and adds a test for it:
+
+| Component | Defect in `bundle.js.txt` / `bundle.css.txt` | Port must |
+|---|---|---|
+| Dialog | the focus trap's `button` selector also matches `tabindex="-1"` buttons (e.g. inside AnswerGroup), so Tab can leave the dialog | build the trap from visible, enabled, sequentially tabbable elements only |
+| Card | `k-card-head` renders only with `title`, `aside` or `eyebrow`, so a lone `description` is dropped | include `description` in the condition |
+| Button (as link) | `href` stays on a disabled or loading link, so middle-click and the context menu still navigate | drop `href` while disabled or loading |
+| Feedback | `live={false}` omits `aria-live`, but `role="status"` is still an implicit polite live region | set `aria-live="off"` when `live` is false |
+| Countdown | `say` keeps the old message, so a second crossing of `warnAt` is not announced | clear `say` when the countdown leaves the warning window |
+| ProgressRing (CSS) | `.k-ring-box svg` also rotates the 100 % check icon | rotate only the ring's direct SVG child |
+| Spinner (CSS) | the reduced-motion rule restores an infinite spin | show a static indicator under `prefers-reduced-motion` |
+
+The prototype (`design/product/prototype/`) is reference behaviour, not code to copy. Its `store.js` accepts stored
+shapes that crash it, and its `data.js` shuffles with a comparator, so its content is engine-dependent. The product
+follows the learning-progress spec instead (corrupt or invalid data → reset with a notice). Its question data is the
+locally generated dataset (`content:ingest`, FR-83; read only by `lib/content/loader.ts`, NFR-37). The committed
+static synthetic fixture (FR-88) is for CI and automated tests only, never the product's dataset.
 
 Exploratory patterns in Klar (StreakCounter, Achievement, segmented exam tracker, QuestionCard
 tools/assist slots, read-aloud, bookmarks, translation) are **not requirements**. Build them only if
@@ -74,7 +100,8 @@ a numbered requirement asks for them after Phase 1.
   grounds, `…-reversed.svg` on ink. If the name is visible beside the symbol, use `alt=""`.
 - Minimum sizes, clear space and don'ts: `design/klar/docs/brand.md`. Never combine the mark with
   federal colours, the eagle or anything that looks official.
-- `app/icon.svg`, `app/apple-icon.png` and `app/manifest.ts` are wired. `favicon.ico` is pending (checklist D-07).
+- `app/icon.svg`, `app/favicon.ico`, `app/apple-icon.png` and `app/manifest.ts` are wired. Since 1.2, `favicon.ico` is the
+  official handoff file (it replaced the one packed under D-07).
 
 ## Verification (visual validation, WX-5)
 

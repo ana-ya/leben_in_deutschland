@@ -6,16 +6,21 @@
 
 ## Last Updated
 
-- **Date and time:** 2026-11-30 20:00:00 (Europe/Berlin)
-- **Current phase:** Phase 1
-- **Last completed gate:** G1
+- **Date and time:** 2026-12-01 05:00:00 (Europe/Berlin)
+- **Current phase:** Phase 2
+- **Last completed gate:** G2
 - **Active change:** none
-- **Progress:** G1 approved by the owner on 2026-11-30 with one condition: no third-party content (BAMF texts and images, third-party answer key) in the public repo. It is generated locally by `npm run content:ingest` (FR-83 to FR-89). Approved scope: FR 63 MVP / 26 Future, NFR 30 / 11, TC 12 / 1, BC 11 / 1; all 34 clarifications answered. The MVP is a locally runnable portfolio project (BC-10).
-- **Next task:** PAUSED at **WX-3**: the owner does the product design and an interactive prototype in Claude Design. Do NOT start Phase 2 (baseline specs) or any implementation until the owner says so. On resume: bring the approved design artifacts into the repo (approval note), then Phase 2 with design-aware specs (WX-4).
+- **Progress:** G1 approved 2026-11-30 (redistribution condition: third-party content is generated locally only, FR-83 to FR-89). WX-3 closed 2026-11-30: the owner approved the product design, the prototype and Klar 1.2; the handoff is in `design/product/` and `design/klar/` (1.2); the owner decisions F-1 to F-8 are reconciled into the requirements (FR-90 added; FR-14, FR-27, FR-28, FR-47, FR-53, NFR-25, NFR-27, TC-4 amended or annotated; § 5.1 design-derived acceptance criteria). Scope: FR 64 MVP / 26 Future, NFR 30 / 11, TC 12 / 1, BC 11 / 1. Work is on branch `docs/reconcile-f1-f8` (owner pushes and opens the PR).
+- **Next task:** STOP for the owner's final merge review of PR #1. Owner decisions of 2026-12-01 are recorded: T-1 to T-9 approved, COR-2 resolved, Back in practice leaves like "Üben beenden", S9 progress note hidden after a zero-answer time-out, failed-deletion notice copy approved, KP-1 to KP-7 accepted (`docs/qa/phase-2/owner-decisions-pending.md`). Still pending: the README legal wording (FR-80). After merge, Phase 3 only when the owner says start; framework backlog PD-2 to PD-11 stays open.
 - **Claims:**
   - G0 earned — evidence: `docs/phase-0-checklist.md` § 3.1; GitHub CI run 46441685399 green
   - G1 approved — evidence: `docs/qa/phase-1/g1-signoff.md`, `docs/qa/phase-1/g1-battery-2026-11-30.txt`
   - Klar design system integrated — evidence: `docs/qa/phase-0-audit/design-integration-2026-11-30.txt`
+  - PD-1 landed (release hygiene on PRs into main; checkout fetch-depth 0; integrity re-sealed) — evidence: `docs/qa/improvements/PD-1/proposal.md` (red 5/9 → green 9/9), `docs/qa/improvements/PD-1/review-findings.json`
+  - COR-2 resolved with evidence (owner, 2026-12-01) — evidence: `retro/corrections/002-claim-corrected-pr-1-review-release-mode-timing-.correction.json`, `docs/qa/phase-2/owner-decisions-pending.md`
+  - PD-12 landed (release mode cannot silently deactivate; fail-closed selector; integrity re-sealed) — evidence: `docs/qa/improvements/PD-12/proposal.md` (red 9/20 → green 20/20), `docs/qa/improvements/PD-12/review-findings.json`
+  - G2 earned: 9 baseline specs, every MVP FR/NFR owned once, strict validate 9/9 — evidence: `docs/qa/phase-2/baseline-specs.md`, `docs/qa/phase-2/g2-battery-2026-12-01.txt`
+  - WX-3 closed, design handoff integrated, F-1..F-8 reconciled with approvals preserved — evidence: `docs/qa/phase-1/design-reconciliation.md`, `docs/qa/phase-1/design-reconciliation-battery-2026-11-30.txt`
 
 > This header is machine-read: keep the exact formats `Phase <N>` and `G<N>`,
 > and give every done/verified claim an evidence path — `gate-status`
@@ -37,7 +42,7 @@
 ## OpenSpec Status
 
 ```bash
-npx openspec validate --all --strict   # 2026-11-30: exit 0, "No items found to validate."
+npx openspec validate --all --strict   # 2026-12-01: exit 0, 9 specs passed
 npx openspec list
 ```
 
@@ -55,16 +60,17 @@ npx openspec validate --all --strict
 
 ## Environment / Deployment
 
-- Local only: standalone git repo on `main`, no remote. No push or deploy without explicit user approval.
-- Design system: Klar, `docs/design-system.md` (ADR-0003). Stack: `docs/adr/0001-default-stack.md`. No DB/auth/email yet. Node 24 locally, Node 22 in CI.
+- GitHub remote `origin` (the owner pushes; no push or deploy without explicit owner approval). Not deployed (BC-10).
+- Design system: Klar 1.2, `docs/design-system.md` (ADR-0003). Approved product design: `design/product/`. Stack: `docs/adr/0001-default-stack.md`. No DB/auth/email yet. Node 24 locally, Node 22 in CI.
 
 ## Agent Rules / Gotchas
 
-- `gate-status` prints G0 PASS and G2 PASS today; both are weaker than the gate checklist (checklist V-02, V-03). Do not cite them as gate evidence.
+- `gate-status` prints G0, G2 and G8 PASS from weak or empty evidence (checklist V-02, V-03, F-02, F-20). Do not cite them as gate evidence; cite the phase records under `docs/qa/`.
 - The PostToolUse ESLint hook exits 2 on ESLint *errors* in edited files. Fix them; never bypass.
 - `qa-verify`/`gate-status` run in strict mode because `app/` exists, so NOT-EARNED lines are expected until real evidence exists (checklist § 3.1, F-08).
 - `next dev` re-adds the Next.js agent-rules block to AGENTS.md. It is already committed there; keep it.
-- CI release hygiene is phase-aware (`scripts/check-release-mode.mjs`): it switches on when the capability plan or any OpenSpec change exists. Don't delete either to dodge it.
+- CI release hygiene is phase-aware (`scripts/check-release-mode.mjs`): it switches on when the capability plan or any OpenSpec change exists. Deleting or lowering a trigger no longer switches it off: anything ever committed in HEAD's ancestry keeps it ON, and unreadable history fails the CI step (PD-12). From then on `main` must never hold an unarchived change: merge a slice only after `openspec archive`. PR runs into main apply the same flag since PD-1; `npm run test:gates` guards it. Improvement proposals live in `docs/qa/improvements/PD-<n>/`, never in `openspec/changes/` (PD-4).
 - Never commit third-party content (BAMF texts and images, the answer compilation, screenshots of the real dataset): it is generated locally only (G1 condition, TC-9, A-35).
 - Never commit absolute home paths or the OS username. The pre-commit hook blocks them (checklist E-23); write `~` instead. History was rewritten on 2026-11-30 to remove one (V-07).
 - Do not archive OpenSpec changes before implementation and smoke test.
+- `package.json` `overrides` pins `cross-spawn` 7.1.2 for the OpenSpec CLI (critical advisory GHSA-ghv9-86vm-4v8m). It is temporary: remove it when OpenSpec ships a patched `cross-spawn` itself (`docs/dependency-overrides.md`). Never relax the audit gate instead.

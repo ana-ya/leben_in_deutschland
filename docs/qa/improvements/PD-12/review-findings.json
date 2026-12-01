@@ -1,0 +1,33 @@
+{
+  "change": "PD-12",
+  "reviewer": "code-reviewer (fresh subagent, maker != checker)",
+  "date": "2026-12-01",
+  "rounds": [
+    {
+      "round": 1,
+      "clean": false,
+      "findings": [
+        { "severity": "major", "file": "scripts/check-release-mode.mjs", "issue": "git log results unchecked; ENOBUFS truncation of `git log -p` (> 1 MiB) or any non-zero exit read as 'never committed' -> silent OFF (reproduced with 4.7 MB of patches).", "disposition": "fixed: every query bounded (-n 1, path/pickaxe), any error or non-zero exit fails closed; regression '> 1 MiB of later handoff edits'" },
+        { "severity": "major", "file": "scripts/check-release-mode.mjs", "issue": "--all made unmerged branches (fetched by fetch-depth: 0) switch release mode on for every PR.", "disposition": "fixed: history scoped to the ancestry of HEAD; regression 'plan on an UNMERGED branch'" },
+        { "severity": "major", "file": "tests/ci-release-mode.test.mjs", "issue": "Phase-history and change-history paths never exercised in isolation; .gitkeep guard equivalent to the pre-plan scenario.", "disposition": "fixed: phase-only and change-only scenarios with asserted trigger reason; guard now commits loose files under openspec/changes" },
+        { "severity": "minor", "file": "tests/ci-release-mode.test.mjs", "issue": "Fail-closed scenarios accepted any step failure; no non-git case.", "disposition": "fixed: require exit 2, empty stdout and 'release mode UNKNOWN'; non-git scenario added" },
+        { "severity": "minor", "file": "scripts/check-release-mode.mjs", "issue": "git log -p ignores merge diffs: a Phase 4 claim made only in a merge resolution was lost.", "disposition": "fixed: -m on all history queries; regression 'evil merge'" },
+        { "severity": "minor", "file": "scripts/check-release-mode.mjs", "issue": "History 'OpenSpec change' definition broader than the tree check (loose files counted); phase regex unanchored.", "disposition": "fixed: directory-level pathspec with exclusions; phase via the header pattern" },
+        { "severity": "minor", "file": "docs/qa/improvements/PD-12/proposal.md", "issue": "Claims did not match code; lock not yet re-sealed.", "disposition": "fixed: proposal rewritten from the final diff; lock re-sealed in the landing commit" },
+        { "severity": "nit", "file": ".github/workflows/ci.yml", "issue": "Verified the assignment form propagates exit 2 under bash -eo pipefail.", "disposition": "no change needed" }
+      ]
+    },
+    {
+      "round": 2,
+      "clean": false,
+      "findings": [
+        { "severity": "minor", "file": "scripts/check-release-mode.mjs", "issue": "Phase pickaxe case-sensitive while the tree check is case-insensitive; a lower-case Phase 4 header could be lowered silently.", "disposition": "fixed: -i; lower-case scenario added" },
+        { "severity": "minor", "file": "scripts/check-release-mode.mjs", "issue": "Unresolvable HEAD treated as empty repo (orphan branch / broken HEAD -> OFF).", "disposition": "fixed: OFF only when `git rev-list -n 1 --all` is empty, else fail closed; probe: orphan exit 2, empty repo exit 0" },
+        { "severity": "nit", "file": "scripts/check-release-mode.mjs", "issue": "Pathspecs relative to cwd; running from a subdirectory read the wrong paths.", "disposition": "fixed: git queries run from `git rev-parse --show-toplevel`" },
+        { "severity": "nit", "file": "tests/ci-release-mode.test.mjs", "issue": "Non-git fixture could find an enclosing repo if TMPDIR were inside one.", "disposition": "fixed: GIT_CEILING_DIRECTORIES=tmpdir() for the release step and the direct selector run" }
+      ]
+    }
+  ],
+  "clean": true,
+  "note": "All findings resolved. Round-2 fixes verified by the orchestrator: 20/20 green, red 9/20 against the locked files, manual orphan/empty-repo probes. No third review round was run."
+}

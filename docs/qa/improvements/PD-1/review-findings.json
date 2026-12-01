@@ -1,0 +1,31 @@
+{
+  "change": "PD-1",
+  "reviewer": "code-reviewer (fresh subagent, maker != checker)",
+  "date": "2026-12-01",
+  "rounds": [
+    {
+      "round": 1,
+      "clean": false,
+      "findings": [
+        { "severity": "major", "file": ".github/workflows/ci.yml", "issue": "Default shallow checkout (one synthetic merge commit on PRs) hides Slice: trailers from check-trajectory; every archived slice would fail on PRs and on pushes to main.", "disposition": "fixed: checkout fetch-depth: 0; new CI-checkout scenario (red with shallow checkout, green after)" },
+        { "severity": "minor", "file": "tests/ci-release-mode.test.mjs", "issue": "Fixture git and gate scripts inherited GIT_DIR/GIT_WORK_TREE/global config.", "disposition": "fixed: env scrubbed, GIT_CONFIG_GLOBAL=/dev/null, GIT_CONFIG_NOSYSTEM=1" },
+        { "severity": "minor", "file": "tests/ci-release-mode.test.mjs", "issue": "Fixture git exit codes unchecked; expected-fail scenarios asserted only exit codes.", "disposition": "fixed: git calls throw on failure; [active-changes] / [review-evidence] tags asserted" },
+        { "severity": "minor", "file": ".github/workflows/ci.yml", "issue": "merge_group would silently drop release hygiene (base_ref empty).", "disposition": "fixed: comment in ci.yml; recorded in the upstream recommendation" },
+        { "severity": "minor", "file": ".github/workflows/ci.yml", "issue": "Regression step skipped whenever a gate goes red; not wired into pre-commit.", "disposition": "fixed: step moved before the release/gate steps. Pre-commit wiring deferred (out of PD-1 scope), recorded as follow-up" },
+        { "severity": "nit", "file": "tests/ci-release-mode.test.mjs", "issue": "`|| \"\"` hid Actions rendering of false.", "disposition": "fixed: render() mirrors Actions (false -> 'false')" },
+        { "severity": "nit", "file": ".github/workflows/ci.yml", "issue": "Commit needs Refs: PD-1; consider locking the test.", "disposition": "commit carries Refs: PD-1; lock-set change deferred (lock patterns fixed by check-factory-integrity), recorded as follow-up" }
+      ]
+    },
+    {
+      "round": 2,
+      "clean": false,
+      "findings": [
+        { "severity": "minor", "file": "tests/ci-release-mode.test.mjs", "issue": "Checkout-step regex over-captured into the next step and accepted comments; reviewer reproduced a vacuous pass with fetch-depth moved to setup-node.", "disposition": "fixed: indentation-scoped step parser that skips comments, plus an in-test parser self-check; the reviewer's exact mutation now turns the CI-checkout scenario red (verified)" },
+        { "severity": "nit", "file": "tests/ci-release-mode.test.mjs", "issue": "Temp dirs leaked when fixture setup threw.", "disposition": "fixed: created dirs tracked and removed in finally" },
+        { "severity": "nit", "file": "tests/ci-release-mode.test.mjs", "issue": "Selector spawn lacked env: ENV.", "disposition": "fixed" }
+      ]
+    }
+  ],
+  "clean": true,
+  "note": "All material findings resolved. Round-2 fixes verified mechanically by the orchestrator: 9/9 green on the final ci.yml; the reviewer's mutation reproduces red; no temp dirs left. No third review round was run."
+}

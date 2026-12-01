@@ -1,0 +1,18 @@
+{
+  "id": "COR-2",
+  "ts": "2026-12-01T02:00:59.475Z",
+  "utterance": "Claim corrected (PR #1 review): release-mode-timing.md said activating release mode at Phase 3 closes the delete-the-plan loophole and the selector says it is never switched back off; in fact deleting the plan turns release mode off silently (PD-12).",
+  "contradictedClaim": "docs/qa/phase-2/release-mode-timing.md:50",
+  "mappedReqIds": [],
+  "gateThatShouldHaveCaught": null,
+  "failureMode": "wrong-claim",
+  "failureModeSource": "explicit",
+  "source": "human",
+  "autoKey": null,
+  "disposition": {
+    "status": "resolved",
+    "by": "ana-ya (project owner; decision given in chat 2026-12-01, recorded by the orchestrator)",
+    "ts": "2026-12-01T02:22:31Z",
+    "note": "The contradicted claims (release-mode-timing.md: Phase 3 activation 'closes the delete-the-plan loophole'; check-release-mode.mjs: 'never switched back off') were false: the selector was stateless, so deleting the plan switched release mode OFF with CI green. Fixed by evidence, not by waiver: doc corrected (1901bba); root cause fixed as PD-12 (c86087f, Refs: PD-12) — history-aware, fail-closed selector, ci.yml release step propagates its exit code; 20 regression scenarios (red 9/20 on the locked files, green 20/20) in every CI run; two independent review rounds; integrity re-sealed. Evidence: docs/qa/improvements/PD-12/proposal.md, docs/qa/improvements/PD-12/review-findings.json, docs/qa/phase-2/owner-decisions-pending.md § COR-2."
+  }
+}
