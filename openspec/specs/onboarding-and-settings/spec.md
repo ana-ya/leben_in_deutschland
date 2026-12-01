@@ -207,7 +207,8 @@ Covers: FR-60, NFR-1
 Settings (Design: S11) SHALL offer a danger button "Alle Daten löschen" that opens a confirmation dialog
 (Design: S11b) stating what is deleted and that it cannot be undone, with "Abbrechen" initially focused; only
 its "Alles löschen" action MUST delete all stored per-question status and preferences, after which the app
-shows S1 as on first use. Dialog mechanics are owned by app-shell.
+shows S1 as on first use. If deletion cannot be confirmed, the app MUST NOT report it as done (owner 2026-12-01).
+Dialog mechanics are owned by app-shell.
 
 Covers: FR-61
 
@@ -255,13 +256,13 @@ Covers: FR-61
 - **AND** the storage warning (see FR-62, owned by learning-progress) is shown and no uncaught error is reported
 - **AND** after a reload the stored data is still present and shown, so the app never claimed a deletion that did not happen
 
-#### Scenario: Delete while browser storage is unavailable (derived)
+#### Scenario: Deletion when the stored data state is unknown (owner 2026-12-01)
 
-- **GIVEN** browser storage has been unavailable since the start of the visit, so no stored record exists and the app runs in memory only (see FR-62, owned by learning-progress); Bundesland Bayern is chosen and 3 questions are answered
-- **AND** (if a stored record exists but cannot be removed, the scenario "Deletion that cannot remove the stored record" applies instead)
-- **WHEN** the learner confirms "Alles löschen"
-- **THEN** S1 is shown with no Bundesland option checked
-- **AND** S1 still shows the storage-unavailable warning "Dein Browser erlaubt kein Speichern. Die App funktioniert, aber dein Fortschritt geht verloren, wenn du sie schließt."
+- **GIVEN** browser storage has been unavailable since the start of the visit (the initial read failed), so the app runs in memory only (see FR-62, owned by learning-progress) and cannot determine whether a record from an earlier visit still exists; Bundesland Bayern is chosen and 3 questions are answered
+- **WHEN** the learner confirms "Alles löschen" in S11b
+- **THEN** the deletion is treated as failed: S11 stays open with the error notice "Die gespeicherten Daten konnten nicht gelöscht werden. Bitte versuche es erneut." and S1 is NOT shown
+- **AND** the storage-unavailable warning stays visible, the current progress (Bayern, 3 answered questions) is unchanged and no uncaught error is reported
+- **AND** the learner can retry by confirming "Alles löschen" again; the app itself does not retry automatically
 
 ### Requirement: No personal data requested anywhere
 

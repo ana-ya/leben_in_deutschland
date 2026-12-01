@@ -21,6 +21,7 @@ The specs already carry these decisions, marked "(derived)". The UX approval did
 | Browser Back during practice | **Decided:** leaves like "Üben beenden" (no confirmation, checked answers kept) | `practice-session` FR-21 requirement and scenario |
 | Progress note after a time-out with zero answers | **Decided:** hidden | `exam-simulation`, scenario "No progress note after a time-out with zero answers" |
 | Failed-deletion notice copy | **Approved:** "Die gespeicherten Daten konnten nicht gelöscht werden. Bitte versuche es erneut." | `onboarding-and-settings`, scenario "Deletion that cannot remove the stored record" (manual retry; no automatic retry) |
+| Deletion when the app cannot tell whether stored data exists (PR #1 review, owner decision 2026-12-01: "If the application cannot determine whether stored data exists, treat it as a failed deletion and display the already approved error notice. Do not claim successful deletion.") | **Decided:** treated as a failed deletion; S11 stays open with the approved notice, and nothing is reported as deleted | `onboarding-and-settings`, FR-61 requirement and scenario "Deletion when the stored data state is unknown" (replaces the earlier in-memory scenario that showed S1) |
 | KP-1 to KP-7 | **Accepted** as acceptance checks for the implementation slices | `docs/qa/phase-2/klar-port-acceptance-checks.md` |
 | README legal wording (FR-80) | **Pending**, separate owner review | the `information-and-legal` README scenarios stay provisional |
 
