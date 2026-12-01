@@ -1,6 +1,14 @@
 # MVP Capability Change Plan
 
-Status: DRAFT for owner review (Checkpoint 2). Phase 3, 2026-12-01.
+Status: APPROVED by the owner on 2026-12-01 (Checkpoint 2). Phase 3.
+
+> Owner decision (verbatim, excerpt): "Approve the eight-slice capability plan and dependency order. Approve the G3
+> vision-verify mechanism, implemented test-first. Ensure verdicts are tied to the current screenshot and
+> implementation, and enforce synthetic-data-only screenshot generation. Missing evidence must never produce a false
+> PASS. Approve the deployment waiver for the six Future requirements only, expiring at the public-deployment
+> milestone. Follow the native Project Factory test-first workflow for every implementation slice, including executed
+> RED evidence before implementation. Execute slices 1–3 sequentially. For later parallel implementation, use isolated
+> Git worktrees and branches, with explicit shared-file ownership." 
 
 > Inputs: `docs/product-brief.md`, `docs/requirements.md` (G1-approved, reconciled F-1..F-8, owner decisions of
 > 2026-12-01), the 9 baseline specs under `openspec/specs/` (G2), the approved design
@@ -19,11 +27,15 @@ Status: DRAFT for owner review (Checkpoint 2). Phase 3, 2026-12-01.
 6. **Branch policy (release hygiene, PD-1/PD-12):** one branch and one PR per slice. A slice merges into `main`
    only after `openspec archive`, the review gate and green CI. `main` never holds an unarchived change. Merging this
    plan turns release mode ON for `main` and for every PR into it, permanently.
-7. **Test-first (AGENTS.md):** each slice writes its unit tests and smoke flow from the spec first, red, then implements.
-   Tests and CI use the synthetic fixture only (FR-88).
+7. **Test-first (AGENTS.md, owner 2026-12-01):** each slice writes its unit tests and smoke flow from the spec first,
+   **runs them and records the executed RED output** in the change folder (`openspec/changes/add-<x>/red-evidence.txt`)
+   before any implementation, then implements to green. Tests and CI use the synthetic fixture only (FR-88).
+8. **Execution mode (owner 2026-12-01):** slices 1–3 run **sequentially** in this checkout. Parallel slices (4 ∥ 5,
+   6 ∥ 7, 8) each run in an **isolated git worktree on its own branch**, with the shared-file ownership in § 3.1.
 
 ## 2. The capability changes
 
+<!-- slice-table:start -->
 | # | Change name | Baseline specs touched | MVP FRs | NFRs travelled | Depends on | Parallel |
 |---|---|---|---|---|---|---|
 | 1 | `add-content-foundation` | content-ingestion, question-catalogue | FR-1, FR-2, FR-3, FR-4, FR-7, FR-8, FR-82, FR-83, FR-84, FR-85, FR-87, FR-88, FR-89 | NFR-32, NFR-34, NFR-37 | — | serialize (creates `content/`, `lib/content/`) |
@@ -34,6 +46,7 @@ Status: DRAFT for owner review (Checkpoint 2). Phase 3, 2026-12-01.
 | 6 | `add-practice-modes` | practice-modes | FR-24, FR-25, FR-26, FR-27, FR-28, FR-29, FR-30, FR-31, FR-32, FR-33, FR-34, FR-35, FR-36, FR-90 | — | 5 | parallel-safe with 7 |
 | 7 | `add-exam-simulation` | exam-simulation | FR-37, FR-38, FR-39, FR-40, FR-41, FR-42, FR-44, FR-45, FR-47, FR-48, FR-49, FR-81 | NFR-23 (exam) | 3, 5 | parallel-safe with 6 |
 | 8 | `add-information-and-legal` | information-and-legal | FR-6, FR-66, FR-80 | NFR-41 | 2 (README wording: owner) | parallel-safe after 2 |
+<!-- slice-table:end -->
 
 
 **Cross-cutting NFRs every change MUST honor** (baseline set up by slice 2, then checked in every UI slice):
@@ -76,6 +89,24 @@ The graph is acyclic.
 
 Each slice keeps its UI strings in its own message module, so the parallel pairs don't share files. Slices 1, 2 and 3
 stay serialized: they create the content, shell and storage modules every later slice reads.
+
+### 3.1 Shared-file ownership for parallel worktrees
+
+One owner per shared file. A parallel slice that needs a change in a file it does not own does **not** edit it: it
+records the need in its change's `tasks.md`, and the owner slice, or a follow-up after both merge, applies it.
+
+| Shared file / module | Owner | Rule for other slices |
+|---|---|---|
+| `lib/content/**`, `content/schema/**`, `content/fixture/**` | 1 | read-only |
+| `app/layout.tsx`, the navigation shell, `lib/i18n/**` core, `lib/klar/**` base ports | 2 | read-only; new routes go in the slice's own route folder |
+| `lib/progress/**` (stored record, status rules) | 3 | read-only; call its public API |
+| `messages/<domain>.{{de,en,ru}}.ts` | the slice named by `<domain>` | each slice adds only its own domain file |
+| `package.json` / `package-lock.json` | serialized: one slice at a time | a dependency added in a worktree is merged only after rebasing on `main` |
+| `docs/qa/vision-report.json` | each slice appends its own entries | merge conflicts resolved by keeping both slices' entries; then `npm run check:vision` |
+| `docs/current-state.md`, `docs/mvp-capability-plan.md` | orchestrator (this session) | slices don't edit them |
+
+Worktrees: `git worktree add ../lid-<slice> -b slice/<n>-<name> main`. Each worktree runs its own `npm ci` and tests,
+and a slice merges only after archive, review and green CI (principle 6).
 
 ## 4. Per-change scope and exit criteria
 
@@ -135,6 +166,8 @@ There is no pixel-fidelity requirement, so `check-visual-fidelity` is not used (
   **KP-7** (static spinner under reduced motion).
 - **Scope out:** screen content beyond placeholders for later slices.
 - **Definition of done:**
+  - `npm run vision:capture` (fixture-only capture writing bound `docs/qa/vision-report.json` entries, PD-6) works,
+    and `npm run check:vision` passes for slice 2's due evidence;
   - the harness runs in CI and is green on S0 and the shell in de, en and ru;
   - S11c's keyboard rule works (arrows move, Enter applies, Escape cancels);
   - the language never appears in the URL;
@@ -246,11 +279,31 @@ KP-5 → 7, KP-6 → only if a slice uses ProgressRing (the approved screens don
 
 | Method | Declared by | Proposal |
 |---|---|---|
-| `vision-verify` | FR-4, FR-16, FR-19, NFR-16, NFR-20, NFR-21, NFR-25, NFR-30, plus spec scenarios that cite FR-7, FR-80, FR-82, FR-87, NFR-33, TC-3 and BC-12 | **Build the mechanism in Phase 3** (recommended): `npm run check:vision` → `scripts/check-vision.mjs`. It reads `docs/qa/vision-report.json` (written by the factory's `vision-verify` workflow, one `vision-judge` verdict per declared screen) with three-valued output: SKIP-pending before any UI slice, NOT-EARNED when an archived slice's declared screens lack verdicts, FAIL on any unmet verdict or any capture not taken on the synthetic fixture (**A-35** screenshot guard). Built test-first; it's a new gate-bearing file, so it's locked into `factory-lock.json` in the same commit. |
-| `deploy-gated` | FR-68, NFR-11 to NFR-14, NFR-38, all **Future** (public-deployment milestone) | **Waiver** in `docs/qa/waivers/`, scoped to these Future rows and expiring at the public-deployment milestone (F-14: the checker ignores phase). |
+| `vision-verify` | FR-4, FR-16, FR-19, NFR-16, NFR-20, NFR-21, NFR-25, NFR-30. A prose line in the content-ingestion spec had also attributed it to FR-7, FR-80, FR-82, FR-87, NFR-33, TC-3 and BC-12; reworded, so it no longer does | **Approved and built in Phase 3** (PD-6, `docs/qa/improvements/PD-6/`): `npm run check:vision` → `scripts/check-vision.mjs` verifies `docs/qa/vision-report.json` live (also in the qa-verify battery). It enforces four things. (1) Every verdict is bound to the current screenshot: the file hash and the hash the `vision-judge` recorded for the image it judged. (2) Every verdict is bound to the current implementation: a digest of the entry's declared sources. (3) Screenshots come from the synthetic fixture only, the **A-35** guard: the dataset is the fixture, the fixture digest matches, the files sit inside `docs/qa/vision/` with no symlinks or strays. (4) There is never a false PASS: FAIL / NOT-EARNED / PASS, and SKIP-pending only before any product code. Until a slice owes evidence it reports NOT-EARNED [no-evidence-due]. The capture tool that writes the bound entries (`npm run vision:capture`: fixture-only app start, screenshots, digests) is built in slice 2, the first UI slice, and is part of its definition of done. 38 regression scenarios (`tests/check-vision.test.mjs`) run in CI via `npm run test:gates`. |
+| `deploy-gated` | FR-68, NFR-11 to NFR-14, NFR-38, all **Future** (public-deployment milestone) | **Approved waiver** `docs/qa/waivers/deploy-gated-future-rows.md`, scoped to these Future rows and expiring at the public-deployment milestone (F-14: the checker ignores phase). |
 
 Also tracked: the mechanisms the specs name are built inside their slices (`content:check` in 1; `check:audit` and
 the pseudo-locale test in 2; `check:attribution` in 8).
+
+## 6.1 Vision-verify evidence schedule
+
+`npm run check:vision` reads this table. Evidence for a requirement is due with each listed slice once that slice is
+archived. It must be a `vision-judge` verdict on a screenshot of that slice's screens, captured from the synthetic
+fixture and bound to the current screenshot and implementation. Every MVP requirement that declares `vision-verify`
+must be listed here; an unlisted one fails the check.
+
+<!-- vision-schedule:start -->
+| Requirement | Due with slice(s) | Screens |
+|---|---|---|
+| FR-4 | 5 | S4 image question with visible description |
+| FR-16 | 5 | S4 question screen (position, number, topic, text, options) |
+| FR-19 | 5 | S4 feedback after the check (correct and wrong) |
+| NFR-21 | 5 | S4 states in greyscale |
+| NFR-25 | 5 | S4/S5 targets at the sampled viewports |
+| NFR-16 | 2, 3, 4, 5, 6, 7, 8 | each slice's screens at 320–1440 px |
+| NFR-20 | 2, 3, 4, 5, 6, 7, 8 | each slice's screens at 320 px / 200 % zoom / text spacing |
+| NFR-30 | 2, 3, 4, 5, 6, 7, 8 | each slice's screens in Russian (+ pseudo-locale), no truncation |
+<!-- vision-schedule:end -->
 
 ## 7. Sequencing
 
