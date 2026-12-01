@@ -425,9 +425,10 @@
       "proposedFix": {
         "targetFile": "scripts/check-release-mode.mjs",
         "sketch": "Make deactivation detectable: once G3 is recorded (docs/current-state.md 'Last completed gate: G3' or later), a missing capability plan is itself a reason for release mode ON (so --release fails plan-ownership), and correct the 'never switched back off' comment. Needs owner approval (locked file, Refs: PD-n, re-seal).",
-        "proposalDir": "deferred — awaiting owner approval (no local change approved)"
+        "proposalDir": "docs/qa/improvements/PD-12/ (out of openspec/changes because of PD-4)"
       },
-      "status": "open"
+      "status": "proposed",
+      "resolution": "Landing 2026-12-01 in the commit carrying `Refs: PD-12` (owner-approved): history-aware selector scoped to the ancestry of HEAD, bounded queries incl. merges, fail-closed on unreadable history; ci.yml release step propagates the exit code; regression 20 scenarios (red 9/20 on the locked files -> green 20/20); integrity re-sealed. Stays \"proposed\" until the next retro confirms the metric (schema: resolved = landed AND metric moved)."
     }
   ]
 }

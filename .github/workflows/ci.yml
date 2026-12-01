@@ -45,9 +45,13 @@ jobs:
       # (use github.event.merge_group.base_ref). Regression: tests/ci-release-mode.test.mjs
       - name: Gate regression tests (PD-1, release hygiene on pull requests)
         run: npm run test:gates
+      # PD-12: the selector fails closed (exit 2) when history is unreadable; assign first so
+      # bash -e stops the job — `echo "flag=$(…)"` would swallow the exit code.
       - name: Release mode (phase-aware)
         id: release
-        run: echo "flag=$(node scripts/check-release-mode.mjs --explain)" >> "$GITHUB_OUTPUT"
+        run: |
+          flag="$(node scripts/check-release-mode.mjs --explain)"
+          echo "flag=$flag" >> "$GITHUB_OUTPUT"
       - name: Traceability chain (and freshness of generated report)
         run: |
           node scripts/check-traceability.mjs --check-fresh
