@@ -89,7 +89,7 @@ Covers: FR-37
 - **GIVEN** the draw takes an injected random source and the chosen Bundesland Bayern
 - **WHEN** two exams are started one after the other, the first with seed 1 and the second with seed 2
 - **THEN** the random source is called anew for each start (no drawn set is cached or reused)
-- **AND** the two resulting sets of 33 question IDs are not identical
+- **AND** each start draws its set from that start's random values (an identical result is allowed: a valid random draw may repeat)
 
 #### Scenario: Exam always opens at question 1
 
@@ -252,7 +252,7 @@ Covers: FR-42
 
 - **GIVEN** a running exam with 32 answered questions
 - **WHEN** the learner opens the submit dialog
-- **THEN** it reads "1 Frage ist noch nicht beantwortet. Sie zählen als falsch."
+- **THEN** it reads "1 Frage ist noch nicht beantwortet. Sie zählt als falsch." (singular verb; the prototype's "Sie zählen" is a copy error, fixed in the product)
 - **AND** with all 33 answered the dialog instead reads "Du hast alle 33 Fragen beantwortet."
 
 #### Scenario: Cancel returns to the exam unchanged

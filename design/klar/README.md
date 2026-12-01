@@ -25,6 +25,8 @@ folder by hand. How to use it: [`docs/design-system.md`](../../docs/design-syste
 | `reference/*.tsx.txt`, `*.ts.txt` | the typed Next.js/Tailwind ports (KlarProvider, AnswerGroup, Button, ProgressBar, messages, cn, index, fonts) | source to port from, test-first, per slice |
 | `reference/bundle.js.txt`, `bundle.css.txt` | the reference implementation of all 23 components (React 18 runtime of the design-system page) | port source for components without a typed port, including the 7 added in 1.2 |
 
+The snapshot's own docs keep the package's paths (`reference/index.d.ts`, `reference/showcase.html`, per-component READMEs, `src/klar/`). Read them through the mapping below; the snapshot is not hand-edited to change them.
+
 Everything is stored as text or under `design/`, which TypeScript, ESLint and Tailwind's class scan exclude, so nothing here compiles or ships.
 
 ### 1.2 file mapping (handoff package → this folder)

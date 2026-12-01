@@ -30,8 +30,11 @@ explicit run.
 ## Findings
 
 1. **At the start of Phase 3 it is correct, not premature.** In state B the only extra obligation is "the plan exists",
-   which the trigger itself guarantees. CI stays green (B), and deleting the plan to escape release mode becomes a
-   visible red. Turning it on later would leave a window in which the plan could disappear unnoticed.
+   which the trigger itself guarantees. CI stays green (B).
+   **Correction (2026-12-01, PR #1 review):** an earlier version said deleting the plan would then turn CI red. That is
+   wrong. The selector is stateless: with no OpenSpec changes and no Phase ≥ 4 claim, deleting
+   `docs/mvp-capability-plan.md` turns release mode OFF, so CI runs without `--release` and stays green. The selector
+   comment "never switched back off" is equally wrong. Nothing enforces the plan's continued existence today (PD-12).
 2. **What it really enforces from Phase 3 on is a merge rule, not release readiness:** `main` must never contain an
    unarchived OpenSpec change, and every archived slice must carry its review evidence and `Slice:` trailer. That rule
    is right from the first slice, *provided* slices reach `main` only after `openspec archive` (MASTER-PROMPT Phase 4
@@ -47,7 +50,9 @@ explicit run.
 
 ## Recommendation
 
-- **Keep the Phase 3 trigger.** It is safe (proven green in B), and it closes the delete-the-plan loophole.
+- **Keep the Phase 3 trigger.** It is safe (proven green in B). It does **not** protect against deleting the plan
+  (see the correction under finding 1). That protection is separate work, PD-12, which needs owner approval because
+  the selector is integrity-locked.
 - **Adopt the slice branch policy explicitly:** one branch and PR per slice, merged to `main` only after
   `openspec archive` and the review gate. Phase 3's capability plan should state it.
 - **Close the PR gap before the first slice (needs owner approval, because `ci.yml` is integrity-locked).** Also pass

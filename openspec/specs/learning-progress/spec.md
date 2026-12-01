@@ -243,15 +243,31 @@ Covers: FR-62
 - **AND** the warning stays on every following screen of the visit and no further write is attempted
 - **AND** this deliberately deviates from the prototype's silent catch in `store.js` (AGENTS.md: external calls never fail silently)
 
+#### Scenario: Deletion that cannot remove the stored record
+- **GIVEN** a stored record exists and the browser now rejects every storage change
+- **WHEN** the learner deletes all data
+- **THEN** the deletion is not reported as done (see FR-61, owned by onboarding-and-settings, scenario "Deletion that cannot remove the stored record")
+
 #### Scenario: Translated warning
 - **GIVEN** browser storage is unavailable and the app language is English
 - **WHEN** Start is shown
 - **THEN** the warning reads "Your browser doesn’t allow saving. The app works, but your progress is lost when you close it."
 
 ### Requirement: Schema version and safe recovery of stored data
-The stored record SHALL carry a schema version. Data that is corrupt (unparsable, wrong shape, a status value other than "correct"/"incorrect", a Bundesland not one of the 16, a language not de/en/ru) or has another schema version MUST NOT crash the app: it SHALL remove the record, start empty at S1 and show the data reset notice (NFR-36). Interpretation: missing means never stored and starts S1 without a notice (Design: S1).
+The stored record SHALL carry a schema version. Data that is corrupt (unparsable, wrong shape incl. `status` not a plain object, a status value other than "correct"/"incorrect", a Bundesland that is neither null nor one of the 16, a language not de/en/ru) or has another schema version MUST NOT crash the app: it SHALL remove the record, start empty at S1 and show the data reset notice (NFR-36). Interpretation: missing means never stored and starts S1 without a notice (Design: S1).
 
 Covers: NFR-36
+
+#### Scenario: First-run record without a Bundesland is valid
+- **GIVEN** the stored record `{"schema":1,"prefs":{"land":null,"lang":"en"},"status":{}}` (language chosen on S1, Bundesland not yet confirmed)
+- **WHEN** the app is opened
+- **THEN** S1 is shown in English with no Bundesland checked and without the data reset notice
+- **AND** the stored record is unchanged
+
+#### Scenario: Status map of the wrong type resets
+- **GIVEN** a stored record whose `status` is `null` or an array
+- **WHEN** the app is opened
+- **THEN** the record is removed, S1 is shown with the data reset notice and no uncaught error is reported
 
 #### Scenario: Missing data starts first run quietly
 - **GIVEN** no stored record exists
@@ -295,14 +311,15 @@ Covers: NFR-36
 - **THEN** the notice reads "Your saved data was damaged and has been reset. Please choose your federal state again." with the button "Got it"
 
 ### Requirement: Learner data never leaves the device
-No network request SHALL carry learner data (question status, Bundesland or app language preference) in its URL, headers or body (NFR-2). Learner data SHALL be kept only on the device until the learner deletes it (see FR-61, owned by onboarding-and-settings) or clears browser data; the app MUST NOT expire or upload it, and the MVP has no server that stores anything (NFR-35).
+No network request SHALL carry learner data (question status, Bundesland or app language preference) in its URL, app-set headers or body (NFR-2). Learner data SHALL be kept only on the device until the learner deletes it (see FR-61, owned by onboarding-and-settings) or clears browser data; the app MUST NOT expire or upload it, and the MVP has no server that stores anything (NFR-35).
 
 Covers: NFR-2, NFR-35
 
 #### Scenario: Full learning flow sends no learner data
 - **GIVEN** Playwright records every network request of the page
 - **WHEN** the learner completes first run with Bundesland Hamburg and app language Русский, checks 3 practice answers, completes an exam and changes the Bundesland to Bremen
-- **THEN** no recorded request URL, header or body contains the stored record, a question id paired with `"correct"` or `"incorrect"`, "Hamburg", "Bremen" or the stored Bundesland and language values
+- **THEN** no recorded request URL, body or app-set header contains the stored record, a question id paired with `"correct"` or `"incorrect"`, "Hamburg", "Bremen" or the stored Bundesland and language values
+- **AND** browser-generated headers (`Accept-Language`, `User-Agent`, `Sec-CH-*`) are excluded from the check, because the browser sets them from its own settings (derived)
 
 #### Scenario: No network code in the progress module
 - **GIVEN** the source files under `lib/progress/**`

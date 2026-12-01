@@ -71,6 +71,24 @@ reference only and is not used for the FR-18/FR-19 flow. **None are in the app y
 
 The ports type-check against this stack (Next 16.4, React 19, strict TS) as delivered (verified 2026-11-30).
 
+**Known defects in the Klar reference: fix them when porting** (found by the PR #1 review, 2026-12-01, verified against
+`design/klar/reference/`). The snapshot stays verbatim, so each port fixes its defect and adds a test for it:
+
+| Component | Defect in `bundle.js.txt` / `bundle.css.txt` | Port must |
+|---|---|---|
+| Dialog | the focus trap's `button` selector also matches `tabindex="-1"` buttons (e.g. inside AnswerGroup), so Tab can leave the dialog | build the trap from visible, enabled, sequentially tabbable elements only |
+| Card | `k-card-head` renders only with `title`, `aside` or `eyebrow`, so a lone `description` is dropped | include `description` in the condition |
+| Button (as link) | `href` stays on a disabled or loading link, so middle-click and the context menu still navigate | drop `href` while disabled or loading |
+| Feedback | `live={false}` omits `aria-live`, but `role="status"` is still an implicit polite live region | set `aria-live="off"` when `live` is false |
+| Countdown | `say` keeps the old message, so a second crossing of `warnAt` is not announced | clear `say` when the countdown leaves the warning window |
+| ProgressRing (CSS) | `.k-ring-box svg` also rotates the 100 % check icon | rotate only the ring's direct SVG child |
+| Spinner (CSS) | the reduced-motion rule restores an infinite spin | show a static indicator under `prefers-reduced-motion` |
+
+The prototype (`design/product/prototype/`) is reference behaviour, not code to copy. Its `store.js` accepts stored
+shapes that crash it, and its `data.js` shuffles with a comparator, so its content is engine-dependent. The product
+follows the learning-progress spec (corrupt or invalid data → reset with a notice) and the committed static
+fixture (FR-88) instead.
+
 Exploratory patterns in Klar (StreakCounter, Achievement, segmented exam tracker, QuestionCard
 tools/assist slots, read-aloud, bookmarks, translation) are **not requirements**. Build them only if
 a numbered requirement asks for them after Phase 1.

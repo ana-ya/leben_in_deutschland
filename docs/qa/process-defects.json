@@ -209,11 +209,12 @@
       "metric": {
         "name": "vacuousPasses",
         "current": 11,
-        "expectedMovement": "11 -> 0. Before Phase 4, empty scope prints SKIP-pending (or exits non-zero as NOT-EARNED) and is never 'Result: PASS'"
+        "expectedMovement": "11 -> 0. Before Phase 4, empty scope prints SKIP-pending (or exits non-zero as NOT-EARNED) and is never 'Result: PASS'",
+        "target": "0 new vacuous passes after the fix (historical 11 excluded)"
       },
       "proposedFix": {
         "targetFile": "scripts/check-trajectory.mjs (and the wrappers emitting unit-tests / db-integration-tests / browser-e2e-tests / eval-ratchet ledger events)",
-        "sketch": "Use three-valued output at the check level, not just in gate-status. Scope 0 with product code present prints NOT-EARNED or SKIP-pending with a non-PASS result line, and never 'Result: PASS'. Test-layer wrappers must report scope 0 as NOT-EARNED and must not be echo stubs (package.json bodies were not inspected by this audit). Carries forward PD-D1 from the deterministic fallback. Upstream framework recommendation only.",
+        "sketch": "Use three-valued output at the check level, not just in gate-status. Scope 0 with product code present prints NOT-EARNED or SKIP-pending with a non-PASS result line, and never 'Result: PASS'. Test-layer wrappers must report scope 0 as NOT-EARNED and must not be echo stubs (package.json bodies were not inspected by this audit). Carries forward PD-D1 from the deterministic fallback. Upstream framework recommendation only. Measurement boundary (PR #1 review): the ledger keeps the 11 historical events, so \"11 -> 0\" is unreachable by changing future output. The target is restated as \"0 NEW vacuous passes recorded after the fix lands\"; the generator must count only events after the remediation commit.",
         "proposalDir": "deferred — upstream recommendation (no local change approved)"
       },
       "status": "open",
@@ -310,7 +311,7 @@
       },
       "proposedFix": {
         "targetFile": "scripts/ledger-report.mjs",
-        "sketch": "Compute dirtiness excluding the ledger's own output files (trace/ledger.jsonl, trace/process-health.json, docs/qa/process-health.md), and reset the streak at every commit-msg PASS event. Upstream framework recommendation only.",
+        "sketch": "Compute dirtiness excluding the ledger's own output files (trace/ledger.jsonl, trace/process-health.json, docs/qa/process-health.md), and reset the streak at every commit-msg PASS event. Upstream framework recommendation only. Reset rule (PR #1 review): do not reset the streak on a hook run (a partial commit can leave work outstanding, and commit-msg runs before the commit completes). Keep the output-file exclusions, and reset only when the relevant working tree is observed clean.",
         "proposalDir": "deferred — upstream recommendation (no local change approved)"
       },
       "status": "open",
@@ -404,6 +405,29 @@
       "correctionIds": [
         "COR-1"
       ]
+    },
+    {
+      "id": "PD-12",
+      "class": "wrong-claim",
+      "severity": "P1",
+      "evidence": [
+        {
+          "pointer": "scripts/check-release-mode.mjs:14-20",
+          "quote": "…the result is never switched back off … Deleting the plan or the changes to dodge release mode is a visible diff",
+          "note": "The selector is stateless: deleting docs/mvp-capability-plan.md (with no OpenSpec changes and no Phase >= 4 claim) turns release mode OFF and CI stays green. The same false claim is in the factory-lock.json adaptation note and was in docs/qa/phase-2/release-mode-timing.md (corrected). Found by the PR #1 CodeRabbit review, 2026-12-01."
+        }
+      ],
+      "metric": {
+        "name": "silent release-mode deactivations",
+        "current": "undetected (no check)",
+        "target": "0: deleting the plan after G3 fails CI"
+      },
+      "proposedFix": {
+        "targetFile": "scripts/check-release-mode.mjs",
+        "sketch": "Make deactivation detectable: once G3 is recorded (docs/current-state.md 'Last completed gate: G3' or later), a missing capability plan is itself a reason for release mode ON (so --release fails plan-ownership), and correct the 'never switched back off' comment. Needs owner approval (locked file, Refs: PD-n, re-seal).",
+        "proposalDir": "deferred — awaiting owner approval (no local change approved)"
+      },
+      "status": "open"
     }
   ]
 }

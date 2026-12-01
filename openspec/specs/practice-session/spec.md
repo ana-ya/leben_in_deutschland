@@ -335,7 +335,8 @@ Covers: FR-23, NFR-23
 #### Scenario: No timer element
 - **GIVEN** a practice question on S4
 - **WHEN** the screen renders
-- **THEN** no element with `role="timer"`, no "Restzeit" text and no text matching `\d{2}:\d{2}` are present
+- **THEN** no element with `role="timer"` and no "Restzeit" text are present
+- **AND** outside the question text and answer options (exam content may contain times such as "09:30"), no text matches `\d{2}:\d{2}`
 
 #### Scenario: Long idle time changes nothing
 - **GIVEN** a practice question with option B selected and not checked, under a controlled clock

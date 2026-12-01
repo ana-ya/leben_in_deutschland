@@ -249,7 +249,13 @@ Covers: NFR-41, FR-6, FR-80
 
 - **GIVEN** the README sentence "The answers come from the third-party compilation by lid-einbuergerung.de, which states that it was checked against the BAMF Online-Testcenter on 02.11.2026."
 - **WHEN** the check runs
-- **THEN** the sentence is not reported as a violation (its verb "checked" is not in the claim-pattern list)
+- **THEN** the sentence is not reported as a violation: "checked" counts only with the project as its subject (see the next scenario), and here the subject is the third-party compilation
+
+#### Scenario: Project claim with "checked" fails
+
+- **GIVEN** a fixture README under the check's test fixture directory containing "This project checked all answers." and another containing "We checked the answers against the Online-Testcenter."
+- **WHEN** the check runs with its root pointed at that directory
+- **THEN** both sentences are reported as violations: the claim-pattern list also contains "checked" when its subject is the project ("this project checked", "checked by this project", "we checked", and de "wir haben … geprüft", ru "мы проверили"), unless negated
 
 #### Scenario: Affirmative claim fails
 
