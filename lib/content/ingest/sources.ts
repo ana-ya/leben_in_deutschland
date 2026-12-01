@@ -43,13 +43,18 @@ export function parseSourcesReadme(markdown: string): SourceSpec {
   return spec;
 }
 
-/** Checks both files; every failure is collected so both files can be reported at once. */
-export function verifySources(spec: SourceSpec, probe: Probe): { ok: boolean; messages: string[] } {
+export type SourceKind = "catalogue" | "answers";
+
+/**
+ * Checks the source files (default both); every failure is collected so both files can be reported at
+ * once. `content:check` verifies the catalogue only (F11: one verification for both CLIs).
+ */
+export function verifySources(spec: SourceSpec, probe: Probe, which: readonly SourceKind[] = ["catalogue", "answers"]): { ok: boolean; messages: string[] } {
   const messages: string[] = [];
   const files = [
-    { file: spec.catalogue.file, sha256: spec.catalogue.sha256, obtainFrom: spec.catalogue.url },
-    { file: spec.answers.file, sha256: spec.answers.sha256, obtainFrom: spec.answers.publisher },
-  ];
+    { kind: "catalogue", file: spec.catalogue.file, sha256: spec.catalogue.sha256, obtainFrom: spec.catalogue.url },
+    { kind: "answers", file: spec.answers.file, sha256: spec.answers.sha256, obtainFrom: spec.answers.publisher },
+  ].filter((f) => which.includes(f.kind as SourceKind));
   for (const f of files) {
     const targetPath = `${SOURCES_DIR}/${f.file}`;
     const found = probe(f.file);
@@ -61,7 +66,7 @@ export function verifySources(spec: SourceSpec, probe: Probe): { ok: boolean; me
   return { ok: messages.length === 0, messages };
 }
 
-/** "Stand 07.05.2025", with an optional colon (OD-4). */
+/** "Stand 07.05.2025", with an optional colon (OD-4) and whitespace from text extraction inside the date (F10). */
 export function checkStand(catalogueText: string): boolean {
-  return /Stand:?\s*07\.05\.2025/.test(catalogueText.replace(/ /g, " "));
+  return /Stand\s*:?\s*07\s*\.\s*05\s*\.\s*2025/.test(catalogueText);
 }

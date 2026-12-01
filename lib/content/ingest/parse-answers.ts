@@ -3,7 +3,10 @@
 // with an empty marker item in the option column; the correct option is printed in bold. The
 // questions follow catalogue order: Teil I numbered 1–300, then each Land (catalogue order)
 // numbered 1–10 or 301–310, so the ID follows from the number sequence. Pure; errors carry IDs and pages only.
-import { LANDS, generalId, landQuestionId } from "../lands.ts";
+// F4: the result must be exactly the 460 IDs of allQuestionIds, in that order, with 16 Land sections;
+// missing, duplicate and unknown IDs and a wrong section count are each reported. F7: a page without
+// resolvable font names gives one error for that page with the count of affected items.
+import { LANDS, allQuestionIds, generalId, landQuestionId } from "../lands.ts";
 import { joinLines } from "../normalize.ts";
 import type { PdfDoc, TextItem } from "./pdf-types.ts";
 
@@ -61,7 +64,7 @@ export function parseAnswers(doc: PdfDoc): { entries: AnswerEntry[]; errors: str
   const errors: string[] = [];
   const entries: AnswerEntry[] = [];
   let landIndex = -1; // -1 = Teil I
-  let expected = 1;
+  let sections = 0; // Land sections seen, including any beyond the 16 Länder
   let current: { id: string; options: Opt[] } | null = null;
   let option: Opt | null = null;
   let pendingOption = false;
@@ -75,6 +78,7 @@ export function parseAnswers(doc: PdfDoc): { entries: AnswerEntry[]; errors: str
   };
 
   for (const page of doc.pages) {
+    let unresolvedFonts = 0;
     for (const line of linesOf(page.items)) {
       for (const it of line.items) {
         const s = it.str.trim();
@@ -84,7 +88,7 @@ export function parseAnswers(doc: PdfDoc): { entries: AnswerEntry[]; errors: str
         }
         if (!s) continue;
         if (it.bold === null) {
-          errors.push(`page ${page.page}: a text item has no resolvable font name; bold cannot be decided`);
+          unresolvedFonts++;
           continue;
         }
         if (it.cx < G.numberMaxX && it.bold && /^\d{1,3}$/.test(s)) {
@@ -95,19 +99,11 @@ export function parseAnswers(doc: PdfDoc): { entries: AnswerEntry[]; errors: str
           finish();
           if (n === 1 && entries.length > 0) {
             landIndex++;
-            expected = 1;
+            sections++;
           }
-          if (n !== expected) {
-            errors.push(`page ${page.page}: question number ${printed} where ${landIndex < 0 ? expected : expected + 300} was expected`);
-            expected = n;
-          }
-          if (landIndex >= LANDS.length) {
-            errors.push(`page ${page.page}: more Land sections than the 16 Länder`);
-            continue;
-          }
+          if (landIndex >= LANDS.length) continue; // reported once below as a section count
           const id = landIndex < 0 ? generalId(n) : landQuestionId(LANDS[landIndex].code, n);
           current = { id, options: [] };
-          expected = n + 1;
           continue;
         }
         if (!current) continue;
@@ -126,7 +122,31 @@ export function parseAnswers(doc: PdfDoc): { entries: AnswerEntry[]; errors: str
         }
       }
     }
+    if (unresolvedFonts) {
+      errors.push(`page ${page.page}: ${unresolvedFonts} text item(s) have no resolvable font name; bold cannot be decided`);
+    }
   }
   finish();
+  errors.push(...integrityErrors(entries, sections));
   return { entries, errors };
+}
+
+/** F4: exactly the IDs of allQuestionIds, each once, in that order, with 16 Land sections. */
+function integrityErrors(entries: readonly AnswerEntry[], sections: number): string[] {
+  const errors: string[] = [];
+  const expected = allQuestionIds();
+  const known = new Set(expected);
+  const seen = new Map<string, number>();
+  for (const e of entries) seen.set(e.id, (seen.get(e.id) ?? 0) + 1);
+  if (sections !== LANDS.length) errors.push(`answer sections: ${sections} Land sections found, expected ${LANDS.length}`);
+  const missing = expected.filter((id) => !seen.has(id));
+  const duplicate = [...seen].filter(([id, n]) => n > 1 && known.has(id)).map(([id]) => id);
+  const unknown = [...seen.keys()].filter((id) => !known.has(id));
+  if (missing.length) errors.push(`answer entries missing: ${missing.join(", ")}`);
+  if (duplicate.length) errors.push(`duplicate answer entries: ${duplicate.join(", ")}`);
+  if (unknown.length) errors.push(`unknown answer entries (not in the catalogue): ${unknown.join(", ")}`);
+  if (!errors.length && entries.some((e, i) => e.id !== expected[i])) {
+    errors.push(`answer entries: ${entries.length} found, but not in catalogue order`);
+  }
+  return errors;
 }

@@ -157,9 +157,11 @@ export function generateOutputs(): Output[] {
 }
 
 // ── CLI ──
+/** Files under `dir`. Dotfiles (.DS_Store, editor swap files) are ignored: never reported or removed (F13). */
 function walk(dir: string): string[] {
   if (!existsSync(dir)) return [];
   return readdirSync(dir).flatMap((name) => {
+    if (name.startsWith(".")) return [];
     const p = join(dir, name);
     return statSync(p).isDirectory() ? walk(p) : [p];
   });

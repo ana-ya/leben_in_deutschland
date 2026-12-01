@@ -4,7 +4,7 @@
 // names IDs (question "G-007", option "BY-01 C", Land "Hessen", mapping ID), never content text.
 import { EXPECTED_COUNTS, OPTION_LETTERS, PICTURE_OPTION_IDS, QUESTION_IMAGE_IDS, imageFile, optionImageKey, questionImageKey } from "./images.ts";
 import { GENERAL_COUNT, LANDS, QUESTIONS_PER_LAND, allQuestionIds, generalId, landOfId, landQuestionId } from "./lands.ts";
-import { manifestSchema, questionSchema, topicMappingEntrySchema } from "./schema.ts";
+import { IMAGE_FILE_PATTERN, manifestSchema, questionSchema, topicMappingEntrySchema } from "./schema.ts";
 import { TOPIC_KEYS, isTopicKey } from "./topics.ts";
 import type { CheckResult } from "./types.ts";
 
@@ -30,6 +30,12 @@ type Loose = Record<string, unknown>;
 
 const isObject = (v: unknown): v is Loose => typeof v === "object" && v !== null && !Array.isArray(v);
 const str = (v: unknown): string | undefined => (typeof v === "string" ? v : undefined);
+/**
+ * SEC-9 / F5: only a value that matches the question-ID schema is ever printed as an ID. Anything else
+ * (a sentence, a path, markup, content text) is referred to by its position instead.
+ */
+const ID_SHAPE = /^(G-\d{3}|[A-Z]{2}-\d{2})$/;
+const idOf = (v: unknown): string | undefined => (typeof v === "string" && ID_SHAPE.test(v) ? v : undefined);
 const blank = (v: unknown) => typeof v !== "string" || v.trim() === "";
 const uniq = (ids: string[]) => [...new Set(ids)];
 
@@ -46,7 +52,7 @@ interface LooseImage {
 /** A question read defensively: every field may be missing or of the wrong type. */
 interface LooseQuestion {
   raw: Loose;
-  label: string; // its ID, or "#<index>" when it has none
+  label: string; // its ID, or "question <position>" when it has no well-formed ID (SEC-9)
   id?: string;
   options: unknown[] | undefined;
 }
@@ -55,8 +61,8 @@ function looseQuestions(questions: unknown): LooseQuestion[] {
   if (!Array.isArray(questions)) return [];
   return questions.map((q, i) => {
     const raw = isObject(q) ? q : {};
-    const id = str(raw.id);
-    return { raw, label: id ?? `#${i + 1}`, id, options: Array.isArray(raw.options) ? raw.options : undefined };
+    const id = idOf(raw.id);
+    return { raw, label: id ?? `question ${i + 1}`, id, options: Array.isArray(raw.options) ? raw.options : undefined };
   });
 }
 
@@ -182,17 +188,17 @@ export function validateDataset(data: DatasetInput, io: ValidateIo): ValidationR
     const answers = Array.isArray(data.answers) ? data.answers : [];
     if (!Array.isArray(data.answers)) ids.push("answers.json");
     const perId = new Map<string, number>();
-    for (const a of answers) {
-      const id = isObject(a) ? str(a.id) : undefined;
+    answers.forEach((a, i) => {
+      const id = isObject(a) ? idOf(a.id) : undefined;
       if (!id) {
-        ids.push("answers.json");
-        continue;
+        ids.push(`answer ${i + 1}`);
+        return;
       }
       const c = isObject(a) ? a.correct : undefined;
       if (typeof c !== "number" || !Number.isInteger(c) || c < 0 || c > 3) ids.push(id);
       if (!byId.has(id)) ids.push(id);
       perId.set(id, (perId.get(id) ?? 0) + 1);
-    }
+    });
     let exactlyOne = 0;
     for (const q of qs) {
       const n = q.id ? (perId.get(q.id) ?? 0) : 0;
@@ -267,8 +273,9 @@ export function validateDataset(data: DatasetInput, io: ValidateIo): ValidationR
     for (const r of refs) {
       const file = isObject(r.value) ? str(r.value.file) : undefined;
       let ok = true;
-      if (!file || file !== imageFile(r.key)) ok = false;
-      if (file && !safeExists(io, file)) ok = false;
+      // SEC-8: only a reference that passes the naming rule is ever probed on the file system.
+      if (!file || file !== imageFile(r.key) || !IMAGE_FILE_PATTERN.test(file)) ok = false;
+      else if (!safeExists(io, file)) ok = false;
       if (file) users.set(file, [...(users.get(file) ?? []), r.owner]);
       if (!ok) fileIds.push(r.owner);
       else good++;
@@ -324,15 +331,16 @@ function topicChecks(mapping: unknown, qs: LooseQuestion[]): CheckResult[] {
   const formatIds: string[] = valid ? [] : ["topic-mapping.json"];
   entries.forEach((e, i) => {
     const r = topicMappingEntrySchema.safeParse(e);
-    if (!r.success) formatIds.push(isObject(e) && typeof e.id === "string" ? e.id : `entry #${i + 1}`);
+    if (!r.success) formatIds.push((isObject(e) ? idOf(e.id) : undefined) ?? `entry ${i + 1}`);
   });
   out.push(check("topic mapping format", "schemaVersion 1; entries of {id, topic, flag} only", `${entries.length} entries`, formatIds));
 
-  const loose = entries.filter(isObject);
+  // Entries without a well-formed ID are reported by position in the format check above (SEC-9).
+  const loose = entries.filter(isObject).filter((e) => idOf(e.id) !== undefined) as (Loose & { id: string })[];
   const generalIds = qs.filter((q) => q.id?.startsWith("G-")).map((q) => q.id as string);
   const datasetIds = new Set(qs.map((q) => q.id).filter((x): x is string => !!x));
   const mapped = new Map<string, number>();
-  for (const e of loose) if (typeof e.id === "string") mapped.set(e.id, (mapped.get(e.id) ?? 0) + 1);
+  for (const e of loose) mapped.set(e.id, (mapped.get(e.id) ?? 0) + 1);
 
   const unmapped = generalIds.filter((id) => !mapped.has(id));
   out.push(check("topic for every general question", `${GENERAL_COUNT} general questions, each with exactly 1 entry`, `${generalIds.length - unmapped.length} mapped`, unmapped));
@@ -342,8 +350,8 @@ function topicChecks(mapping: unknown, qs: LooseQuestion[]): CheckResult[] {
     check(
       "topic keys",
       `one of ${TOPIC_KEYS.join(", ")}`,
-      badKeys.length ? `${badKeys.length} unknown: ${badKeys.map((e) => `${String(e.id)} → ${String(e.topic)}`).join(", ")}` : "all known",
-      badKeys.map((e) => String(e.id)),
+      badKeys.length ? `${badKeys.length} unknown: ${badKeys.map((e) => `${e.id} → ${String(e.topic)}`).join(", ")}` : "all known",
+      badKeys.map((e) => e.id),
     ),
   );
 
@@ -356,7 +364,7 @@ function topicChecks(mapping: unknown, qs: LooseQuestion[]): CheckResult[] {
   const unknown = [...mapped.keys()].filter((id) => !datasetIds.has(id) && landOfId(id) === undefined);
   out.push(check("topic mapping IDs in the dataset", "every mapping ID is a question of the dataset", `${unknown.length} unknown`, unknown));
 
-  const unused = TOPIC_KEYS.filter((t) => !loose.some((e) => e.topic === t && typeof e.id === "string" && e.id.startsWith("G-")));
+  const unused = TOPIC_KEYS.filter((t) => !loose.some((e) => e.topic === t && e.id.startsWith("G-")));
   out.push(check("all 3 topics used", "each general topic has at least 1 question", `${TOPIC_KEYS.length - unused.length} of 3 used`, [...unused]));
   return out;
 }

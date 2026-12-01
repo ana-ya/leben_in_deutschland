@@ -11,9 +11,15 @@ const nonBlank = () => z.string().regex(/\S/, "must not be empty");
 
 export const questionIdSchema = z.string().regex(/^(G-\d{3}|[A-Z]{2}-\d{2})$/, "must be a question ID like G-001 or BY-01");
 
+/**
+ * SEC-8: an image file name is `images/<ID>.png` or `images/<ID>-<1-4>.png` and nothing else, so a dataset
+ * can never make the loader probe a path outside its images folder ("../", absolute, sub-folders).
+ */
+export const IMAGE_FILE_PATTERN = /^images\/(G-[0-9]{3}|[A-Z]{2}-(0[1-9]|10))(-[1-4])?\.png$/;
+
 export const imageSchema = z.strictObject({
-  /** Relative to the dataset directory: `images/<id>.png` or `images/<id>-<n>.png`. */
-  file: nonBlank(),
+  /** Relative to the dataset directory: `images/<id>.png` or `images/<id>-<n>.png` (SEC-8). */
+  file: z.string().regex(IMAGE_FILE_PATTERN, "must be images/<question ID>.png or images/<question ID>-<1-4>.png"),
   /** The German text alternative (FR-4). */
   alt: nonBlank(),
 });

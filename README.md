@@ -38,19 +38,38 @@ You build the dataset on your own machine from two PDFs. The source files and th
 
    It verifies both files, extracts the questions, options, images and answer key, and writes the dataset
    to `content/generated/` (git-ignored). It prints counts only.
-5. **Check the dataset:**
+5. **Create the topic files** `content/topic-mapping.json` and `content/topic-review.md` (committed, IDs
+   only) by following the classification and review procedure in `docs/content-preparation.md`. It runs
+   on the generated dataset of step 4; the owner decides every flagged entry in the review file.
+6. **Check the dataset:**
 
    ```bash
    npm run content:check
    ```
 
-   It runs the structural checks and the word-for-word comparison with the catalogue and writes the
-   counts-only report `docs/qa/content-check-report.md`.
-6. **Start the app:** `npm run dev`. To run with the committed synthetic fixture instead (as CI does), set
+   It runs the structural checks, the topic-file checks and the word-for-word comparison with the catalogue
+   and writes the counts-only report `docs/qa/content-check-report.md`.
+7. **Start the app:** `npm run dev`. To run with the committed synthetic fixture instead (as CI does), set
    `CONTENT_DIR=content/fixture`.
 
 Do not commit `docs/input/sources/*.pdf`, anything under `content/generated/` or anything under
 `content/local/`; all three are listed in `.gitignore`. Only project-owned data is versioned: the
 JSON Schemas (`content/schema/`), the synthetic fixture (`content/fixture/`) and the ID-only topic files
-(`content/topic-mapping.json`, `content/topic-review.md`). The topic classification procedure is in
-`docs/content-preparation.md`.
+(`content/topic-mapping.json`, `content/topic-review.md`).
+
+### Commit guard: what runs where
+
+`npm install` (or `npm ci`) sets `git config core.hooksPath .githooks`, so the pre-commit content guard is
+active from the first commit. It never prints the matched text, only paths, IDs and counts.
+
+| Check | Pre-commit (local) | CI repository check |
+|---|---|---|
+| Path rules: `docs/input/sources/*.pdf`, `content/generated/**`, `content/local/**` (case-insensitive) | yes | yes |
+| Source PDF copy under any name (SHA-256 recorded in `docs/input/sources/README.md`) | yes | yes |
+| Copy of a generated image (SHA-256 of `content/generated/images/*`) | yes, with a local dataset | no |
+| Catalogue text: 8 consecutive words, or a whole 2–7-word string of 20+ characters | yes, with a local dataset | no |
+| Answer-key copy: 20+ "ID answer" pairs, 90 %+ equal to the generated key | yes, with a local dataset | no |
+
+Without `content/generated/` (a fresh clone, CI) the three dataset checks are skipped and the output says
+so. If `content/generated/` exists but is incomplete or unreadable, the guard refuses the commit with
+"content scan NOT RUN"; re-run `npm run content:ingest` or remove the folder.

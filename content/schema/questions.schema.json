@@ -45,7 +45,7 @@
               "properties": {
                 "file": {
                   "type": "string",
-                  "pattern": "\\S"
+                  "pattern": "^images\\/(G-[0-9]{3}|[A-Z]{2}-(0[1-9]|10))(-[1-4])?\\.png$"
                 },
                 "alt": {
                   "type": "string",
@@ -70,7 +70,7 @@
         "properties": {
           "file": {
             "type": "string",
-            "pattern": "\\S"
+            "pattern": "^images\\/(G-[0-9]{3}|[A-Z]{2}-(0[1-9]|10))(-[1-4])?\\.png$"
           },
           "alt": {
             "type": "string",

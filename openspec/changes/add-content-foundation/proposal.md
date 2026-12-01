@@ -53,7 +53,7 @@ needed now, so that "complete" and "incomplete" have one definition. Slice 2 use
 - **Evals:** 3 error-clarity eval cases in `evals/cases/content.eval.ts`.
 - **Review round 1 (owner decisions S1-11 to S1-16):** parser fixes F1–F4 and smaller fixes, the guard
   improvements above, ID-only check output, and the reconciled answer counts. Spec scenarios are count-agnostic;
-  the measured figures (2026-12-01: 441 automatic / 19 unmatched; 458 / 2 expected with the numeric-answer rule)
+  the measured figures (2026-12-01: 441 automatic / 19 unmatched; 459 / 1 measured with the numeric-answer rule and the F8 matching key)
   live in design D5 and the smoke evidence. Work is in tasks §7, before the §6 archive steps.
 - No UI and no route. S0 is slice 2. Rendering FR-4, FR-8 and FR-9 on screens is slices 5 and 6.
 
@@ -78,6 +78,6 @@ needed now, so that "complete" and "incomplete" have one definition. Slice 2 use
 - **Spike correction (COR-4):** the earlier claim of 21 image questions was wrong. The catalogue has 43 image
   questions and 100 images; the owner approved the FR-4 amendment (`docs/qa/phase-4/slice-1-owner-decisions.md`).
 - **Count correction (COR-5):** the 414/46 answer split was wrong; FR-3, FR-89 and A-24 are amended in
-  `docs/requirements.md` in parallel (S1-15). The archive waits for the owner's hand resolutions (G-014, G-239)
+  `docs/requirements.md` in parallel (S1-15). The archive waits for the owner's hand resolution (G-014)
   and the task 3.12 topic review (S1-16).
 - **Depends on:** nothing. Slices 2 to 8 read `lib/content/**` and the fixture as read-only (plan § 3.1).

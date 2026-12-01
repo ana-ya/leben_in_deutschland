@@ -30,10 +30,16 @@ export function hashMismatchMessage(i: { file: string; expected: string; actual:
   ].join("\n");
 }
 
-export function standMismatchMessage(i: { file: string; targetPath: string; obtainFrom: string }): string {
+/**
+ * F10: the catalogue's hash matched the record (so it IS the recorded file), but the extracted text has no
+ * "Stand 07.05.2025" line: the extraction or the parser's view of the layout changed. Not a download problem.
+ */
+export function standNotFoundMessage(i: { file: string }): string {
   return [
-    `Wrong catalogue version: ${i.file} does not contain "${EXPECTED_STAND}".`,
-    `  The app is built for the catalogue "${EXPECTED_STAND}". Download that version from ${i.obtainFrom} and place it at ${i.targetPath}.`,
+    `Version line not found: the text extracted from ${i.file} does not contain "${EXPECTED_STAND}".`,
+    `  The file's SHA-256 matches the recorded version, so the file itself is correct: the PDF text extraction or the`,
+    `  expected layout has changed (for example after a PDF library update). The extraction or the parser must be`,
+    `  checked and updated deliberately; replacing the file will not help.`,
     `  ${NOTHING_WRITTEN}`,
   ].join("\n");
 }
@@ -67,7 +73,7 @@ const RESOLUTION_FORMAT = `{ "schemaVersion": 1, "resolutions": [{ "id": "<quest
 
 export function unresolvedAnswersMessage(i: { ids: string[]; resolutionsPath: string }): string {
   return [
-    `${i.ids.length} answer-key entr${i.ids.length === 1 ? "y" : "ies"} did not match automatically and have no hand resolution:`,
+    `${i.ids.length} answer-key entr${i.ids.length === 1 ? "y" : "ies"} did not match automatically and ${i.ids.length === 1 ? "has" : "have"} no hand resolution:`,
     `  ${i.ids.join(", ")}`,
     `  Add one entry per ID to ${i.resolutionsPath}, with the correct option as a letter A–D, for example:`,
     `    { "id": "${i.ids[0] ?? "<question ID>"}", "correct": "<A, B, C or D>" }`,

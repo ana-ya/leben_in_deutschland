@@ -37,3 +37,7 @@ Review findings: code review F1–F15, security review SEC-1–SEC-10, spec audi
 | S1-14 | Approve a deterministic matching rule for the numeric-answer case (all 4 options a single digit; the marked answer ends in exactly one of them). Regression tests must prove the rule is unambiguous. |
 | S1-15 | Reconcile the measured answer counts across all affected requirements, specs, design and tasks, through the amendment and correction procedures; preserve executed RED/GREEN evidence. |
 | S1-16 | Scope stays limited to slice 1. The owner resolves G-014 and G-239 by hand and reviews the flagged topic-mapping cases; stop before archiving while owner input is pending. |
+
+> Note (2026-12-01, task 7.5): the real-data measurement after the round 1 fixes gives 459 automatic matches and 1
+> unmatched entry (G-014). G-239 matches through the approved typographic folding of the matching key (F8), so the
+> owner's hand resolution under S1-16 is needed for G-014 only. Evidence: `openspec/changes/add-content-foundation/smoke-evidence.txt`.

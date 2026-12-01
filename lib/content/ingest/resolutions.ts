@@ -81,8 +81,12 @@ export function applyResolutions(input: ResolutionInput, file: unknown | null): 
       errors.push(`imageDescriptions: ${d.image} has an empty description`);
       continue;
     }
+    if (known.get(d.image)?.trim()) {
+      // CF-06: the hand file never silently overrides the catalogue (consistent with OD-5).
+      errors.push(`imageDescriptions: ${d.image} already has a description from the catalogue; remove the hand description`);
+      continue;
+    }
     hand.set(d.image, d.alt.trim());
-    if (known.get(d.image)?.trim()) notices.push(`${d.image}: the hand description replaces the description taken from the catalogue`);
   }
   const images: { key: string; alt: string }[] = [];
   const unresolvedImages: string[] = [];

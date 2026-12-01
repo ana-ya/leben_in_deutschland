@@ -294,7 +294,7 @@ and FAIL when `CONTENT_LOCAL=1` is set and the dataset is missing.
 - [x] 5.3 `npm run check:integrity`: no integrity-locked file changed.
 - [ ] 5.4 The orchestrator updates `docs/current-state.md` with the active change, the claims and their evidence
   paths. ADR-0004 is Accepted (owner 2026-12-01). After review round 1 it also records the round 1 status,
-  COR-5 and the pending owner inputs (G-014, G-239, task 3.12) (CF-11).
+  COR-5 and the pending owner inputs (G-014, task 3.12) (CF-11).
 
 ## 7. Review round 1 fixes (runs before §6; owner decisions S1-11 to S1-16)
 
@@ -346,7 +346,7 @@ before 7.1 is recorded red. `red-evidence.txt` (§2) stays as executed and is no
   Done 2026-12-01. Evidence: `openspec/changes/add-content-foundation/red-evidence-r1.txt` (unit 116 failed /
   252 passed / 6 skipped of 374; integration 21 failed / 29 passed of 50; 0 syntax or import errors; round-0
   tests all green; 2 deliberate round-0 test edits listed with spec lines).
-- [ ] 7.2 Implement until 7.1 is green, without weakening any test:
+- [x] 7.2 Implement until 7.1 is green, without weakening any test:
   - `lib/content/normalize.ts` (F2, F8 matching key), `lib/content/ingest/parse-catalogue.ts` (F3, F7),
     `parse-answers.ts` (F4), `match.ts` (numeric-answer rule), `resolutions.ts` (CF-06), `compare.ts` (F1, CF-09),
     `sources.ts` and `messages.ts` (F10), `lib/content/schema.ts` and `loader.ts` (SEC-8);
@@ -359,20 +359,30 @@ before 7.1 is recorded red. `red-evidence.txt` (§2) stays as executed and is no
     versus CI guard checks (SEC-7).
 
   Do not edit `.githooks/*`, `.github/workflows/*` or `scripts/check-*.mjs`.
-- [ ] 7.3 Battery: `npm run lint`, `npm run typecheck`, `npm run test:run`, `npm run test:coverage` with
+
+  Done 2026-12-01 (uncommitted working tree). No test file edited: the 16 fingerprints of
+  `red-evidence-r1.txt` § 6 all match; `red-evidence.txt` matches except the 2 deliberate round-0 edits that
+  `red-evidence-r1.txt` § 4 lists. Shared CLI helpers in `scripts/content/cli.ts`; hook installer
+  `scripts/install-hooks.mjs` (`prepare`); `content/schema/questions.schema.json` regenerated (SEC-8 pattern).
+- [x] 7.3 Battery: `npm run lint`, `npm run typecheck`, `npm run test:run`, `npm run test:coverage` with
   `node scripts/check-coverage-ratchet.mjs`, `npm run test:integration`, `npm run test:gates`, `npm run build`,
   `npx openspec validate add-content-foundation --strict`, `npx openspec validate --all --strict`,
   `node scripts/check-traceability.mjs`, `npm run check:integrity`. Record the exit codes in the handoff.
+
+  Done 2026-12-01: exit 0 for lint, typecheck (`tsc --noEmit -p .`), test:run (368 passed, 6 skipped of 374),
+  test:coverage, test:integration (50 of 50), test:gates, build, `CONTENT_DIR=content/fixture` build, both
+  openspec validations, traceability (0 failures) and check:integrity (25 locked files). The coverage ratchet
+  prints SKIP-pending (no committed `quality/coverage-baseline.json`). `npm audit --audit-level=high` exits 1
+  on a new advisory (tar via the dev dependency `@fission-ai/openspec`), present before §7.2 as well.
 - [ ] 7.4 Re-review: run the `review-gate` workflow again (round 2) over the round 1 diff. Set each finding's
   `status` in `review-findings.json` (fixed, amended, deferred, monitor) with its evidence path; any new
   confirmed finding goes back through 7.1–7.3.
 - [ ] 7.5 Real-data measurement, local, on the owner's machine. Append to
   `openspec/changes/add-content-foundation/smoke-evidence.txt` counts and IDs only (no text, home prefix `~`):
   - move `content/local/answer-resolutions.json` aside, run `npm run content:ingest`, record the number of
-    automatic matches and the unmatched IDs (expected 458 and G-014, G-239; measured before the rule on
-    2026-12-01: 441 and 19). If the figures differ, update design D5 and task 6.10 with the new measurement and
-    file a correction; the spec scenarios stay count-agnostic;
-  - restore the file; the owner resolves G-014 and G-239 by hand (S1-16);
+    automatic matches and the unmatched IDs (measured 2026-12-01: 459 and G-014; before the rule 441 and 19; the expected 458 + G-239 was
+    superseded, design D5 and task 6.10 updated, recorded in COR-5); the spec scenarios stay count-agnostic;
+  - restore the file; the owner resolves G-014 by hand (S1-16);
   - run `npm run content:check` and record the word-for-word counts and mismatch count after F1; decide F9
     (monitor) from it;
   - run the guard once with the dataset present and once with `content/generated/` moved aside, and record the
@@ -400,11 +410,11 @@ before 7.1 is recorded red. `red-evidence.txt` (§2) stays as executed and is no
   2. Move `content/local/answer-resolutions.json` aside and run `npm run content:ingest`. Expect a non-zero exit
      that lists every unmatched ID and every image ID without a catalogue description, and no
      `content/generated/`. Current figures, measured 2026-12-01: 19 unmatched without the numeric-answer rule;
-     2 expected with it (G-014, G-239), confirmed by task 7.5. Restore the file.
+     1 with it (G-014), measured in task 7.5. Restore the file.
   3. Run `npm run content:ingest`. Expect exit 0 and the printed counts: 460 questions, 300 general, 16 × 10,
      43 image questions (24 question images, 19 picture-option questions), 100 image files, descriptions from
      the catalogue plus by hand = 100, and N automatic plus 460 − N by hand (measured 2026-12-01: 441 + 19
-     before the numeric-answer rule; expected 458 + 2 with it). Then run
+     before the numeric-answer rule; 459 + 1 with it, task 7.5). Then run
      `ls content/generated/images | wc -l` (expect 100).
   4. Run `git status --porcelain docs/input/sources content/generated content/local`. Expect empty output.
   5. Run `npm run content:check`. Expect exit 0. `docs/qa/content-check-report.md` lists every NFR-32 check as
@@ -446,7 +456,7 @@ before 7.1 is recorded red. `red-evidence.txt` (§2) stays as executed and is no
   Round 1 ran 2026-12-01: 0 blockers; findings F1–F15, SEC-1–SEC-10, CF-01–CF-11 in `review-findings.json`,
   owner decisions S1-11 to S1-16. The fixes are §7; 6.11 is done when the 7.4 re-review is clean.
 - [ ] 6.12 Archive only after §7 and 6.1 to 6.11 pass, including the real-data smoke test, the owner's hand
-  resolutions of the remaining unmatched IDs (G-014, G-239, S1-16), task 3.12 (the real topic classification
+  resolutions of the remaining unmatched IDs (G-014, S1-16), task 3.12 (the real topic classification
   with every flagged row reviewed and decided by the owner) and the complete, fully decided real topic mapping
   and review (6.10 step 5, OD-2). While any owner input is pending, stop before archiving:
   `npx openspec archive add-content-foundation --yes`. Then run `npx openspec validate --all --strict`,

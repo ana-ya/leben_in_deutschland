@@ -34,7 +34,7 @@ gate (code review F1–F15, security review SEC-1–SEC-10, spec audit CF-01–C
 | S1-13 | An absent local dataset is a visible skip; an existing but corrupt or unreadable dataset fails closed. | D3 "Dataset states" |
 | S1-14 | A deterministic numeric-answer rule, with regression tests that prove it unambiguous. | D5 "Numeric-answer rule" |
 | S1-15 | Reconcile the measured answer counts everywhere through the amendment and correction procedures (COR-5); keep the executed RED/GREEN evidence. | D5 step 5; spec scenarios are count-agnostic |
-| S1-16 | Scope stays slice 1. The owner resolves G-014 and G-239 by hand and reviews the flagged topic cases; no archive while owner input is pending. | tasks 6.12, 7.5 |
+| S1-16 | Scope stays slice 1. The owner resolves the remaining unmatched entries by hand (measured: G-014 only) and reviews the flagged topic cases; no archive while owner input is pending. | tasks 6.12, 7.5 |
 
 Dispositions not changed into code: F9 and F14 are **monitor** (§ Risks); CF-07 is **deferred** to slice 2 (§ D6).
 `red-evidence.txt` stays as executed; round 1 adds `red-evidence-r1.txt` (task 7.1).
@@ -280,8 +280,8 @@ similarity, no allowlist machinery and no network.
 5. **Match:** after the matching normalisation (F8), the marked text must equal exactly 1 of the 4 catalogue
    options; if no option equals it, the numeric-answer rule (below) may select one. Zero or several matches make
    the entry unmatched. **Current figures, measured 2026-12-01** on the verified PDFs: 441 of 460 match by exact
-   text and 19 are unmatched; with the numeric-answer rule 458 are expected to match and 2 to remain (G-014,
-   G-239), to be confirmed by the measurement in task 7.5. The spec scenarios are count-agnostic ("N match,
+   text and 19 are unmatched; with the numeric-answer rule and the F8 matching key, 459 match and 1 remains
+   (G-014; measured 2026-12-01 in task 7.5, smoke-evidence.txt; G-239 matches through typographic folding). The spec scenarios are count-agnostic ("N match,
    the hand-resolution file resolves the other 460 − N"); the figures live here and in the smoke evidence only
    (S1-15, COR-5). The earlier figure 414/46 from the feasibility run was wrong.
 6. **Resolutions:** `content/local/answer-resolutions.json` is

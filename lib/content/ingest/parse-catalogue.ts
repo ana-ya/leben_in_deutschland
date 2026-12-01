@@ -9,7 +9,10 @@
 //   ending with, a Land name names the Land section (the catalogue prints "Fragen für das Bundesland
 //   <Land>"); Länder must follow catalogue order.
 // - "Aufgabe N" (bold) starts a question; an option line starts with a checkbox glyph; other lines
-//   continue the question text, or the last option once options have started.
+//   continue the question text, or the last option once options have started — but only when they
+//   are within the line gap (1.5 × the document's line pitch; a page break or a question image in
+//   between does not count) and start in that text's column (F3). The first text line after the
+//   heading sets the column. Any other line is a parse error naming the question ID, never merged.
 // - "Bild n" labels that are not option lines label a picture; "Bildbeschreibung: …" items carry a
 //   printed image description; page footers ("Seite x von y") are ignored.
 // - Images: the one placement recurring on every page is the header logo and is dropped (exactly 1
@@ -55,10 +58,30 @@ const isCheckbox = (s: string) => {
 };
 
 const LINE_TOLERANCE = 2;
+/** F3: a continuation line starts within this many points of its text's column. */
+const COLUMN_TOLERANCE = 4;
+/** F3: a continuation line is at most this many line pitches below the previous line. */
+const GAP_FACTOR = 1.5;
+
+/** The document's line pitch: the most common vertical distance between consecutive lines of a page. */
+function linePitch(lines: readonly { page: number; y: number }[]): number {
+  const counts = new Map<number, number>();
+  for (let i = 1; i < lines.length; i++) {
+    if (lines[i].page !== lines[i - 1].page) continue;
+    const d = Math.round(lines[i - 1].y - lines[i].y);
+    if (d > 0) counts.set(d, (counts.get(d) ?? 0) + 1);
+  }
+  let best = 0;
+  let bestCount = 0;
+  for (const [d, n] of counts) if (n > bestCount || (n === bestCount && d < best)) [best, bestCount] = [d, n];
+  return best || Infinity;
+}
 
 interface Line {
   page: number;
   y: number;
+  /** x of the first text item after the checkbox (the line's column). */
+  x: number;
   items: TextItem[];
   text: string;
   bold: boolean;
@@ -85,6 +108,11 @@ interface Building {
   y: number;
   textLines: string[];
   optionLines: string[][];
+  /** The previous line of this question (heading, text or option line), for the F3 rule. */
+  prev: { page: number; y: number };
+  /** Column of the question text (x of its first line) and of the current option's text. */
+  textX?: number;
+  optionX?: number;
 }
 
 const placementKey = (im: ImagePlacement) => [im.x, im.y, im.width, im.height].map((v) => Math.round(v)).join(",");
@@ -139,6 +167,7 @@ export function parseCatalogue(doc: PdfDoc): { questions: ParsedQuestion[]; erro
       lines.push({
         page: page.page,
         y: l.y,
+        x: rest.length ? rest[0].x : l.items[0].x,
         items: rest,
         text: normalizeText(rest.map((i) => i.str).join(" ")),
         bold: rest.length > 0 && rest.every((i) => i.bold === true),
@@ -148,6 +177,8 @@ export function parseCatalogue(doc: PdfDoc): { questions: ParsedQuestion[]; erro
   }
 
   // ── segmentation ──
+  const maxGap = linePitch(lines) * GAP_FACTOR;
+  const imagesOf = (page: number) => doc.pages.find((p) => p.page === page)?.images.filter((im) => !logoSet.has(placementKey(im))) ?? [];
   const built: Building[] = [];
   let part: "general" | "bundesland" | null = null;
   let landIndex = -1;
@@ -201,9 +232,31 @@ export function parseCatalogue(doc: PdfDoc): { questions: ParsedQuestion[]; erro
       }
     }
     if (!current) continue;
-    if (line.option) current.optionLines.push([line.text]);
-    else if (current.optionLines.length) current.optionLines[current.optionLines.length - 1].push(line.text);
-    else current.textLines.push(line.text);
+    // F3: an option line always starts a new option, and the first text line after the heading starts
+    // the question text (it defines the text column). Any other line continues the current option or the
+    // question text only when it is within the line gap and in that text's column. An image printed
+    // between two lines (a question image) does not count towards the gap.
+    if (line.option) {
+      current.optionLines.push([line.text]);
+      current.optionX = line.x;
+    } else if (current.optionLines.length === 0 && current.textLines.length === 0) {
+      current.textLines.push(line.text);
+      current.textX = line.x;
+    } else {
+      const inOption = current.optionLines.length > 0;
+      const column = inOption ? current.optionX : current.textX;
+      const gapOk = line.page !== current.prev.page || gapBelow(current.prev.y, line, imagesOf(line.page)) <= maxGap;
+      const columnOk = column === undefined || Math.abs(line.x - column) <= COLUMN_TOLERANCE;
+      if (!gapOk || !columnOk) {
+        errors.push(
+          `${current.q.id}: page ${line.page}: a line ${inOption ? "after an option" : "in the question text"} is ${!columnOk ? "outside the text column" : "beyond the line gap"} and cannot be assigned (stray line, not merged); the catalogue layout has changed`,
+        );
+        continue;
+      }
+      if (inOption) current.optionLines[current.optionLines.length - 1].push(line.text);
+      else current.textLines.push(line.text);
+    }
+    current.prev = { page: line.page, y: line.y };
   }
 
   for (const b of built) {
@@ -285,8 +338,22 @@ export function parseCatalogue(doc: PdfDoc): { questions: ParsedQuestion[]; erro
   return { questions: built.map((b) => b.q), errors };
 }
 
+/** Vertical gap between a line and the previous line above it, minus any image printed in between. */
+function gapBelow(prevY: number, line: { y: number }, images: readonly ImagePlacement[]): number {
+  const between = images.filter((im) => im.y + im.height <= prevY + LINE_TOLERANCE && im.y >= line.y - LINE_TOLERANCE);
+  if (!between.length) return prevY - line.y;
+  return Math.min(...between.map((im) => im.y)) - line.y;
+}
+
 function start(id: string, part: ParsedQuestion["part"], number: number, land: string | undefined, line: Line): Building {
-  return { q: { id, part, number, ...(land ? { land } : {}), text: "", options: [] }, page: line.page, y: line.y, textLines: [], optionLines: [] };
+  return {
+    q: { id, part, number, ...(land ? { land } : {}), text: "", options: [] },
+    page: line.page,
+    y: line.y,
+    textLines: [],
+    optionLines: [],
+    prev: { page: line.page, y: line.y },
+  };
 }
 
 function nearestImageAbove(d: Description, doc: PdfDoc, page: number, logo: Set<string>): ImagePlacement | undefined {

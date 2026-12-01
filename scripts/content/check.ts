@@ -4,18 +4,17 @@
 // names, counts, pass/fail and IDs, never content text. Never reports "pass" over a missing dataset.
 //
 //   node scripts/content/check.ts [--report <path>]        dataset: CONTENT_DIR (default content/generated)
-import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, relative, resolve } from "node:path";
-import { pathToFileURL } from "node:url";
 import { compareWithCatalogue } from "../../lib/content/ingest/compare.ts";
 import { SOURCES_README } from "../../lib/content/ingest/messages.ts";
 import type { PdfDoc } from "../../lib/content/ingest/pdf-types.ts";
-import { SOURCES_DIR, parseSourcesReadme } from "../../lib/content/ingest/sources.ts";
+import { SOURCES_DIR } from "../../lib/content/ingest/sources.ts";
 import { ROOT_TOPIC_MAPPING, ROOT_TOPIC_REVIEW, readDatasetFiles, resolveContentDir } from "../../lib/content/loader.ts";
 import { checkTopicReview, parseTopicReview } from "../../lib/content/topic-review.ts";
 import type { CheckResult } from "../../lib/content/types.ts";
 import { validateDataset } from "../../lib/content/validate.ts";
+import { argValue, errorText, isMain, verifyLocalSources } from "./cli.ts";
 
 export type Extract = (file: string, kind: "catalogue" | "answers") => Promise<PdfDoc>;
 
@@ -36,7 +35,6 @@ type WordForWord =
 const MAX_IDS = 60;
 const idsCell = (ids: string[]) => (ids.length > MAX_IDS ? `${ids.slice(0, MAX_IDS).join(", ")} (+${ids.length - MAX_IDS} more)` : ids.join(", "));
 const cell = (s: string) => s.replace(/\|/g, "\\|");
-const errorText = (e: unknown) => (e instanceof Error ? e.message : String(e)).split("\n")[0];
 
 function berlinNow(): string {
   return new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin", dateStyle: "short", timeStyle: "short" }).format(new Date());
@@ -47,19 +45,15 @@ async function wordForWord(opts: CheckOptions, questions: unknown): Promise<Word
   const sourcesDir = resolve(opts.sourcesDir ?? join(root, SOURCES_DIR));
   const readmePath = resolve(opts.readmePath ?? join(sourcesDir, "README.md"));
   const pointer = `see the download step in ${SOURCES_README} and the README content setup`;
-  let catalogueFile: string;
-  let expectedSha: string;
-  try {
-    const spec = parseSourcesReadme(readFileSync(readmePath, "utf8"));
-    catalogueFile = spec.catalogue.file;
-    expectedSha = spec.catalogue.sha256;
-  } catch (e) {
-    return { status: "not run", detail: `the source record could not be read (${errorText(e)}); ${pointer}` };
+  // F11: the same verification (README record, existence, SHA-256) and messages as content:ingest.
+  const verified = verifyLocalSources({ readmePath, sourcesDir, which: ["catalogue"] });
+  if (!verified.ok && verified.stage === "readme") return { status: "not run", detail: `the source record could not be read (${verified.reason}); ${pointer}` };
+  if (!verified.ok) {
+    const lines = verified.messages.flatMap((m) => m.split("\n").map((l) => l.trim())).filter((l) => l && !l.startsWith("Nothing was written"));
+    return { status: "not run", detail: `${lines.join(" ")} (${pointer})` };
   }
+  const catalogueFile = verified.spec.catalogue.file;
   const pdfPath = join(sourcesDir, catalogueFile);
-  if (!existsSync(pdfPath)) return { status: "not run", detail: `catalogue PDF ${SOURCES_DIR}/${catalogueFile} is missing; ${pointer}` };
-  const actual = createHash("sha256").update(readFileSync(pdfPath)).digest("hex");
-  if (actual !== expectedSha) return { status: "not run", detail: `catalogue PDF ${catalogueFile} differs from the recorded SHA-256 (expected ${expectedSha}, actual ${actual}); ${pointer}` };
   if (!Array.isArray(questions)) return { status: "not run", detail: "questions.json is not readable" };
   let doc: PdfDoc;
   try {
@@ -162,20 +156,19 @@ export async function runCheck(opts: CheckOptions): Promise<{ exitCode: number; 
       "",
     ].join("\n"),
   );
+  // CF-03: the terminal carries the same facts as the report — failing checks with their IDs, and every
+  // word-for-word mismatch by ID and position. IDs are well-formed labels only (SEC-9), never content text.
   const output = [
-    `content:check on ${show(dir)}: ${checks.length - failed.length} of ${checks.length} checks without problems${failed.length ? `, ${failed.length} failing: ${failed.map((c) => c.name).join("; ")}` : ""}.`,
+    `content:check on ${show(dir)}: ${checks.length - failed.length} of ${checks.length} checks without problems${failed.length ? `, ${failed.length} failing:` : "."}`,
+    ...failed.map((c) => `  - ${c.name}: ${c.actual}${c.ids.length ? ` — ${idsCell(c.ids)}` : ""}`),
     `word-for-word: ${wfw.status === "not applicable" ? wfw.detail : `${wfw.status} — ${wfw.detail}`}`,
+    ...(wfw.status === "fail" ? wfw.mismatches.map((m) => `  - mismatch: ${m}`) : []),
     `Report: ${show(reportPath)}`,
   ].join("\n");
   return { exitCode, output };
 }
 
-function argValue(argv: string[], name: string): string | undefined {
-  const i = argv.indexOf(name);
-  return i >= 0 ? argv[i + 1] : undefined;
-}
-
-if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+if (isMain(import.meta.url)) {
   const root = resolve(import.meta.dirname, "..", "..");
   const argv = process.argv.slice(2);
   const r = await runCheck({

@@ -5,10 +5,8 @@
 // previous dataset stays intact. Output: counts, IDs, paths and hashes — never content text.
 //
 //   node scripts/content/ingest.ts [--sources <dir>] [--readme <path>]
-import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
-import { pathToFileURL } from "node:url";
 import { EXPECTED_COUNTS, imageFile } from "../../lib/content/images.ts";
 import {
   RESOLUTIONS_PATH,
@@ -17,7 +15,7 @@ import {
   parseErrorsMessage,
   resolutionErrorsMessage,
   sourcesReadmeMessage,
-  standMismatchMessage,
+  standNotFoundMessage,
   unresolvedAnswersMessage,
   unresolvedImagesMessage,
   writeFailedMessage,
@@ -28,10 +26,10 @@ import { parseCatalogue } from "../../lib/content/ingest/parse-catalogue.ts";
 import type { ParsedImage } from "../../lib/content/ingest/parse-catalogue.ts";
 import type { ImagePlacement, PdfDoc } from "../../lib/content/ingest/pdf-types.ts";
 import { applyResolutions } from "../../lib/content/ingest/resolutions.ts";
-import { SOURCES_DIR, checkStand, parseSourcesReadme, verifySources } from "../../lib/content/ingest/sources.ts";
-import type { SourceSpec } from "../../lib/content/ingest/sources.ts";
+import { SOURCES_DIR, checkStand } from "../../lib/content/ingest/sources.ts";
 import type { Answer, Manifest, Question } from "../../lib/content/types.ts";
 import { validateDataset } from "../../lib/content/validate.ts";
+import { argValue, errorText, isMain, verifyLocalSources } from "./cli.ts";
 import { encodePng } from "./png.ts";
 
 export type Extract = (file: string, kind: "catalogue" | "answers") => Promise<PdfDoc>;
@@ -51,9 +49,6 @@ export interface CliResult {
   output: string;
 }
 
-const sha256File = (path: string) => createHash("sha256").update(readFileSync(path)).digest("hex");
-const errorText = (e: unknown) => (e instanceof Error ? e.message : String(e)).split("\n")[0];
-
 export async function runIngest(opts: IngestOptions): Promise<CliResult> {
   const root = resolve(opts.root);
   const sourcesDir = resolve(opts.sourcesDir ?? join(root, SOURCES_DIR));
@@ -63,17 +58,11 @@ export async function runIngest(opts: IngestOptions): Promise<CliResult> {
   const rel = (p: string) => (relative(root, p).startsWith("..") ? p : relative(root, p) || ".");
 
   // 1. Sources: README record, existence, SHA-256 (FR-84). Nothing is extracted before this passes.
-  let spec: SourceSpec;
-  try {
-    spec = parseSourcesReadme(readFileSync(readmePath, "utf8"));
-  } catch (e) {
-    return fail(sourcesReadmeMessage({ readmePath: rel(readmePath), reason: errorText(e) }));
+  const verified = verifyLocalSources({ readmePath, sourcesDir });
+  if (!verified.ok) {
+    return verified.stage === "readme" ? fail(sourcesReadmeMessage({ readmePath: rel(readmePath), reason: verified.reason })) : fail(...verified.messages);
   }
-  const verified = verifySources(spec, (file) => {
-    const p = join(sourcesDir, file);
-    return existsSync(p) ? { sha256: sha256File(p) } : null;
-  });
-  if (!verified.ok) return fail(...verified.messages);
+  const { spec } = verified;
   out.push(`Sources verified: ${spec.catalogue.file}, ${spec.answers.file} (SHA-256 match).`);
 
   // 2. Extraction (unpdf, ADR-0004).
@@ -88,7 +77,7 @@ export async function runIngest(opts: IngestOptions): Promise<CliResult> {
   }
   const catalogueText = catalogue.pages.map((p) => p.items.map((i) => i.str).join(" ")).join("\n");
   if (!checkStand(catalogueText)) {
-    return fail(standMismatchMessage({ file: spec.catalogue.file, targetPath: `${SOURCES_DIR}/${spec.catalogue.file}`, obtainFrom: spec.catalogue.url }));
+    return fail(standNotFoundMessage({ file: spec.catalogue.file }));
   }
   try {
     answersDoc = await opts.extract(answersPath, "answers");
@@ -200,12 +189,7 @@ export async function runIngest(opts: IngestOptions): Promise<CliResult> {
   return { exitCode: 0, output: out.join("\n") };
 }
 
-function argValue(argv: string[], name: string): string | undefined {
-  const i = argv.indexOf(name);
-  return i >= 0 ? argv[i + 1] : undefined;
-}
-
-if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+if (isMain(import.meta.url)) {
   const root = resolve(import.meta.dirname, "..", "..");
   const argv = process.argv.slice(2);
   const sources = argValue(argv, "--sources");

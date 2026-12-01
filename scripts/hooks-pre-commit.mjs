@@ -6,7 +6,7 @@
 //   2. ESLint on staged JS/TS files
 //   3. tsc --noEmit (whole project, but incremental and fast)
 //   4. traceability validator (fast, pure file parsing)
-import { execSync, spawnSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { userInfo } from "node:os";
 import { runPreCommitGuard } from "./content/guard.mjs";
@@ -27,15 +27,19 @@ process.on("exit", (code) => {
   }
 });
 
-const run = (cmd, opts = {}) => execSync(cmd, { stdio: "inherit", ...opts });
-const capture = (cmd) => execSync(cmd, { encoding: "utf8" }).trim();
+// SEC-10: every subprocess gets an argument array (execFileSync, no shell), so a staged file name can
+// never be interpreted by a shell.
+const npx = process.platform === "win32" ? "npx.cmd" : "npx";
+const run = (file, args) => execFileSync(file, args, { stdio: "inherit" });
+const capture = (file, args) => execFileSync(file, args, { encoding: "utf8", maxBuffer: 256 * 1024 * 1024 }).trim();
 
-// 0 — PROJECT ADDITION (slice 1, FR-87, design D3): content guard. Path rules always; the text
-// scan runs when a local dataset exists (content/generated/questions.json), else it says so.
+// 0 — PROJECT ADDITION (slice 1, FR-87, design D3): content guard. Path rules and the source PDF hash
+// check always; the dataset checks (image hashes, text scan, answer key) when content/generated/ exists,
+// else it says they were skipped; a corrupt local dataset fails closed.
 if (runPreCommitGuard() !== 0) process.exit(1);
 
-const staged = capture("git diff --cached --name-only --diff-filter=ACM")
-  .split("\n")
+const staged = capture("git", ["diff", "--cached", "--name-only", "--diff-filter=ACM", "-z"])
+  .split("\0")
   .filter(Boolean);
 
 // 1 — secret hygiene
@@ -54,7 +58,7 @@ for (const file of staged) {
   if (/\.(png|webm|jpg|jpeg|gif|pdf|ico|woff2?)$/.test(file)) continue;
   let content = "";
   try {
-    content = capture(`git show :"${file}"`);
+    content = capture("git", ["show", `:${file}`]);
   } catch {
     continue;
   }
@@ -117,29 +121,29 @@ const requireTool = (name, how) => {
 const lintable = staged.filter((f) => /\.(ts|tsx|js|jsx|mjs)$/.test(f));
 if (!hasEslint) requireTool("eslint", "install eslint + add an eslint.config.* during stack setup.");
 else if (lintable.length) {
-  run(`npx eslint ${lintable.map((f) => `"${f}"`).join(" ")}`);
+  run(npx, ["eslint", ...lintable]);
 }
 
 // 3 — typecheck
 if (!hasTsc) requireTool("tsc", "install typescript + add tsconfig.json during stack setup.");
-else run("npx tsc --noEmit");
+else run(npx, ["tsc", "--noEmit"]);
 
 // 3b — PROJECT ADDITION (ADR-0003): the Klar theme must match design/klar/tokens.json.
 if (existsSync("scripts/build-tokens.mjs") && staged.some((f) => f.startsWith("design/klar/") || f === "scripts/build-tokens.mjs")) {
-  run("node scripts/build-tokens.mjs design/klar/tokens.json --out design/klar --check");
+  run(process.execPath, ["scripts/build-tokens.mjs", "design/klar/tokens.json", "--out", "design/klar", "--check"]);
 }
 
 // 4 — traceability (fails on broken FR chain / archived-but-unchecked tasks).
 // The validator regenerates the report + trace graph; stage them so the
 // commit always contains the fresh versions (otherwise the worktree is left
 // dirty and CI --check-fresh fails on staleness).
-run("node scripts/check-traceability.mjs");
-run('git add docs/qa/traceability-report.md trace/trace.json');
+run(process.execPath, ["scripts/check-traceability.mjs"]);
+run("git", ["add", "docs/qa/traceability-report.md", "trace/trace.json"]);
 
 // 5 — trajectory (process audit: review evidence, Slice: trailers, scope).
 // Warns only by default, so it won't block a commit; regenerates + stages its
 // report so CI --check-fresh stays green.
-run("node scripts/check-trajectory.mjs");
-run('git add docs/qa/trajectory-report.md trace/trajectory.json');
+run(process.execPath, ["scripts/check-trajectory.mjs"]);
+run("git", ["add", "docs/qa/trajectory-report.md", "trace/trajectory.json"]);
 
 console.log("pre-commit: all deterministic checks passed");

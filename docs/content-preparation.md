@@ -36,4 +36,24 @@ a service at app runtime: the app contains no AI-service call (A-2).
    and flags, every topic used, flagged entries and review rows 1:1, every row decided, every override
    reflected. The slice is archived only after this passes (OD-2).
 
-Before committing, the pre-commit guard checks that no catalogue text has leaked into a tracked file.
+## Commit guard: local-only and CI checks
+
+`npm install` / `npm ci` activates the git hooks (`git config core.hooksPath .githooks`, the `prepare`
+script). Before every commit, the pre-commit guard (`scripts/content/guard.mjs`) checks the staged files;
+the CI repository check (`tests/content/repo-guard.test.ts`, unit layer) applies the dataset-free rules to
+every tracked file. Output names paths, IDs and counts only, never the matched text.
+
+| Rule | Pre-commit (local) | CI |
+|---|---|---|
+| 1. Path rules, case-insensitive: `docs/input/sources/*.pdf`, `content/generated/**`, `content/local/**` | yes | yes |
+| 2. Source PDF copy under any name: SHA-256 equal to a hash in `docs/input/sources/README.md` | yes | yes |
+| 3. Generated image copy: SHA-256 equal to a file in `content/generated/images/` (names the image key) | local dataset only | no |
+| 4. Catalogue text: 8 consecutive words of a longer string, or a whole 2–7-word string of 20+ normalised characters, re-cased, re-quoted or escaped (names the question ID) | local dataset only | no |
+| 5. Answer-key copy: 20+ "ID answer" pairs in one file, 90 %+ equal to the generated key (path and pair count only) | local dataset only | no |
+
+Rules 3–5 need the local dataset. Without `content/generated/` they are **skipped visibly** ("… skipped: no
+local dataset"); that is the CI and fresh-clone state. If `content/generated/` exists but `questions.json`
+or `answers.json` is missing or not valid JSON, or `images/` cannot be listed, the guard **fails closed**
+("content scan NOT RUN: local dataset unreadable (<path>)"): re-run `npm run content:ingest` or remove the
+folder. Binary files and files over 5 MiB are listed as skipped for the text rules (with the reason) and
+are still hash-checked.

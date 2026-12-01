@@ -1,0 +1,57 @@
+Real-data smoke evidence: add-content-foundation. Counts, IDs and exit codes only; no catalogue,
+answer or image-description text. Home prefix replaced by "~". Local only, on the owner's machine.
+
+======================================================================================================
+Task 7.5 — real-data measurement after the review round 1 fixes (§7.2)
+======================================================================================================
+Date: 2026-12-01 23:51 CET (Europe/Berlin). Branch slice/1-content-foundation, HEAD dc4cce6 plus the
+uncommitted §7.2 working tree. Node v24.10.0.
+
+Source files (shasum -a 256 docs/input/sources/*.pdf): both equal docs/input/sources/README.md
+  catalogue  edd3ed5e56a35241b6cc61aa0630482dc9e64498db508a7d6892ccee2ec707a9
+  answers    dc464e525cc907a164e19318c6ac1983c4309605e865c7ed8d020b7a8de8a468
+
+1. Automatic answer matching (no content/local/answer-resolutions.json present; the file did not exist,
+   so nothing had to be moved aside).
+
+$ npm run content:ingest                     -> exit 1
+  "Sources verified ... (SHA-256 match)"
+  Unresolved answer-key entries listed: 1   G-014
+  Unresolved image keys listed: 0 (all 100 image descriptions taken from the catalogue)
+  content/generated/: not created (ls: No such file or directory)
+
+  In-memory diagnostic over the same verified PDFs (same parsers and matcher as the CLI, counts only):
+    catalogue parse: 460 questions, 0 parse errors (F3 stray-line rule active; 0 stray lines)
+    answer parse:    460 entries, 0 integrity errors (F4), 0 font-name errors (F7)
+    automatic matches: 459 = 442 exact (after the F8 matching key) + 17 by the numeric-answer rule
+      numeric-answer rule hits: G-130, BW-08, BY-08, BE-08, BB-08, HB-08, HH-08, HE-08, MV-08, NI-08,
+                                NW-08, RP-08, SL-08, SN-08, ST-08, SH-08, TH-08
+    unmatched: 1   G-014 (marked text is not numeric: its options are not single digits and it ends in no
+                   digit; 0 exact hits after the matching key)
+    G-239: matched exactly after the F8 matching key (0 exact hits with normalizeText alone, 1 with the
+           matching key), so it no longer needs a hand resolution.
+
+  FIGURES DIFFER FROM THE EXPECTATION. Expected (design D5, tasks 6.10 / 7.5): 458 automatic, 2 unmatched
+  (G-014, G-239). Measured: 459 automatic, 1 unmatched (G-014). Measured before round 1 on 2026-12-01:
+  441 and 19. Per task 7.5 this needs the design D5 / task 6.10 figures updated and a correction filed;
+  NOT done here (implementer does not edit specs) — reported to the orchestrator.
+
+2. Hand resolution: pending owner input (S1-16). The owner resolves G-014 by hand (G-239 no longer needs it).
+   Not run: `npm run content:ingest` with the resolutions file (exit 0 path), `ls content/generated/images`.
+
+3. NFR-34 word-for-word comparison (F1, CF-09), in memory: the parsed catalogue questions compared with the
+   catalogue's page text stream built exactly as scripts/content/check.ts builds it (items joined by "\n").
+     questions compared 460; options compared 1840; mismatches 0
+   For reference, the round-0 comparator on the same parsed questions: 460 / 1840 / 0 mismatches.
+   `npm run content:check` itself not run: it needs content/generated/, which waits for the G-014 hand
+   resolution. F9 (monitor): no item-split word mismatch observed in the comparison above.
+
+4. Commit guard on this repository, dataset ABSENT (content/generated/ does not exist):
+   runRepoCheck (CI repository check):
+     path rules ran over 494 tracked path(s): 0 violation(s)
+     source PDF hash check ran over 387 tracked file(s): 0 copy(ies)
+     text scan skipped: no local dataset (content/generated/ does not exist)
+     answer-key check skipped: no local dataset (content/generated/ does not exist)
+     image-hash check skipped: no local dataset (content/generated/ does not exist)
+   runPreCommitGuard (0 staged paths): exit 0, the same three skip lines.
+   Guard with the dataset PRESENT: not run (no content/generated/ until the G-014 hand resolution).
