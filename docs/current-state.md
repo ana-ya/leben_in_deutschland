@@ -6,12 +6,12 @@
 
 ## Last Updated
 
-- **Date and time:** 2026-12-01 05:00:00 (Europe/Berlin)
-- **Current phase:** Phase 2
+- **Date and time:** 2026-12-01 10:30:00 (Europe/Berlin)
+- **Current phase:** Phase 3
 - **Last completed gate:** G2
 - **Active change:** none
 - **Progress:** G1 approved 2026-11-30 (redistribution condition: third-party content is generated locally only, FR-83 to FR-89). WX-3 closed 2026-11-30: the owner approved the product design, the prototype and Klar 1.2; the handoff is in `design/product/` and `design/klar/` (1.2); the owner decisions F-1 to F-8 are reconciled into the requirements (FR-90 added; FR-14, FR-27, FR-28, FR-47, FR-53, NFR-25, NFR-27, TC-4 amended or annotated; § 5.1 design-derived acceptance criteria). Scope: FR 64 MVP / 26 Future, NFR 30 / 11, TC 12 / 1, BC 11 / 1. Work is on branch `docs/reconcile-f1-f8` (owner pushes and opens the PR).
-- **Next task:** STOP for the owner's final merge review of PR #1. Owner decisions of 2026-12-01 are recorded: T-1 to T-9 approved, COR-2 resolved, Back in practice leaves like "Üben beenden", S9 progress note hidden after a zero-answer time-out, failed-deletion notice copy approved, KP-1 to KP-7 accepted (`docs/qa/phase-2/owner-decisions-pending.md`). Still pending: the README legal wording (FR-80). After merge, Phase 3 only when the owner says start; framework backlog PD-2 to PD-11 stays open.
+- **Next task:** Checkpoint 2: the owner reviews the DRAFT `docs/mvp-capability-plan.md` (8 slices, 64 MVP FRs, branch `phase-3/capability-plan`, not merged) and decides the G3 prerequisites in its § 6: build the `vision-verify` mechanism (`check:vision`, incl. the A-35 fixture-only screenshot guard), and waive `deploy-gated` for the Future rows. Then G3 (acceptance-methods existence green) and Phase 4 per slice. Merging the plan turns release mode ON.
 - **Claims:**
   - G0 earned — evidence: `docs/phase-0-checklist.md` § 3.1; GitHub CI run 46441685399 green
   - G1 approved — evidence: `docs/qa/phase-1/g1-signoff.md`, `docs/qa/phase-1/g1-battery-2026-11-30.txt`
