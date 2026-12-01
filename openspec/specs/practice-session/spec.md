@@ -10,8 +10,7 @@ updates by learning-progress (FR-53); focus-mode chrome by app-shell. Practice c
 Button and Feedback, not QuestionCard (TC-4, F-7). Copy uses U+00A0 between numbers and nouns ("Nr. 12",
 "Frage 12 von 310"); text assertions normalise whitespace or expect U+00A0.
 Out of scope: explanation text after a check (FR-19, Q-5); answer letter shortcuts; any practice timer;
-persisting a running session or its position (FR-59); browser Back during practice (unspecified, on the
-owner list); Klar exploratory patterns (streaks, achievements, read-aloud, translation, bookmarks); the
+persisting a running session or its position (FR-59); Klar exploratory patterns (streaks, achievements, read-aloud, translation, bookmarks); the
 prototype's hash routes and prototype-only controls.
 
 ## Requirements
@@ -235,8 +234,8 @@ Covers: FR-20
 ### Requirement: Leaving a practice set keeps checked answers
 
 The learner SHALL be able to leave a practice set at any time with "Üben beenden", without a
-confirmation dialog, returning to the screen the set was started from; a set started on S5 ("Fehler
-wiederholen") or S6 ("Alle Fragen üben") returns to Start (derived). Every answer already checked
+confirmation dialog, returning to the screen the set was started from; a set started on S5 or S6 returns to Start (derived).
+Browser Back acts the same (owner 2026-12-01). Every answer already checked
 MUST remain recorded (see FR-53, owned by learning-progress); an unchecked selection is discarded. The
 running session is not stored (see FR-59, owned by learning-progress).
 
@@ -247,6 +246,12 @@ Covers: FR-21
 - **WHEN** the learner activates "Üben beenden"
 - **THEN** Start is shown and no element with `role="dialog"` appears
 - **AND** the Start mistakes card reads "2 Fragen zuletzt falsch beantwortet"
+
+#### Scenario: Browser Back leaves like "Üben beenden" (owner 2026-12-01)
+- **GIVEN** a new learner started "Alle Fragen" from Start (Design: S2) and checked question 1 wrongly and question 2 correctly
+- **WHEN** the learner presses the browser's Back button on question 3
+- **THEN** Start is shown and no element with `role="dialog"` appears
+- **AND** the Start mistakes card reads "1 Frage zuletzt falsch beantwortet" (both checked answers are kept)
 
 #### Scenario: Unchecked selection is discarded
 - **GIVEN** a new learner in an "Alle Fragen" set has option B selected on question 1 and has not checked it

@@ -1,9 +1,30 @@
-# Pending owner decisions before Phase 3 (2026-12-01)
+# Owner decisions before Phase 3 (2026-12-01)
 
 The specs already carry these decisions, marked "(derived)". The UX approval did not cover them
 (`docs/qa/phase-2/baseline-specs.md` § Owner decisions). Each is a reading inside the approved requirements; none adds scope.
 
-## Technical decisions (recommendation: approve all)
+## Owner decision (verbatim, 2026-12-01, Europe/Berlin)
+
+> PD-12 is accepted. Approve technical decisions T-1 through T-9 and record COR-2 as resolved with evidence.
+> Additional decisions:
+>
+> * Browser Back during practice exits without confirmation and preserves checked answers.
+> * Hide the progress note when an exam times out with zero submitted answers.
+> * Approve the failed-deletion notice: “Die gespeicherten Daten konnten nicht gelöscht werden. Bitte versuche es erneut.”
+> * Accept KP-1 to KP-7 as acceptance checks for the relevant implementation slices.
+> * Leave README legal wording pending my separate review.
+
+| Item | Status | Applied in |
+|---|---|---|
+| T-1 to T-9 | **Approved** | the specs (each was already in the specs; the "(derived)" marks stay as provenance) |
+| COR-2 | **Resolved with evidence** | `retro/corrections/002-…correction.json` (disposition) |
+| Browser Back during practice | **Decided:** leaves like "Üben beenden" (no confirmation, checked answers kept) | `practice-session` FR-21 requirement and scenario |
+| Progress note after a time-out with zero answers | **Decided:** hidden | `exam-simulation`, scenario "No progress note after a time-out with zero answers" |
+| Failed-deletion notice copy | **Approved:** "Die gespeicherten Daten konnten nicht gelöscht werden. Bitte versuche es erneut." | `onboarding-and-settings`, scenario "Deletion that cannot remove the stored record" (manual retry; no automatic retry) |
+| KP-1 to KP-7 | **Accepted** as acceptance checks for the implementation slices | `docs/qa/phase-2/klar-port-acceptance-checks.md` |
+| README legal wording (FR-80) | **Pending**, separate owner review | the `information-and-legal` README scenarios stay provisional |
+
+## Technical decisions (recommendation: approve all; approved 2026-12-01)
 
 | # | Decision | Where | Recommendation and reason |
 |---|---|---|---|
@@ -17,8 +38,8 @@ The specs already carry these decisions, marked "(derived)". The UX approval did
 | T-8 | Exam answers change question statuses only on hand-in or time-out, never while the exam runs | learning-progress, exam-simulation | **Approve.** This follows from FR-47/FR-81: an abandoned or reloaded exam changes nothing. |
 | T-9 | NFR-41 check (`npm run check:attribution`): reads `README.md` and the About strings (de/en/ru), not `docs/` or `openspec/`. Its claim patterns include "verified/geprüft/проверен" and "checked" when the project is the subject. Negated sentences pass | information-and-legal | **Approve.** It catches false verification claims without failing on the required "not verified" sentence. |
 
-Still with you separately: the README legal wording (FR-80), browser Back during practice, the S9 progress note after a
-time-out with no answers, and the copy for the failed-deletion notice (T-6).
+Decided on 2026-12-01 (table above): browser Back during practice, the S9 progress note after a time-out with no
+answers, and the failed-deletion notice copy. Still pending: the README legal wording (FR-80).
 
 ## COR-2: evidence and recommended disposition
 
@@ -50,8 +71,7 @@ time-out with no answers, and the copy for the failed-deletion notice (T-6).
      - a shallow clone and a non-git directory (fail closed).
 
      Red 9 of 20 on the locked files, green 20 of 20.
-- **Recommended disposition:** `resolved`, fixed by evidence, not waived. The PD-12 commit is on the branch; set it
-  once you have seen CI green on PR #1. COR-1 used the same pattern.
+- **Disposition: `resolved` (owner, 2026-12-01)**, fixed by evidence, not waived. COR-1 used the same pattern.
 - **Gate that should have caught it:** none existed. It was a narrative claim in a QA report, the class
   `done-claims-need-evidence` covers. The lesson applied: the claim now cites executable evidence (the regression
   scenarios) instead of reasoning.

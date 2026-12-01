@@ -1,5 +1,7 @@
 # Klar port acceptance checks (KP-1 to KP-7)
 
+**Status:** accepted by the owner on 2026-12-01 as acceptance checks for the implementation slices (`docs/qa/phase-2/owner-decisions-pending.md`).
+
 The PR #1 review found seven defects in the Klar 1.2 reference implementation (`design/klar/reference/bundle.js.txt`,
 `bundle.css.txt`). The snapshot stays verbatim, so each defect becomes an **acceptance check** of the implementation
 slice that first ports the component. Any later slice that uses the component inherits the check through its test.

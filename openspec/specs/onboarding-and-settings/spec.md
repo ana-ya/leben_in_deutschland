@@ -246,11 +246,12 @@ Covers: FR-61
 - **WHEN** the Progress screen is opened
 - **THEN** all 310 relevant questions have the status "not answered yet" and the mistakes count is 0
 
-#### Scenario: Deletion that cannot remove the stored record (derived)
+#### Scenario: Deletion that cannot remove the stored record (owner 2026-12-01)
 
 - **GIVEN** a stored record with Bundesland Bayern and 3 answered questions, and the browser now rejects every storage change (removal and writes throw)
 - **WHEN** the learner confirms "Alles löschen" in S11b
-- **THEN** the app does NOT show S1 as after a successful deletion: S11 stays open with an error notice that the data could not be deleted from this browser, telling the learner to remove the site data in the browser settings (copy to be confirmed by the owner)
+- **THEN** the app does NOT show S1 as after a successful deletion: S11 stays open with the error notice "Die gespeicherten Daten konnten nicht gelöscht werden. Bitte versuche es erneut." (owner-approved copy)
+- **AND** the learner can retry by confirming "Alles löschen" again; the app itself does not retry automatically
 - **AND** the storage warning (see FR-62, owned by learning-progress) is shown and no uncaught error is reported
 - **AND** after a reload the stored data is still present and shown, so the app never claimed a deletion that did not happen
 

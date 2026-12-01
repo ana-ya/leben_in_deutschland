@@ -9,5 +9,10 @@
   "failureModeSource": "explicit",
   "source": "human",
   "autoKey": null,
-  "disposition": null
+  "disposition": {
+    "status": "resolved",
+    "by": "ana-ya (project owner; decision given in chat 2026-12-01, recorded by the orchestrator)",
+    "ts": "2026-12-01T02:22:31Z",
+    "note": "The contradicted claims (release-mode-timing.md: Phase 3 activation 'closes the delete-the-plan loophole'; check-release-mode.mjs: 'never switched back off') were false: the selector was stateless, so deleting the plan switched release mode OFF with CI green. Fixed by evidence, not by waiver: doc corrected (1901bba); root cause fixed as PD-12 (c86087f, Refs: PD-12) — history-aware, fail-closed selector, ci.yml release step propagates its exit code; 20 regression scenarios (red 9/20 on the locked files, green 20/20) in every CI run; two independent review rounds; integrity re-sealed. Evidence: docs/qa/improvements/PD-12/proposal.md, docs/qa/improvements/PD-12/review-findings.json, docs/qa/phase-2/owner-decisions-pending.md § COR-2."
+  }
 }

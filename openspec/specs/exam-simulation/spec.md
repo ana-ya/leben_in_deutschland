@@ -482,6 +482,13 @@ Covers: FR-49
 
 #### Scenario: Progress note after a scored exam
 
-- **GIVEN** S9 after a hand-in or a time-out
+- **GIVEN** S9 after a hand-in, or after a time-out with at least one given answer
 - **WHEN** the score card is rendered
 - **THEN** it shows the note "Deine Antworten aus dieser Prüfung sind in deinen Fortschritt eingeflossen."
+
+#### Scenario: No progress note after a time-out with zero answers (owner 2026-12-01)
+
+- **GIVEN** a timed exam in which no question was answered
+- **WHEN** the countdown reaches 0:00 and S9 is shown
+- **THEN** the time-out notice and "0 von 33 richtig" are shown, but the progress note "Deine Antworten aus dieser Prüfung sind in deinen Fortschritt eingeflossen." is absent
+- **AND** no question status changed (see FR-53, owned by learning-progress)

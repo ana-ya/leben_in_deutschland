@@ -123,14 +123,14 @@ From the project owner, in chat, 2026-12-01 (Europe/Berlin). Applied as follows:
 | Item | Status |
 |---|---|
 | UX decisions 7–9, 12–15 above (numbering shown to learners, mistakes set, exam leaving, language-button placement, S11c keyboard rule, touch-target sampling, About reachability) | **Approved** (UX recommendations) |
-| Technical decisions 1–6, 10, 11, 16 above (content file locations, fixture shape, incomplete-dataset definition, commit-guard scope, stored-data shape, storage-failure handling, equal-chance tolerance, status timing, NFR-41 check scope) | **Not covered by the UX approval** (PR #1 review). They are spec-authoring decisions inside the owner-approved requirements and stay open for owner review, and the specs mark them "(derived)". |
+| Technical decisions 1–6, 10, 11, 16 above (content file locations, fixture shape, incomplete-dataset definition, commit-guard scope, stored-data shape, storage-failure handling, equal-chance tolerance, status timing, NFR-41 check scope) | **Approved 2026-12-01** as T-1 to T-9 (`docs/qa/phase-2/owner-decisions-pending.md`). The UX approval had not covered them (PR #1 review). |
 | Open question 2 (`lang="de"` on official names in en/ru UI text) | **Approved as recommended:** not required (A-36) |
 | Open question 3 (en/ru About may spell out the BAMF name as long as "BAMF" appears) | **Approved as recommended.** The PR #1 review asked to require the German name instead (NFR-27). The owner's explicit decision stands; the review point is recorded here for the owner, not applied. |
 | Open question 5 (every flagged FR-82 entry needs an owner decision before the content scope is claimed done) | **Approved as recommended** |
 | Open question 6 (after deleting all data the app language returns to German; saving an unchanged Bundesland shows no notice) | **Approved as recommended** |
 | Decision 17 and open question 7a: README legal wording (FR-80) | **Not approved. The owner will review it separately.** The `information-and-legal` scenarios that pin README headings and sentences stay provisional until then |
-| Open question 1: browser Back during practice | **Still open.** The record gave no recommendation. Proposal: Back acts like "Üben beenden" (leave without a dialog, checked answers kept, FR-21), consistent with F-6 covering only the exam |
-| Open question 4: copy fixes | **Partly applied.** The singular "1 Frage ist noch nicht beantwortet. Sie zählt als falsch." is now in the exam spec: the PR #1 review flagged the spec as requiring a grammatical error. The Russian singular needs the same fix when the strings are ported. **Still open:** hiding the S9 progress note when the exam had 0 given answers |
+| Open question 1: browser Back during practice | **Decided 2026-12-01:** Back leaves like "Üben beenden" (no confirmation, checked answers kept), in `practice-session` FR-21 |
+| Open question 4: copy fixes | **Partly applied.** The singular "1 Frage ist noch nicht beantwortet. Sie zählt als falsch." is now in the exam spec: the PR #1 review flagged the spec as requiring a grammatical error. The Russian singular needs the same fix when the strings are ported. **Decided 2026-12-01:** the S9 progress note is hidden after a time-out with 0 given answers (`exam-simulation`) |
 
 ## G2
 
