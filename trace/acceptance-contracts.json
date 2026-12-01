@@ -81,6 +81,12 @@
         "mechanism": "npm:test:run",
         "artifact": null,
         "status": "missing-artifact"
+      },
+      {
+        "method": "vision-verify",
+        "mechanism": null,
+        "artifact": null,
+        "status": "missing-artifact"
       }
     ],
     "FR-8": [
@@ -95,6 +101,12 @@
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "missing-artifact"
+      },
+      {
+        "method": "vision-verify",
+        "mechanism": null,
         "artifact": null,
         "status": "missing-artifact"
       }
@@ -897,6 +909,12 @@
         "mechanism": "npm:test:run",
         "artifact": null,
         "status": "missing-artifact"
+      },
+      {
+        "method": "vision-verify",
+        "mechanism": null,
+        "artifact": null,
+        "status": "missing-artifact"
       }
     ],
     "FR-67": [
@@ -1087,6 +1105,12 @@
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "missing-artifact"
+      },
+      {
+        "method": "vision-verify",
+        "mechanism": null,
         "artifact": null,
         "status": "missing-artifact"
       }
@@ -1513,6 +1537,12 @@
         "mechanism": "npm:test:run",
         "artifact": null,
         "status": "missing-artifact"
+      },
+      {
+        "method": "vision-verify",
+        "mechanism": null,
+        "artifact": null,
+        "status": "missing-artifact"
       }
     ],
     "NFR-34": [
@@ -1551,6 +1581,22 @@
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "missing-artifact"
+      }
+    ],
+    "TC-3": [
+      {
+        "method": "vision-verify",
+        "mechanism": null,
+        "artifact": null,
+        "status": "missing-artifact"
+      }
+    ],
+    "BC-12": [
+      {
+        "method": "vision-verify",
+        "mechanism": null,
         "artifact": null,
         "status": "missing-artifact"
       }

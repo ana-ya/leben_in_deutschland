@@ -161,448 +161,631 @@
   "links": [
     {
       "id": "FR-1",
-      "specs": [],
+      "specs": [
+        "openspec/specs/question-catalogue/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-2",
-      "specs": [],
+      "specs": [
+        "openspec/specs/question-catalogue/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-3",
-      "specs": [],
+      "specs": [
+        "openspec/specs/question-catalogue/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-4",
-      "specs": [],
+      "specs": [
+        "openspec/specs/practice-session/spec.md",
+        "openspec/specs/question-catalogue/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-6",
-      "specs": [],
+      "specs": [
+        "openspec/specs/information-and-legal/spec.md",
+        "openspec/specs/onboarding-and-settings/spec.md",
+        "openspec/specs/question-catalogue/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-7",
-      "specs": [],
+      "specs": [
+        "openspec/specs/content-ingestion/spec.md",
+        "openspec/specs/information-and-legal/spec.md",
+        "openspec/specs/question-catalogue/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-8",
-      "specs": [],
+      "specs": [
+        "openspec/specs/question-catalogue/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-82",
-      "specs": [],
+      "specs": [
+        "openspec/specs/content-ingestion/spec.md",
+        "openspec/specs/question-catalogue/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-9",
-      "specs": [],
+      "specs": [
+        "openspec/specs/app-shell/spec.md",
+        "openspec/specs/question-catalogue/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-10",
-      "specs": [],
+      "specs": [
+        "openspec/specs/onboarding-and-settings/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-12",
-      "specs": [],
+      "specs": [
+        "openspec/specs/learning-progress/spec.md",
+        "openspec/specs/onboarding-and-settings/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-14",
-      "specs": [],
+      "specs": [
+        "openspec/specs/app-shell/spec.md",
+        "openspec/specs/exam-simulation/spec.md",
+        "openspec/specs/information-and-legal/spec.md",
+        "openspec/specs/onboarding-and-settings/spec.md",
+        "openspec/specs/practice-session/spec.md",
+        "openspec/specs/question-catalogue/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-16",
-      "specs": [],
+      "specs": [
+        "openspec/specs/practice-modes/spec.md",
+        "openspec/specs/practice-session/spec.md",
+        "openspec/specs/question-catalogue/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-17",
-      "specs": [],
+      "specs": [
+        "openspec/specs/practice-session/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-18",
-      "specs": [],
+      "specs": [
+        "openspec/specs/practice-session/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-19",
-      "specs": [],
+      "specs": [
+        "openspec/specs/practice-session/spec.md",
+        "openspec/specs/question-catalogue/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-20",
-      "specs": [],
+      "specs": [
+        "openspec/specs/practice-session/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-21",
-      "specs": [],
+      "specs": [
+        "openspec/specs/practice-session/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-22",
-      "specs": [],
+      "specs": [
+        "openspec/specs/practice-modes/spec.md",
+        "openspec/specs/practice-session/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-23",
-      "specs": [],
+      "specs": [
+        "openspec/specs/practice-modes/spec.md",
+        "openspec/specs/practice-session/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-24",
-      "specs": [],
+      "specs": [
+        "openspec/specs/learning-progress/spec.md",
+        "openspec/specs/practice-modes/spec.md",
+        "openspec/specs/question-catalogue/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-25",
-      "specs": [],
+      "specs": [
+        "openspec/specs/practice-modes/spec.md",
+        "openspec/specs/question-catalogue/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-26",
-      "specs": [],
+      "specs": [
+        "openspec/specs/practice-modes/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-27",
-      "specs": [],
+      "specs": [
+        "openspec/specs/practice-modes/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-28",
-      "specs": [],
+      "specs": [
+        "openspec/specs/learning-progress/spec.md",
+        "openspec/specs/practice-modes/spec.md",
+        "openspec/specs/practice-session/spec.md",
+        "openspec/specs/question-catalogue/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-29",
-      "specs": [],
+      "specs": [
+        "openspec/specs/practice-modes/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-30",
-      "specs": [],
+      "specs": [
+        "openspec/specs/practice-modes/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-31",
-      "specs": [],
+      "specs": [
+        "openspec/specs/practice-modes/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-90",
-      "specs": [],
+      "specs": [
+        "openspec/specs/practice-modes/spec.md",
+        "openspec/specs/practice-session/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-32",
-      "specs": [],
+      "specs": [
+        "openspec/specs/learning-progress/spec.md",
+        "openspec/specs/practice-modes/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-33",
-      "specs": [],
+      "specs": [
+        "openspec/specs/practice-modes/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-34",
-      "specs": [],
+      "specs": [
+        "openspec/specs/practice-modes/spec.md",
+        "openspec/specs/practice-session/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-35",
-      "specs": [],
+      "specs": [
+        "openspec/specs/practice-modes/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-36",
-      "specs": [],
+      "specs": [
+        "openspec/specs/practice-modes/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-37",
-      "specs": [],
+      "specs": [
+        "openspec/specs/exam-simulation/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-38",
-      "specs": [],
+      "specs": [
+        "openspec/specs/exam-simulation/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-39",
-      "specs": [],
+      "specs": [
+        "openspec/specs/exam-simulation/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-40",
-      "specs": [],
+      "specs": [
+        "openspec/specs/exam-simulation/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-41",
-      "specs": [],
+      "specs": [
+        "openspec/specs/exam-simulation/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-42",
-      "specs": [],
+      "specs": [
+        "openspec/specs/exam-simulation/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-44",
-      "specs": [],
+      "specs": [
+        "openspec/specs/exam-simulation/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-45",
-      "specs": [],
+      "specs": [
+        "openspec/specs/exam-simulation/spec.md",
+        "openspec/specs/learning-progress/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-47",
-      "specs": [],
+      "specs": [
+        "openspec/specs/exam-simulation/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-81",
-      "specs": [],
+      "specs": [
+        "openspec/specs/exam-simulation/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-48",
-      "specs": [],
+      "specs": [
+        "openspec/specs/exam-simulation/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-49",
-      "specs": [],
+      "specs": [
+        "openspec/specs/exam-simulation/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-52",
-      "specs": [],
+      "specs": [
+        "openspec/specs/learning-progress/spec.md",
+        "openspec/specs/practice-modes/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-53",
-      "specs": [],
+      "specs": [
+        "openspec/specs/exam-simulation/spec.md",
+        "openspec/specs/learning-progress/spec.md",
+        "openspec/specs/practice-modes/spec.md",
+        "openspec/specs/practice-session/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-54",
-      "specs": [],
+      "specs": [
+        "openspec/specs/learning-progress/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-55",
-      "specs": [],
+      "specs": [
+        "openspec/specs/learning-progress/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-56",
-      "specs": [],
+      "specs": [
+        "openspec/specs/learning-progress/spec.md",
+        "openspec/specs/onboarding-and-settings/spec.md",
+        "openspec/specs/practice-modes/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-59",
-      "specs": [],
+      "specs": [
+        "openspec/specs/app-shell/spec.md",
+        "openspec/specs/exam-simulation/spec.md",
+        "openspec/specs/learning-progress/spec.md",
+        "openspec/specs/onboarding-and-settings/spec.md",
+        "openspec/specs/practice-modes/spec.md",
+        "openspec/specs/practice-session/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-60",
-      "specs": [],
+      "specs": [
+        "openspec/specs/information-and-legal/spec.md",
+        "openspec/specs/onboarding-and-settings/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-61",
-      "specs": [],
+      "specs": [
+        "openspec/specs/learning-progress/spec.md",
+        "openspec/specs/onboarding-and-settings/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-62",
-      "specs": [],
+      "specs": [
+        "openspec/specs/app-shell/spec.md",
+        "openspec/specs/learning-progress/spec.md",
+        "openspec/specs/onboarding-and-settings/spec.md",
+        "openspec/specs/practice-session/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-66",
-      "specs": [],
+      "specs": [
+        "openspec/specs/information-and-legal/spec.md",
+        "openspec/specs/onboarding-and-settings/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-80",
-      "specs": [],
+      "specs": [
+        "openspec/specs/content-ingestion/spec.md",
+        "openspec/specs/information-and-legal/spec.md",
+        "openspec/specs/question-catalogue/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-83",
-      "specs": [],
+      "specs": [
+        "openspec/specs/content-ingestion/spec.md",
+        "openspec/specs/question-catalogue/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-84",
-      "specs": [],
+      "specs": [
+        "openspec/specs/content-ingestion/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-85",
-      "specs": [],
+      "specs": [
+        "openspec/specs/content-ingestion/spec.md",
+        "openspec/specs/information-and-legal/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-86",
-      "specs": [],
+      "specs": [
+        "openspec/specs/content-ingestion/spec.md",
+        "openspec/specs/question-catalogue/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-87",
-      "specs": [],
+      "specs": [
+        "openspec/specs/content-ingestion/spec.md",
+        "openspec/specs/question-catalogue/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-88",
-      "specs": [],
+      "specs": [
+        "openspec/specs/content-ingestion/spec.md",
+        "openspec/specs/exam-simulation/spec.md",
+        "openspec/specs/learning-progress/spec.md",
+        "openspec/specs/question-catalogue/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
     },
     {
       "id": "FR-89",
-      "specs": [],
+      "specs": [
+        "openspec/specs/content-ingestion/spec.md",
+        "openspec/specs/question-catalogue/spec.md"
+      ],
       "planned": null,
       "tests": [],
       "recordings": []
@@ -610,262 +793,6 @@
   ],
   "failures": [],
   "warnings": [
-    {
-      "check": "spec-mention",
-      "msg": "FR-1 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-2 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-3 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-4 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-6 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-7 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-8 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-82 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-9 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-10 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-12 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-14 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-16 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-17 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-18 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-19 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-20 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-21 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-22 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-23 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-24 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-25 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-26 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-27 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-28 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-29 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-30 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-31 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-90 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-32 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-33 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-34 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-35 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-36 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-37 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-38 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-39 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-40 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-41 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-42 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-44 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-45 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-47 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-81 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-48 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-49 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-52 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-53 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-54 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-55 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-56 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-59 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-60 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-61 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-62 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-66 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-80 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-83 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-84 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-85 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-86 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-87 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-88 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
-    {
-      "check": "spec-mention",
-      "msg": "FR-89 is not cited by any spec under openspec/specs/ (no specs authored yet - expected before Phase 2)"
-    },
     {
       "check": "plan-ownership",
       "msg": "docs/mvp-capability-plan.md not found - ownership check skipped (expected before Phase 3; mandatory at --release)"
