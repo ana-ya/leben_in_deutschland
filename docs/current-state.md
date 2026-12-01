@@ -73,3 +73,4 @@ npx openspec validate --all --strict
 - Never commit third-party content (BAMF texts and images, the answer compilation, screenshots of the real dataset): it is generated locally only (G1 condition, TC-9, A-35).
 - Never commit absolute home paths or the OS username. The pre-commit hook blocks them (checklist E-23); write `~` instead. History was rewritten on 2026-11-30 to remove one (V-07).
 - Do not archive OpenSpec changes before implementation and smoke test.
+- `package.json` `overrides` pins `cross-spawn` 7.1.2 for the OpenSpec CLI (critical advisory GHSA-ghv9-86vm-4v8m). It is temporary: remove it when OpenSpec ships a patched `cross-spawn` itself (`docs/dependency-overrides.md`). Never relax the audit gate instead.
