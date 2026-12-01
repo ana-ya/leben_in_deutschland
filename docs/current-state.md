@@ -6,17 +6,18 @@
 
 ## Last Updated
 
-- **Date and time:** 2026-12-01 10:30:00 (Europe/Berlin)
+- **Date and time:** 2026-12-01 11:30:00 (Europe/Berlin)
 - **Current phase:** Phase 3
-- **Last completed gate:** G2
+- **Last completed gate:** G3
 - **Active change:** none
 - **Progress:** G1 approved 2026-11-30 (redistribution condition: third-party content is generated locally only, FR-83 to FR-89). WX-3 closed 2026-11-30: the owner approved the product design, the prototype and Klar 1.2; the handoff is in `design/product/` and `design/klar/` (1.2); the owner decisions F-1 to F-8 are reconciled into the requirements (FR-90 added; FR-14, FR-27, FR-28, FR-47, FR-53, NFR-25, NFR-27, TC-4 amended or annotated; § 5.1 design-derived acceptance criteria). Scope: FR 64 MVP / 26 Future, NFR 30 / 11, TC 12 / 1, BC 11 / 1. Work is on branch `docs/reconcile-f1-f8` (owner pushes and opens the PR).
-- **Next task:** Checkpoint 2: the owner reviews the DRAFT `docs/mvp-capability-plan.md` (8 slices, 64 MVP FRs, branch `phase-3/capability-plan`, not merged) and decides the G3 prerequisites in its § 6: build the `vision-verify` mechanism (`check:vision`, incl. the A-35 fixture-only screenshot guard), and waive `deploy-gated` for the Future rows. Then G3 (acceptance-methods existence green) and Phase 4 per slice. Merging the plan turns release mode ON.
+- **Next task:** the owner reviews the capability-plan PR (branch `phase-3/capability-plan`). After merge, Phase 4 starts with slice 1 `add-content-foundation` only when the owner says so (slices 1–3 sequential; executed RED evidence per slice). Pending owner review: the README legal text proposal (`docs/qa/phase-3/readme-legal-draft.md`, not approved). `npm run check:vision` and therefore `qa-verify` report NOT-EARNED [no-evidence-due] until slice 2 is archived — expected, not a regression.
 - **Claims:**
   - G0 earned — evidence: `docs/phase-0-checklist.md` § 3.1; GitHub CI run 46441685399 green
   - G1 approved — evidence: `docs/qa/phase-1/g1-signoff.md`, `docs/qa/phase-1/g1-battery-2026-11-30.txt`
   - Klar design system integrated — evidence: `docs/qa/phase-0-audit/design-integration-2026-11-30.txt`
   - PD-1 landed (release hygiene on PRs into main; checkout fetch-depth 0; integrity re-sealed) — evidence: `docs/qa/improvements/PD-1/proposal.md` (red 5/9 → green 9/9), `docs/qa/improvements/PD-1/review-findings.json`
+  - G3 earned (plan approved at Checkpoint 2; acceptance existence green with 6 owner-approved Future waivers, COR-3; vision-verify mechanism PD-6) — evidence: `docs/qa/phase-3/g3-battery-2026-12-01.txt`, `docs/qa/improvements/PD-6/proposal.md`
   - COR-2 resolved with evidence (owner, 2026-12-01) — evidence: `retro/corrections/002-claim-corrected-pr-1-review-release-mode-timing-.correction.json`, `docs/qa/phase-2/owner-decisions-pending.md`
   - PD-12 landed (release mode cannot silently deactivate; fail-closed selector; integrity re-sealed) — evidence: `docs/qa/improvements/PD-12/proposal.md` (red 9/20 → green 20/20), `docs/qa/improvements/PD-12/review-findings.json`
   - G2 earned: 9 baseline specs, every MVP FR/NFR owned once, strict validate 9/9 — evidence: `docs/qa/phase-2/baseline-specs.md`, `docs/qa/phase-2/g2-battery-2026-12-01.txt`

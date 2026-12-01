@@ -1,0 +1,18 @@
+{
+  "id": "COR-3",
+  "ts": "2026-12-01T09:50:16.351Z",
+  "utterance": "AUTO: waiver created (docs/qa/waivers/deploy-gated-future-rows.md) — an evidence requirement was waived; record why and disposition this correction.",
+  "contradictedClaim": null,
+  "mappedReqIds": [],
+  "gateThatShouldHaveCaught": null,
+  "failureMode": "skipped-convention",
+  "failureModeSource": "detector",
+  "source": "auto-waiver",
+  "autoKey": "waiver-created:docs/qa/waivers/deploy-gated-future-rows.md",
+  "disposition": {
+    "status": "waived",
+    "by": "ana-ya (project owner; decision given in chat 2026-12-01, recorded by the orchestrator)",
+    "ts": "2026-12-01T09:50:31Z",
+    "note": "Owner approval (verbatim): \"Approve the deployment waiver for the six Future requirements only, expiring at the public-deployment milestone.\" The waiver (docs/qa/waivers/deploy-gated-future-rows.md) names exactly FR-68, NFR-11, NFR-12, NFR-13, NFR-14, NFR-38 — all Future rows of the public-deployment milestone (the MVP has no deployment). Guarded by tests/waivers.test.mjs (exact id set; any other open waiver fails). Expires at the public-deployment milestone; close it then and build the deploy-gated mechanism."
+  }
+}
