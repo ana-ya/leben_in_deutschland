@@ -1,0 +1,297 @@
+## 1. Dependencies and dataset schema
+
+- [ ] 1.1 Install `zod` ^4 (dependency) and `unpdf` 2.2.3 (devDependency, exact pin), as decided in ADR-0004
+  (Accepted by the owner on 2026-12-01).
+  Confirm that `npm audit --audit-level=high` stays clean.
+- [ ] 1.2 Add `"allowImportingTsExtensions": true` to `tsconfig.json`.
+  - Add the ESLint rule `@typescript-eslint/consistent-type-imports` for `lib/content/**` and `scripts/content/**`.
+  - Reason: design D1 (Node native type stripping).
+- [ ] 1.3 Add the npm scripts `content:ingest`, `content:check` and `content:generate`. Each runs
+  `node scripts/content/<name>.ts`.
+- [ ] 1.4 Spike, local only, on the owner's machine (ADR-0004). Use `unpdf` to count:
+  - the bold-font text items in the answer PDF;
+  - the image XObjects per image question in the catalogue.
+
+  Record the counts only, no text, in `openspec/changes/add-content-foundation/spike-evidence.txt`. If bold is not
+  detectable or an image question does not have exactly 1 XObject, stop and amend ADR-0004 first.
+  This spike is the go/no-go (OD-1). The documented fallback is `pdfjs-dist`.
+- [ ] 1.5 Extend `.gitignore` with `content/generated/` and `content/local/`. `docs/input/sources/*.pdf` is already
+  in it.
+- [ ] 1.6 Write the zod schemas in `lib/content/schema.ts`:
+  - manifest, question, answers array, topic mapping (strict entries), answer resolutions;
+  - the `z.infer` types in `lib/content/types.ts`;
+  - the constants in `lib/content/lands.ts` (16 ISO codes and German names) and `lib/content/topics.ts`.
+
+  Data model: design § Data model.
+
+## 2. Failing tests first (red), written from the spec before any implementation
+
+Every test file carries its `// @trace` ids. Local-only suites skip with a printed reason when no dataset is present,
+and FAIL when `CONTENT_LOCAL=1` is set and the dataset is missing.
+
+- [ ] 2.1 `lib/content/schema.test.ts`. Schemas accept valid shapes and reject a mapping entry with an extra
+  field and an answer index of 4. `@trace FR-1, FR-2, FR-3, FR-4, FR-7, FR-88`
+- [ ] 2.2 `lib/content/validate.test.ts`. One case for each derived scenario, on in-memory fixture copies:
+  - 3 or 5 options (names question number 7);
+  - Hessen with 9 questions (names Hessen and the expected 10);
+  - no correct answer, two correct answers, index 4;
+  - an empty alt text or a missing image file;
+  - 459 questions;
+  - a mapping that is unmapped, has an unknown key, a duplicate ID, an unknown ID, or a Land ID with a general
+    topic (each names the ID);
+  - manifest counts that differ from the constants;
+  - the fixture passes every check.
+
+  `@trace NFR-32, FR-1, FR-2, FR-3, FR-4, FR-7, FR-8`
+- [ ] 2.3 `lib/content/loader.test.ts`. Cases:
+  - the fixture gives 300 general questions numbered 1–300, each once, with 4 non-empty options;
+  - 160 Bundesland questions, 10 per Land, numbered 1–10 (Bayern has no 301–310);
+  - 21 image references that resolve;
+  - Land questions have topic "Bundesland" and their own Land;
+  - Bayern selection gives 310 relevant questions;
+  - `CONTENT_DIR` default and override;
+  - a missing directory gives `missing` without throwing;
+  - a deleted answer file or a removed question gives `incomplete` with IDs;
+  - a second synthetic dataset with different texts gives different text for the same ID (NFR-37 at loader
+    level).
+
+  `@trace FR-1, FR-2, FR-3, FR-4, FR-8, NFR-37`
+- [ ] 2.4 `lib/content/fixture.test.ts`. Cases:
+  - every question, option and alt-text string matches
+    `^Synthetische (Frage|Antwort|Bildbeschreibung) [A-Z0-9-]{1,12}( [A-D])?$`;
+  - using `content/fixture/topic-mapping.json` (OD-2): the 300 general questions split into all 3 topics, each
+    with at least 1;
+  - the 21 image files exist under `content/fixture/`;
+  - the generator output equals the committed files (drift check);
+  - the generated JSON Schema equals `content/schema/*` (drift check).
+
+  `@trace FR-88, FR-7`
+- [ ] 2.5 `lib/content/topic-review.test.ts`. Cases:
+  - parse the review table;
+  - flagged mapping entries and review rows correspond 1:1, with no row for an unflagged ID;
+  - rows contain only ID, proposed topic and decision;
+  - an empty decision makes the check fail and names the ID;
+  - an overriding decision must be reflected in the mapping, and a stale mapping fails with the ID;
+  - no flags passes with 0 rows;
+  - `content/fixture/topic-mapping.json` and `content/fixture/topic-review.md` pass, with all decisions made (OD-2);
+  - the root `content/topic-mapping.json` and `content/topic-review.md`, if present, contain IDs, topic keys,
+    flags and decisions only. Their completeness is checked locally by `content:check` (task 2.11), not in CI.
+
+  `@trace FR-7, FR-82`
+- [ ] 2.6 `lib/content/ingest/sources.test.ts`. Cases:
+  - the sources README parser extracts the file names, sha256 values, BAMF URL and publisher;
+  - a missing catalogue gives a message naming the file name, the URL and `docs/input/sources/<file>`;
+  - a different answer hash gives a message with the expected and actual hash, where to obtain the file and where
+    to place it;
+  - the Stand check accepts "Stand 07.05.2025" and "Stand: 07.05.2025" and rejects other dates.
+
+  `@trace FR-84`
+- [ ] 2.7 `lib/content/ingest/parse-catalogue.test.ts`, `parse-answers.test.ts` and `match.test.ts`. They run on
+  synthetic text items and synthetic strings only. Cases:
+  - segmentation into Teil I, Teil II and the 16 Länder;
+  - a question split by the text layer and joined back;
+  - line-break hyphenation joined;
+  - image association by y position, with the description as alt text;
+  - bold gives the marked option;
+  - zero or two bold options give unmatched;
+  - NBSP is normalised.
+
+  `@trace FR-83, FR-3, FR-4`
+- [ ] 2.8 `lib/content/ingest/resolutions.test.ts`. Cases:
+  - resolutions are applied;
+  - 2 missing resolutions list exactly those 2 IDs;
+  - a missing file lists every unmatched ID;
+  - an unknown ID is an error;
+  - a resolution that contradicts an automatic match is an error naming the ID;
+  - a letter outside A–D is rejected (OD-5).
+
+  `@trace FR-89, FR-3`
+- [ ] 2.9 `lib/content/ingest/compare.test.ts` (NFR-34 comparator, synthetic catalogue text). Cases:
+  - a match reports the count of questions and options compared and 0 mismatches;
+  - an altered option C reports only the ID and "C";
+  - the output contains neither string.
+
+  `@trace NFR-34`
+- [ ] 2.10 `scripts/content/ingest.int.test.ts` (service smoke flow: the pipeline with an injected fake extractor,
+  in a temporary directory). Cases:
+  - a missing catalogue exits non-zero and creates no output file;
+  - a different hash leaves the existing output files byte-identical;
+  - a missing "Stand 07.05.2025" (test double with a hash override) exits non-zero and writes nothing;
+  - unresolved answers exit non-zero and write nothing;
+  - success writes a dataset that passes `validate`, and nothing changes under the sources or local folders.
+
+  `@trace FR-83, FR-84, FR-89`
+- [ ] 2.11 `scripts/content/check.int.test.ts`. Cases:
+  - a fixture copy with 3 options and an unmapped general question exits non-zero, and the report marks both
+    "fail" with the IDs;
+  - a missing dataset exits non-zero, says "missing" and never "pass";
+  - on the fixture the structural checks pass and word-for-word is reported as not applicable (fixture);
+  - the report contains no fixture strings;
+  - a dataset without the catalogue PDF reports word-for-word as "not run", exits non-zero and points to the
+    README;
+  - for a generated-kind dataset (temporary copy), the root mapping and review are validated: an undecided review
+    row or a stale override exits non-zero and names the ID (FR-82, OD-2).
+
+  `@trace NFR-32, NFR-34, FR-7, FR-82`
+- [ ] 2.12 `scripts/content/guard.test.ts`. Cases:
+  - the path rules flag `docs/input/sources/x.pdf`, `content/generated/**` and
+    `content/local/answer-resolutions.json`, and pass `content/fixture/**`;
+  - the text scan reports the path and the question ID and never the text;
+  - strings shorter than 20 normalised characters are ignored, and path rules still block every protected path
+    whatever its content (OD-3);
+  - `git check-ignore` reports `docs/input/sources/example.pdf`, `content/generated/example.json` and
+    `content/local/answer-resolutions.json`.
+
+  `@trace FR-87, FR-89`
+- [ ] 2.13 `scripts/content/repo-guard.test.ts` (the CI repository check). `git ls-files` has no path violation;
+  the message names each offending path; without a dataset it logs "text scan skipped: no local dataset".
+  `@trace FR-87`
+- [ ] 2.14 `scripts/content/guard.int.test.ts` (red/green fixtures in a temporary git repository with a hook that
+  calls the guard). Each of these is refused, with no commit created and the path named:
+  - a force-added PDF;
+  - a file in `content/generated/`;
+  - `content/local/answer-resolutions.json`;
+  - a staged file containing a synthetic "catalogue" string while a temporary dataset is present (the output gives
+    the path and question ID, not the text).
+
+  A clean commit succeeds. `@trace FR-87`
+- [ ] 2.15 `lib/content/boundaries.test.ts` (static checks). Cases:
+  - `app/`, `components/` and `lib/` reference `CONTENT_DIR`, `content/generated` or `content/fixture` only in
+    `lib/content/loader.ts` and in test files;
+  - `git ls-files content docs/qa/content-check-report.md` lists only the allowed paths;
+  - no file under `.github/workflows/` references `docs/input/sources/` or runs the word-for-word comparison.
+
+  `@trace NFR-37, NFR-34`
+- [ ] 2.16 `scripts/content/readme.test.ts`. `README.md` contains:
+  - the BAMF URL from `docs/input/sources/README.md`;
+  - "lid-einbuergerung.de";
+  - `docs/input/sources/`;
+  - `npm run content:ingest`;
+  - the do-not-commit statement.
+
+  It also checks that `docs/content-preparation.md` names the classification procedure. `@trace FR-85, FR-7`
+- [ ] 2.17 Local-only suite `lib/content/local-dataset.test.ts` (guarded by `CONTENT_LOCAL=1`). Cases:
+  - the generated dataset meets the FR-1 to FR-4 loader assertions;
+  - no image hash and no string is shared between the fixture and the generated dataset;
+  - no generated string occurs in `app/`, `components/` or `lib/`;
+  - the content-check report contains no generated string.
+
+  `@trace FR-1, FR-2, FR-3, FR-4, FR-88, NFR-32, NFR-37`
+- [ ] 2.18 Eval cases in `evals/cases/content.eval.ts`, dimension `error-clarity`. Each `produce()` calls the
+  `lib/content/ingest/messages.ts` formatters with synthetic inputs.
+  - `eval-content-missing-source-pdf` (FR-84). The rubric requires the file name, the URL and the target path,
+    and a statement that nothing was written. CRITICAL: no stack trace.
+  - `eval-content-hash-mismatch` (FR-84). The rubric requires the expected and actual hash and the next step.
+  - `eval-content-unresolved-answers` (FR-89). The rubric requires IDs only, the file path and the format hint.
+    CRITICAL: no content text.
+
+  `@trace FR-84, FR-89`
+- [ ] 2.19 Run `npm run test:run` and `npm run test:integration`. They must fail on assertions or on modules not
+  yet implemented, never on syntax errors in the tests. The test-engineer records the executed RED output in
+  `openspec/changes/add-content-foundation/red-evidence.txt` before any §3 code exists, with the home prefix
+  replaced by `~` (plan principle 7).
+
+## 3. Domain logic and scripts (green): implement until §2 passes, without weakening any test
+
+- [ ] 3.1 `lib/content/normalize.ts`, `lands.ts` and `topics.ts`.
+- [ ] 3.2 `lib/content/validate.ts`: the structural checks with injected I/O and the result shape from the design.
+- [ ] 3.3 `lib/content/topic-review.ts`: the review parser, the correspondence and decision checks, and the
+  override consistency check.
+- [ ] 3.4 `lib/content/loader.ts`. It is the only reader of `CONTENT_DIR` (default `content/generated`) and of
+  `content/topic-mapping.json`. It returns `ok | missing | incomplete` and never throws on content.
+- [ ] 3.5 `scripts/content/png.ts` (`node:zlib`) and `scripts/content/generate.ts`. The generator writes:
+  - the JSON Schema to `content/schema/`;
+  - the deterministic fixture to `content/fixture/`, with 21 synthetic PNGs at deflate level 0;
+  - its own `topic-mapping.json` and `topic-review.md` (OD-2).
+
+  It also has a `--check` mode. Commit its output.
+- [ ] 3.6 `lib/content/ingest/sources.ts`, `parse-catalogue.ts`, `parse-answers.ts`, `match.ts`,
+  `resolutions.ts`, `compare.ts` and `messages.ts`.
+- [ ] 3.7 `scripts/content/pdf.ts`: the unpdf wrapper with `isEvalSupported: false`. It provides text items with
+  position and a bold flag, and images with their y position.
+- [ ] 3.8 `scripts/content/ingest.ts`: verify, extract, parse, match, resolve, validate, then an atomic write
+  through `content/local/.staging/`. It prints counts only. `--sources` and `--readme` exist for tests.
+- [ ] 3.9 `scripts/content/check.ts`: the structural checks plus word-for-word. It writes the counts-only
+  `docs/qa/content-check-report.md` (with `--report` to override the path).
+- [ ] 3.10 `scripts/content/guard.mjs`. Wire it into `scripts/hooks-pre-commit.mjs` as step 0. Do not edit
+  `.githooks/*`, `.github/workflows/*` or `scripts/check-*.mjs`.
+- [ ] 3.11 A new `README.md` with ONLY the content-setup section (FR-85, OD-6; slice 8 adds the approved legal
+  sections), and `docs/content-preparation.md` (FR-7). The
+  procedure has 4 steps:
+  1. ingest;
+  2. an AI-assisted local classification of `content/generated/` into an ID-only draft;
+  3. write `content/topic-mapping.json` and `content/topic-review.md`;
+  4. the owner decides the flagged rows, and the overriding decisions are applied to the mapping.
+- [ ] 3.12 Local, on the owner's machine: run the documented classification and commit the ID-only
+  `content/topic-mapping.json` and `content/topic-review.md`. The owner records a decision for every flagged
+  row (FR-82). CI does not depend on this (OD-2); task 6.10 step 5 gates the archive on it.
+
+## 4. UI
+
+- [ ] 4.1 Confirm that this slice adds no UI and no route. S0 (FR-86) belongs to slice 2. The S4, S8 and S3
+  rendering of FR-4, FR-7, FR-8 and FR-9 belongs to slices 5 and 6. There are no auth or role guards to wire,
+  because the app has no accounts (ADR-0001).
+
+## 5. Validation and docs
+
+- [ ] 5.1 `npx openspec validate add-content-foundation --strict`
+- [ ] 5.2 `node scripts/check-traceability.mjs`: every owned FR and NFR has spec, test and `@trace` links, with no
+  gaps.
+- [ ] 5.3 `npm run check:integrity`: no integrity-locked file changed.
+- [ ] 5.4 The orchestrator updates `docs/current-state.md` with the active change, the claims and their evidence
+  paths. ADR-0004 is Accepted (owner 2026-12-01).
+
+## 6. Validation battery, real-data smoke, review, archive
+
+- [ ] 6.1 `npm run lint`
+- [ ] 6.2 `npm run typecheck`
+- [ ] 6.3 `npm run test:run`, then `npm run test:coverage` and `node scripts/check-coverage-ratchet.mjs`
+- [ ] 6.4 `npm run test:integration`
+- [ ] 6.5 `npm run test:gates`
+- [ ] 6.6 `npm run build`
+- [ ] 6.7 `npx openspec validate --all --strict`
+- [ ] 6.8 `node scripts/check-traceability.mjs` and `node scripts/check-trajectory.mjs`
+- [ ] 6.9 `node scripts/check-eval-ratchet.mjs`, after the `eval-suite` workflow has graded `content.eval.ts`.
+- [ ] 6.10 Local real-data smoke test on the owner's machine. The evidence contains counts only and goes to
+  `openspec/changes/add-content-foundation/smoke-evidence.txt`, with the home prefix replaced by `~`.
+  1. Run `shasum -a 256 docs/input/sources/*.pdf`. Both hashes must equal `docs/input/sources/README.md`.
+  2. Move `content/local/answer-resolutions.json` aside and run `npm run content:ingest`. Expect a non-zero exit
+     that lists every unmatched ID (46 expected) and no `content/generated/`. Restore the file.
+  3. Run `npm run content:ingest`. Expect exit 0 and the printed counts: 460 questions, 300 general, 16 × 10, 21
+     images, 414 automatic and 46 by hand.
+  4. Run `git status --porcelain docs/input/sources content/generated content/local`. Expect empty output.
+  5. Run `npm run content:check`. Expect exit 0. `docs/qa/content-check-report.md` lists every NFR-32 check as
+     "pass", and word-for-word shows 460 questions, 1,840 options and 0 mismatches. The real `content/topic-mapping.json`
+     and `content/topic-review.md` checks also pass:
+     - 300 general IDs, each with a valid topic;
+     - flagged entries and review rows correspond 1:1;
+     - **every flagged entry has an owner decision**;
+     - every override is reflected in the mapping.
+
+     This is a hard precondition for 6.12 (OD-2).
+  6. Hash-mismatch negative test:
+     - record `shasum` of `content/generated/*`;
+     - copy both PDFs to a temporary directory and append one byte to the answer PDF copy;
+     - run `npm run content:ingest -- --sources <tmp>`. Expect a non-zero exit with the expected and actual hash;
+     - re-run `shasum`. The values are unchanged.
+  7. Missing-PDF negative test: run `npm run content:ingest -- --sources <empty tmp>`. Expect a non-zero exit that
+     names both files, the BAMF URL and the target path.
+  8. Commit guard. For each of these, `git add -f` the file and run `git commit -m guard-smoke`. The commit must
+     be refused and the output must name the path. Then run `git reset`.
+     - a source PDF;
+     - `content/generated/questions.json`;
+     - `content/local/answer-resolutions.json`.
+  9. Text guard: put one generated question text into an untracked `guard-smoke.txt` and stage it. The commit must
+     be refused, and the output names the path and question ID without the text. Then unstage the file and delete
+     it.
+  10. Run `CONTENT_LOCAL=1 npx vitest run lib/content/local-dataset.test.ts`. Expect all passing.
+  11. Run `CONTENT_DIR=content/fixture npm run build`. Expect exit 0.
+- [ ] 6.11 Run the `review-gate` workflow (scope `add-content-foundation`, change `add-content-foundation`, baseRef
+  the commit before this slice). Fix every confirmed finding, then re-run 6.1 to 6.8. The clean run persists
+  `openspec/changes/add-content-foundation/review-findings.json`.
+- [ ] 6.12 Archive only after 6.1 to 6.11 pass, including the real-data smoke test and the complete, fully
+  decided real topic mapping and review (6.10 step 5, OD-2):
+  `npx openspec archive add-content-foundation --yes`. Then run `npx openspec validate --all --strict`,
+  `node scripts/check-traceability.mjs` and `node scripts/check-trajectory.mjs`. The commit carries the trailers
+  `Slice: add-content-foundation` and
+  `Refs: FR-1, FR-2, FR-3, FR-4, FR-7, FR-8, FR-82, FR-83, FR-84, FR-85, FR-87, FR-88, FR-89`.
