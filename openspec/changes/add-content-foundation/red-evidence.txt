@@ -1,0 +1,185 @@
+RED evidence: add-content-foundation, tasks.md section 2 (failing tests first). Counts, test names and
+failure reasons only; no content text. Home prefix replaced by "~" (plan principle 7).
+Date: 2026-12-01 15:44 CET (Europe/Berlin). Branch slice/1-content-foundation. Node v24.10.0, Vitest 5.1.
+State at the time of the run: no section 3 code exists (no lib/content/*.ts module, no scripts/content/*.ts|mjs
+module, no content/fixture/, no content/schema/, no README.md, no docs/content-preparation.md). Task 1.6
+(schema.ts, types.ts, lands.ts, topics.ts, images.ts) is not written either.
+
+New test files (19 test files + 1 eval file + 2 test-only helpers):
+  unit (16): lib/content/{schema,validate,loader,fixture,topic-review,boundaries,local-dataset}.test.ts
+             lib/content/ingest/{sources,parse-catalogue,parse-answers,match,resolutions,compare}.test.ts
+             tests/content/{guard,repo-guard,readme}.test.ts
+  integration (3): tests/content/{ingest,check,guard}.int.test.ts
+  eval: evals/cases/content.eval.ts (3 cases, dimension error-clarity)
+  helpers: tests/helpers/content-fixture.ts, tests/helpers/synthetic-pdf.ts (synthetic T-2 strings only;
+           the real PDFs are never read; the committed docs/input/sources/README.md is read for its URL,
+           file names and hashes)
+
+======================================================================================================
+1. Real tree: the commands named in task 2.19
+======================================================================================================
+
+$ npm run test:run                         -> exit 1
+  Scope: 16 test file(s) in layer 'unit'
+  Test Files  16 failed (16)
+       Tests  8 failed | 2 passed (10)     (14 files fail at import, so their tests are not counted here;
+                                             see section 2 for the per-test count)
+  Per file:
+  lib/content/schema.test.ts                  Cannot find module './schema.ts'
+  lib/content/validate.test.ts                Cannot find module './validate.ts'
+  lib/content/loader.test.ts                  Cannot find module './loader.ts'
+  lib/content/local-dataset.test.ts           Cannot find module './loader.ts'
+  lib/content/fixture.test.ts                 Cannot find module '../../scripts/content/generate.ts'
+  lib/content/topic-review.test.ts            Cannot find module './topic-review.ts'
+  lib/content/ingest/sources.test.ts          Cannot find module './sources.ts'
+  lib/content/ingest/parse-catalogue.test.ts  Cannot find module './parse-catalogue.ts'
+  lib/content/ingest/parse-answers.test.ts    Cannot find module './parse-answers.ts'
+  lib/content/ingest/match.test.ts            Cannot find module './match.ts'
+  lib/content/ingest/resolutions.test.ts      Cannot find module './resolutions.ts'
+  lib/content/ingest/compare.test.ts          Cannot find module './compare.ts'
+  tests/content/guard.test.ts               Cannot find module '../../scripts/content/guard.mjs'
+  tests/content/repo-guard.test.ts          Cannot find module '../../scripts/content/guard.mjs'
+  lib/content/boundaries.test.ts              2 FAIL (assertion): "lib/content/loader.ts exists: expected false
+                                              to be true"; "expected [] to include
+                                              'content/fixture/questions.json'"
+                                              1 PASS: no workflow references docs/input/sources/ or runs
+                                              content:check (see section 3)
+  tests/content/readme.test.ts              6 FAIL (assertion): "README.md exists: expected false to be
+                                              true" x5; "docs/content-preparation.md exists: expected false
+                                              to be true" x1
+                                              1 PASS: no runtime AI-service call in app/ (see section 3)
+
+$ npm run test:integration                 -> exit 1
+  Scope: 3 test file(s) in layer 'integration'
+  Test Files  3 failed (3)
+       Tests  5 failed (5)
+  tests/content/ingest.int.test.ts          Cannot find module '../../scripts/content/ingest.ts'
+  tests/content/check.int.test.ts           Cannot find module '../../scripts/content/check.ts'
+  tests/content/guard.int.test.ts           5 FAIL (assertion): "scripts/content/guard.mjs exists: expected
+                                              false to be true"
+
+$ CONTENT_LOCAL=1 npx vitest run lib/content/local-dataset.test.ts   -> exit 1
+  Cannot find module './loader.ts' (and with the module present: 4 FAIL "CONTENT_LOCAL=1 but
+  content/generated/ is missing", see section 2). Without CONTENT_LOCAL and without content/generated/
+  the suite is skipped with the printed reason "local-dataset.test: skipped — no content/generated/ ...".
+
+$ node -e "import('./evals/cases/content.eval.ts')"                  -> exit 1
+  ERR_MODULE_NOT_FOUND: Cannot find module '~/Work/leben_in_deutschland/lib/content/ingest/messages.ts'
+
+$ npm run lint                             -> exit 0 (tests lint clean)
+$ node scripts/check-traceability.mjs       -> exit 0, 0 failures; test traces FR-84: 3, FR-85: 1,
+                                              FR-87: 3, FR-89: 4 (generated report files reverted, not
+                                              part of this change)
+$ npx tsc --noEmit                         -> the only errors in the new files are TS2307 "Cannot find module"
+                                              for the unimplemented modules and implicit-any (TS7006/TS18046)
+                                              on values returned by those unresolved modules (26 x TS2307, 10 x TS7006, 2 x TS18046 "'s' is of
+                                              type 'unknown'" in local-dataset.test.ts from the unresolved
+                                              normalizeText). No other error (the TS2454 in
+                                              tests/helpers/synthetic-pdf.ts was fixed with `let page!`).
+
+======================================================================================================
+2. Per-test census: the same test files run against "not implemented" stubs
+======================================================================================================
+Because 14 + 2 files fail at import, the counts above hide the individual tests. To show that every test
+is syntactically valid, is collected, and fails on its own for the right reason, the test files were run in
+a throwaway copy of the repository (scratchpad, deleted afterwards, never committed) in which every missing
+module was replaced by a stub exporting the contract names, each function throwing
+"NOT IMPLEMENTED (red-evidence stub)" and each constant an empty array. content/fixture/, README.md and
+docs/content-preparation.md stayed absent, as in the real tree.
+
+  npx vitest run --project unit --reporter=verbose
+    Test Files  15 failed | 1 skipped (16)
+         Tests  180 failed | 3 passed | 6 skipped (189)
+  npx vitest run --project integration --reporter=verbose
+    Test Files  3 failed (3)
+         Tests  22 failed (22)
+  Transform / syntax / parse errors in test files: 0
+
+  Total: 211 tests (+3 eval cases). RED: 202. Pre-satisfied: 3. Skipped by design: 6.
+
+  file                                         fail pass skip  failure reasons
+  lib/content/schema.test.ts                     19    0    0  stub throws (16); LANDS / TOPIC_KEYS /
+                                                                image-ID constants empty (3 assertions)
+  lib/content/validate.test.ts                   32    0    0  content/fixture/ absent (31); stub throws (1)
+  lib/content/loader.test.ts                     15    0    0  stub throws; content/fixture/ absent
+  lib/content/fixture.test.ts                    10    0    0  content/fixture/ absent; 0 of 100 images;
+                                                                0 schema files; generate --check exit 1;
+                                                                stub throws
+  lib/content/topic-review.test.ts               12    0    1  stub throws (11); fixture absent (1);
+                                                                1 skip = root topic files not present yet
+                                                                (task 3.12), printed reason
+  lib/content/boundaries.test.ts                  2    1    0  loader.ts has no CONTENT_DIR; fixture and
+                                                                schema not tracked
+  lib/content/local-dataset.test.ts               0    0    5  skipped: inactive (no content/generated/,
+                                                                CONTENT_LOCAL unset), printed reason; with
+                                                                CONTENT_LOCAL=1: 4 FAIL "content/generated/
+                                                                is missing"
+  lib/content/ingest/sources.test.ts             15    0    0  stub throws; the "throws on a bad README"
+                                                                test requires a README/sha256/source message
+                                                                (it failed against the throwing stub)
+  lib/content/ingest/parse-catalogue.test.ts     21    0    0  stub throws
+  lib/content/ingest/parse-answers.test.ts        5    0    0  stub throws
+  lib/content/ingest/match.test.ts               10    0    0  stub throws
+  lib/content/ingest/resolutions.test.ts         15    0    0  stub throws
+  lib/content/ingest/compare.test.ts              5    0    0  stub throws
+  tests/content/guard.test.ts                   8    1    0  stub throws (7); PATH_RULES empty (1)
+  tests/content/repo-guard.test.ts              5    0    0  stub throws
+  tests/content/readme.test.ts                  6    1    0  README.md / docs/content-preparation.md absent
+  tests/content/ingest.int.test.ts              8    0    0  stub throws
+  tests/content/check.int.test.ts               9    0    0  content/fixture/ absent (6); stub throws (3)
+  tests/content/guard.int.test.ts               5    0    0  the hook (stub guard) refuses every commit,
+                                                                including the clean one, without naming paths
+
+======================================================================================================
+3. Tests that pass now, and why none of them passes vacuously
+======================================================================================================
+Each one asserts a property that is already true from section 1 or from the existing tree, and each one
+inspects real, non-empty input:
+  - tests/content/guard.test.ts "git check-ignore reports the 3 paths": true since task 1.5 (.gitignore).
+    It runs git check-ignore on the 3 spec paths and requires all 3 back.
+  - lib/content/boundaries.test.ts "no workflow references docs/input/sources/ or runs content:check":
+    NFR-34 negative property of .github/workflows/ci.yml. The test requires at least 1 workflow file.
+  - tests/content/readme.test.ts "the app contains no runtime call to an AI service (A-2)": scans the
+    existing app/ sources (FR-7 scenario). It is a regression guard and stays green by design.
+One test that passed against the throwing stub (sources "throws on a README without the source tables")
+was strengthened before this run to require a meaningful error (/README|sha256|source/i). It now fails.
+
+Expected green path for the implementer (section 3): task 1.6 + 3.1 to 3.11 make all 211 pass, except
+that the 6 skipped tests stay skipped on CI (local-only by design: the 5 local-dataset tests and the
+root-topic-file content test until task 3.12 commits the root files).
+
+Relocation (2026-12-01, coordinator request): the 6 test files that tasks.md places under scripts/content/
+were moved to tests/content/, because scripts/check-traceability.mjs (integrity-locked) does not scan
+scripts/ for @trace annotations. Their contents and assertions are unchanged; only the import paths changed.
+After the move: npm run test:run -> exit 1, 16 files failed, "8 failed | 2 passed (10)" (same as before);
+npm run test:integration -> exit 1, 3 files failed, "5 failed (5)" (same as before). The reasons are
+identical: missing modules, the absent README.md / docs/content-preparation.md / loader.ts / tracked
+fixture, and the absent guard.mjs.
+
+## Test-file fingerprint at RED (2026-12-01)
+The pre-commit hook runs tsc, so RED cannot be committed on its own (by design; not bypassed). The tests are committed with the
+green implementation. Any test edit after this point must be deliberate and listed in the review; compare with:
+  shasum -a 256 <files below>
+
+8c235dd63fd77f858df168454643a16bd6d30c54f5e2bea3eaecb8a710848c6a  evals/cases/content.eval.ts
+391bb91c5ba7fecd7b0b3e15d85d6dfddf980e746c8d1759d19f99e92d92784d  lib/content/boundaries.test.ts
+243c63f3b3a49ac1769cf3c73c4329d3a3cf92711b43f1d21cc5c658df967913  lib/content/fixture.test.ts
+9f5ba0ec03db3c8a48e2a8680c3d13adc8b10d4e9e9d255b721b8441c250393d  lib/content/ingest/compare.test.ts
+057a2702d93cd24df51deb62600fe9ec329cbf1b38d43c6826e9b8d6d57521c9  lib/content/ingest/match.test.ts
+c471b832ae5920800468733ced0d1b0a23adb1e8d2a9857e887d6e603e69e670  lib/content/ingest/parse-answers.test.ts
+b3a6a67eb222718dab033a389d1737f9b0a82f66c94d40b826b4177110c14ef2  lib/content/ingest/parse-catalogue.test.ts
+c54c0a363c29a86e65afc7a33274895cc7743e2b0d71c6f7053b5773fd026a49  lib/content/ingest/resolutions.test.ts
+76fab7d252ab860100b58ed2e7d7dd38cf837f48f2cfe47701982fada735f0cf  lib/content/ingest/sources.test.ts
+734a0f6523c038a5a5d52035f9220eb0b7e36de08f12e38451f80e289dd0a604  lib/content/loader.test.ts
+9b357144a68ed5c50343ed320c288d39cd68e0ab12c3625543b13779b4d1d344  lib/content/local-dataset.test.ts
+17cbe41db3eb97fa22cc7e3255cad3a6970707087e9afe180f77ca3b942f8dd2  lib/content/schema.test.ts
+9b3fe34c3e19062d1f0916c444398650ce7072a08a464d7c0147bd10c6f064ce  lib/content/topic-review.test.ts
+4773275d60928e71f904be11f4c2f8a45e133fad6f876be06ca0231438db7883  lib/content/validate.test.ts
+f367075c021617d89ad5f454d3554d16cebb6f350173ebb62b37d647f1065ff8  tests/content/check.int.test.ts
+586aea30659f3a516fdc588b801a1d4be62594380050368dc0673f6f5c168d7a  tests/content/guard.int.test.ts
+c0f0b1baf899e36d28ac27e58005e38284ee5a947384c72b464fb27990beb4ee  tests/content/guard.test.ts
+c1781d47c9735a8d3dca9e1014d8220d9a93c9eb29ed8ad4b5d8f09c538188f6  tests/content/ingest.int.test.ts
+14a85d4158eb013f5e90beff1629d3481f479ceca27b28fc4639a1efa3c587ae  tests/content/readme.test.ts
+a2f22f94317029fe570b31c5beeeafd1e0bb3b3ed725a5a79c407429c0d0fe24  tests/content/repo-guard.test.ts
+96432c75d6f2c009787f9d3f199b1043fcaf5621f00905544dcee741c1dff4c3  tests/helpers/content-fixture.ts
+ec64a25e517ad2cecc459d70a57c87debd37fe49b8e658fe8753f66bc1544933  tests/helpers/synthetic-pdf.ts

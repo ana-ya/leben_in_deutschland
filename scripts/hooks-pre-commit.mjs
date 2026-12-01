@@ -1,6 +1,7 @@
 // Git pre-commit hook (deterministic inner loop) — install per hooks/README.md.
 // Fast, staged-scope checks only; the full battery runs at gates and in CI.
 //
+//   0. content guard (FR-87): source PDFs, generated content, local files, catalogue text
 //   1. block committing real env files / obvious secrets
 //   2. ESLint on staged JS/TS files
 //   3. tsc --noEmit (whole project, but incremental and fast)
@@ -8,6 +9,7 @@
 import { execSync, spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { userInfo } from "node:os";
+import { runPreCommitGuard } from "./content/guard.mjs";
 
 // Fail-open process-health telemetry (reflection design, mechanism 1): append
 // a hook-run event with the final exit code to trace/ledger.jsonl. Ledger
@@ -27,6 +29,10 @@ process.on("exit", (code) => {
 
 const run = (cmd, opts = {}) => execSync(cmd, { stdio: "inherit", ...opts });
 const capture = (cmd) => execSync(cmd, { encoding: "utf8" }).trim();
+
+// 0 — PROJECT ADDITION (slice 1, FR-87, design D3): content guard. Path rules always; the text
+// scan runs when a local dataset exists (content/generated/questions.json), else it says so.
+if (runPreCommitGuard() !== 0) process.exit(1);
 
 const staged = capture("git diff --cached --name-only --diff-filter=ACM")
   .split("\n")

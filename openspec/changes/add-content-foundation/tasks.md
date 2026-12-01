@@ -23,7 +23,7 @@
   ingestion code is built.
 - [x] 1.5 Extend `.gitignore` with `content/generated/` and `content/local/`. `docs/input/sources/*.pdf` is already
   in it.
-- [ ] 1.6 Write the zod schemas in `lib/content/schema.ts`:
+- [x] 1.6 Write the zod schemas in `lib/content/schema.ts`:
   - manifest, image `{file, alt}`, option `{text, image?}`, question (4 option objects, `image?`, with the
     refinements "all 4 options or none carry an image" and "never both a question image and option images"),
     answers array, topic mapping (strict entries), answer resolutions with `imageDescriptions`;
@@ -39,12 +39,12 @@
 Every test file carries its `// @trace` ids. Local-only suites skip with a printed reason when no dataset is present,
 and FAIL when `CONTENT_LOCAL=1` is set and the dataset is missing.
 
-- [ ] 2.1 `lib/content/schema.test.ts`. Schemas accept valid shapes (a plain question, a question-image question
+- [x] 2.1 `lib/content/schema.test.ts`. Schemas accept valid shapes (a plain question, a question-image question
   and a picture-option question) and reject: a mapping entry with an extra field; an answer index of 4; a
   question with images on only 3 of its 4 options; a question with both a question image and option images; an
   image with an empty alt text; a topic key outside `politik`, `geschichte`, `gesellschaft`.
   `@trace FR-1, FR-2, FR-3, FR-4, FR-7, FR-88`
-- [ ] 2.2 `lib/content/validate.test.ts`. One case for each derived scenario, on in-memory fixture copies:
+- [x] 2.2 `lib/content/validate.test.ts`. One case for each derived scenario, on in-memory fixture copies:
   - 3 or 5 options (names question number 7);
   - Hessen with 9 questions (names Hessen and the expected 10);
   - no correct answer, two correct answers, index 4;
@@ -62,7 +62,7 @@ and FAIL when `CONTENT_LOCAL=1` is set and the dataset is missing.
   - the fixture passes every check.
 
   `@trace NFR-32, FR-1, FR-2, FR-3, FR-4, FR-7, FR-8`
-- [ ] 2.3 `lib/content/loader.test.ts`. Cases:
+- [x] 2.3 `lib/content/loader.test.ts`. Cases:
   - the fixture gives 300 general questions numbered 1–300, each once, with 4 non-empty options;
   - 160 Bundesland questions, 10 per Land, numbered 1–10 (Bayern has no 301–310);
   - 24 question images and 19 picture-option questions on the FR-4 IDs, 100 image references that resolve to
@@ -77,7 +77,7 @@ and FAIL when `CONTENT_LOCAL=1` is set and the dataset is missing.
     level).
 
   `@trace FR-1, FR-2, FR-3, FR-4, FR-8, NFR-37`
-- [ ] 2.4 `lib/content/fixture.test.ts`. Cases:
+- [x] 2.4 `lib/content/fixture.test.ts`. Cases:
   - every question, option and alt-text string matches
     `^Synthetische (Frage|Antwort|Bildbeschreibung) [A-Z0-9-]{1,12}( [A-D])?$`;
   - using `content/fixture/topic-mapping.json` (OD-2): the 300 general questions split into all 3 topics, each
@@ -89,7 +89,7 @@ and FAIL when `CONTENT_LOCAL=1` is set and the dataset is missing.
   - the generated JSON Schema equals `content/schema/*` (drift check).
 
   `@trace FR-88, FR-7`
-- [ ] 2.5 `lib/content/topic-review.test.ts`. Cases:
+- [x] 2.5 `lib/content/topic-review.test.ts`. Cases:
   - parse the review table;
   - flagged mapping entries and review rows correspond 1:1, with no row for an unflagged ID;
   - rows contain only ID, proposed topic and decision;
@@ -101,7 +101,7 @@ and FAIL when `CONTENT_LOCAL=1` is set and the dataset is missing.
     flags and decisions only. Their completeness is checked locally by `content:check` (task 2.11), not in CI.
 
   `@trace FR-7, FR-82`
-- [ ] 2.6 `lib/content/ingest/sources.test.ts`. Cases:
+- [x] 2.6 `lib/content/ingest/sources.test.ts`. Cases:
   - the sources README parser extracts the file names, sha256 values, BAMF URL and publisher;
   - a missing catalogue gives a message naming the file name, the URL and `docs/input/sources/<file>`;
   - a different answer hash gives a message with the expected and actual hash, where to obtain the file and where
@@ -109,7 +109,7 @@ and FAIL when `CONTENT_LOCAL=1` is set and the dataset is missing.
   - the Stand check accepts "Stand 07.05.2025" and "Stand: 07.05.2025" and rejects other dates.
 
   `@trace FR-84`
-- [ ] 2.7 `lib/content/ingest/parse-catalogue.test.ts`, `parse-answers.test.ts` and `match.test.ts`. They run on
+- [x] 2.7 `lib/content/ingest/parse-catalogue.test.ts`, `parse-answers.test.ts` and `match.test.ts`. They run on
   synthetic text items and synthetic strings only. Cases:
   - segmentation into Teil I, Teil II and the 16 Länder;
   - a question split by the text layer and joined back;
@@ -125,7 +125,7 @@ and FAIL when `CONTENT_LOCAL=1` is set and the dataset is missing.
   - NBSP is normalised.
 
   `@trace FR-83, FR-3, FR-4`
-- [ ] 2.8 `lib/content/ingest/resolutions.test.ts`. Cases:
+- [x] 2.8 `lib/content/ingest/resolutions.test.ts`. Cases:
   - resolutions are applied;
   - 2 missing resolutions list exactly those 2 IDs;
   - a missing file lists every unmatched ID;
@@ -137,13 +137,13 @@ and FAIL when `CONTENT_LOCAL=1` is set and the dataset is missing.
   - a description for an unknown image key is an error.
 
   `@trace FR-89, FR-3, FR-4`
-- [ ] 2.9 `lib/content/ingest/compare.test.ts` (NFR-34 comparator, synthetic catalogue text). Cases:
+- [x] 2.9 `lib/content/ingest/compare.test.ts` (NFR-34 comparator, synthetic catalogue text). Cases:
   - a match reports the count of questions and options compared and 0 mismatches;
   - an altered option C reports only the ID and "C";
   - the output contains neither string.
 
   `@trace NFR-34`
-- [ ] 2.10 `scripts/content/ingest.int.test.ts` (service smoke flow: the pipeline with an injected fake extractor,
+- [x] 2.10 `tests/content/ingest.int.test.ts` (service smoke flow: the pipeline with an injected fake extractor,
   in a temporary directory). Cases:
   - a missing catalogue exits non-zero and creates no output file;
   - a different hash leaves the existing output files byte-identical;
@@ -154,7 +154,7 @@ and FAIL when `CONTENT_LOCAL=1` is set and the dataset is missing.
     nothing changes under the sources or local folders.
 
   `@trace FR-83, FR-84, FR-89, FR-4`
-- [ ] 2.11 `scripts/content/check.int.test.ts`. Cases:
+- [x] 2.11 `tests/content/check.int.test.ts`. Cases:
   - a fixture copy with 3 options and an unmapped general question exits non-zero, and the report marks both
     "fail" with the IDs;
   - a fixture copy where option C of BY-01 has no image and option A of G-021 has an empty alt exits non-zero,
@@ -169,7 +169,7 @@ and FAIL when `CONTENT_LOCAL=1` is set and the dataset is missing.
     row or a stale override exits non-zero and names the ID (FR-82, OD-2).
 
   `@trace NFR-32, NFR-34, FR-7, FR-82`
-- [ ] 2.12 `scripts/content/guard.test.ts`. Cases:
+- [x] 2.12 `tests/content/guard.test.ts`. Cases:
   - the path rules flag `docs/input/sources/x.pdf`, `content/generated/**` and
     `content/local/answer-resolutions.json`, and pass `content/fixture/**`;
   - the text scan reports the path and the question ID and never the text;
@@ -179,10 +179,10 @@ and FAIL when `CONTENT_LOCAL=1` is set and the dataset is missing.
     `content/local/answer-resolutions.json`.
 
   `@trace FR-87, FR-89`
-- [ ] 2.13 `scripts/content/repo-guard.test.ts` (the CI repository check). `git ls-files` has no path violation;
+- [x] 2.13 `tests/content/repo-guard.test.ts` (the CI repository check). `git ls-files` has no path violation;
   the message names each offending path; without a dataset it logs "text scan skipped: no local dataset".
   `@trace FR-87`
-- [ ] 2.14 `scripts/content/guard.int.test.ts` (red/green fixtures in a temporary git repository with a hook that
+- [x] 2.14 `tests/content/guard.int.test.ts` (red/green fixtures in a temporary git repository with a hook that
   calls the guard). Each of these is refused, with no commit created and the path named:
   - a force-added PDF;
   - a file in `content/generated/`;
@@ -191,14 +191,14 @@ and FAIL when `CONTENT_LOCAL=1` is set and the dataset is missing.
     the path and question ID, not the text).
 
   A clean commit succeeds. `@trace FR-87`
-- [ ] 2.15 `lib/content/boundaries.test.ts` (static checks). Cases:
+- [x] 2.15 `lib/content/boundaries.test.ts` (static checks). Cases:
   - `app/`, `components/` and `lib/` reference `CONTENT_DIR`, `content/generated` or `content/fixture` only in
     `lib/content/loader.ts` and in test files;
   - `git ls-files content docs/qa/content-check-report.md` lists only the allowed paths;
   - no file under `.github/workflows/` references `docs/input/sources/` or runs the word-for-word comparison.
 
   `@trace NFR-37, NFR-34`
-- [ ] 2.16 `scripts/content/readme.test.ts`. `README.md` contains:
+- [x] 2.16 `tests/content/readme.test.ts`. `README.md` contains:
   - the BAMF URL from `docs/input/sources/README.md`;
   - "lid-einbuergerung.de";
   - `docs/input/sources/`;
@@ -206,7 +206,7 @@ and FAIL when `CONTENT_LOCAL=1` is set and the dataset is missing.
   - the do-not-commit statement.
 
   It also checks that `docs/content-preparation.md` names the classification procedure. `@trace FR-85, FR-7`
-- [ ] 2.17 Local-only suite `lib/content/local-dataset.test.ts` (guarded by `CONTENT_LOCAL=1`). Cases:
+- [x] 2.17 Local-only suite `lib/content/local-dataset.test.ts` (guarded by `CONTENT_LOCAL=1`). Cases:
   - the generated dataset meets the FR-1 to FR-4 loader assertions (43 image questions, 24 question images,
     19 × 4 option images, 100 files with non-empty alt text);
   - no image hash and no string is shared between the fixture and the generated dataset;
@@ -214,7 +214,7 @@ and FAIL when `CONTENT_LOCAL=1` is set and the dataset is missing.
   - the content-check report contains no generated string.
 
   `@trace FR-1, FR-2, FR-3, FR-4, FR-88, NFR-32, NFR-37`
-- [ ] 2.18 Eval cases in `evals/cases/content.eval.ts`, dimension `error-clarity`. Each `produce()` calls the
+- [x] 2.18 Eval cases in `evals/cases/content.eval.ts`, dimension `error-clarity`. Each `produce()` calls the
   `lib/content/ingest/messages.ts` formatters with synthetic inputs.
   - `eval-content-missing-source-pdf` (FR-84). The rubric requires the file name, the URL and the target path,
     and a statement that nothing was written. CRITICAL: no stack trace.
@@ -223,39 +223,52 @@ and FAIL when `CONTENT_LOCAL=1` is set and the dataset is missing.
     CRITICAL: no content text.
 
   `@trace FR-84, FR-89`
-- [ ] 2.19 Run `npm run test:run` and `npm run test:integration`. They must fail on assertions or on modules not
+- [x] 2.19 Run `npm run test:run` and `npm run test:integration`. They must fail on assertions or on modules not
   yet implemented, never on syntax errors in the tests. The test-engineer records the executed RED output in
   `openspec/changes/add-content-foundation/red-evidence.txt` before any §3 code exists, with the home prefix
   replaced by `~` (plan principle 7).
 
+  Done 2026-12-01. Evidence: `openspec/changes/add-content-foundation/red-evidence.txt`. 19 test files, 211 tests
+  (unit 189, integration 22) plus 3 eval cases: 202 red, 3 pre-satisfied regression guards, 6 skipped by design
+  (local-only). The module contracts the tests assume are stated in each test file's header comment. The
+  scripts/content test files live in `tests/content/` so that `check-traceability.mjs` scans their `@trace` ids.
+
 ## 3. Domain logic and scripts (green): implement until §2 passes, without weakening any test
 
-- [ ] 3.1 `lib/content/normalize.ts`, `lands.ts` and `topics.ts`.
-- [ ] 3.2 `lib/content/validate.ts`: the structural checks with injected I/O and the result shape from the design.
-- [ ] 3.3 `lib/content/topic-review.ts`: the review parser, the correspondence and decision checks, and the
+- [x] 3.1 `lib/content/normalize.ts`, `lands.ts` and `topics.ts`.
+- [x] 3.2 `lib/content/validate.ts`: the structural checks with injected I/O and the result shape from the design.
+- [x] 3.3 `lib/content/topic-review.ts`: the review parser, the correspondence and decision checks, and the
   override consistency check.
-- [ ] 3.4 `lib/content/loader.ts`. It is the only reader of `CONTENT_DIR` (default `content/generated`) and of
+- [x] 3.4 `lib/content/loader.ts`. It is the only reader of `CONTENT_DIR` (default `content/generated`) and of
   `content/topic-mapping.json`. It returns `ok | missing | incomplete` and never throws on content.
-- [ ] 3.5 `scripts/content/png.ts` (`node:zlib`) and `scripts/content/generate.ts`. The generator writes:
+- [x] 3.5 `scripts/content/png.ts` (`node:zlib`) and `scripts/content/generate.ts`. The generator writes:
   - the JSON Schema to `content/schema/`;
   - the deterministic fixture to `content/fixture/`, with 100 distinct synthetic PNGs at deflate level 0:
     24 question images and 19 × 4 option images on the IDs of `lib/content/images.ts`;
   - its own `topic-mapping.json` and `topic-review.md` (OD-2).
 
   It also has a `--check` mode. Commit its output.
-- [ ] 3.6 `lib/content/ingest/sources.ts`, `parse-catalogue.ts`, `parse-answers.ts`, `match.ts`,
+- [x] 3.6 `lib/content/ingest/sources.ts`, `parse-catalogue.ts`, `parse-answers.ts`, `match.ts`,
   `resolutions.ts`, `compare.ts` and `messages.ts`.
-- [ ] 3.7 `scripts/content/pdf.ts`: the unpdf wrapper, opening every document with `{ isEvalSupported: false,
+- [x] 3.7 `scripts/content/pdf.ts`: the unpdf wrapper, opening every document with `{ isEvalSupported: false,
   fontExtraProperties: true }` (ADR-0004 amendment). It provides text items with position and a bold flag, and
   one entry per image XObject placement with its page, position and pixels. The header-logo exclusion and the
   assignment live in the pure parser (3.6), so they are unit-tested.
-- [ ] 3.8 `scripts/content/ingest.ts`: verify, extract, parse, match, resolve, validate, then an atomic write
+
+  Done 2026-12-01 (3.6/3.7). Real-layout findings, counts only, beyond the synthetic helper's assumptions: the
+  catalogue's checkbox is a private-use symbol glyph; headings can be split into "Aufgabe" + number items (lines
+  are grouped by baseline); the Land heading reads "Fragen für das Bundesland <Land>" after a "Teil II" per Land;
+  picture labels sit below the pictures and above the option list; image descriptions are the tagged-PDF Figure
+  /Alt texts (100 of 100), not printed "Bildbeschreibung:" lines; the header logo's XObject ID differs on page 1,
+  so the logo rule keys on the placement (position and size); the answer PDF numbers Land questions 301–310.
+  The parsers accept both the synthetic and the real form.
+- [x] 3.8 `scripts/content/ingest.ts`: verify, extract, parse, match, resolve, validate, then an atomic write
   through `content/local/.staging/`. It prints counts only. `--sources` and `--readme` exist for tests.
-- [ ] 3.9 `scripts/content/check.ts`: the structural checks plus word-for-word. It writes the counts-only
+- [x] 3.9 `scripts/content/check.ts`: the structural checks plus word-for-word. It writes the counts-only
   `docs/qa/content-check-report.md` (with `--report` to override the path).
-- [ ] 3.10 `scripts/content/guard.mjs`. Wire it into `scripts/hooks-pre-commit.mjs` as step 0. Do not edit
+- [x] 3.10 `scripts/content/guard.mjs`. Wire it into `scripts/hooks-pre-commit.mjs` as step 0. Do not edit
   `.githooks/*`, `.github/workflows/*` or `scripts/check-*.mjs`.
-- [ ] 3.11 A new `README.md` with ONLY the content-setup section (FR-85, OD-6; slice 8 adds the approved legal
+- [x] 3.11 A new `README.md` with ONLY the content-setup section (FR-85, OD-6; slice 8 adds the approved legal
   sections), and `docs/content-preparation.md` (FR-7). The
   procedure has 4 steps:
   1. ingest;
@@ -268,17 +281,17 @@ and FAIL when `CONTENT_LOCAL=1` is set and the dataset is missing.
 
 ## 4. UI
 
-- [ ] 4.1 Confirm that this slice adds no UI and no route. S0 (FR-86) belongs to slice 2. The S4, S8 and S3
+- [x] 4.1 Confirm that this slice adds no UI and no route. S0 (FR-86) belongs to slice 2. The S4, S8 and S3
   rendering of FR-4 (question images and picture options as a 2×2 grid of selectable image cards, S1-8), FR-7,
   FR-8 and FR-9 belongs to slices 5 and 6. There are no auth or role guards to wire,
   because the app has no accounts (ADR-0001).
 
 ## 5. Validation and docs
 
-- [ ] 5.1 `npx openspec validate add-content-foundation --strict`
-- [ ] 5.2 `node scripts/check-traceability.mjs`: every owned FR and NFR has spec, test and `@trace` links, with no
+- [x] 5.1 `npx openspec validate add-content-foundation --strict`
+- [x] 5.2 `node scripts/check-traceability.mjs`: every owned FR and NFR has spec, test and `@trace` links, with no
   gaps.
-- [ ] 5.3 `npm run check:integrity`: no integrity-locked file changed.
+- [x] 5.3 `npm run check:integrity`: no integrity-locked file changed.
 - [ ] 5.4 The orchestrator updates `docs/current-state.md` with the active change, the claims and their evidence
   paths. ADR-0004 is Accepted (owner 2026-12-01).
 

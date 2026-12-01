@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "kind": "fixture",
+  "catalogueStand": "07.05.2025",
+  "counts": {
+    "questions": 460,
+    "general": 300,
+    "bundesland": 160,
+    "imageQuestions": 43,
+    "questionImages": 24,
+    "pictureOptionQuestions": 19,
+    "imageFiles": 100
+  }
+}

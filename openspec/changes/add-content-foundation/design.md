@@ -157,14 +157,14 @@ Owner decision OD-1: ADR-0004 is accepted. `pdfjs-dist` is the fallback, and spi
     dataset`. An unreadable dataset prints `text scan NOT RUN: <reason>`. It never passes silently.
 - **Pre-commit:** `scripts/hooks-pre-commit.mjs` (not locked) gets a step "0 — content guard" before the
   secrets scan. `.githooks/pre-commit` already execs this file.
-- **CI repository check:** `scripts/content/repo-guard.test.ts` (Vitest unit layer, so it runs in CI through
+- **CI repository check:** `tests/content/repo-guard.test.ts` (Vitest unit layer, so it runs in CI through
   `npm run test:coverage`) runs `git ls-files`.
   - A violation fails the test, and the message names each path.
   - On CI (no dataset) it logs that the text scan was skipped.
   - Locally, with a dataset, it also text-scans the tracked files.
 
   This test is "the content check job" of the spec: CI workflows are integrity-locked, so there is no separate job.
-- **Red/green fixtures (DoD):** `scripts/content/guard.int.test.ts` creates a temporary git repository with a
+- **Red/green fixtures (DoD):** `tests/content/guard.int.test.ts` creates a temporary git repository with a
   hook that calls the guard. It force-adds a PDF, a generated file and the resolution file: each commit is refused
   and names the path. A clean commit succeeds.
 

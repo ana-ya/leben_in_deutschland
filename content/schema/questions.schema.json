@@ -1,0 +1,96 @@
+{
+  "title": "questions.json: 460 questions with 4 options; images on the question or on every option",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^(G-\\d{3}|[A-Z]{2}-\\d{2})$"
+      },
+      "part": {
+        "type": "string",
+        "enum": [
+          "general",
+          "bundesland"
+        ]
+      },
+      "number": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 300
+      },
+      "land": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "text": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "options": {
+        "minItems": 4,
+        "maxItems": 4,
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "image": {
+              "type": "object",
+              "properties": {
+                "file": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "alt": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "file",
+                "alt"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "text"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "image": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "alt": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "file",
+          "alt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "id",
+      "part",
+      "number",
+      "text",
+      "options"
+    ],
+    "additionalProperties": false
+  }
+}
