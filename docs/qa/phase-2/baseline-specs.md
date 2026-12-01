@@ -114,6 +114,23 @@ Readings of requirement rows, made only to make scenarios decidable. Each is mar
 6. **Delete all data (FR-61):** the app language returns to German. Saving an unchanged Bundesland shows no notice.
 7. **README wording** (decision 17) and **S11c keyboard rule** (decision 13).
 
+## Owner decisions on this record (2026-12-01)
+
+> Approve the UX recommendations, except the README legal wording, which I want to review separately.
+
+From the project owner, in chat, 2026-12-01 (Europe/Berlin). Applied as follows:
+
+| Item | Status |
+|---|---|
+| Decisions 1–16 above (content and data, numbering, mistakes set, exam leaving, equal-chance test, status timing, language-button placement, S11c keyboard rule, touch-target sampling, About reachability, NFR-41 check scope) | **Approved** |
+| Open question 2 (`lang="de"` on official names in en/ru UI text) | **Approved as recommended:** not required (A-36) |
+| Open question 3 (en/ru About may spell out the BAMF name as long as "BAMF" appears) | **Approved as recommended** |
+| Open question 5 (every flagged FR-82 entry needs an owner decision before the content scope is claimed done) | **Approved as recommended** |
+| Open question 6 (after deleting all data the app language returns to German; saving an unchanged Bundesland shows no notice) | **Approved as recommended** |
+| Decision 17 and open question 7a: README legal wording (FR-80) | **Not approved. The owner will review it separately.** The `information-and-legal` scenarios that pin README headings and sentences stay provisional until then |
+| Open question 1: browser Back during practice | **Still open.** The record gave no recommendation. Proposal: Back acts like "Üben beenden" (leave without a dialog, checked answers kept, FR-21), consistent with F-6 covering only the exam |
+| Open question 4: copy fixes | **Still open.** The record gave no recommendation. Proposal: singular "1 Frage ist noch nicht beantwortet. Sie zählt als falsch."; hide the S9 progress note when the exam had 0 given answers |
+
 ## G2
 
 | Criterion (`.project-factory/checklists/quality-gates.md` § G2) | Status | Evidence |
