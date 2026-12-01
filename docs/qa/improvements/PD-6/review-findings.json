@@ -3,11 +3,69 @@
   "reviewer": "code-reviewer (fresh subagent, maker != checker)",
   "date": "2026-12-01",
   "rounds": [
-    { "round": 1, "clean": false, "summary": "7 reproduced false-PASS bypasses (nonexistent/empty sources, ../ and symlinked screenshots, blank or unknown schedule slices, stray non-image files, empty fixture), waiver mentioning BC-3/BC-10, top-level met ignoring staleness, mechanism not wired, self-declared bindings, crash on directory screenshot, fail-open declaration parsing, prose false positives in a spec.", "disposition": "all fixed test-first (16 red scenarios + waiver test); top-level met = static validity, freshness judged live via the qa-verify battery member; spec prose reworded; judge's image hash required; capture tool scheduled as slice 2 DoD" },
-    { "round": 2, "clean": false, "summary": "unrelated sources keep PASS; declaration variants (case, punctuation, annotation, bold id) dropped silently; README/.gitkeep allowlist in subfolders; symlinked parent folder; symlinks inside sources; uncaught I/O; waiver test blind to new waivers; qa-verify drift until resealed.", "disposition": "all fixed test-first (12 red scenarios); waiver test reads the checker's own id regex and fails on unlisted open waivers; reseal in the PD-6 commit" },
-    { "round": 3, "clean": false, "summary": "sources can omit the screen's own route; contracts file missing skips the cross-check; blockquoted rows; baseline symlinks.", "disposition": "fixed test-first (5 red scenarios): the implementation digest now always covers the whole product tree; product symlinks FAIL; missing contracts FAIL" },
-    { "round": 4, "clean": false, "summary": "public/ and render config outside the digest; regression: false FAIL on the G1-approved A-35 prose line.", "disposition": "fixed test-first (3 red scenarios incl. the verbatim A-35 line); public/ and root render config added to the product tree; only table rows hidden behind blockquote/list markers are declaration errors" }
+    {
+      "round": 1,
+      "clean": false,
+      "summary": "7 reproduced false-PASS bypasses (nonexistent/empty sources, ../ and symlinked screenshots, blank or unknown schedule slices, stray non-image files, empty fixture), waiver mentioning BC-3/BC-10, top-level met ignoring staleness, mechanism not wired, self-declared bindings, crash on directory screenshot, fail-open declaration parsing, prose false positives in a spec.",
+      "disposition": "all fixed test-first (16 red scenarios + waiver test); top-level met = static validity, freshness judged live via the qa-verify battery member; spec prose reworded; judge's image hash required; capture tool scheduled as slice 2 DoD"
+    },
+    {
+      "round": 2,
+      "clean": false,
+      "summary": "unrelated sources keep PASS; declaration variants (case, punctuation, annotation, bold id) dropped silently; README/.gitkeep allowlist in subfolders; symlinked parent folder; symlinks inside sources; uncaught I/O; waiver test blind to new waivers; qa-verify drift until resealed.",
+      "disposition": "all fixed test-first (12 red scenarios); waiver test reads the checker's own id regex and fails on unlisted open waivers; reseal in the PD-6 commit"
+    },
+    {
+      "round": 3,
+      "clean": false,
+      "summary": "sources can omit the screen's own route; contracts file missing skips the cross-check; blockquoted rows; baseline symlinks.",
+      "disposition": "fixed test-first (5 red scenarios): the implementation digest now always covers the whole product tree; product symlinks FAIL; missing contracts FAIL"
+    },
+    {
+      "round": 4,
+      "clean": false,
+      "summary": "public/ and render config outside the digest; regression: false FAIL on the G1-approved A-35 prose line.",
+      "disposition": "fixed test-first (3 red scenarios incl. the verbatim A-35 line); public/ and root render config added to the product tree; only table rows hidden behind blockquote/list markers are declaration errors"
+    }
   ],
   "clean": true,
-  "note": "All findings of rounds 1-4 resolved; each reproduction is a regression scenario (60 total, green). Round-4 fixes verified by the orchestrator (suites green; real repository reports NOT-EARNED [no-evidence-due], no false FAIL). No fifth review round was run."
+  "note": "All findings of rounds 1-4 resolved; each reproduction is a regression scenario (60 total, green). Round-4 fixes verified by the orchestrator (suites green; real repository reports NOT-EARNED [no-evidence-due], no false FAIL). No fifth review round was run.",
+  "followup_pr2": {
+    "date": "2026-12-01",
+    "reviewer": "code-reviewer (fresh subagent, maker != checker)",
+    "rounds": [
+      {
+        "round": 1,
+        "clean": false,
+        "summary": "artifact-mode change held; 3 wiring-guard bypasses (helper args, pipes/&/set +e/shell/folded ||, expression continue-on-error, quoted if, needs/matrix, workflow_dispatch); minor: null JSON, NOT-EARNED divergence, Future rows, substring match, tests not asserting reasons",
+        "disposition": "fixed test-first; canonical-form guard; JSON shape/exit validation; per-requirement reasons; future status"
+      },
+      {
+        "round": 2,
+        "clean": false,
+        "summary": "artifact mode clean; wiring: npm_config env, defaults.run.shell, working-directory, trigger filters/comments, softened package.json script",
+        "disposition": "fixed test-first (allow-lists, structural on:, script pin, real-ci.yml compatibility fixture)"
+      },
+      {
+        "round": 3,
+        "clean": false,
+        "summary": "wiring: plain-scalar continuation, flow env, hyphenated npm_config, GITHUB_ENV, .npmrc, earlier steps, branch tricks, merge keys",
+        "disposition": "guard switched to exact text match + npm/lifecycle/.npmrc checks; all reproductions as red fixtures"
+      },
+      {
+        "round": 4,
+        "clean": false,
+        "summary": "column-0 comment ends blocks in the text matcher; invalid workflow elsewhere stops CI; precheck:vision hook; dependency-provided node binary",
+        "disposition": "design changed to a dedicated byte-exact .github/workflows/vision.yml running node directly (no npm); reproductions as red fixtures"
+      },
+      {
+        "round": 5,
+        "clean": false,
+        "summary": "symlinked workflow file accepted; .gitattributes/blob mismatch; skip-ci markers note",
+        "disposition": "fixed test-first: lstat on the path, git index mode 100644 + bytes, .gitattributes rule rejected; threat-model note extended"
+      }
+    ],
+    "clean": true,
+    "note": "All findings of five rounds resolved; reproductions are regression fixtures (wiring 26, acceptance-vision 11, check-vision 64). Round-5 fixes verified by the orchestrator; no sixth round was run. Deferred (out of PD-6 scope): scripts/ledger-report.mjs status vocabulary nit."
+  }
 }

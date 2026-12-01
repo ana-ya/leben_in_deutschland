@@ -205,6 +205,7 @@ Covers: FR-80, NFR-41
 - **WHEN** the attribution check reads it (whitespace normalised)
 - **THEN** it contains the heading `## Disclaimer`
 - **AND** it contains "is not affiliated with or endorsed by BAMF."
+- **AND** it contains "Questions, answers and the catalogue version may be outdated or contain errors."
 - **AND** it contains "To prepare for the test, use BAMF's official materials" and the URL `https://www.bamf.de/DE/Themen/Integration/ZugewanderteTeilnehmende/OnlineTestcenter/online-testcenter-node.html`
 
 #### Scenario: (d) Known limitations

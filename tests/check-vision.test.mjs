@@ -387,6 +387,38 @@ const cases = [
       const p = project({ reqs: `${REQS}${A35_LINE}\n` });
       return p;
     }, expect: { status: 1, result: "NOT-EARNED", tag: "[no-evidence-due]", tagLevel: "NOT-EARNED" } },
+  // ---- PR #2 review ----
+  { name: "package-lock.json changed after the verdict (dependency change): NOT-EARNED [stale-implementation]", setup: () => {
+      const p = project({ archived: ["add-app-shell"] }); p.put("package.json", '{"name":"x"}\n'); p.put("package-lock.json", '{"lockfileVersion":3,"packages":{"node_modules/react":{"version":"19.0.0"}}}\n');
+      writeReport(p, [entry(p, { id: "s2-shell", slice: 2, requirements: ["NFR-16"] })]);
+      p.put("package-lock.json", '{"lockfileVersion":3,"packages":{"node_modules/react":{"version":"19.1.0"}}}\n');
+      return p;
+    }, expect: { status: 1, result: "NOT-EARNED", tag: "[stale-implementation]" } },
+  { name: "package.json changed after the verdict: NOT-EARNED [stale-implementation]", setup: () => {
+      const p = project({ archived: ["add-app-shell"] }); p.put("package.json", '{"name":"x","dependencies":{"react":"19.0.0"}}\n');
+      writeReport(p, [entry(p, { id: "s2-shell", slice: 2, requirements: ["NFR-16"] })]);
+      p.put("package.json", '{"name":"x","dependencies":{"react":"19.1.0"}}\n');
+      return p;
+    }, expect: { status: 1, result: "NOT-EARNED", tag: "[stale-implementation]" } },
+  { name: "--json: shape, per-requirement status, exit code, nothing else on stdout", setup: () => {
+      const p = project({ archived: ["add-app-shell"] });
+      writeReport(p, [entry(p, { id: "s2-shell", slice: 2, requirements: ["NFR-16"] })]);
+      return p;
+    }, run: (dir) => {
+      const r = spawnSync("node", ["scripts/check-vision.mjs", "--json"], { cwd: dir, encoding: "utf8" });
+      let j = null;
+      try { j = JSON.parse(r.stdout); } catch { /* not JSON */ }
+      const ok = j && j.result === "PASS" && r.status === 0 && j.requirements["NFR-16"]?.status === "pass" && j.requirements["FR-4"]?.status === "not-due" && Array.isArray(j.failures) && Array.isArray(j.notEarned);
+      return { status: ok ? 0 : 1, out: `${r.stdout}`, result: ok ? "PASS" : "FAIL" };
+    }, expect: { status: 0, result: "PASS" } },
+  { name: "--json: Future-phase vision-verify rows are reported with status future", setup: () => project({ reqs: `${REQS}| FR-99 | Future | X | Y. | verify: vision-verify |\n`, contracts: ["FR-4", "FR-16", "NFR-16", "FR-99"] }),
+    run: (dir) => {
+      const r = spawnSync("node", ["scripts/check-vision.mjs", "--json"], { cwd: dir, encoding: "utf8" });
+      let j = null;
+      try { j = JSON.parse(r.stdout); } catch { /* not JSON */ }
+      const ok = j && j.requirements["FR-99"]?.status === "future";
+      return { status: ok ? 0 : 1, out: r.stdout, result: ok ? "PASS" : "FAIL" };
+    }, expect: { status: 0, result: "PASS" } },
   { name: "only slice 2 archived, its evidence present: PASS (slice 5 obligations not yet due)", setup: () => {
       const p = project({ archived: ["add-app-shell"] });
       writeReport(p, [entry(p, { id: "s2-shell", slice: 2, requirements: ["NFR-16"] })]);
@@ -399,7 +431,7 @@ for (const c of cases) {
   let p;
   try {
     p = c.setup();
-    const r = run(p.dir);
+    const r = c.run ? c.run(p.dir) : run(p.dir);
     const tagLevel = c.expect.tagLevel ?? (c.expect.result === "NOT-EARNED" ? "NOT-EARNED" : "FAIL");
     const tagOk = !c.expect.tag || new RegExp(`^${tagLevel}\\s+${c.expect.tag.replace(/[[\]]/g, "\\$&")}`, "m").test(r.out);
     const ok = r.status === c.expect.status && r.result === c.expect.result && tagOk;

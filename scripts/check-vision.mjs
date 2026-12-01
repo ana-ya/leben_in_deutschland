@@ -21,7 +21,12 @@
 //   5. CURRENT IMPLEMENTATION — declared sources must be repo-relative product paths that exist,
 //      contain files and no symlinks [binding]; implementationDigest must equal the digest of the
 //      WHOLE product tree (app, src, lib, components, messages, theme), else NOT-EARNED
-//      [stale-implementation] — the tree also includes public/ and render-affecting root config.
+//      [stale-implementation] — the tree also includes public/, render-affecting root config and the
+//      dependency manifests (package.json, package-lock.json).
+//   8. SHARED LIVE RESULT — `--json` prints the same verdict as JSON with a per-requirement live
+//      status (pass | not-due | not-earned) plus global failures. check-acceptance-methods
+//      --mode=artifact (G4/G6/G7 via gate-status) uses it for vision-verify instead of trusting the
+//      report's top-level "met", so every gate rejects stale evidence the same way.
 //      Any code change stales every verdict — re-capture and re-judge.
 //   6. SYNTHETIC DATA ONLY (A-35) — dataset is "synthetic-fixture" [a35-dataset]; content/fixture
 //      is a directory with files [a35-fixture] whose digest equals fixtureDigest [stale-fixture];
@@ -39,7 +44,7 @@
 // Digest rule (also printed by --digest for capture tooling): sha256 over the sorted lines
 // "<repo-relative path>\0<sha256(file)>\n" of every file under the paths (node_modules/.git skipped).
 // Regression: tests/check-vision.test.mjs. Gate-bearing (scripts/check-*): integrity-locked.
-import { existsSync, readFileSync, readdirSync, statSync, lstatSync, realpathSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, lstatSync, realpathSync } from "node:fs";
 import { join, resolve, relative, isAbsolute, sep } from "node:path";
 import { createHash } from "node:crypto";
 
@@ -60,6 +65,8 @@ const ALLOWED_IN_VISION_DIR = new Set([`${VISION_DIR}/README.md`]); // top-level
 // change therefore makes every verdict stale until re-captured and re-judged — strict on purpose.
 const PRODUCT_TREE = [
   "app", "src", "lib", "components", "messages", "public", "design/klar/klar-theme.css",
+  // dependency manifests: a changed dependency is a changed implementation (PR #2 review)
+  "package.json", "package-lock.json",
   // render-affecting root config (only those that exist are folded in)
   "next.config.ts", "next.config.mjs", "next.config.js", "postcss.config.mjs", "postcss.config.js",
   "tailwind.config.ts", "tailwind.config.js", "tsconfig.json",
@@ -306,6 +313,7 @@ if (!visionDirOk) add("FAIL", "[a35-location]", `${VISION_DIR} resolves outside 
 const productLinks = productSymlinks();
 if (productLinks.length && entries.length) add("FAIL", "[binding]", `product code contains symlink(s) ${productLinks.slice(0, 3).join(", ")} — code behind a symlink would escape the implementation digest`);
 const validFor = new Set();
+const entryIssues = []; // { slice, requirements, issues: ["[tag] msg"] } — feeds per-requirement reasons in --json
 let allValid = entries.length > 0; // static validity: no FAIL-level finding on any entry (staleness is NOT-EARNED, judged live)
 const referenced = new Set();
 for (const e of entries) {
@@ -354,6 +362,7 @@ for (const e of entries) {
     add("FAIL", "[binding]", `${label}: could not be checked (${err.code ?? err.message})`);
   } finally {
     const mine = findings.slice(before);
+    if (Array.isArray(e?.requirements)) entryIssues.push({ slice: e.slice, requirements: e.requirements, issues: mine.map((f) => `${f.tag} ${f.msg}`) });
     if (mine.some((f) => f.level === "FAIL")) allValid = false;
     if (!mine.length) for (const id of e.requirements) validFor.add(`${id}|${e.slice}`);
   }
@@ -387,8 +396,9 @@ for (const [id, s] of due) {
 }
 
 // ---------- 6. verdict ----------
+const JSON_OUT = argv.includes("--json");
 const productCode = ["app", "src", "lib", "server", "packages"].some((d) => filesUnder(d).some((f) => /\.(tsx?|jsx?|mjs|cjs)$/.test(f)));
-for (const f of findings) console.log(`${f.level.padEnd(10)} ${f.tag} ${f.msg}`);
+if (!JSON_OUT) for (const f of findings) console.log(`${f.level.padEnd(10)} ${f.tag} ${f.msg}`);
 const has = (lvl) => findings.some((f) => f.level === lvl);
 let result;
 if (has("FAIL")) result = "FAIL";
@@ -396,8 +406,31 @@ else if (has("NOT-EARNED")) result = "NOT-EARNED";
 else if (due.length > 0) result = "PASS";
 else if (productCode) {
   result = "NOT-EARNED";
-  console.log("NOT-EARNED [no-evidence-due] product code exists but no vision evidence is due yet (no archived slice owes any) — nothing is verified, so this is not a pass");
+  if (!JSON_OUT) console.log("NOT-EARNED [no-evidence-due] product code exists but no vision evidence is due yet (no archived slice owes any) — nothing is verified, so this is not a pass");
 } else result = "SKIP-pending";
+if (JSON_OUT) {
+  // Per-requirement live status, phase-aware: not-due until a scheduled slice is archived.
+  const requirements = {};
+  for (const id of declared) {
+    const pairs = due.filter(([d]) => d === id);
+    const slices = schedule.get(id) ?? [];
+    let status = "not-due";
+    const reasons = [];
+    for (const [, s] of pairs) {
+      if (validFor.has(`${id}|${s}`)) continue;
+      const own = entryIssues.filter((x) => x.slice === s && x.requirements.includes(id)).flatMap((x) => x.issues);
+      reasons.push(...(own.length ? own : [`[missing-evidence] ${id} for slice ${s}: no valid, met vision verdict`]));
+    }
+    if (pairs.length) status = reasons.length ? "not-earned" : "pass";
+    requirements[id] = { status, dueSlices: pairs.map(([, s]) => s), scheduledSlices: slices, reasons };
+  }
+  // Future-phase declarations are reported, never due in the MVP.
+  for (const id of declaredAll) if (!(id in requirements)) requirements[id] = { status: "future", dueSlices: [], scheduledSlices: [], reasons: [] };
+  const failuresOut = findings.filter((f) => f.level === "FAIL").map((f) => `${f.tag} ${f.msg}`);
+  const notEarned = findings.filter((f) => f.level === "NOT-EARNED").map((f) => `${f.tag} ${f.msg}`);
+  console.log(JSON.stringify({ result, failures: failuresOut, notEarned, requirements }, null, 2));
+  process.exit(result === "PASS" || result === "SKIP-pending" ? 0 : 1);
+}
 console.log(`\nScope: ${declared.length} declared requirement(s), ${due.length} due (requirement, slice) pair(s), ${entries.length} report entr${entries.length === 1 ? "y" : "ies"}`);
 console.log(`Result: ${result}`);
 process.exit(result === "PASS" || result === "SKIP-pending" ? 0 : 1);
