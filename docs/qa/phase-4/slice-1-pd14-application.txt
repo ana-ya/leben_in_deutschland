@@ -1,0 +1,8 @@
+Owner explicitly selected Approve PD-14 as proposed, 2026-12-02.
+The saved patch did not apply due to lock adaptation context; applied exactly the approved two CI lines and regenerated the lock using --init-lock preserving all old adaptations.
+Locked 27 gate-bearing file(s) into factory-lock.json (gitHead: 771d6cdc49bc38b46bf77e3280e67bd80aabebbc).
+Scope: 27 locked file(s)
+Result: PASS, 1 warning(s)
+WARN  [lock] existing factory-lock.json superseded — re-locking is a post-adaptation-G0 / approved-improvement action, not routine.
+
+Verified: 27 entries; all24 other existing hashes unchanged; checker scripts unchanged. No approval of global G4 waiver. Independent review/PD14 commit pending specialist availability.

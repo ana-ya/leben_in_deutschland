@@ -72,6 +72,8 @@ jobs:
         run: npm run test:coverage
       - name: Coverage ratchet
         run: node scripts/check-coverage-ratchet.mjs
+      - name: Eval ratchet
+        run: node scripts/check-eval-ratchet.mjs
       - name: Integration tests (real-DB once a persistence slice lands)
         run: npm run test:integration
       - name: Install Playwright browsers

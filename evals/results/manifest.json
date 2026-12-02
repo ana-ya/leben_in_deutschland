@@ -1,0 +1,27 @@
+{
+  "generatedAt": "2026-12-02T00:27:07.428022+00:00",
+  "kind": "eval",
+  "results": [
+    {
+      "id": "eval-content-missing-source-pdf",
+      "dimension": "error-clarity",
+      "proof": "FR-84",
+      "score": 100,
+      "pass": true
+    },
+    {
+      "id": "eval-content-hash-mismatch",
+      "dimension": "error-clarity",
+      "proof": "FR-84",
+      "score": 100,
+      "pass": true
+    },
+    {
+      "id": "eval-content-unresolved-answers",
+      "dimension": "error-clarity",
+      "proof": "FR-89",
+      "score": 100,
+      "pass": true
+    }
+  ]
+}
