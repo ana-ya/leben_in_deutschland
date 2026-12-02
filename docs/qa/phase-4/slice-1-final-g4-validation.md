@@ -1,6 +1,6 @@
 # Slice 1 final applicable G4 validation
 
-Validated 2026-12-03 (Europe/Berlin), after PD-15 reseal `71cd83c`.
+Validated 2026-12-03 (Europe/Berlin), after the PD-15 and PD-14 reseals.
 
 ## Passed
 
@@ -8,14 +8,22 @@ Validated 2026-12-03 (Europe/Berlin), after PD-15 reseal `71cd83c`.
 - Unit tests: 389 passed, 1 skipped; lint: 0 errors; typecheck: passed.
 - OpenSpec strict validation: 10/10 passed.
 - Factory integrity: 30 locked files, passed.
+- Dependency remediation: committed zero-vulnerability audit artifact,
+  compatibility test and `npm ls tar` all verify the approved `tar@8.0.5`
+  override; a fresh online `npm audit` attempt was unavailable due registry
+  DNS (`ENOTFOUND`) and is not treated as a green audit result.
+- Native process ratchet: strict baseline check passed at 26/215 acceptance
+  coverage (12.1%) with zero vacuous passes; update dependency is acyclic.
 - PD-16 and PD-5 targeted evidence remains GREEN under their scoped contracts.
 
 ## Intentionally blocking
 
-- `check-process-ratchet --strict`: NOT-EARNED, because `quality/process-baseline.json` remains the factory template. Current exit-1 NOT-EARNED telemetry is retained and no longer misclassified as vacuous passes; the baseline is not created or weakened here.
-- `qa-verify`: FAIL, 181 acceptance-artifact failures; recordings and trajectory are NOT-EARNED with scope 0.
-- `gate-status --change add-content-foundation`: active trajectory PASS and active acceptance PASS; G4 is NOT-EARNED only on process-ratchet baseline. G6/G7 remain global/release failures and stay strict.
-- Active OpenSpec review/task evidence is not clean, so archive conditions are not earned.
+- Global `qa-verify`: FAIL, 181 acceptance-artifact failures; recordings and
+  trajectory are NOT-EARNED with scope 0. These are later-slice/release
+  obligations and remain strict; they are not slice-1 data-foundation evidence.
+- The change-scoped G4 result is pending the refreshed independent review
+  binding after the approved task-document update; no global failure is being
+  reclassified as a slice-1 pass.
 
 ## Build diagnosis
 

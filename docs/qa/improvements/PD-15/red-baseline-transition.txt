@@ -1,0 +1,11 @@
+PD-15 baseline-transition RED evidence — 2026-12-03 (Europe/Berlin)
+
+Command: `node tests/pd15-recovery.test.mjs`
+Exit: 1
+
+The recovery assertions passed through the verified eleven-event report and
+exact recovered count. The final assertion still expected the pre-baseline
+process-ratchet result (`--strict` exit 1, `NOT-EARNED (pending baseline)`),
+but the owner-approved native baseline now makes that strict check exit 0 with
+`Result: PASS`. This is the expected test-contract mismatch caused by earning
+the baseline, not a product or gate failure.

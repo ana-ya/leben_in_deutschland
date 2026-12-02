@@ -6,7 +6,8 @@
     "code-reviewer",
     "security-reviewer",
     "spec-compliance-auditor",
-    "fresh slice1_final_review checker"
+    "fresh slice1_final_review checker",
+    "fresh pd16_review_now checker"
   ],
   "blockers": 0,
   "findings": [
@@ -333,28 +334,46 @@
       "note": "current-state.md updated (task 5.4)",
       "status": "fixed",
       "evidence": "docs/qa/phase-4/slice-1-review-r2-spec.md"
+    },
+    {
+      "id": "PB-1",
+      "source": "fresh pd16_review_now checker",
+      "severity": "major",
+      "disposition": "fix",
+      "status": "fixed",
+      "note": "PD-15 recovery test hardcodes missing-baseline result and fails after earned baseline update.",
+      "evidence": "docs/qa/phase-4/slice-1-prearchive-independent-review.md"
     }
   ],
   "generatedBy": "review-gate (Codex orchestration; independent reviewer agents)",
   "scope": "add-content-foundation",
   "baseRef": "6ae2f7e",
   "headRef": "1c4843b + current validated tree",
-  "generatedAt": "2026-12-02T23:30:08Z",
+  "generatedAt": "2026-12-02T23:47:52.576Z",
   "reviewBinding": {
-    "generatedAt": "2026-12-02T23:30:08Z",
+    "generatedAt": "2026-12-02T23:47:52.576Z",
     "maker": "Codex implementation session",
-    "reviewer": "fresh slice1_final_review checker",
+    "reviewer": "fresh pd16_review_now checker",
     "sources": {
       "openspec/changes/add-content-foundation/design.md": "9732f0ff52ace52872cd96ebb401311ce69da73a91cf4b3a5585c9d5adc6319a",
-      "openspec/changes/add-content-foundation/tasks.md": "66db5c86e3ad8e903f7c36f85a28a3ec2de3984367ab344731b2e8b495ddb70e",
-      "tests/pd15-recovery.test.mjs": "22784860ee444be6552e4ba27ab06fae14399f056317a2460b3bfaac5a70afae"
+      "openspec/changes/add-content-foundation/tasks.md": "cf58c537c6a814c8b73a0fb995c2aed6d748303e30acc09fe603934cefa79928",
+      "tests/pd15-recovery.test.mjs": "2f43c3bdce69701548b6916e310c3c69c4278c65a72cd33526227b559ee4c2bb"
     },
     "reports": [
-      {"path":"docs/qa/phase-4/slice-1-prearchive-independent-review.md","sha256":"e48e172c628366a9ac50ef6fb2f866c68c6f126e3575fd9eba17b5047a44e1a0"}
+      {
+        "path": "docs/qa/phase-4/slice-1-prearchive-independent-review.md",
+        "sha256": "6613899e2afc9ebe2575ebb3185213b984181945b7864ca86de92fba62a4e123"
+      }
     ],
     "lifecycleTasks": [
-      {"id":"6.12","kind":"archive"},
-      {"id":"6.13","kind":"post-archive"}
+      {
+        "id": "6.12",
+        "kind": "archive"
+      },
+      {
+        "id": "6.13",
+        "kind": "post-archive"
+      }
     ]
   },
   "dimensions": {

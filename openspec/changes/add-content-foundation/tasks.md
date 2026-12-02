@@ -482,6 +482,9 @@ before 7.1 is recorded red. `red-evidence.txt` (§2) stays as executed and is no
 - Task 6.8: traceability exit0, but trajectory has 0 archived slices (SKIP-pending, not PASS).
 - Tasks 6.6 and 6.10 step11: both default and fixture production builds blocked by Turbopack worker
   port EPERM; even the escalation retry failed. Evidence: `docs/qa/phase-4/slice-1-build-evidence.txt`.
+- The initial process-ratchet baseline was then earned through the native update sequence (26/215
+  acceptance coverage, zero vacuous passes) and resealed under the approved PD-14 adaptation;
+  see `docs/qa/phase-4/slice-1-process-baseline-evidence.md`.
   Remaining real-data smoke steps were executed in an isolated temporary local git repository, leaving
   the primary index/dataset unchanged; `smoke-evidence.txt`. No real-content commit succeeded.
 - Tasks 7.4/6.11/6.12 remain unchecked: review rechecks ran, but dependency audit is still red

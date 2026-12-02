@@ -1,6 +1,6 @@
 {
-  "createdAt": "2026-12-02T23:36:43.008Z",
-  "gitHead": "3c5a5a763f2e80925120aaff2097f5e63b7afe87",
+  "createdAt": "2026-12-02T23:44:13.050Z",
+  "gitHead": "bd6db7727d7c98bcd1101614dcb3d2d9667b5e73",
   "files": {
     ".claude/workflows/eval-suite.js": "f93c99d868b812cfa7412927f52b62d1042525396a9d0265f16cfe435b9c6098",
     ".claude/workflows/review-gate.js": "7295d8e94ba347213120b9d190b9ebbb88dee373173cfc7daba2114b726ca76b",
@@ -13,7 +13,7 @@
     ".github/workflows/ci.yml": "a46d0bf61db98e8ebd5e6bb594a5abb797333a1dbf1484d7450f462c293ef94f",
     "quality/coverage-baseline.json": "6d783e451df6eb5c14686017e8a7ea2f69d92597dd94f86c572673ab70e3f29a",
     "quality/eval-baseline.json": "5184adf1ba8d867d80d78dc4ff57b880d364e251a78f9d2cae83c9e9e2a22e5a",
-    "quality/process-baseline.json": "c4138cf68d31420931034e59d580cc4db6fdd08550de95347c7396bd9b2923d5",
+    "quality/process-baseline.json": "edb67b925176c1264ccb458809eee4a5c1f63d49bb201cba40c0e3fba74ddcfe",
     "quality/telemetry.config.json": "98276dbbd18f9d694f3378aed7ecc042439d99c8e292bb3caeed7a833005835b",
     "scripts/check-a11y.mjs": "25930dd0eefb2b70c4ca9b2733e89b712def89120f1b41ff2a215cc52a480f51",
     "scripts/check-acceptance-methods.mjs": "4484bace7c65c24edcc481c1cdb603e4b2e6720c864796c821cc0ab07f050d77",
@@ -34,6 +34,7 @@
     "scripts/qa-verify.mjs": "98e4e0fd5c2be3ee98e6200f1a61ef5e1904429c81b9fe7fdec9a0d97b4527c2"
   },
   "adaptations": [
-    "PD-15 recovered-count field reports only exact verified historical IDs; current exit-1 telemetry remains unresolved"
+    "PD-15 recovered-count field reports only exact verified historical IDs; current exit-1 telemetry remains unresolved",
+    "PD-14 earned initial process-ratchet baseline from native measured update; thresholds and gates unchanged"
   ]
 }

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-02T23:36:22.279Z",
+  "generatedAt": "2026-12-02T23:47:41.414Z",
   "ledger": {
     "path": "trace/ledger.jsonl",
     "present": true,
-    "eventCount": 269,
+    "eventCount": 279,
     "malformedLines": 0
   },
   "productCodePresent": true,
@@ -85,17 +85,17 @@
         "retries": 5
       },
       "gate-status": {
-        "runs": 23,
-        "failures": 22,
-        "retries": 21
+        "runs": 26,
+        "failures": 25,
+        "retries": 24
       },
       "pre-commit": {
-        "runs": 94,
+        "runs": 97,
         "failures": 4,
         "retries": 4
       },
       "commit-msg": {
-        "runs": 89,
+        "runs": 92,
         "failures": 0,
         "retries": 0
       },
@@ -978,9 +978,9 @@
       "total": 181
     },
     "uncommittedWork": {
-      "dirtyStreakEvents": 269,
+      "dirtyStreakEvents": 279,
       "since": "2026-11-30T00:58:46.281Z",
-      "ageMs": 254250421
+      "ageMs": 254912890
     },
     "corrections": {
       "total": 5,
