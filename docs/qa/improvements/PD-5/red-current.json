@@ -1,0 +1,14 @@
+{
+  "phase": "RED before root implementation",
+  "testCommand": "node --test tests/pd5-trajectory.test.mjs",
+  "exitCode": 1,
+  "tests": 26,
+  "passed": 18,
+  "failed": 8,
+  "sources": {
+    "scripts/check-trajectory.mjs": "425e584d4f3618871110440b65e05b3890aaff395fefc4697aa0b0ea1c166cfb",
+    "scripts/hooks-pre-commit.mjs": "c95bf5d008deb9c91f89ab36ff119573e6b00f0d49015688fcff946d993f8dd6",
+    "tests/pd5-trajectory.test.mjs": "83ef136dda06d442a488b9ca46fb15b8ab7be90d6b3f0a4f84fa95ca525c41ae"
+  },
+  "scope": "Persistent tests against byte-identical current root producer and actual local hook stage5. No candidate installed; no archive/release clearance."
+}

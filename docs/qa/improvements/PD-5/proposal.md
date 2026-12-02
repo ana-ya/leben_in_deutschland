@@ -23,3 +23,11 @@ Run from repository root: `node docs/qa/improvements/PD-15/run-regression.mjs`. 
 Executed: unchanged original empty product scope prints PASS/exit0 (RED); candidate default and release print NOT-EARNED/exit1 across stdout/report/JSON; pre-build pending exits0 and pre-build release exits1; earned nonempty archive with real temporary Git trailer passes release; unclean archive fails release. Hook function is executed in isolation with mocked subprocess/read inputs: precise empty pending allowed, unknown result/missing JSON/real failures/nonempty failures rejected. This does not claim the entire precommit stack or repository battery ran against installed changes. No product/UI changes; no new tests are auto-collected from proposal filenames.
 
 Rollback after an approved landing: revert that focused implementation commit including its seal/test changes; restore the pinned originals only through the normal reviewed workflow. Proposal withdrawal itself needs no rollback because source mechanisms remain unchanged.
+
+## Owner authorization and native RED checkpoint (2026-12-02)
+
+Owner approved the proposed PD5 patch and integrity reseal, conditional on local commits not weakening
+archive/release gates. Persistent tests now execute the root mechanisms. Executed RED before root
+implementation:26cases,8failed/18presatisfied controls; `red-evidence-current.txt`, `red-current.json`.
+The root producer/hook hashes remain original. These test/evidence files are committed before
+implementation; proposal prototypes remain separate and were never installed as a gate.
