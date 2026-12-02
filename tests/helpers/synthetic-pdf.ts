@@ -27,7 +27,7 @@
 import { createHash } from "node:crypto";
 import { LAND_CODES, LAND_NAMES, SPEC_PICTURE_OPTION_IDS, SPEC_QUESTION_IMAGE_IDS } from "./content-fixture.ts";
 
-export interface TextItem { str: string; x: number; y: number; bold: boolean | null }
+export interface TextItem { str: string; x: number; y: number; width?: number; fontSize?: number; bold: boolean | null }
 export interface Pixels { width: number; height: number; channels: 3; data: Uint8Array }
 export interface ImagePlacement { ref: string; x: number; y: number; width: number; height: number; pixels: Pixels }
 export interface PdfPage { page: number; items: TextItem[]; images: ImagePlacement[] }

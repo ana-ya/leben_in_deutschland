@@ -97,7 +97,14 @@ export async function extractPdf(file: string): Promise<PdfDoc> {
         } catch {
           bold = null; // font object not resolved: reported by the answer parser, never read as "not bold"
         }
-        items.push({ str: raw.str, x: raw.transform[4], y: raw.transform[5], bold });
+        items.push({
+          str: raw.str,
+          x: raw.transform[4],
+          y: raw.transform[5],
+          width: raw.width,
+          fontSize: Math.hypot(raw.transform[2], raw.transform[3]),
+          bold,
+        });
       }
 
       // ── image placements from the operator list (CTM and marked-content tracking) ──

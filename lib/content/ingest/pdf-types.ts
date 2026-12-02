@@ -6,6 +6,10 @@ export interface TextItem {
   str: string;
   x: number;
   y: number;
+  /** Advance width in PDF user-space points; optional for legacy synthetic inputs. */
+  width?: number;
+  /** Font size in PDF user-space points, derived from the text transform. */
+  fontSize?: number;
   /** true/false from the font's PostScript name; null when the name is unresolvable. */
   bold: boolean | null;
 }

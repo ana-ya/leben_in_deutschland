@@ -3,8 +3,9 @@
 // never catalogue text.
 //
 // Layout rules (verified against the catalogue's structure by counts only; see the change notes):
-// - Text items are grouped into printed lines (same page, same baseline); a line's items are joined
-//   with spaces, so a heading split into "Aufgabe" + "16" still reads "Aufgabe 16".
+// - Text items are grouped into printed lines (same page, same baseline); items with a word gap
+//   are separated by a space. Near-touching items with known widths join inside a word (F9).
+//   Items without geometry keep the legacy space join.
 // - "Teil I" starts the general part; "Teil II" the Bundesland part. A bold line equal to, or
 //   ending with, a Land name names the Land section (the catalogue prints "Fragen für das Bundesland
 //   <Land>"); Länder must follow catalogue order.
@@ -24,6 +25,7 @@
 import { LANDS, generalId, landQuestionId } from "../lands.ts";
 import { joinLines, normalizeText } from "../normalize.ts";
 import type { ImagePlacement, PdfDoc, TextItem } from "./pdf-types.ts";
+import { joinTextItems } from "./join-text-items.ts";
 
 export interface ParsedImage {
   /** `<id>` for a question image, `<id>-<n>` for option image n. */
@@ -169,7 +171,7 @@ export function parseCatalogue(doc: PdfDoc): { questions: ParsedQuestion[]; erro
         y: l.y,
         x: rest.length ? rest[0].x : l.items[0].x,
         items: rest,
-        text: normalizeText(rest.map((i) => i.str).join(" ")),
+        text: joinTextItems(rest),
         bold: rest.length > 0 && rest.every((i) => i.bold === true),
         option,
       });
