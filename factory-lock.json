@@ -1,6 +1,6 @@
 {
-  "createdAt": "2026-12-02T11:50:26.139Z",
-  "gitHead": "771d6cdc49bc38b46bf77e3280e67bd80aabebbc",
+  "createdAt": "2026-12-02T17:00:20.399Z",
+  "gitHead": "d24e4e92aacd813296e2f6b87ba1c15d224819f4",
   "files": {
     ".claude/workflows/eval-suite.js": "f93c99d868b812cfa7412927f52b62d1042525396a9d0265f16cfe435b9c6098",
     ".claude/workflows/review-gate.js": "7295d8e94ba347213120b9d190b9ebbb88dee373173cfc7daba2114b726ca76b",
@@ -24,7 +24,7 @@
     "scripts/check-recordings.mjs": "447628eccba1a88860d5b2cfb8f4fff9b09050edd0141476a31bcddc66fe3a54",
     "scripts/check-release-mode.mjs": "6ccc6a91bf49aea2bc6a06e482e2c3fbb3ac38fdb509c91557d703f21506a6b0",
     "scripts/check-traceability.mjs": "10dfdb95743c685e31f0a1cdb2d4cbef0d728315097efd93544346330250fadf",
-    "scripts/check-trajectory.mjs": "425e584d4f3618871110440b65e05b3890aaff395fefc4697aa0b0ea1c166cfb",
+    "scripts/check-trajectory.mjs": "695996c3bc271facd65df8f174d6e8762944d8e111dd9a5c8fceac07ad7eb21d",
     "scripts/check-vision.mjs": "05d3ab368b31f8d893a1b68b2e8eee7bf21a6144d82341e35914e392d919c72c",
     "scripts/check-visual-fidelity.mjs": "f6fd0816f6293c0394c3cdb57232bb72b85cebe3b40ac6b88bf0628847722504",
     "scripts/gate-status.mjs": "07617acbbd6ae513bcc7675478e920bd86ff2c765ae1b2ebc2ab27dad50e5fae",
@@ -47,6 +47,7 @@
     "scripts/check-release-mode.mjs + ci.yml release step (PD-12, owner-approved 2026-12-01): release mode cannot silently deactivate — triggers ever committed in the ancestry of HEAD (plan, OpenSpec change dir, Phase >= 4 header; bounded queries incl. merges) keep it ON; unreadable history (no work tree, shallow, failing git query, unresolvable HEAD with commits) fails closed (exit 2); the CI step propagates the exit code. Supersedes the earlier \"never switched back off\" wording above, which was false (COR-2). Proposal + red->green proof: docs/qa/improvements/PD-12/",
     "scripts/check-vision.mjs added + qa-verify battery member vision-verify (PD-6, owner-approved 2026-12-01): G3 vision-verify mechanism — verdicts bound to the current screenshot (file + judge hash) and the whole product tree, synthetic-fixture-only captures (A-35), three-valued, never a false PASS. Proposal + red->green proof + 4 review rounds: docs/qa/improvements/PD-6/",
     "PD-6 follow-up (PR #2 review, owner-approved 2026-12-01): check-vision digest includes package.json/package-lock.json and gains --json (shared live per-requirement status); check-acceptance-methods --mode=artifact judges vision-verify through it (stale evidence fails G4/G6/G7, not-due is a visible warning). Record: docs/qa/improvements/PD-6/followup-pr2-review.md",
-    "PD-14: CI invokes the existing eval ratchet after coverage; seals the independently reviewed slice-1 coverage and eval baselines without changing values, tolerances or checker logic. Proposal + isolated red/green proof: docs/qa/phase-4/slice-1-quality-baseline-proposal.md"
+    "PD-14: CI invokes the existing eval ratchet after coverage; seals the independently reviewed slice-1 coverage and eval baselines without changing values, tolerances or checker logic. Proposal + isolated red/green proof: docs/qa/phase-4/slice-1-quality-baseline-proposal.md",
+    "PD-5 (owner-approved 2026-12-02): truthful empty trajectory NOT-EARNED and narrowly verified local-milestone consumer; default/release remain blocking. RED d24e4e9 before implementation, unchanged 26-case GREEN, independent review: docs/qa/improvements/PD-5/independent-review.md."
   ]
 }

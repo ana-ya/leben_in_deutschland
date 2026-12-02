@@ -1,0 +1,19 @@
+{
+  "approved": "PD-5 paired patch and reseal; local adaptation must not weaken archive/release",
+  "redCommit": "d24e4e9",
+  "redTestSha256": "83ef136dda06d442a488b9ca46fb15b8ab7be90d6b3f0a4f84fa95ca525c41ae",
+  "greenTests": {
+    "total": 26,
+    "pass": 26,
+    "fail": 0
+  },
+  "independentReview": "docs/qa/improvements/PD-5/independent-review.md",
+  "lockedFiles": 27,
+  "changedExistingHashes": [
+    "scripts/check-trajectory.mjs"
+  ],
+  "unchangedHashCount": 26,
+  "consumerNote": "The dispatcher is locked; scripts/hooks-pre-commit.mjs remains outside existing lock-target selection, as before. Its implementation hash is pinned in the independent review. No broader integrity-collection policy change is claimed.",
+  "resealOutput": "Locked 27 gate-bearing file(s) into factory-lock.json (gitHead: d24e4e92aacd813296e2f6b87ba1c15d224819f4).\nScope: 27 locked file(s)\nResult: PASS, 1 warning(s)\nWARN  [lock] existing factory-lock.json superseded \u2014 re-locking is a post-adaptation-G0 / approved-improvement action, not routine.\n",
+  "status": "GREEN implementation/review/reseal milestone; G4 not earned (PD15/16 remain)"
+}

@@ -131,6 +131,22 @@ for (const [domain, owners] of domainToSlices) {
 
 if (slices.length === 0) warn("slices", "no archived slices found under openspec/changes/archive/ (nothing to audit yet)");
 
+// Empty archive scope never earns PASS. Product presence / a build-phase
+// claim makes it NOT-EARNED; before that it is visibly SKIP-pending.
+function hasProductCode(dir) {
+  if (!existsSync(join(root, dir))) return false;
+  return readdirSync(join(root, dir)).some((name) => {
+    if (name.startsWith(".") || name === "node_modules") return false;
+    const rel = join(dir, name);
+    return statSync(join(root, rel)).isDirectory() ? hasProductCode(rel)
+      : /\.(m?[jt]sx?|py|go|rs|java|rb|php|vue|svelte)$/.test(name) && !/\.(test|spec|eval)\./.test(name);
+  });
+}
+const claimedPhase = Number((read("docs/current-state.md") ?? "").match(/current phase[^0-9]*(\d+)/i)?.[1]);
+const postPhase = claimedPhase >= 4 || ["app", "src", "lib", "components", "pages", "server"].some(hasProductCode);
+const emptyResult = postPhase || flags.has("--release") ? "NOT-EARNED" : "SKIP-pending";
+const result = () => failures.length ? "FAIL" : slices.length ? "PASS" : emptyResult;
+
 // ---------- outputs ----------
 const ok = (b) => (b ? "yes" : "**no**");
 const report = `# Trajectory Report (generated - do not hand-edit)
@@ -141,7 +157,7 @@ It does NOT verify test-first ordering or test integrity (not derivable from
 one-commit-per-slice history) — those are graded by the trajectory-eval workflow.
 
 Scope: ${slices.length} archived slice(s).
-Result: ${failures.length === 0 ? "PASS" : `FAIL (${failures.length} failure${failures.length === 1 ? "" : "s"})`}${warnings.length ? `, ${warnings.length} warning(s)` : ""}
+Result: ${result()}${warnings.length ? `, ${warnings.length} warning(s)` : ""}
 
 | Slice | Review evidence | Trailer commits | design+tasks | lib domains touched |
 |---|---|---|---|---|
@@ -164,6 +180,7 @@ ${warnings.length ? warnings.map((w) => `- **${w.check}**: ${w.msg}`).join("\n")
 
 const trajectory = {
   generatedBy: "scripts/check-trajectory.mjs",
+  result: result(),
   slices: rows,
   overlaps,
   failures,
@@ -185,5 +202,5 @@ for (const w of warnings) console.warn(`WARN  [${w.check}] ${w.msg}`);
 for (const f of failures) console.error(`FAIL  [${f.check}] ${f.msg}`);
 console.log(`\nScope: ${slices.length} archived slice(s)`);
 if (!flags.has("--check-fresh")) console.log(`wrote ${PATHS.reportOut} and ${PATHS.jsonOut}`);
-console.log(`Result: ${failures.length ? "FAIL" : "PASS"}${warnings.length ? `, ${warnings.length} warning(s)` : ""}`);
-process.exit(failures.length ? 1 : 0);
+console.log(`Result: ${result()}${warnings.length ? `, ${warnings.length} warning(s)` : ""}`);
+process.exit(["FAIL", "NOT-EARNED"].includes(result()) ? 1 : 0);

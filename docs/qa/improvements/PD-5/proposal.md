@@ -31,3 +31,13 @@ archive/release gates. Persistent tests now execute the root mechanisms. Execute
 implementation:26cases,8failed/18presatisfied controls; `red-evidence-current.txt`, `red-current.json`.
 The root producer/hook hashes remain original. These test/evidence files are committed before
 implementation; proposal prototypes remain separate and were never installed as a gate.
+
+## Approved implementation checkpoint (2026-12-02)
+
+Root implementation followed RED commit d24e4e9. All26 assertions remain byte-identical; GREEN26/26,
+20 existing release scenarios and full test:gates pass. The hook verdict token now correctly stops
+before the warning comma; original failed attempt1 is retained. Ten old release-fixture expectations
+were deliberately strengthened from empty-scope PASS to NOT-EARNED/exit1; no negative case removed.
+Independent review completed before reseal: `independent-review.md`. Mechanical reseal changes only
+the previously locked trajectory hash, retaining the other26 hashes; `green-current.json`.
+This does not earn empty archive scope or resolve PD15/16. No push/archive/merge/slice2.

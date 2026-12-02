@@ -1,0 +1,57 @@
+Implementation attempt1:25pass/1failure, not GREEN. Preserved before final token-parser repair. Home/temp paths sanitized.
+PD-5 tested scripts/check-trajectory.mjs SHA256 695996c3bc271facd65df8f174d6e8762944d8e111dd9a5c8fceac07ad7eb21d
+PD-5 tested scripts/hooks-pre-commit.mjs SHA256 4b8b18a5ff931fa4c1a78a102f513259d86c7963dc32e4b186c766e3abc16f83
+✔ PD-5 empty product default: NOT-EARNED on every surface, exit1 (56.614792ms)
+✔ PD-5 empty product --release: NOT-EARNED on every surface, exit1 (50.207458ms)
+✔ PD-5 build-phase claim alone makes empty scope NOT-EARNED (47.607375ms)
+✔ PD-5 pre-build empty scope is visibly SKIP-pending, exit0 (47.439167ms)
+✔ PD-5 release never accepts pre-build empty scope (47.119792ms)
+✔ PD-5 nonempty clean archive with real Git Slice trailer earns release PASS (109.760291ms)
+✔ PD-5 release rejects nonempty unclean review (110.409375ms)
+✔ PD-5 release rejects nonempty missing trailer (105.59875ms)
+✔ PD-5 release rejects nonempty incomplete process (104.964042ms)
+✔ PD-5 --check-fresh rejects missing report even with clean earned archive (105.002291ms)
+✔ PD-5 --check-fresh rejects stale report even with clean earned archive (107.094958ms)
+✔ PD-5 local consumer accepts only exact empty NOT-EARNED exit1 and states limitation (40.99425ms)
+✔ PD-5 local consumer rejects malformed JSON (40.141458ms)
+✔ PD-5 local consumer rejects missing JSON (39.447208ms)
+✔ PD-5 local consumer rejects null audit (72.412666ms)
+✔ PD-5 local consumer rejects unknown stdout (51.687167ms)
+✔ PD-5 local consumer rejects no stdout verdict (40.077875ms)
+✔ PD-5 local consumer rejects contradictory final verdict (38.478875ms)
+✔ PD-5 local consumer rejects wrong producer (39.988041ms)
+✔ PD-5 local consumer rejects unknown JSON verdict (40.967292ms)
+✔ PD-5 local consumer rejects real failures (39.853833ms)
+✔ PD-5 local consumer rejects nonempty scope (40.901667ms)
+✔ PD-5 local consumer rejects scope overlaps (42.734209ms)
+✔ PD-5 local consumer rejects missing failure array (41.343958ms)
+✔ PD-5 local consumer rejects wrong exit code (42.334542ms)
+✖ PD-5 actual producer + local consumer retain empty debt while release stays blocked (49.176208ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 25
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1613.344916
+
+✖ failing tests:
+
+test at tests/pd5-trajectory.test.mjs:154:1
+✖ PD-5 actual producer + local consumer retain empty debt while release stays blocked (49.176208ms)
+  evalmachine.<anonymous>:17
+    if (!pendingEmpty) throw new Error("pre-commit: trajectory audit failed; local commit rejected");
+                       ^
+  
+  Error: pre-commit: trajectory audit failed; local commit rejected
+      at runLocalTrajectory (evalmachine.<anonymous>:17:28)
+      at evalmachine.<anonymous>:20:1
+      at Script.runInContext (node:vm:149:12)
+      at Script.runInNewContext (node:vm:154:17)
+      at runInNewContext (node:vm:310:38)
+      at localConsumer (file://<repo>/tests/pd5-trajectory.test.mjs:113:3)
+      at TestContext.<anonymous> (file://<repo>/tests/pd5-trajectory.test.mjs:156:18)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
