@@ -9,6 +9,7 @@ import { join, relative } from "node:path";
 import { describe, expect, it } from "vitest";
 import { loadContent } from "./loader.ts";
 import { normalizeText } from "./normalize.ts";
+import { LANDS } from "./lands.ts";
 import { FIXTURE_DIR, REPO_ROOT, SPEC_PICTURE_OPTION_IDS, SPEC_QUESTION_IMAGE_IDS } from "../../tests/helpers/content-fixture.ts";
 
 const GENERATED = join(REPO_ROOT, "content", "generated");
@@ -66,8 +67,11 @@ describe.runIf(active)("generated dataset (local only)", () => {
     expect(sharedImages).toEqual([]);
   });
 
-  it("no generated string of >= 20 characters occurs in app/, components/ or lib/ (NFR-37)", () => {
-    const gen = strings(readGenerated()).map(normalizeText).filter((s) => s.length >= 20);
+  it("no generated string of >= 20 characters, except exact approved Land names, occurs in source (NFR-37)", () => {
+    // Owner 2026-12-02: these canonical names predate ingestion and are required app constants.
+    // Exempt only the whole name, never a question or longer passage containing it.
+    const names = new Set(LANDS.map((land) => normalizeText(land.name)));
+    const gen = strings(readGenerated()).map(normalizeText).filter((s) => s.length >= 20 && !names.has(s));
     expect(gen.length > 0).toBe(true);
     const src = ["app", "components", "lib"].flatMap((d) => walk(join(REPO_ROOT, d))).filter((p) => /\.(ts|tsx|js|mjs|json|md|css)$/.test(p));
     const offenders = src.filter((p) => {

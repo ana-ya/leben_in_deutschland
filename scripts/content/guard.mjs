@@ -1,7 +1,9 @@
 // Commit guard against third-party content (FR-87, FR-89; design D3, OD-3, S1-12, S1-13). Plain ESM,
-// node built-ins only, so the git hook can run it directly. It protects against ACCIDENTAL
+// node built-ins plus the canonical erasable-TypeScript Land list (Node >=22.18), so the hook runs
+// it directly. It protects against ACCIDENTAL
 // disclosure (a force-added file, a copied PDF or image, a pasted passage, a dumped key); exact
-// hashes and exact normalised word runs only — no fuzzy similarity, no allowlists, no network.
+// hashes and exact normalised word runs only — no fuzzy similarity or network. The owner-approved
+// short-option exemption covers exact names from the canonical 16-Land list only.
 //
 // Rules, in order:
 //   1. Path rules (case-insensitive): source PDFs, generated content and local files may never be
@@ -23,6 +25,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { LAND_NAMES } from "../../lib/content/lands.ts";
 
 /** @typedef {{ rule: string, test: (path: string) => boolean }} PathRule */
 /** @typedef {{ path: string, rule: string }} PathViolation */
@@ -40,7 +43,7 @@ export const PATH_RULES = [
   { rule: "content/local/**", test: (p) => p.startsWith("content/local/") },
 ];
 
-/** Folders whose files are never scanned (they are blocked by path, or are synthetic). */
+/** Folders exempt from text/answer-key scans only; hash checks cover every blob. */
 const SCAN_EXCLUDED = [/^docs\/input\/sources\//, /^content\/generated\//, /^content\/local\//, /^content\/fixture\//];
 const BINARY = /\.(png|jpe?g|gif|webp|ico|pdf|woff2?|ttf|otf|webm|mp4|zip|gz)$/i;
 const MAX_SCAN_BYTES = 5 * 1024 * 1024;
@@ -127,6 +130,8 @@ export function scanWords(s) {
 
 // ── rule 4: text scan ──
 
+const EXACT_LAND_NAMES = new Set(LAND_NAMES.map((name) => normalize(name).toLowerCase()));
+
 /**
  * Keys per window length: 8-word shingles of strings with >= 8 words, whole 2–7-word strings; each key
  * at least 20 normalised characters (OD-3). A single word is never a key.
@@ -142,19 +147,24 @@ function buildKeys(catalogue) {
     if (!m.has(key)) m.set(key, id);
     keys.set(n, m);
   };
-  const add = (text, id) => {
+  const add = (text, id, option = false) => {
     if (typeof text !== "string") return;
     const words = scanWords(text);
     if (words.length >= SHINGLE_WORDS) {
       for (let i = 0; i + SHINGLE_WORDS <= words.length; i++) put(SHINGLE_WORDS, words.slice(i, i + SHINGLE_WORDS).join(" "), id);
-    } else if (words.length >= 2) put(words.length, words.join(" "), id);
+    } else if (words.length >= 2) {
+      // Approved by the owner: a Land's exact name is public vocabulary, not a copied passage.
+      // Keep this scoped to short options; questions, alts and longer passages stay protected.
+      if (option && EXACT_LAND_NAMES.has(normalize(text).toLowerCase())) return;
+      put(words.length, words.join(" "), id);
+    }
   };
   for (const q of Array.isArray(catalogue) ? catalogue : []) {
     if (!q || typeof q.id !== "string") continue;
     add(q.text, q.id);
     if (q.image) add(q.image.alt, q.id);
     for (const o of Array.isArray(q.options) ? q.options : []) {
-      add(o?.text, q.id);
+      add(o?.text, q.id, true);
       if (o?.image) add(o.image.alt, q.id);
     }
   }
@@ -364,7 +374,7 @@ function scanBlobs({ cwd, blobs, what, log, fail }) {
     textScan = "not-run";
   } else {
     log(`image-hash check ran over ${blobs.length} ${what} file(s): ${hashViolations.filter((v) => v.kind === "generated-image").length} copy(ies)`);
-    const { files, skipped } = textFiles(blobs);
+    const { files, skipped } = textFiles(blobs.filter((b) => inScope(b.path)));
     for (const s of skipped) log(`  skipped (${s.reason}): ${s.path}`);
     textViolations = findTextViolations(files, ds.catalogue);
     answerKeyLeaks = findAnswerKeyLeaks(files, ds.answers);
@@ -390,7 +400,7 @@ export function runRepoCheck({ cwd, log }) {
   if (violations.length) log(formatPathViolations(violations));
   /** @type {Blob[]} */
   const blobs = [];
-  for (const path of tracked.filter(inScope)) {
+  for (const path of tracked) {
     const abs = join(cwd, path);
     try {
       if (existsSync(abs) && statSync(abs).isFile()) blobs.push({ path, data: readFileSync(abs) });
@@ -429,7 +439,7 @@ export function runPreCommitGuard(opts = {}) {
   if (violations.length) fail(formatPathViolations(violations));
   /** @type {Blob[]} */
   const blobs = [];
-  for (const path of staged.filter(inScope)) {
+  for (const path of staged) {
     try {
       blobs.push({ path, data: execFileSync("git", ["show", `:${path}`], { cwd, maxBuffer: 256 * 1024 * 1024 }) });
     } catch (e) {
