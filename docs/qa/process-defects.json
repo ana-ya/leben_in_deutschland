@@ -278,6 +278,13 @@
         ],
         "finding": "Persistent RED assertions retained unchanged; 26 GREEN cases and 20 CI release scenarios independently reviewed. Independent review preceded approved mechanical reseal; 27 existing targets retained, only trajectory producer hash changed. Empty product/default/release scope remains NOT-EARNED/nonzero; local milestone exception does not approve archive/release. Hook consumer remains outside existing lock-target collection, with source identity recorded in independent review.",
         "limits": "No G4/archive/merge clearance, no historical ledger disposition and no resolution of PD-15/PD-16. Historical fields and open status preserved."
+      },
+      "prearchiveApplicability2026-12-02": {
+        "evidence": "docs/qa/phase-4/pd5-prearchive-applicability.md",
+        "classification": "Unresolved PD-5 consumer/applicability facet; approved truthful-empty producer/local-hook milestone remains valid; status unchanged.",
+        "finding": "Installed G4/QA trajectory consumes archive-only default scope. An independently executed clean active-change fixture with process files and a real Slice-trailer commit still yields Scope0 NOT-EARNED/exit1 until archive. Under required prearchive gate success this creates a first-slice cycle. Native reference orders trajectory before archive, while master playbook also documents a conflicting archive-then-check sequence; neither permits silently weakening the owner constraint.",
+        "proposal": "Explicit nonempty active-change trajectory mode plus prearchive G4/QA consumer wiring and documented stage semantics; preserve default/release strictness, reject active+release, retain invalid/freshness/source-binding controls. Exact RED-first patch review and approval required before protected changes.",
+        "limits": "No root fix, clean-review claim, NOT-EARNED waiver, disposition, status resolution or archive/G4/merge clearance. Real active review is still unclean; PD-15/PD-16 remain unresolved."
       }
     },
     {

@@ -33,3 +33,13 @@ Whitespace note: the exact proposed .patch files contain mandatory single-space 
 in unified-diff syntax. Git's general whitespace diagnostic flags those embedded patch lines; they
 are retained so the reviewed patches and candidate-reproduction hashes remain exact. No source
 assertion, gate command or hook was skipped to suppress that artifact-format diagnostic.
+
+## Approved follow-up milestones — 2026-12-02
+
+- d24e4e9: executed PD5 RED regression checkpoint before root implementation (8 failing/18 controls). Evidence: `docs/qa/improvements/PD-5/red-current.json`.
+- 4187580: minimal approved PD5 producer/local-hook fix,26 unchanged GREEN cases, independent review, reseal of one existing target; archive/default/release stay strict. Evidence: `docs/qa/improvements/PD-5/green-current.json`, `docs/qa/improvements/PD-5/independent-review.md`.
+- e15c338: independently reviewed PD15 proposal-only finite recovery and immutable eleven-event provenance; no dispositions or installed recovery mechanism. Evidence: `docs/qa/improvements/PD-15/recovery-independent-review.md`.
+
+These later checkpoints supersede the earlier statement that protected root mechanisms are all unchanged: only the explicitly approved PD5 root patch/reseal has since landed. The original slice implementation's missed RED-only checkpoints remain documented separately; the new PD5 RED commit does not retroactively repair them.
+
+- 523ec1f: PD16 canonical/scenario binding audit and sanitized fresh-checkout/source-free current execution evidence. All90currentdata parts bound; no scoped checker installed. Evidence: `pd16-binding-validation.md`, `pd16-current-evidence.md`.

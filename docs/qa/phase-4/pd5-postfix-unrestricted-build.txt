@@ -1,0 +1,40 @@
+Fresh build outside sandbox port restrictions; no source/config change.
+
+> leben-in-deutschland@0.0.0 build
+> next build
+
+▲ Next.js 16.4.6 (Turbopack)
+✓ Running next.config.ts took 26ms
+- Cache Components enabled
+- Partial Prefetching enabled
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 1538ms
+  Running TypeScript ...
+  Finished TypeScript in 1983ms ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/7) ...
+  Generating static pages using 7 workers (1/7) 
+  Generating static pages using 7 workers (3/7) 
+  Generating static pages using 7 workers (5/7) 
+✓ Generating static pages using 7 workers (7/7) in 115ms
+Turbopack build encountered 1 warning:
+./
+Warning: Failed to find font override values for font `Atkinson Hyperlegible Next`
+Skipping generating a fallback font.
+
+
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /apple-icon.png
+├ ○ /icon.svg
+└ ○ /manifest.webmanifest
+
+
+○  (Static)  prerendered as static content
+
+
+EXIT: 0

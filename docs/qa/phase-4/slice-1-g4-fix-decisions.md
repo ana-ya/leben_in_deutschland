@@ -26,3 +26,17 @@ Future slices commit executed RED tests/evidence BEFORE implementation and GREEN
 
 A validated local milestone commit is not G4/archive/merge approval. Applicable gates still block
 archive and merge. No push/archive/merge/history rewrite/slice2 work was performed.
+
+## Owner decisions and native follow-up — 2026-12-02
+
+Owner approved PD5 exact paired repair/reseal conditional on strict archive/release, and approved validating the PD16 slice-scoped approach against canonical sources. PD5 has native RED d24e4e9 then GREEN4187580, independent review and approved reseal (`docs/qa/improvements/PD-5/green-current.json`). Global gates remain strict.
+
+PD16 source audit preserves every original duty but found a concrete FR85 schedule conflict requiring explicit owner reconciliation: README/ingestion prerequisite1, shell switching2, real fresh-clone S1 endpoint4 proposed. Until reconciled, no passing scoped gate is activated. Evidence: `pd16-binding-validation.md`, `docs/qa/improvements/PD-16/validated-bindings.json`. Current setup/source-free evidence is being collected independently; no later UI work is authorized.
+
+PD15 practical recovery procedure is now proposed with exact incident identities, authentic retained evidence and independent review (`docs/qa/improvements/PD-15/recovery-procedure.md`, `recovery-independent-review.md`). It proposes finite mechanism-repaired/ambiguity-retained decisions with strict prerequisites; all11 remain unresolved. No installation or historical disposition is authorized by the request to propose recovery. The existing two-file accounting candidate alone cannot clear them.
+
+### Follow-up owner schedule approval
+
+Owner explicitly approved the FR85 reconciliation after the evidence review: slice1 setup/ingestion, slice2 complete/incomplete shell, slice4 realS1. The carried-scenario design table is being amended and its binding identities independently revalidated; the exact endpoint remains required. B2/B3 current evidence gaps closed at the data-subpart level only in523ec1f (`pd16-binding-validation.md`, `pd16-current-evidence.md`). This does not claim installed scoped verification or full-MVP coverage.
+
+The independent audit also confirmed PD5's remaining active-slice applicability cycle (`pd5-prearchive-applicability.md`). Archive-only default and release still reject zero evidence correctly. A separate active audit proposal must preserve those strict semantics; no active mode has been installed or additional integrity mechanism changed.
