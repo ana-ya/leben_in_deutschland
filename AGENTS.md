@@ -17,6 +17,18 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 Use `docs/requirements.md` to understand the requirements for the project.
 
+## Git workflow and permissions
+
+- Commit autonomously at meaningful, validated local milestones, using small,
+  focused commits with descriptive Conventional Commit messages.
+- Preserve separate executed RED and GREEN commits required by Project Factory.
+- Include applicable `Slice:` trailers for slice work and `Refs: PD-x` trailers
+  for approved improvements; never invent a reference to satisfy a hook.
+- Run applicable validation before committing; never bypass hooks or quality gates.
+- Never commit secrets, restricted third-party content or generated local datasets.
+- Push, merge, force-push and history rewriting require explicit owner approval.
+- Report commit hashes, evidence and remaining blockers in handoffs.
+
 ## Project Factory (works in any tool)
 
 This project is delivered with **Project Factory**, a spec-driven multi-agent
