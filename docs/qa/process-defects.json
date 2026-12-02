@@ -53,7 +53,8 @@
     "Not read (outside the read set): .github/workflows/ci.yml, scripts/*, package.json. Every claim about those files below is taken from the QA reports that describe them, not from the files themselves.",
     "The owner approval for PD-1 ('Approve fixing F-21 before Phase 3') came to me from the orchestrator. It is not recorded in any file I read. Record it in a docs/qa file before landing.",
     "2026-12-02 fresh on-demand process audit: owner explicitly extended allowed read scope to scripts/check-acceptance-methods.mjs, scripts/check-process-ratchet.mjs, scripts/ledger-report.mjs, trace ledger and capability plan; writes extended to docs/qa/phase-4 and docs/qa/improvements. Original 13 IDs/statuses preserved. Prior notes describe prior audits, not this extended read set. No product/checker/lock/CI/ledger changes by this auditor.",
-    "Schema normalization only: PD-12/PD-13 metric.expectedMovement now copies each existing metric.target verbatim; original targets, IDs and statuses preserved. This repairs inherited missing required schema keys without claiming implementation or metric movement."
+    "Schema normalization only: PD-12/PD-13 metric.expectedMovement now copies each existing metric.target verbatim; original targets, IDs and statuses preserved. This repairs inherited missing required schema keys without claiming implementation or metric movement.",
+    "2026-12-02 independent bounded proposal audit: added proposalReview2026-12-02 annotations for PD-5/15/16 only; all IDs/statuses and historical fields preserved. Exact candidates remain uninstalled; PD15 historical11 unresolved; PD16 execution bindings unresolved. Delayed commits/TDD Git ordering are agent execution deviations, not attributed to those framework defects. Evidence: docs/qa/phase-4/slice-1-g4-fix-proposal-review.md."
   ],
   "defects": [
     {
@@ -260,6 +261,10 @@
       "audit2026-12-02": {
         "evidence": "docs/qa/phase-4/slice-1-g4-history.md",
         "finding": "Lifetime11 are all scope0/exit0 explicitly meta.status NOT-EARNED and meta.notEarned true. Do not equate every event with proven raw PASS stdout; raw trajectory PASS over zero scope remains reproduced in slice-1-resume-battery.txt:418-423. New nonempty unit/integration/eval evidence does not prove zero-scope mechanism fixed. PD-15 separates classification/recovery defect. Status stays open."
+      },
+      "proposalReview2026-12-02": {
+        "evidence": "docs/qa/phase-4/slice-1-g4-fix-proposal-review.md",
+        "finding": "Exact uninstalled producer+local-hook candidate independently exercised. Truthful empty-archive NOT-EARNED permits only a bounded local milestone; default/release still fail, real failure branch rejects. Framework producer/consumer issue, not the cause of agent commit-sequencing omission. No resolution or waiver."
       }
     },
     {
@@ -568,7 +573,11 @@
       },
       "status": "proposed",
       "correctionIds": [],
-      "proposalReadiness": "Design draft + executed unchanged-script reproduction/healthy/negative controls only. No fixed-checker red-to-green proof; no exact implementation diff approved."
+      "proposalReadiness": "Design draft + executed unchanged-script reproduction/healthy/negative controls only. No fixed-checker red-to-green proof; no exact implementation diff approved.",
+      "proposalReview2026-12-02": {
+        "evidence": "docs/qa/phase-4/slice-1-g4-fix-proposal-review.md",
+        "finding": "This annotation supersedes earlier proposal-readiness wording only: current exact two-file accounting/provenance candidate exercised in isolation. Actual legacy11 remain ambiguous and red in default/strict/release; no historical disposition, baseline or hard guard edit. Broader older proposedFix is historical, not the current approval scope. Framework metadata mismatch is distinct from agent misuse and missed commits; status unchanged."
+      }
     },
     {
       "id": "PD-16",
@@ -604,7 +613,11 @@
       },
       "status": "proposed",
       "correctionIds": [],
-      "proposalReadiness": "Proposal and 13-case unchanged-checker RED contract suite only, not implemented or owner-approved. FR85 fresh-clone S1 scenario (candidate slice4 versus shell/setup slice2) and NFR37 rendered-question scenario (candidate slice5) still need explicit approved binding; current local evidence does not settle split scenarios. No exact checker implementation diff or fixed green proof yet."
+      "proposalReadiness": "Proposal and 13-case unchanged-checker RED contract suite only, not implemented or owner-approved. FR85 fresh-clone S1 scenario (candidate slice4 versus shell/setup slice2) and NFR37 rendered-question scenario (candidate slice5) still need explicit approved binding; current local evidence does not settle split scenarios. No exact checker implementation diff or fixed green proof yet.",
+      "proposalReview2026-12-02": {
+        "evidence": "docs/qa/phase-4/slice-1-g4-fix-proposal-review.md",
+        "finding": "This annotation supersedes older 13-case readiness evidence only: current unchanged-checker regression is 17 tests/10 intended RED/7 controls; proposal consistency6/6 only. Bindings preserve215 pairs/16 current pairs/106 scenarios/120 parts; all executions unresolved. FR85 proposes README+ingest1/switch2/realS1 outcome4 requiring explicit owner amendment. No finished checker implementation or current-due success; framework applicability gap and agent misuse distinguished, status unchanged."
+      }
     }
   ]
 }

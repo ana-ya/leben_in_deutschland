@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-01T01:16:11.908Z",
+  "generatedAt": "2026-12-02T12:50:54.408Z",
   "ledger": {
     "path": "trace/ledger.jsonl",
     "present": true,
-    "eventCount": 119,
+    "eventCount": 192,
     "malformedLines": 0
   },
   "productCodePresent": true,
@@ -11,8 +11,8 @@
   "vacuousPasses": 11,
   "warningsByClass": {},
   "acceptanceCoverage": {
-    "covered": 0,
-    "declared": 222
+    "covered": 26,
+    "declared": 215
   },
   "metrics": {
     "vacuousPasses": {
@@ -126,17 +126,17 @@
         "retries": 3
       },
       "gate-status": {
-        "runs": 14,
-        "failures": 13,
-        "retries": 12
+        "runs": 15,
+        "failures": 14,
+        "retries": 13
       },
       "pre-commit": {
-        "runs": 27,
-        "failures": 2,
-        "retries": 2
+        "runs": 64,
+        "failures": 4,
+        "retries": 4
       },
       "commit-msg": {
-        "runs": 25,
+        "runs": 60,
         "failures": 0,
         "retries": 0
       },
@@ -239,9 +239,14 @@
               "redAt": "2026-11-30T12:27:25.854Z",
               "greenAt": "2026-11-30T12:43:59.116Z",
               "ms": 993262
+            },
+            {
+              "redAt": "2026-12-01T14:48:00.889Z",
+              "greenAt": "2026-12-01T15:09:03.749Z",
+              "ms": 1262860
             }
           ],
-          "avgMs": 502124,
+          "avgMs": 755703,
           "stillRed": false
         },
         "commit-msg": {
@@ -275,42 +280,22 @@
           "stillRed": false
         }
       },
-      "overallAvgMs": 502124
+      "overallAvgMs": 755703
     },
     "waivers": {
       "ledgerEvents": 0,
-      "contractWaivers": 0,
-      "total": 0
+      "contractWaivers": 8,
+      "total": 8
     },
     "claimDivergence": {
       "ledgerEvents": 0,
-      "unmetContracts": 222,
+      "unmetContracts": 181,
       "unmet": [
-        {
-          "reqId": "FR-1",
-          "method": "local-verifiable"
-        },
-        {
-          "reqId": "FR-2",
-          "method": "local-verifiable"
-        },
-        {
-          "reqId": "FR-3",
-          "method": "local-verifiable"
-        },
         {
           "reqId": "FR-4",
           "method": "a11y"
         },
         {
-          "reqId": "FR-4",
-          "method": "local-verifiable"
-        },
-        {
-          "reqId": "FR-4",
-          "method": "vision-verify"
-        },
-        {
           "reqId": "FR-5",
           "method": "e2e"
         },
@@ -325,26 +310,6 @@
         {
           "reqId": "FR-6",
           "method": "local-verifiable"
-        },
-        {
-          "reqId": "FR-7",
-          "method": "local-verifiable"
-        },
-        {
-          "reqId": "FR-7",
-          "method": "vision-verify"
-        },
-        {
-          "reqId": "FR-8",
-          "method": "local-verifiable"
-        },
-        {
-          "reqId": "FR-82",
-          "method": "local-verifiable"
-        },
-        {
-          "reqId": "FR-82",
-          "method": "vision-verify"
         },
         {
           "reqId": "FR-9",
@@ -407,10 +372,6 @@
           "method": "local-verifiable"
         },
         {
-          "reqId": "FR-16",
-          "method": "vision-verify"
-        },
-        {
           "reqId": "FR-17",
           "method": "e2e"
         },
@@ -437,10 +398,6 @@
         {
           "reqId": "FR-19",
           "method": "local-verifiable"
-        },
-        {
-          "reqId": "FR-19",
-          "method": "vision-verify"
         },
         {
           "reqId": "FR-20",
@@ -799,24 +756,12 @@
           "method": "local-verifiable"
         },
         {
-          "reqId": "FR-80",
-          "method": "vision-verify"
-        },
-        {
           "reqId": "FR-67",
           "method": "e2e"
         },
         {
           "reqId": "FR-67",
           "method": "local-verifiable"
-        },
-        {
-          "reqId": "FR-68",
-          "method": "deploy-gated"
-        },
-        {
-          "reqId": "FR-68",
-          "method": "e2e"
         },
         {
           "reqId": "FR-69",
@@ -883,39 +828,11 @@
           "method": "local-verifiable"
         },
         {
-          "reqId": "FR-83",
-          "method": "local-verifiable"
-        },
-        {
-          "reqId": "FR-84",
-          "method": "local-verifiable"
-        },
-        {
-          "reqId": "FR-85",
-          "method": "local-verifiable"
-        },
-        {
           "reqId": "FR-86",
           "method": "e2e"
         },
         {
           "reqId": "FR-86",
-          "method": "local-verifiable"
-        },
-        {
-          "reqId": "FR-87",
-          "method": "local-verifiable"
-        },
-        {
-          "reqId": "FR-87",
-          "method": "vision-verify"
-        },
-        {
-          "reqId": "FR-88",
-          "method": "local-verifiable"
-        },
-        {
-          "reqId": "FR-89",
           "method": "local-verifiable"
         },
         {
@@ -947,16 +864,8 @@
           "method": "local-verifiable"
         },
         {
-          "reqId": "NFR-5",
-          "method": "local-verifiable"
-        },
-        {
           "reqId": "NFR-6",
           "method": "local-verifiable"
-        },
-        {
-          "reqId": "NFR-38",
-          "method": "deploy-gated"
         },
         {
           "reqId": "NFR-7",
@@ -987,26 +896,6 @@
           "method": "local-verifiable"
         },
         {
-          "reqId": "NFR-11",
-          "method": "deploy-gated"
-        },
-        {
-          "reqId": "NFR-12",
-          "method": "deploy-gated"
-        },
-        {
-          "reqId": "NFR-13",
-          "method": "deploy-gated"
-        },
-        {
-          "reqId": "NFR-14",
-          "method": "deploy-gated"
-        },
-        {
-          "reqId": "NFR-14",
-          "method": "e2e"
-        },
-        {
           "reqId": "NFR-15",
           "method": "e2e"
         },
@@ -1017,10 +906,6 @@
         {
           "reqId": "NFR-16",
           "method": "e2e"
-        },
-        {
-          "reqId": "NFR-16",
-          "method": "vision-verify"
         },
         {
           "reqId": "NFR-17",
@@ -1061,14 +946,6 @@
         {
           "reqId": "NFR-20",
           "method": "local-verifiable"
-        },
-        {
-          "reqId": "NFR-20",
-          "method": "vision-verify"
-        },
-        {
-          "reqId": "NFR-21",
-          "method": "vision-verify"
         },
         {
           "reqId": "NFR-22",
@@ -1099,14 +976,6 @@
           "method": "local-verifiable"
         },
         {
-          "reqId": "NFR-25",
-          "method": "vision-verify"
-        },
-        {
-          "reqId": "NFR-26",
-          "method": "eval"
-        },
-        {
           "reqId": "NFR-26",
           "method": "local-verifiable"
         },
@@ -1127,27 +996,11 @@
           "method": "e2e"
         },
         {
-          "reqId": "NFR-30",
-          "method": "vision-verify"
-        },
-        {
           "reqId": "NFR-31",
           "method": "local-verifiable"
         },
         {
-          "reqId": "NFR-32",
-          "method": "local-verifiable"
-        },
-        {
           "reqId": "NFR-33",
-          "method": "local-verifiable"
-        },
-        {
-          "reqId": "NFR-33",
-          "method": "vision-verify"
-        },
-        {
-          "reqId": "NFR-34",
           "method": "local-verifiable"
         },
         {
@@ -1161,35 +1014,23 @@
         {
           "reqId": "NFR-36",
           "method": "local-verifiable"
-        },
-        {
-          "reqId": "NFR-37",
-          "method": "local-verifiable"
-        },
-        {
-          "reqId": "TC-3",
-          "method": "vision-verify"
-        },
-        {
-          "reqId": "BC-12",
-          "method": "vision-verify"
         }
       ],
-      "total": 222
+      "total": 181
     },
     "uncommittedWork": {
-      "dirtyStreakEvents": 119,
+      "dirtyStreakEvents": 192,
       "since": "2026-11-30T00:58:46.281Z",
-      "ageMs": 86768509
+      "ageMs": 215420551
     },
     "corrections": {
-      "total": 1,
+      "total": 5,
       "open": 0,
       "openIds": []
     }
   },
   "inputs": {
-    "acceptanceContracts": 222,
-    "corrections": 1
+    "acceptanceContracts": 215,
+    "corrections": 5
   }
 }

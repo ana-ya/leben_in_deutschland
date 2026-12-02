@@ -21,10 +21,13 @@ Use `docs/requirements.md` to understand the requirements for the project.
 
 - Commit autonomously at meaningful, validated local milestones, using small,
   focused commits with descriptive Conventional Commit messages.
-- Preserve separate executed RED and GREEN commits required by Project Factory.
+- Commit executed RED tests/evidence before implementation begins; preserve the
+  separate GREEN milestone commit required by Project Factory.
 - Include applicable `Slice:` trailers for slice work and `Refs: PD-x` trailers
   for approved improvements; never invent a reference to satisfy a hook.
-- Run applicable validation before committing; never bypass hooks or quality gates.
+- Run applicable milestone validation before committing; never bypass hooks.
+  Blocked acceptance gates prevent archive and merge, not local milestone commits;
+  record unresolved gates honestly and never treat a local commit as gate approval.
 - Never commit secrets, restricted third-party content or generated local datasets.
 - Push, merge, force-push and history rewriting require explicit owner approval.
 - Report commit hashes, evidence and remaining blockers in handoffs.

@@ -73,3 +73,16 @@ Full classification and pending proposals: `slice-1-g4-classification.md`, `slic
 `docs/qa/improvements/PD-15/proposal.md`, `docs/qa/improvements/PD-16/proposal.md`.
 Independent dependency+PD14 review is now complete and local commits are5dcd586/2f4e91f;
 no push/archive/slice2. Default/release gates, ledger history and baseline floors were not weakened.
+
+## Incremental milestone/proposal checkpoint (2026-12-02)
+
+Previously uncommitted implementation, owner decisions and QA evidence are now grouped in
+local commits dbd2aa5/52224b7/be9ffd8/b2f209e/6faa818. Current source milestone checks and build
+pass; this is not G4 clearance. Delayed RED commit checkpoints are documented agent execution
+failures, not framework blame or manufactured retrospective commits.
+
+Exact bounded proposals, causal origin/direct-blocking status and requested owner decisions:
+`slice-1-g4-fix-decisions.md`; independent review: `slice-1-g4-fix-proposal-review.md`.
+PD5/15 candidates are tested only in isolated copies; PD16 execution bindings remain unresolved.
+The PD15 narrow accounting fix does not clear any legacy ambiguity. No protected mechanism is
+installed/waived, ledger history deleted, slice archived, branch pushed or slice2 started.

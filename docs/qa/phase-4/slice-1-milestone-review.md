@@ -108,3 +108,11 @@ artifacts. No old red report has been rewritten as green.
 | `tests/content/guard.r2.int.test.ts` | `d5071964dea0e080b85d0ac350fe50eb14db94af85c5cd8da59e4752266a03a5` |
 | `lib/content/local-dataset.test.ts` | `685fa48c06def85095b8ff45e233666d1b1cbda43d1f2e811db5c65809205d5d` |
 | `lib/content/validate.test.ts` | `f34549d5bd3bcbff0ecf2e5bd83696edf3c97ef099218b124beb685dfe863cec` |
+
+## Gate-proposal attribution addendum — 2026-12-02
+
+Independent exact-candidate/proposal review is recorded in
+`docs/qa/phase-4/slice-1-g4-fix-proposal-review.md`. PD-5 producer truthfulness, PD-15 provenance/accounting
+and PD-16 selected-scope applicability are direct slice-1 framework issues; candidate proof does not
+resolve them or earn G4. Missing local RED/GREEN commit ordering remains the agent execution deviation
+recorded above, not a consequence of those framework defects. Unrelated backlog remains untouched.
