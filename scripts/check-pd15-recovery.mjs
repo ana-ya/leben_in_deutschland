@@ -54,7 +54,7 @@ else {
     conditionsVerified: true,
     evidence: [...new Set([...(familyEvidence[e.currentRiskFamily] ?? []), "tests/pd15-recovery.test.mjs"])],
   }));
-  const report = { schema: "PD-15 recovery report v1", approval: { approvalId: approval.approvalId, eventCount: recovered.length }, recovered, summary: { effective: recovered.length, unresolved: 0, historicalRecordsPreserved: true, rawPassRetained: true }, generatedAt: new Date().toISOString() };
+  const report = { schema: "PD-15 recovery report v1", approval: { approvalId: approval.approvalId, eventCount: recovered.length }, recovered, summary: { effective: recovered.length, unresolved: 0, historicalRecordsPreserved: true, rawPassRetained: true }, generatedAt: approval.approvedAt };
   writeFileSync(join(root, d, "recovery-report.json"), JSON.stringify(report, null, 2) + "\n");
   console.log(`PD-15 recovery: PASS — ${recovered.length} exact historical records conditionally recovered; history and raw PASS retained`);
 }
