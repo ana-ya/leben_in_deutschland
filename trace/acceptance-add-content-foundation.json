@@ -1,0 +1,2724 @@
+{
+  "generatedBy": "scripts/check-acceptance-methods.mjs",
+  "mode": "artifact",
+  "selectedChange": "add-content-foundation",
+  "result": "PASS",
+  "matrixSha256": "259ca777d3d2c235b6c3043567eebebf6348cb68209c3e7522d68318f91755b6",
+  "contracts": {
+    "FR-1": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
+        "status": "artifact-ok",
+        "scope": "current-data-parts-only",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-2": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
+        "status": "artifact-ok",
+        "scope": "current-data-parts-only",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-3": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
+        "status": "artifact-ok",
+        "scope": "current-data-parts-only",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-4": [
+      {
+        "method": "a11y",
+        "mechanism": "npm:check:a11y",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
+        "status": "artifact-ok",
+        "scope": "current-data-parts-only",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "vision-verify",
+        "mechanism": "npm:check:vision",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-5": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-6": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-7": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
+        "status": "artifact-ok",
+        "scope": "current-data-parts-only",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-8": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
+        "status": "artifact-ok",
+        "scope": "current-data-parts-only",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-82": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
+        "status": "artifact-ok",
+        "scope": "current-data-parts-only",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-9": [
+      {
+        "method": "a11y",
+        "mechanism": "npm:check:a11y",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-10": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-11": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-12": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-13": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-14": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-15": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-16": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "vision-verify",
+        "mechanism": "npm:check:vision",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-17": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-18": [
+      {
+        "method": "a11y",
+        "mechanism": "npm:check:a11y",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-19": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "vision-verify",
+        "mechanism": "npm:check:vision",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-20": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-21": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-22": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-23": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-24": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-25": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-26": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-27": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-28": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-29": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-30": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-31": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-90": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-32": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-33": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-34": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-35": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-36": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-37": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-38": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-39": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-40": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-41": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-42": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-43": [
+      {
+        "method": "a11y",
+        "mechanism": "npm:check:a11y",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-44": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-45": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-46": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-47": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-81": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-48": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-49": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-50": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-51": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-52": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-53": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-54": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-55": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-56": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-57": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-58": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-59": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-60": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-61": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-62": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-63": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-64": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-65": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-66": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-80": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-67": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-68": [
+      {
+        "method": "deploy-gated",
+        "mechanism": null,
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-69": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-70": [
+      {
+        "method": "a11y",
+        "mechanism": "npm:check:a11y",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-71": [
+      {
+        "method": "a11y",
+        "mechanism": "npm:check:a11y",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-72": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-73": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-74": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-75": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-76": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-77": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-78": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-79": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-83": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
+        "status": "artifact-ok",
+        "scope": "current-data-parts-only",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-84": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
+        "status": "artifact-ok",
+        "scope": "current-data-parts-only",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-85": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
+        "status": "artifact-ok",
+        "scope": "current-data-parts-only",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-86": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-87": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
+        "status": "artifact-ok",
+        "scope": "current-data-parts-only",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-88": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
+        "status": "artifact-ok",
+        "scope": "current-data-parts-only",
+        "laterObligationsRetained": true
+      }
+    ],
+    "FR-89": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
+        "status": "artifact-ok",
+        "scope": "current-data-parts-only",
+        "laterObligationsRetained": true
+      }
+    ],
+    "NFR-1": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "NFR-2": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "NFR-3": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "NFR-4": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "NFR-5": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "NFR-6": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      }
+    ],
+    "NFR-38": [
+      {
+        "method": "deploy-gated",
+        "mechanism": null,
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      }
+    ],
+    "NFR-7": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "NFR-8": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      }
+    ],
+    "NFR-9": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      }
+    ],
+    "NFR-10": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "NFR-11": [
+      {
+        "method": "deploy-gated",
+        "mechanism": null,
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      }
+    ],
+    "NFR-12": [
+      {
+        "method": "deploy-gated",
+        "mechanism": null,
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      }
+    ],
+    "NFR-13": [
+      {
+        "method": "deploy-gated",
+        "mechanism": null,
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      }
+    ],
+    "NFR-14": [
+      {
+        "method": "deploy-gated",
+        "mechanism": null,
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      }
+    ],
+    "NFR-15": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "NFR-16": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "vision-verify",
+        "mechanism": "npm:check:vision",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "NFR-17": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "NFR-39": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      }
+    ],
+    "NFR-18": [
+      {
+        "method": "a11y",
+        "mechanism": "npm:check:a11y",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "NFR-19": [
+      {
+        "method": "a11y",
+        "mechanism": "npm:check:a11y",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "NFR-20": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "vision-verify",
+        "mechanism": "npm:check:vision",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "NFR-21": [
+      {
+        "method": "vision-verify",
+        "mechanism": "npm:check:vision",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "NFR-22": [
+      {
+        "method": "a11y",
+        "mechanism": "npm:check:a11y",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "NFR-40": [
+      {
+        "method": "a11y",
+        "mechanism": "npm:check:a11y",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      }
+    ],
+    "NFR-23": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "NFR-24": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "NFR-25": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "vision-verify",
+        "mechanism": "npm:check:vision",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "NFR-26": [
+      {
+        "method": "eval",
+        "mechanism": "file:scripts/check-eval-ratchet.mjs",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "NFR-27": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "NFR-28": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "NFR-29": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "NFR-30": [
+      {
+        "method": "e2e",
+        "mechanism": "npm:test:e2e",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      },
+      {
+        "method": "vision-verify",
+        "mechanism": "npm:check:vision",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "NFR-31": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "NFR-32": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
+        "status": "artifact-ok",
+        "scope": "current-data-parts-only",
+        "laterObligationsRetained": true
+      }
+    ],
+    "NFR-33": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "future_milestone",
+        "laterObligationsRetained": true
+      }
+    ],
+    "NFR-34": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
+        "status": "artifact-ok",
+        "scope": "current-data-parts-only",
+        "laterObligationsRetained": true
+      }
+    ],
+    "NFR-41": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "NFR-35": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "NFR-36": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "laterObligationsRetained": true
+      }
+    ],
+    "NFR-37": [
+      {
+        "method": "local-verifiable",
+        "mechanism": "npm:test:run",
+        "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
+        "status": "artifact-ok",
+        "scope": "current-data-parts-only",
+        "laterObligationsRetained": true
+      }
+    ]
+  },
+  "scenarioParts": [
+    {
+      "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::General question set::Fixture contains 300 general questions::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::General question set::Generated dataset contains 300 general questions::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::General question set::Catalogue number rendering is owned by practice-session::1",
+      "dueSlice": 5,
+      "dueCurrent": false,
+      "status": "not-due"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::General question set::Content is read from the dataset, not from source code::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::General question set::Content is read from the dataset, not from source code::2",
+      "dueSlice": 5,
+      "dueCurrent": false,
+      "status": "not-due"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::General question set::Content is read from the dataset, not from source code::3",
+      "dueSlice": 6,
+      "dueCurrent": false,
+      "status": "not-due"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::General question set::A general question with the wrong option count is rejected (derived)::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::General question set::A general question with the wrong option count is rejected (derived)::2",
+      "dueSlice": 2,
+      "dueCurrent": false,
+      "status": "not-due"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Bundesland question set::Fixture contains 16 times 10 Bundesland questions::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Bundesland question set::Bundesland catalogue numbers are per Land::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Bundesland question set::Bundesland catalogue numbers are per Land::2",
+      "dueSlice": 5,
+      "dueCurrent": false,
+      "status": "not-due"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Bundesland question set::Only the chosen Bundesland's questions are relevant::1",
+      "dueSlice": 6,
+      "dueCurrent": false,
+      "status": "not-due"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Bundesland question set::A Bundesland with a missing question is rejected (derived)::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Bundesland question set::A Bundesland with a missing question is rejected (derived)::2",
+      "dueSlice": 2,
+      "dueCurrent": false,
+      "status": "not-due"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Exactly one correct answer per question::Every question has one correct option::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Exactly one correct answer per question::Missing or ambiguous answer-key entry is rejected (derived)::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Exactly one correct answer per question::Missing or ambiguous answer-key entry is rejected (derived)::2",
+      "dueSlice": 2,
+      "dueCurrent": false,
+      "status": "not-due"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Exactly one correct answer per question::Key provenance and use are specified elsewhere::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Exactly one correct answer per question::Key provenance and use are specified elsewhere::2",
+      "dueSlice": 5,
+      "dueCurrent": false,
+      "status": "not-due"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Exactly one correct answer per question::Key provenance and use are specified elsewhere::3",
+      "dueSlice": "Future",
+      "dueCurrent": false,
+      "status": "not-due"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Image questions with text alternatives::Dataset has image questions with descriptions::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Image questions with text alternatives::Picture options use the same answer key::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Image questions with text alternatives::Image shown with visible description on the practice screen::1",
+      "dueSlice": 5,
+      "dueCurrent": false,
+      "status": "not-due"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Image questions with text alternatives::Image shown with description in the exam::1",
+      "dueSlice": 7,
+      "dueCurrent": false,
+      "status": "not-due"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Image questions with text alternatives::Caption label follows the app language, description stays German::1",
+      "dueSlice": 5,
+      "dueCurrent": false,
+      "status": "not-due"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Image questions with text alternatives::Picture options are shown as selectable image cards::1",
+      "dueSlice": 5,
+      "dueCurrent": false,
+      "status": "not-due"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Image questions with text alternatives::Picture option is announced by its text alternative::1",
+      "dueSlice": 5,
+      "dueCurrent": false,
+      "status": "not-due"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Image questions with text alternatives::Picture option can be selected by pointer and by keyboard::1",
+      "dueSlice": 5,
+      "dueCurrent": false,
+      "status": "not-due"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Image questions with text alternatives::Picture options in the exam::1",
+      "dueSlice": 7,
+      "dueCurrent": false,
+      "status": "not-due"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Image questions with text alternatives::Image question in the accessibility gate::1",
+      "dueSlice": 5,
+      "dueCurrent": false,
+      "status": "not-due"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Image questions with text alternatives::Image question with missing description is rejected (derived)::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Image questions with text alternatives::Image question with missing description is rejected (derived)::2",
+      "dueSlice": 2,
+      "dueCurrent": false,
+      "status": "not-due"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Image questions with text alternatives::Picture-option question with a missing option image is rejected (derived)::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Image questions with text alternatives::Picture-option question with a missing option image is rejected (derived)::2",
+      "dueSlice": 2,
+      "dueCurrent": false,
+      "status": "not-due"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Image questions with text alternatives::Image file name outside the naming rule is rejected without a file probe (derived)::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Image questions with text alternatives::Image attribution is specified elsewhere::1",
+      "dueSlice": 8,
+      "dueCurrent": false,
+      "status": "not-due"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Topic assignment of general questions::Classification is a documented local step::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Topic assignment of general questions::Every general question maps to exactly one topic::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Topic assignment of general questions::Mapping file contains IDs only::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Topic assignment of general questions::Unmapped general question fails the check::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Topic assignment of general questions::Unknown topic key fails the check::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Topic assignment of general questions::Duplicate mapping ID fails the check::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Topic assignment of general questions::Mapping ID not in the dataset fails the check::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Topic assignment of general questions::Grouping note on the topics screen::1",
+      "dueSlice": 6,
+      "dueCurrent": false,
+      "status": "not-due"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Bundesland topic::Bundesland questions carry the Bundesland topic::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Bundesland topic::Bundesland question given a general topic fails the check::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Bundesland topic::Bundesland question badge shows the German name::1",
+      "dueSlice": 5,
+      "dueCurrent": false,
+      "status": "not-due"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Bundesland topic::Bundesland card keeps the German name in English::1",
+      "dueSlice": 6,
+      "dueCurrent": false,
+      "status": "not-due"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Bundesland topic::Bundesland card keeps the German name in Russian::1",
+      "dueSlice": 6,
+      "dueCurrent": false,
+      "status": "not-due"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Topic review file by ID only::All flagged assignments are in the review file::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Topic review file by ID only::Review file contains no content text::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Topic review file by ID only::Undecided entry blocks the content done claim::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Topic review file by ID only::Overriding decision is reflected in the mapping::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Topic review file by ID only::Nothing flagged yields an empty review file::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Local ingestion command generates the dataset::Successful ingestion writes a complete dataset (local only; CI uses the synthetic fixture, FR-88)::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Local ingestion command generates the dataset::App reads the generated dataset (local only; CI uses the synthetic fixture, FR-88)::1",
+      "dueSlice": 5,
+      "dueCurrent": false,
+      "status": "not-due"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Local ingestion command generates the dataset::A stray catalogue line stops the ingestion instead of being merged::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Source files are verified before generation::Catalogue PDF is missing::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Source files are verified before generation::Answer PDF hash differs::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Source files are verified before generation::Catalogue version is not \"Stand 07.05.2025\"::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Hand resolutions for unmatched answers::All unmatched entries are resolved by hand (local only; CI uses the synthetic fixture, FR-88)::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Hand resolutions for unmatched answers::Unresolved entries stop the ingestion::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Hand resolutions for unmatched answers::Hand-resolution file is missing on a new machine::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Hand resolutions for unmatched answers::No hand-resolution file is needed when everything resolves automatically::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Hand resolutions for unmatched answers::Image without a text alternative stops the ingestion::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Hand resolutions for unmatched answers::Hand description fills a missing text alternative::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Hand resolutions for unmatched answers::Hand description for an image the catalogue already describes is an error::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Hand resolutions for unmatched answers::Hand-resolution file is git-ignored::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::README documents the content setup::README contains every setup item::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::README documents the content setup::README setup steps reach a working app (manual, local only)::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::README documents the content setup::README setup steps reach a working app (manual, local only)::2",
+      "dueSlice": 2,
+      "dueCurrent": false,
+      "status": "not-due"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::README documents the content setup::README setup steps reach a working app (manual, local only)::3",
+      "dueSlice": 4,
+      "dueCurrent": false,
+      "status": "not-due"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::Staged source PDF blocks the commit::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::Staged generated content blocks the commit::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::Force-added hand-resolution file blocks the commit::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::Protected paths match regardless of letter case::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::Renamed source PDF is blocked by its hash, also in CI::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::Copied generated image is blocked by its hash (local only; CI uses the synthetic fixture, FR-88)::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::Catalogue text copied outside the content folders blocks the commit (local only; CI uses the synthetic fixture, FR-88)::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::Short catalogue string copied whole blocks the commit (local only; CI uses the synthetic fixture, FR-88)::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::Strings below the 20-character floor and partial runs are not flagged (local only; CI uses the synthetic fixture, FR-88)::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::Answer-key dump blocks the commit (local only; CI uses the synthetic fixture, FR-88)::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::A few ID–answer pairs are not an answer-key leak (local only; CI uses the synthetic fixture, FR-88)::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::Absent dataset is a visible skip::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::Corrupt or unreadable dataset fails closed (local only)::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::Files the text scan skips are reported::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::Tracked content fails the CI repository check::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::CI check enforces path rules only::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::Installing dependencies activates the hook::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::Ignore rules cover source, output and local folders::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Committed synthetic fixture for CI and tests::Fixture has the full dataset structure::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Committed synthetic fixture for CI and tests::Fixture mirrors the real image question IDs::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Committed synthetic fixture for CI and tests::Fixture text matches the synthetic pattern::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Committed synthetic fixture for CI and tests::Fixture images are project-owned synthetic files (local only; CI uses the synthetic fixture, FR-88)::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Committed synthetic fixture for CI and tests::Fixture shares no text with the generated dataset (local only; CI uses the synthetic fixture, FR-88)::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Committed synthetic fixture for CI and tests::CI runs without source PDFs::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Committed synthetic fixture for CI and tests::CI runs without source PDFs::2",
+      "dueSlice": 2,
+      "dueCurrent": false,
+      "status": "not-due"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Automated dataset check::Local check passes on a complete dataset (local only; CI uses the synthetic fixture, FR-88)::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Automated dataset check::Check fails on a broken picture-option question::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Automated dataset check::Check fails on a broken dataset::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Automated dataset check::Report contains no content text (local only; CI uses the synthetic fixture, FR-88)::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Automated dataset check::Missing dataset is a failure, not a pass (derived)::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Automated dataset check::Check output prints only labels that match the ID schema::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Automated dataset check::CI runs the structural checks on the fixture::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Word-for-word comparison with the catalogue PDF::Texts match the catalogue (local only; CI uses the synthetic fixture, FR-88)::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Word-for-word comparison with the catalogue PDF::A mismatch is reported by ID and position only (local only; CI uses the synthetic fixture, FR-88)::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Word-for-word comparison with the catalogue PDF::Line-break hyphenation does not cause a mismatch (unit test on synthetic text)::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Word-for-word comparison with the catalogue PDF::A short option matches only as a whole token (unit test on synthetic text)::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Word-for-word comparison with the catalogue PDF::Catalogue PDF unavailable (derived)::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Word-for-word comparison with the catalogue PDF::Comparison is not part of CI::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Content is data separate from UI code::Switching datasets needs no code change::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Content is data separate from UI code::Switching datasets needs no code change::2",
+      "dueSlice": 5,
+      "dueCurrent": false,
+      "status": "not-due"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Content is data separate from UI code::Only the loader reads the data directory::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Content is data separate from UI code::Components hold no catalogue content (local only; CI uses the synthetic fixture, FR-88)::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Content is data separate from UI code::Only project-owned data is tracked::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Deterministic automatic answer matching::Marked text equals one option after normalisation::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Deterministic automatic answer matching::Marked text equal to two options stays unmatched::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Deterministic automatic answer matching::Numeric-answer rule selects the option the marked text ends in::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Deterministic automatic answer matching::Numeric-answer rule rejects ambiguous or non-numeric cases::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Deterministic automatic answer matching::Answer section with a missing, duplicate or unknown entry stops the ingestion::1",
+      "dueSlice": 1,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    }
+  ],
+  "summary": {
+    "currentParts": 90,
+    "checkedCurrentParts": 90,
+    "laterParts": 30
+  },
+  "problems": [],
+  "limits": [
+    "Current data parts only; later obligations remain required.",
+    "Global/default/existence/release evidence and consumers are unchanged.",
+    "No archive, merge or full-MVP approval."
+  ]
+}

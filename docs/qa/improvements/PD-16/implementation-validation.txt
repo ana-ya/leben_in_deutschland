@@ -1,0 +1,213 @@
+$ npx eslint scripts/check-acceptance-methods.mjs scripts/check-acceptance-scope.mjs tests/pd16-acceptance.test.mjs
+
+EXIT: 0
+
+Source-binding correction: the scoped helper now seals the 161-file implementation/fixture/guard tree
+(`790c9cca59a31ed0b1d217a47ae5e026b39d6e7d2613ea1f01799f267e407a8f`) and the persistent binding report
+(`69254d0a52ed52bd22f62fe807c055afd1cd8d797a6ebb9df0d4d3f9874e59c1`). The supplemental six-case RED
+(`b498f2a`) is retained; its four source/report drift failures are now rejected by these seals.
+
+$ npm run test:gates
+
+> leben-in-deutschland@0.0.0 test:gates
+> node tests/ci-release-mode.test.mjs && node tests/check-vision.test.mjs && node tests/acceptance-vision.test.mjs && node tests/waivers.test.mjs && node tests/ci-vision-wiring.test.mjs && node --test tests/pd5-trajectory.test.mjs
+
+PASS  PR → main, unarchived change: release hygiene FAILS on the PR
+PASS  PR → master, unarchived change: release hygiene FAILS on the PR
+PASS  PR → main, archived change with clean review: PASSES
+PASS  PR → main, archived change without review evidence: trajectory FAILS on the PR
+PASS  PR → main as CI checks it out (merge commit, full history), archived slice with trailer on an earlier commit: PASSES
+PASS  PR → feature branch (stacked PR), unarchived change: no release flag
+PASS  PR → main before the capability plan (Phases 0–2): no release flag
+PASS  PD-12: plan committed, then deleted (no changes, no phase record): release stays ON and traceability FAILS
+PASS  PD-12: plan AND Phase 4 record committed, then both deleted: release stays ON and traceability FAILS
+PASS  PD-12: shallow checkout after the plan was deleted (history unreadable): the CI release step FAILS closed
+PASS  PD-12: only a Phase 4 record was ever committed, then lowered to Phase 3 (no plan, no change): release stays ON
+PASS  PD-12: lower-case "**current phase:** phase 4" header raised then lowered: release stays ON (case-insensitive, like the tree check)
+PASS  PD-12: only an OpenSpec change was ever committed, then deleted (no plan, no phase record): release stays ON
+PASS  PD-12: Phase 4 claim buried under > 1 MiB of later handoff edits: release stays ON (bounded queries)
+PASS  PD-12: Phase 4 claim that exists only in a merge commit (evil merge), later lowered: release stays ON
+PASS  PD-12: a plan on an UNMERGED branch does not switch release mode on for PRs into main
+PASS  PD-12 guard: loose files under openspec/changes (archive/.gitkeep, README.md, archive/.DS_Store) never count: release stays OFF
+PASS  PD-12: not a git work tree: the CI release step FAILS closed
+PASS  push → main, unarchived change: still FAILS (unchanged behaviour)
+PASS  push → feature branch, unarchived change: no release flag (unchanged)
+
+Scope: 20 scenario(s)
+Result: PASS
+PASS  no product code, no archived slice, no report: SKIP-pending (exit 0)
+PASS  product code, no archived slice, no report: NOT-EARNED, never PASS
+PASS  slice 5 archived, no report: NOT-EARNED [missing-evidence]
+PASS  slice 5 archived, report lacks FR-4: NOT-EARNED [missing-evidence]
+PASS  all due evidence present, bound and met: PASS
+PASS  verdict met:false: FAIL [verdict]
+PASS  verdict readable:false: FAIL [verdict]
+PASS  top-level met:true while an entry is unmet: FAIL [consistency]
+PASS  screenshot replaced after the verdict: FAIL [screenshot-mismatch]
+PASS  screenshot file missing: FAIL [screenshot-mismatch]
+PASS  implementation changed after the verdict: NOT-EARNED [stale-implementation]
+PASS  fixture changed after the capture: NOT-EARNED [stale-fixture]
+PASS  capture from a non-fixture dataset: FAIL [a35-dataset]
+PASS  unreferenced image in docs/qa/vision/: FAIL [a35-unreferenced]
+PASS  screenshot outside docs/qa/vision/: FAIL [a35-location]
+PASS  fixture missing while evidence is due: FAIL [a35-fixture]
+PASS  declared vision-verify requirement missing from the schedule: FAIL [unscheduled]
+PASS  unparsable report: FAIL [report]
+PASS  entry without bindings (no digests): FAIL [binding]
+PASS  sources that do not exist (constant digest) : FAIL [binding]
+PASS  empty source folder: FAIL [binding]
+PASS  source escaping the repo or equal to the root: FAIL [binding]
+PASS  screenshot path escaping docs/qa/vision with ../: FAIL [a35-location]
+PASS  screenshot that is a symlink: FAIL [a35-location]
+PASS  screenshot path that is a directory: FAIL [screenshot-mismatch], no crash
+PASS  judge saw a different image than the file (verdict.screenshotSha256): FAIL [screenshot-mismatch]
+PASS  blank schedule cell does not exempt a requirement: FAIL [unscheduled]
+PASS  requirement scheduled for a slice not in the plan: FAIL [unscheduled]
+PASS  duplicate schedule row: FAIL [unscheduled]
+PASS  archived add-* change not in the plan's slice table: FAIL [plan]
+PASS  slice-table row elsewhere in the document is ignored (marked block only)
+PASS  stale entry with top-level met:true is still NOT-EARNED, never PASS [stale-implementation]
+PASS  real-data capture with top-level met:true: FAIL [consistency]
+PASS  stray non-image file (pdf/svg) in docs/qa/vision/: FAIL [a35-unreferenced]
+PASS  README.md in docs/qa/vision/ is allowed
+PASS  empty fixture folder: FAIL [a35-fixture]
+PASS  vision-verify row that does not parse (**MVP**): FAIL [declaration]
+PASS  sources with no product path (package.json) : FAIL [binding]
+PASS  shared baseline (app/layout.tsx) changed, outside the declared sources: NOT-EARNED [stale-implementation]
+PASS  source escaping upward (../x): FAIL [binding]
+PASS  absolute source path: FAIL [binding]
+PASS  symlink inside a declared source: FAIL [binding]
+PASS  capitalised tag "Vision-Verify": FAIL [declaration]
+PASS  punctuated tag "vision-verify.": FAIL [declaration]
+PASS  annotated tag "vision-verify (manual)": FAIL [declaration]
+PASS  bold id "**FR-19**" is still a declaration (owes a schedule row): FAIL [unscheduled]
+PASS  declared set differs from trace/acceptance-contracts.json: FAIL [declaration]
+PASS  README.md in a SUBFOLDER of docs/qa/vision/: FAIL [a35-unreferenced]
+PASS  .gitkeep holding bytes in docs/qa/vision/: FAIL [a35-unreferenced]
+PASS  evidence folder reached through a symlinked parent (docs/qa → outside): FAIL [a35-location]
+PASS  broken symlink in the archive: tagged FAIL with a Result line, no crash
+PASS  sources that omit the screen's route (lib/util.ts), route edited: NOT-EARNED [stale-implementation]
+PASS  sources = app/layout.tsx only, route edited: NOT-EARNED [stale-implementation]
+PASS  symlink anywhere in product code (lib/klar → outside): FAIL [binding]
+PASS  contracts file missing while vision-verify is declared: FAIL [declaration]
+PASS  vision-verify row inside a blockquote: FAIL [declaration]
+PASS  public/ asset changed after the verdict: NOT-EARNED [stale-implementation]
+PASS  next.config.ts changed after the verdict: NOT-EARNED [stale-implementation]
+PASS  G1 prose bullet (verbatim A-35 line) mentioning vision-verify next to FR-7 is not a declaration
+PASS  package-lock.json changed after the verdict (dependency change): NOT-EARNED [stale-implementation]
+PASS  package.json changed after the verdict: NOT-EARNED [stale-implementation]
+PASS  --json: shape, per-requirement status, exit code, nothing else on stdout
+PASS  --json: Future-phase vision-verify rows are reported with status future
+PASS  only slice 2 archived, its evidence present: PASS (slice 5 obligations not yet due)
+
+Scope: 64 scenario(s)
+Result: PASS
+PASS  due evidence, stale against the current code, report met:true: FR-4/NFR-16 FAIL [stale-implementation]
+PASS  check-vision missing: vision contracts FAIL (mechanism missing), never pass
+PASS  check-vision prints garbage: FAIL closed
+PASS  check-vision prints the literal null: FAIL closed, no crash
+PASS  check-vision JSON says PASS but exits non-zero: FAIL closed
+PASS  requirement absent from the live JSON: FAIL
+PASS  live result NOT-EARNED (stale entry elsewhere) while a requirement reads pass: that requirement FAILS
+PASS  evidence not due yet (no slice archived), no report: vision contracts do NOT fail (visible not-due)
+PASS  slice 2 archived: NFR-16 due and valid passes; FR-4 (slice 5) still not due and not failed
+PASS  slice 2 archived, due evidence missing: NFR-16 FAILS [missing-evidence]
+PASS  global check:vision failure (stray capture): every vision contract FAILS
+
+Scope: 11 scenario(s)
+Result: PASS
+PASS  docs/qa/waivers/deploy-gated-future-rows.md mentions exactly FR-68, NFR-11, NFR-12, NFR-13, NFR-14, NFR-38
+
+Scope: 1 open waiver(s)
+Result: PASS
+PASS  slice 2 archived, vision.yml missing: FAIL
+PASS  slice 2 archived, command only printed (echo): FAIL
+PASS  slice 2 archived, step if: false: FAIL
+PASS  slice 2 archived, job if: false: FAIL
+PASS  slice 2 archived, step continue-on-error: FAIL
+PASS  slice 2 archived, || true: FAIL
+PASS  slice 2 archived, helper mode (--digest app): FAIL
+PASS  slice 2 archived, via npm (npm run check:vision: npm hooks, .npmrc, PATH): FAIL
+PASS  slice 2 archived, shell override: FAIL
+PASS  slice 2 archived, env npm_config/NODE_OPTIONS: FAIL
+PASS  slice 2 archived, plain-scalar continuation || true: FAIL
+PASS  slice 2 archived, column-0 comment then step continue-on-error: FAIL
+PASS  slice 2 archived, column-0 comment then job if: false: FAIL
+PASS  slice 2 archived, trigger only workflow_dispatch: FAIL
+PASS  slice 2 archived, branches: [not-main]: FAIL
+PASS  slice 2 archived, pull_request types: [labeled]: FAIL
+PASS  slice 2 archived, tab character: FAIL
+PASS  slice 2 archived, CRLF line endings: FAIL
+PASS  slice 2 archived, leading BOM: FAIL
+PASS  slice 2 archived, extra earlier step: FAIL
+PASS  slice 2 archived, trailing extra job: FAIL
+PASS  slice 2 archived, package.json check:vision softened (|| true): FAIL
+PASS  slice 2 archived, vision.yml is a symlink to a canonical copy: FAIL
+PASS  slice 2 archived, .gitattributes filter on workflows: FAIL
+PASS  slice 2 archived, canonical vision.yml: pass
+PASS  slice 2 not archived, no vision.yml: not due (pass)
+PASS  this repository: slice 2 (add-app-shell) not archived yet — check:vision not yet due in CI
+
+Scope: 26 fixture scenario(s) + this repository
+Result: PASS
+PD-5 tested scripts/check-trajectory.mjs SHA256 695996c3bc271facd65df8f174d6e8762944d8e111dd9a5c8fceac07ad7eb21d
+PD-5 tested scripts/hooks-pre-commit.mjs SHA256 fc4ccff5c2fec38c627729e70e66762032e60e89e4d974b4b4961f2d559edfda
+✔ PD-5 empty product default: NOT-EARNED on every surface, exit1 (50.589125ms)
+✔ PD-5 empty product --release: NOT-EARNED on every surface, exit1 (48.939833ms)
+✔ PD-5 build-phase claim alone makes empty scope NOT-EARNED (48.71125ms)
+✔ PD-5 pre-build empty scope is visibly SKIP-pending, exit0 (50.813084ms)
+✔ PD-5 release never accepts pre-build empty scope (48.148875ms)
+✔ PD-5 nonempty clean archive with real Git Slice trailer earns release PASS (114.626708ms)
+✔ PD-5 release rejects nonempty unclean review (108.948083ms)
+✔ PD-5 release rejects nonempty missing trailer (111.503417ms)
+✔ PD-5 release rejects nonempty incomplete process (116.300792ms)
+✔ PD-5 --check-fresh rejects missing report even with clean earned archive (112.224708ms)
+✔ PD-5 --check-fresh rejects stale report even with clean earned archive (109.050542ms)
+✔ PD-5 local consumer accepts only exact empty NOT-EARNED exit1 and states limitation (39.90025ms)
+✔ PD-5 local consumer rejects malformed JSON (39.85825ms)
+✔ PD-5 local consumer rejects missing JSON (39.840709ms)
+✔ PD-5 local consumer rejects null audit (39.42575ms)
+✔ PD-5 local consumer rejects unknown stdout (39.365792ms)
+✔ PD-5 local consumer rejects no stdout verdict (40.894833ms)
+✔ PD-5 local consumer rejects contradictory final verdict (39.758625ms)
+✔ PD-5 local consumer rejects wrong producer (39.304458ms)
+✔ PD-5 local consumer rejects unknown JSON verdict (39.157209ms)
+✔ PD-5 local consumer rejects real failures (39.264333ms)
+✔ PD-5 local consumer rejects nonempty scope (39.978958ms)
+✔ PD-5 local consumer rejects scope overlaps (40.344167ms)
+✔ PD-5 local consumer rejects missing failure array (40.374ms)
+✔ PD-5 local consumer rejects wrong exit code (39.30525ms)
+✔ PD-5 actual producer + local consumer retain empty debt while release stays blocked (94.932417ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1632.638375
+
+EXIT: 0
+
+$ node scripts/check-acceptance-methods.mjs --mode=artifact --change add-content-foundation
+Scope: 131 tagged requirement(s)
+Scope: 90 current scenario part(s); 30 later part(s), 215 declared method pair(s)
+Wrote trace/acceptance-add-content-foundation.json (separate from global/release evidence)
+Result: PASS
+
+EXIT: 0
+
+$ npx openspec validate --all --strict
+✓ change/add-content-foundation
+✓ spec/app-shell
+✓ spec/content-ingestion
+✓ spec/exam-simulation
+✓ spec/information-and-legal
+✓ spec/learning-progress
+✓ spec/onboarding-and-settings
+✓ spec/practice-modes
+✓ spec/practice-session
+✓ spec/question-catalogue
+Totals: 10 passed, 0 failed (10 items)
+
+EXIT: 0
