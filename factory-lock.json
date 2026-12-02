@@ -1,6 +1,6 @@
 {
-  "createdAt": "2026-12-02T22:59:19.921Z",
-  "gitHead": "8cb90d81fa067fae7c1e7c678830cac460b01b91",
+  "createdAt": "2026-12-02T23:17:20.558Z",
+  "gitHead": "045731376500d5fa3445ffdfe2d11dbdfc983db8",
   "files": {
     ".claude/workflows/eval-suite.js": "f93c99d868b812cfa7412927f52b62d1042525396a9d0265f16cfe435b9c6098",
     ".claude/workflows/review-gate.js": "7295d8e94ba347213120b9d190b9ebbb88dee373173cfc7daba2114b726ca76b",
@@ -22,6 +22,7 @@
     "scripts/check-coverage-ratchet.mjs": "59c72ea1d727bc5f14009f29c5bf488c81fcf63275596d67ba78c1170633f46e",
     "scripts/check-eval-ratchet.mjs": "0a996c69ee12d6cb14aebe240bbca1f3460f362430bc7fe71276fb4c87c4d4c8",
     "scripts/check-factory-integrity.mjs": "fbd605f988b157a3454f85a3cf7cd4b9656614e4e25798efe5a6ae6ec72c1dc0",
+    "scripts/check-pd15-recovery.mjs": "4d10660428704b9402f60531bee9bfdf662e6657570625a531c2b48ca5c1a4d8",
     "scripts/check-process-ratchet.mjs": "a824c3bf4a36e4c1979c09d899242dbe4ac1cdf6e08bf227fca5b4772f331a03",
     "scripts/check-recordings.mjs": "447628eccba1a88860d5b2cfb8f4fff9b09050edd0141476a31bcddc66fe3a54",
     "scripts/check-release-mode.mjs": "6ccc6a91bf49aea2bc6a06e482e2c3fbb3ac38fdb509c91557d703f21506a6b0",
@@ -33,25 +34,6 @@
     "scripts/qa-verify.mjs": "98e4e0fd5c2be3ee98e6200f1a61ef5e1904429c81b9fe7fdec9a0d97b4527c2"
   },
   "adaptations": [
-    "qa-verify battery kept verbatim (no members removed; every battery npm script is now defined)",
-    "OpenSpec 2.x layout via 'openspec init --tools none' (config.yaml) plus openspec/project.md for the handoff protocol",
-    "quality/visual-parity.config.json omitted: no pixel-fidelity requirement declared yet",
-    "pre-commit hook: eslint/tsc SKIP-pending only when no eslint config/tsconfig AND no product code; since the G0 scaffold both are installed and run on every commit",
-    "package.json: lint/build from create-next-app; test:run/test:integration/test:e2e/test:coverage route through scripts/run-tests.mjs (Scope contract: 0 tests = SKIP-pending/NOT-EARNED, never a vacuous pass); db:* deferred to the first persistence slice (ADR-0001)",
-    "ci.yml: DB/auth env removed until a slice needs them (ADR-0001); --release ternary precedence fixed (template passed literal `true` on main); typecheck via npm run typecheck",
-    "openspec CLI pinned as devDependency @fission-ai/openspec@2.1.1 so `npx openspec` resolves in CI",
-    "G0 re-lock 2026-11-30 after the stack scaffold, user-approved; G0 not yet earned at the first lock (taken pre-scaffold by init)",
-    "ci.yml (F-12): release mode is phase-aware via scripts/check-release-mode.mjs (ON once docs/mvp-capability-plan.md or any OpenSpec change exists, or Phase >= 4 is claimed; never switched back off); replaces the unconditional --release on main that made Phase 0 CI permanently red",
-    "ci.yml (D-08, ADR-0003): `npm run check:tokens` step guards design/klar generated theme against tokens.json",
-    "scripts/check-release-mode.mjs added (project addition) and locked as gate-bearing",
-    "G0 re-lock #2 2026-11-30 (owner-approved: \"follow the integrity resealing process\"), still pre-G0-closure, post-adaptation",
-    "ci.yml (PD-1 / F-21, owner-approved 2026-12-01): release flag keyed on github.base_ref || github.ref_name so pull requests into main/master get release hygiene; checkout fetch-depth: 0 so check-trajectory sees Slice: trailers; gate regression test (npm run test:gates, tests/ci-release-mode.test.mjs) runs before the gates. Proposal + executed red->green proof: docs/qa/improvements/PD-1/",
-    "scripts/check-release-mode.mjs + ci.yml release step (PD-12, owner-approved 2026-12-01): release mode cannot silently deactivate — triggers ever committed in the ancestry of HEAD (plan, OpenSpec change dir, Phase >= 4 header; bounded queries incl. merges) keep it ON; unreadable history (no work tree, shallow, failing git query, unresolvable HEAD with commits) fails closed (exit 2); the CI step propagates the exit code. Supersedes the earlier \"never switched back off\" wording above, which was false (COR-2). Proposal + red->green proof: docs/qa/improvements/PD-12/",
-    "scripts/check-vision.mjs added + qa-verify battery member vision-verify (PD-6, owner-approved 2026-12-01): G3 vision-verify mechanism — verdicts bound to the current screenshot (file + judge hash) and the whole product tree, synthetic-fixture-only captures (A-35), three-valued, never a false PASS. Proposal + red->green proof + 4 review rounds: docs/qa/improvements/PD-6/",
-    "PD-6 follow-up (PR #2 review, owner-approved 2026-12-01): check-vision digest includes package.json/package-lock.json and gains --json (shared live per-requirement status); check-acceptance-methods --mode=artifact judges vision-verify through it (stale evidence fails G4/G6/G7, not-due is a visible warning). Record: docs/qa/improvements/PD-6/followup-pr2-review.md",
-    "PD-14: CI invokes the existing eval ratchet after coverage; seals the independently reviewed slice-1 coverage and eval baselines without changing values, tolerances or checker logic. Proposal + isolated red/green proof: docs/qa/phase-4/slice-1-quality-baseline-proposal.md",
-    "PD-5 (owner-approved 2026-12-02): truthful empty trajectory NOT-EARNED and narrowly verified local-milestone consumer; default/release remain blocking. RED d24e4e9 before implementation, unchanged 26-case GREEN, independent review: docs/qa/improvements/PD-5/independent-review.md.",
-    "PD-16 (owner-approved 2026-12-02): scoped artifact acceptance for add-content-foundation seals 215 method pairs, 120 scenario parts and current source/execution evidence in separate output; global/default/existence/release remain strict. RED 8856795 + b498f2a, GREEN ed2fb71, independent review recorded.",
-    "PD-5 active applicability (owner-approved 2026-12-02): explicit prearchive --change audit and consumer wiring use separate artifacts; archive/default/release remain strict; exact task 6.8 current-gate verification is the only unchecked-task exception. RED a303321 + 18f31f7, GREEN 8cb90d8, independent review recorded."
+    "PD-15 bounded recovery validator and ledger consumer; historical records remain immutable and current failures stay blocking"
   ]
 }
