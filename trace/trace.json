@@ -162,8 +162,7 @@
     {
       "id": "FR-1",
       "specs": [
-        "openspec/specs/question-catalogue/spec.md",
-        "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md"
+        "openspec/specs/question-catalogue/spec.md"
       ],
       "planned": true,
       "tests": [
@@ -177,8 +176,7 @@
     {
       "id": "FR-2",
       "specs": [
-        "openspec/specs/question-catalogue/spec.md",
-        "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md"
+        "openspec/specs/question-catalogue/spec.md"
       ],
       "planned": true,
       "tests": [
@@ -192,9 +190,8 @@
     {
       "id": "FR-3",
       "specs": [
-        "openspec/specs/question-catalogue/spec.md",
-        "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md",
-        "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md"
+        "openspec/specs/content-ingestion/spec.md",
+        "openspec/specs/question-catalogue/spec.md"
       ],
       "planned": true,
       "tests": [
@@ -219,8 +216,7 @@
       "id": "FR-4",
       "specs": [
         "openspec/specs/practice-session/spec.md",
-        "openspec/specs/question-catalogue/spec.md",
-        "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md"
+        "openspec/specs/question-catalogue/spec.md"
       ],
       "planned": true,
       "tests": [
@@ -241,8 +237,7 @@
       "specs": [
         "openspec/specs/information-and-legal/spec.md",
         "openspec/specs/onboarding-and-settings/spec.md",
-        "openspec/specs/question-catalogue/spec.md",
-        "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md"
+        "openspec/specs/question-catalogue/spec.md"
       ],
       "planned": true,
       "tests": [],
@@ -253,8 +248,7 @@
       "specs": [
         "openspec/specs/content-ingestion/spec.md",
         "openspec/specs/information-and-legal/spec.md",
-        "openspec/specs/question-catalogue/spec.md",
-        "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md"
+        "openspec/specs/question-catalogue/spec.md"
       ],
       "planned": true,
       "tests": [
@@ -272,8 +266,7 @@
     {
       "id": "FR-8",
       "specs": [
-        "openspec/specs/question-catalogue/spec.md",
-        "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md"
+        "openspec/specs/question-catalogue/spec.md"
       ],
       "planned": true,
       "tests": [
@@ -286,8 +279,7 @@
       "id": "FR-82",
       "specs": [
         "openspec/specs/content-ingestion/spec.md",
-        "openspec/specs/question-catalogue/spec.md",
-        "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md"
+        "openspec/specs/question-catalogue/spec.md"
       ],
       "planned": true,
       "tests": [
@@ -344,8 +336,7 @@
       "specs": [
         "openspec/specs/practice-modes/spec.md",
         "openspec/specs/practice-session/spec.md",
-        "openspec/specs/question-catalogue/spec.md",
-        "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md"
+        "openspec/specs/question-catalogue/spec.md"
       ],
       "planned": true,
       "tests": [],
@@ -373,8 +364,7 @@
       "id": "FR-19",
       "specs": [
         "openspec/specs/practice-session/spec.md",
-        "openspec/specs/question-catalogue/spec.md",
-        "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md"
+        "openspec/specs/question-catalogue/spec.md"
       ],
       "planned": true,
       "tests": [],
@@ -423,8 +413,7 @@
       "specs": [
         "openspec/specs/learning-progress/spec.md",
         "openspec/specs/practice-modes/spec.md",
-        "openspec/specs/question-catalogue/spec.md",
-        "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md"
+        "openspec/specs/question-catalogue/spec.md"
       ],
       "planned": true,
       "tests": [],
@@ -434,8 +423,7 @@
       "id": "FR-25",
       "specs": [
         "openspec/specs/practice-modes/spec.md",
-        "openspec/specs/question-catalogue/spec.md",
-        "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md"
+        "openspec/specs/question-catalogue/spec.md"
       ],
       "planned": true,
       "tests": [],
@@ -776,8 +764,7 @@
       "specs": [
         "openspec/specs/content-ingestion/spec.md",
         "openspec/specs/information-and-legal/spec.md",
-        "openspec/specs/question-catalogue/spec.md",
-        "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md"
+        "openspec/specs/question-catalogue/spec.md"
       ],
       "planned": true,
       "tests": [],
@@ -787,9 +774,7 @@
       "id": "FR-83",
       "specs": [
         "openspec/specs/content-ingestion/spec.md",
-        "openspec/specs/question-catalogue/spec.md",
-        "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md",
-        "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md"
+        "openspec/specs/question-catalogue/spec.md"
       ],
       "planned": true,
       "tests": [
@@ -807,8 +792,7 @@
     {
       "id": "FR-84",
       "specs": [
-        "openspec/specs/content-ingestion/spec.md",
-        "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md"
+        "openspec/specs/content-ingestion/spec.md"
       ],
       "planned": true,
       "tests": [
@@ -823,8 +807,7 @@
       "id": "FR-85",
       "specs": [
         "openspec/specs/content-ingestion/spec.md",
-        "openspec/specs/information-and-legal/spec.md",
-        "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md"
+        "openspec/specs/information-and-legal/spec.md"
       ],
       "planned": true,
       "tests": [
@@ -838,8 +821,7 @@
       "id": "FR-86",
       "specs": [
         "openspec/specs/content-ingestion/spec.md",
-        "openspec/specs/question-catalogue/spec.md",
-        "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md"
+        "openspec/specs/question-catalogue/spec.md"
       ],
       "planned": true,
       "tests": [],
@@ -849,9 +831,7 @@
       "id": "FR-87",
       "specs": [
         "openspec/specs/content-ingestion/spec.md",
-        "openspec/specs/question-catalogue/spec.md",
-        "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md",
-        "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md"
+        "openspec/specs/question-catalogue/spec.md"
       ],
       "planned": true,
       "tests": [
@@ -871,9 +851,7 @@
         "openspec/specs/content-ingestion/spec.md",
         "openspec/specs/exam-simulation/spec.md",
         "openspec/specs/learning-progress/spec.md",
-        "openspec/specs/question-catalogue/spec.md",
-        "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md",
-        "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md"
+        "openspec/specs/question-catalogue/spec.md"
       ],
       "planned": true,
       "tests": [
@@ -887,9 +865,7 @@
       "id": "FR-89",
       "specs": [
         "openspec/specs/content-ingestion/spec.md",
-        "openspec/specs/question-catalogue/spec.md",
-        "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md",
-        "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md"
+        "openspec/specs/question-catalogue/spec.md"
       ],
       "planned": true,
       "tests": [
@@ -1364,10 +1340,6 @@
     {
       "check": "recording-evidence",
       "msg": "FR-89 is not referenced by any recording manifest under docs/qa/"
-    },
-    {
-      "check": "active-changes",
-      "msg": "active change \"add-content-foundation\" is not archived"
     }
   ]
 }

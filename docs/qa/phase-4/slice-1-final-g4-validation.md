@@ -29,4 +29,4 @@ Validated 2026-12-03 (Europe/Berlin), after the PD-15 and PD-14 reseals.
 
 `npm run build` fails in both sandboxed and escalated runs at Turbopack worker process port binding (`Operation not permitted`) while processing `app/globals.css.css`. This is an environment/tooling failure, not an implementation assertion; prior unrestricted-build evidence is retained in `docs/qa/phase-4/pd5-postfix-unrestricted-build.txt`. No source workaround or gate weakening was applied.
 
-Slice 1 is not archived, merged or pushed.
+Slice 1 is archived locally, not merged or pushed. Slice 2 has not started.

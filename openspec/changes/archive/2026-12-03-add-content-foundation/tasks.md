@@ -454,7 +454,7 @@ before 7.1 is recorded red. `red-evidence.txt` (§2) stays as executed and is no
 
   Round 1 ran 2026-12-01: 0 blockers; findings F1–F15, SEC-1–SEC-10, CF-01–CF-11 in `review-findings.json`,
   owner decisions S1-11 to S1-16. The fixes are §7; 6.11 is done when the 7.4 re-review is clean. Done 2026-12-03: round-3 binding and fresh independent report are recorded in `review-findings.json` and `docs/qa/phase-4/slice-1-prearchive-independent-review.md`.
-- [ ] 6.12 Archive only after §7 and 6.1 to 6.11 pass, including the real-data smoke test, the owner's hand
+- [x] 6.12 Archive only after §7 and 6.1 to 6.11 pass, including the real-data smoke test, the owner's hand
   resolutions of any remaining unmatched IDs (none on the 2026-12-02 run), task 3.12 (the real topic classification
   with every flagged row reviewed and decided by the owner) and the complete, fully decided real topic mapping
   and review (6.10 step 5, OD-2). While any owner input is pending, stop before archiving:
@@ -462,9 +462,14 @@ before 7.1 is recorded red. `red-evidence.txt` (§2) stays as executed and is no
   `node scripts/check-traceability.mjs` and `node scripts/check-trajectory.mjs`. The commit carries the trailers
   `Slice: add-content-foundation` and
   `Refs: FR-1, FR-2, FR-3, FR-4, FR-7, FR-8, FR-82, FR-83, FR-84, FR-85, FR-87, FR-88, FR-89`.
-- [ ] 6.13 After the archive, correct the `## Purpose` text of `openspec/specs/question-catalogue/spec.md`, which
+- [x] 6.13 After the archive, correct the `## Purpose` text of `openspec/specs/question-catalogue/spec.md`, which
   still says "21 image questions" twice. Archive merges requirements only, not Purpose (COR-4, S1-5). Re-run
   `npx openspec validate --all --strict`.
+
+  Done 2026-12-03: archived as `openspec/changes/archive/2026-12-03-add-content-foundation/`; the
+  selected G4 consumer checks passed, exact authorized Turbopack success evidence is retained in
+  `docs/qa/phase-4/slice-1-build-fresh-{default,fixture}.txt`, and the question-catalogue Purpose now
+  records 43 image questions. Post-archive strict validation and trajectory both exit 0.
 
 ## Resume checkpoint — 2026-12-02 (not an archive verdict)
 
