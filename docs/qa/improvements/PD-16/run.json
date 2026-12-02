@@ -1,5 +1,5 @@
 {
-  "recordedAt": "2026-12-02T11:57:20.955Z",
+  "recordedAt": "2026-12-02T12:39:14.030Z",
   "node": "v24.10.0",
   "command": "node --test --test-reporter=tap docs/qa/improvements/PD-16/regression.test.mjs",
   "exitCode": 1,
@@ -8,7 +8,7 @@
   "sha256": {
     "scripts/check-acceptance-methods.mjs": "f9a1c516657348d0290adac2c21dded19d873a0a670e3ec5b8d12b2c03207767",
     "scripts/check-vision.mjs": "05d3ab368b31f8d893a1b68b2e8eee7bf21a6144d82341e35914e392d919c72c",
-    "docs/qa/improvements/PD-16/regression.test.mjs": "48f472ec87a7f3c00760b70d1510f23aff1b0efe974b54233b049f9e0346a33e",
+    "docs/qa/improvements/PD-16/regression.test.mjs": "2b32be05cfc7decbd9a291da8c0f64d97b6752a1994c67ef603575d14c6c7d68",
     "docs/qa/improvements/PD-16/capture-red.mjs": "111c96f7201f30f9b0141630bae406b8319c182a6cdc9cb049cca64c5753a165"
   }
 }

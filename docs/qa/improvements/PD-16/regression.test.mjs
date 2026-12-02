@@ -135,3 +135,24 @@ test('CONTROL C5: archived earlier obligation is not hidden by selecting a later
   assert.notEqual(r.status,0);
   assert.match(r.output,/FAIL\s+\[FR-1\]/);
 }));
+test('RED R9: unknown scope flag is rejected even when artifacts exist', () => fixture([rows[0]], [bindings[0]], f => {
+  trace(f);
+  assert.notEqual(f.invoke(['--change',current,'--scope','invented']).status, 0);
+}));
+test('RED R10: binding to an undeclared requirement is rejected, never ignored', () => fixture([rows[0]], [bindings[0],['FR-999','local-verifiable','unknown',1]], f => {
+  trace(f);
+  assert.notEqual(f.invoke(['--change',current]).status, 0);
+}));
+test('CONTROL C6: default global mode retains a Future missing-artifact failure', () => fixture([rows[0],['FR-43','Future','e2e']], [bindings[0]], f => {
+  trace(f);
+  const r = f.invoke([]);
+  assert.notEqual(r.status,0);
+  assert.match(r.output,/FAIL\s+\[FR-43\]/);
+}));
+test('CONTROL C7: archived obligation outside selected change dependencies remains due', () => fixture(rows,bindings,f => {
+  trace(f);
+  f.put('openspec/changes/archive/2026-12-01-add-practice-session/tasks.md','# fixture archive marker, not a production archive\n');
+  const r = f.invoke(['--change','add-app-shell']);
+  assert.notEqual(r.status,0);
+  assert.match(r.output,/FAIL\s+\[FR-16\]/);
+}));

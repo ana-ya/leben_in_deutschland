@@ -1,147 +1,56 @@
-# PD-16 proposal: explicit change scope for per-slice acceptance artifacts
+# PD-16: minimal slice-1 acceptance applicability proposal
 
-Status: proposed, unapplied. Independent auditor owns defect registration and verdict.
-Recorded: 2026-12-02 (Europe/Berlin).
+Status: proposed, unapplied; 2026-12-02 (Europe/Berlin). This requests approval of a bounded binding decision and a phased fix, not approval of a finished checker patch. Independent auditor owns defect registration and verdict. Scope NOT delivered: runtime resolver, production gate success, archive, slice 2.
 
-The G4 artifact audit has no explicit capability scope. It treats the existence of
-scaffold/product code as the start of every declared acceptance obligation. In
-`docs/qa/phase-4/slice-1-final-gate-preflight.txt`, FR-4 vision is correctly visible as
-not due until slice 5, while FR-4 a11y fails immediately; later UI and Future rows
-also fail. The default global audit is useful and must remain unchanged. The defect
-is using that audit as a per-slice G4 verdict without an explicit schedule.
+The direct slice-1 blocker is using a global artifact audit as a per-slice G4 verdict. The current checker has no change selector: it ignores unknown flags, merges all requirement/method declarations, and audits them together. `scripts/check-acceptance-methods.mjs` lines 86–101, 267–310 and 536–566 contain those decisions. `checkVisionLive` is the sole scheduled exception (lines 478–493); `scripts/check-vision.mjs` activates its scheduled evidence after archive, so a proposed current-slice G4 selector must also make the selected UI slice due before archive.
 
-This proposal does not earn G4, authorize archive, waive evidence, or start slice 2.
-No production checker, CI file, baseline, capability plan, registry or archive was
-modified. The only delivered artifacts are this proposal and isolated regression
-evidence in this directory.
+The observed audit has 215 pairs and 181 missing-artifact failures: 16 current data pairs with trace links, 141 later-MVP pairs, 58 Future pairs; raw failures are 131 later + 50 Future (`docs/qa/phase-4/slice-1-g4-evidence-classification.json`). These are diagnostic counts, not G4 success. A traced test file is not proof its scenarios executed.
 
-## Primary evidence
+This is a framework/checker applicability gap; choosing to treat the global audit as a slice verdict without resolving the mismatch is an agent orchestration error. Neither attribution permits bypassing the failing gate. WX-4/WX-5 and the approved slice plan already distinguish data foundations from UI. The narrow repair should make that distinction executable, keeping the global audit.
 
-- `scripts/check-acceptance-methods.mjs`: CLI reads mode and age only; unknown
-  flags are ignored. It merges declarations globally, audits every method in
-  `contracts`, and uses `productCode` only when partitioning missing evidence.
-  Only `checkVisionLive` supports `not-due`.
-- `scripts/check-vision.mjs`: due evidence is currently scheduled only on archive.
-  Its default behavior is deliberately unchanged by this proposal. An opt-in
-  current-slice G4 path must make the selected slice due before archive.
-- `docs/mvp-capability-plan.md` §§2, 4.1, 4.2, 6.1: slice 1 owns data and excludes
-  UI; vision has a real machine-read schedule; shell/cross-cutting checks begin
-  with slice 2. Existing requirement ownership is insufficient to schedule every
-  scenario of a method.
-- `docs/requirements.md`: FR-4 declares data, vision and a11y obligations;
-  FR-43 and NFR-40 are Future. Source phase is explicit, never inferred from
-  presence of `app/` or a missing artifact.
-- Active `openspec/changes/add-content-foundation/specs/content-ingestion/spec.md`:
-  FR-85 includes README structure plus the fresh-clone outcome at S1; NFR-37
-  includes loader/isolation checks plus app/practice rendering scenarios. The
-  active delta corrects image counts from the stale baseline's 21 to 43/100.
+## Decision requested
+
+Approve the following proposed split bindings and staged implementation scope. The FR-85 endpoint decision is material: the carried normative scenario requires real S1, owned by slice 4, while the earlier slice-1 design table says slice 2 “S0 / S1 switch.” Recommended reconciliation: README setup and ingestion remain due now; slice 2 verifies complete/incomplete switching; the full fresh-clone S1-heading outcome is due with slice 4. This is a proposed amendment requiring explicit approval, not an already authorized deferral. Until approved, that binding remains unresolved and blocks adoption of scoped mode.
+
+| Binding | Due now (slice 1) | Explicit later obligation |
+|---|---|---|
+| FR-1/2/3 local | dataset counts, numbering, options, correct key, rejection results | S0 incomplete rendering 2; S4 text/number rendering 5; chosen-Land selection and option order 6; crossreferenced independent verification NFR-33 remains Future |
+| FR-4 local | 43 image questions, 100 images, individual descriptions, correct key, safe file references and all negative cases | S4 captions/grid/selection/accessibility 5; S8 images/options/descriptions/accessibility 7; attribution crossreference 8 |
+| FR-4 a11y | no UI obligation due at data-only slice 1 | S4 checks 5; S8 accessible rendering 7. Exact a11y binding proposed; do not infer whole-FR completion |
+| FR-4 vision | none at data-only slice 1 | preserve approved FR-4 vision schedule 5; do not silently extend its schedule to 7. Slice-7 UI still owes its own scheduled NFR vision checks |
+| FR-7/8/82 local | mappings, ID-only files, topic structure, review decisions/consistency, documented procedure, no runtime AI | S4 badge 5; S3 grouping/cards 6; overarching NFR-27 localization baseline begins 2 (FR-8 data names still due now) |
+| FR-83/84/89 local | ingestion, hashes/version, matching, resolution/description handling, no-write failure guarantees | actual app reads generated text on S4 5 |
+| FR-85 local | every README setup item and successful ingestion prerequisite | complete/incomplete switch 2; full README-only fresh-clone S1 outcome 4, **approval required** |
+| FR-87 local | all guard, hook, repository-check and ignore scenarios | no deferral |
+| FR-88 local | full synthetic fixture, image IDs, patterns, no shared real text/images, fixture lint/unit checks | build/e2e fixture wiring 2, expressly deferred CF-07 / plan §4.2 |
+| NFR-32/34 local | structural checks and source comparison, negative cases, honest counts-only reports | no deferral of their current data obligations |
+| NFR-37 local | loader isolation, loader-level dataset switching, no embedded content, tracked-path rules | exact built-app rendering after dataset switch 5 |
+
+`proposed-bindings.json` contains all 215 existing pairs with their raw status retained and all 106 active-delta scenarios split into 120 explicit parts. Scenario keys use source path + requirement heading + scenario heading + part, pinned to source hashes; exact names are checked by `build-proposed-bindings.mjs`. Mixed data/rendering scenarios retain separate parts. This is an auditable proposal, not a normative schedule or evidence report. The later pair list preserves visibility; it is **not** a complete later-slice scenario matrix. Every execution binding is explicitly unresolved, so no scenario has been relabeled a product PASS.
 
 ## Smallest safe implementation sequence
 
-1. First bind obligations, without changing verdicts. Add an explicitly approved,
-   machine-readable acceptance schedule beside the capability plan. Index it by
-   `(requirement, method, stable scenario anchor)` and list due slices, linked to
-   the plan's canonical slice table. Validate every discovered declaration,
-   including declarations in specs, against the schedule. Resolve approved active
-   delta modifications over the baseline rather than silently dropping either
-   source. Source coverage and ambiguous ownership must be errors. A method-level
-   fallback to the FR owner is unsafe.
-2. Only after that matrix is complete, add an opt-in
-   `--mode=artifact --change add-content-foundation` path. Derive due obligations
-   from the selected planned change plus all scheduled obligations of already
-   archived slices. Preserve previously earned obligations even when they are
-   outside the selected change's dependency graph. Reject unknown flags,
-   arbitrary `--ids` exclusions, unknown changes, duplicate/malformed mappings,
-   missing scenarios, unmapped methods, unknown archived add-* changes and empty
-   due scope with a non-success diagnostic. Do not select a scope by source-file
-   directory or by the change's top-level FR list.
-3. Carry the explicit selected scope to the live vision checker, or extract one
-   shared due resolver used by both checkers. Selected current UI obligations are
-   due at G4 **before archive**; archived obligations stay due. Do not archive an
-   empty change to activate the checker. A command-line scope must never suppress
-   live validation errors, invalid bindings or stale screenshots elsewhere.
-4. Wire only the per-change G4 consumer to this opt-in path after independent
-   review. Default artifact mode, release/global QA, G6/G7, existence-mode G3,
-   and CI retain their existing audit scope and behavior. No release consumer may
-   obtain the reduced view implicitly from the current branch or active change.
+1. **Approve and reconcile the slice-1 binding ledger first.** Preserve all 16 due data-method pairs. Reconcile FR-85's normative S1 endpoint with the design table through the normal amendment procedure. Bind each current scenario part to exact test assertions/names plus fresh execution evidence, or explicit local/manual evidence. A requirement-level `@trace` match alone does not close a scenario. Pin the approved source hashes, and fail if source requirements, active deltas or the plan change without reconciliation. Later/Future rows are explicit named rows, never inferred exclusions from phase, `app/` presence, directory names or missing evidence.
+2. **Implement only the slice-1 opt-in path after the above.** A first patch may support exactly `--mode=artifact --change add-content-foundation`; reject every other selected change until its scenario matrix exists. Validate all discovered pairs against the approved explicit schedule, reject unknown/duplicate/stale/unmapped bindings and unknown arguments, and retain later/Future rows visibly as `not-due`. Return `NOT-EARNED` for unresolved scenario evidence or empty due scope. Union **all** previously archived obligations into due scope, including obligations outside dependencies; if an archive cannot be mapped completely, fail closed. No archive exists currently. Generalizing to other selected slices is a later patch, not required to unblock slice 1.
+3. **Preserve live checks and the release boundary.** Reuse artifact age/threshold checks, fresh-failure vetoes, existing waiver lifecycle and live screenshot/implementation/fixture binding. A later/not-due classification cannot suppress a known fresh failure, invalid live binding or stale supplied live verdict. A later patch supporting selected UI slices must activate current UI evidence before archive and share the same due resolver with vision. The current R7 test deliberately remains RED until that extension exists. No current-slice flag can change global/default artifact mode, existence mode, G6/G7, final complete-MVP/release checks or CI consumers. A per-slice consumer must invoke the explicit scoped mode only after independent review; root consumer edits remain a separate approved patch.
 
-The fixture's `acceptance-schedule` marked table is a proposed input contract,
-not an approved or installed project schedule. It contains actual fixture anchors.
-Its existence is not itself acceptance evidence. The checker must enforce complete
-scenario coverage before using it; a human-reviewed matrix is the prerequisite,
-not a runtime waiver.
+No production acceptance/vision checker, CI file, baseline, capability plan, requirements, integrity lock or factory plugin file was changed for this proposal. No arbitrary `--ids` allowlist, source-phase heuristic, silent Future PASS, new waiver, freshness suppression or archive prerequisite is proposed. All archived duties remain due. The existing diagnostic classification is a source for proposal review, never a passing gate.
 
-## Split ownership that the binding step must settle
+## Reproduction and bounded proof
 
-| Requirement/method/scenario | Due evidence now | Later obligation, retained visibly |
-|---|---|---|
-| FR-4 local, dataset/image descriptions | slice 1 schema/loader/ingestion checks | practice and exam rendering scenarios need their own bindings to slices 5/7 |
-| FR-4 a11y / vision | none at data-only slice 1 | S4 a11y at practice slice 5; vision already scheduled at 5; S8 a11y must remain with exam slice 7 |
-| FR-85 local, README contains setup items / ingestion command | slice 1 | fresh-clone end-to-end reaches S1: S1 is introduced by slice 4, not slice 1; bind the scenario explicitly, do not mark whole FR-85 fulfilled from a traced README test |
-| NFR-37 local, loader isolation / dataset switching at loader level / tracked paths | slice 1 | scenario that starts app and shows different question text requires a question-rendering slice (candidate 5); confirm ownership against the approved plan rather than silently deferring all NFR-37 |
-| FR-88 local, fixture checks | slice 1 | CI build/e2e fixture wiring is explicitly deferred to slice 2 (CF-07), not erased |
+Run `node docs/qa/improvements/PD-16/capture-red.mjs`. The unchanged checker copies are byte-identical to their source and run in disposable temporary fixtures. `run.json` pins script/test hashes, Node version, timestamp and exit status; output is `red-evidence.txt`. The latest run has **17 tests: 10 intended RED, 7 controls pass; exit 1**. RED demonstrates missing behavior, not permission to install or pass it.
 
-The FR-85/NFR-37 later bindings above are proposed reconciliations, not existing
-owner-approved amendments. Any unresolved scenario stays blocking for scoped
-mode. Do not silently downgrade their current-slice duties while reconciling.
-The existing vision schedule is authoritative for vision; it does not by itself
-schedule a11y, e2e or local-verifiable obligations.
-
-## Result contract and safeguards
-
-Emit each obligation's scope, source phase, due reason, owning slice, evidence and
-status. Later slice/Future obligations remain visible as `not-due`, never
-`artifact-ok`, PASS or waived. A due-scope success verifies only those obligations;
-print its scope explicitly so no caller mistakes it for release completion. Empty
-scope remains NOT-EARNED/SKIP-pending as appropriate; it never becomes a PASS.
-
-Reuse existing artifact validation after scope resolution: age threshold, score
-threshold, fresh failing-artifact veto, existing waiver lifecycle, live screenshot/
-implementation/fixture binding and global live errors. This proposal introduces
-no waiver. Default global Future handling remains unchanged; only the explicit
-per-change mode distinguishes Future not-due from current MVP obligations.
-Missing mappings fail closed even if an artifact is present. Due with an archived
-slice never becomes not-due because a later slice is selected.
-
-Scenario-level scheduling requires scenario-level evidence coverage. Today's
-`@trace FR-x` test-file existence is only the existing local artifact mechanism;
-it cannot prove every scenario of a split requirement was executed. Do not add a
-new success claim on top of that weakness: bind traces/reports to the scenario
-anchors or retain a separate blocking scenario-coverage gate before adoption.
-This is why a short generic requirement-ID filter is not supplied as a patch.
-
-## Executed regression evidence
-
-Command: `node docs/qa/improvements/PD-16/capture-red.mjs`.
-
-Observed exit **1**, **13 tests: 8 intended RED, 5 control passes**, recorded in
-`red-evidence.txt`; exact tested script/test SHA-256 values, Node version and UTC
-run timestamp are in `run.json`. The fixture copies both current scripts verbatim
-and asserts their byte hashes before execution. It never rewrites those copies.
-Every fixture runs in a newly created OS temporary directory and is removed in
-`finally`; no project's trace file is written. Repository prefixes in captured
-stack paths are replaced with `<repo>` to keep local home paths private.
-
-| Cases | Actual current behavior / desired regression |
+| Proof | Cases |
 |---|---|
-| R1 | later UI missing artifact blocks slice 1 despite current trace present; expect visible not-due |
-| R2 | FR-4 a11y blocks dataset slice despite data trace; expect method-specific schedule |
-| R3 | Future e2e row blocks scoped MVP; expect visible not-due, never pass evidence |
-| R4–R6 | unknown change, absent binding, duplicate binding accepted when traced; expect fail closed |
-| R7 | selected unarchived practice vision obligation accepted as not-due; expect missing current-slice evidence to block G4 |
-| R8 | arbitrary `--ids` ignored; expect explicit rejection |
-| C1–C5 | missing current trace, default global missing artifact, stale report, failing-run veto and missing earlier archived evidence remain failures |
+| Later UI / Future distinct and visible | R1, R2, R3 |
+| Unknown selected change / missing binding / duplicate binding / unknown scope flag / unknown binding | R4, R5, R6, R9, R10 |
+| Current selected UI due before archive | R7 (future generalized-mode contract; initial slice-1-only implementation must reject that unsupported selection) |
+| Arbitrary ID filter rejected | R8 |
+| Missing due evidence stays blocking | C1 |
+| Global/default scope unchanged, including Future | C2, C6 |
+| Stale due report and fresh failed run veto | C3, C4 |
+| Prior archived duty retained, including unrelated dependency branch | C5, C7 |
 
-R7 seeds only the declaration cross-check file needed by the genuine vision
-checker; there is no fabricated screenshot verdict or substituted vision script.
-The current scripts' ordinary default vision behavior is not claimed defective
-outside the proposed explicit G4 scope.
+`proposal-consistency-evidence.txt` records checks of the **proposal artifact only**: source hashes, all 215 diagnostic pairs preserved exactly, 106 source scenarios represented once, all 16 current data pairs retained, known split decisions and unresolved evidence fields. These green consistency checks do not exercise an implemented resolver and do not count as product acceptance, `test:gates`, G4 or release evidence.
 
-Limitations: this is RED contract evidence, not a green implementation or full
-matrix proof. C5 proves a missing earlier obligation remains red, not screenshot
-freshness coverage. The suite does not yet test dependency graph cycles, corrupt
-plan syntax, full scenario coverage, active-delta resolution, malformed archive
-names, multi-slice screenshot bindings, waiver expiry or all release consumers.
-Those need further tests before implementing/adopting scope resolution. The suite
-is intentionally outside `test:gates`; it must not be added as a passing gate or
-counted as product QA until an independently reviewed implementation satisfies it.
+Remaining implementation proof: exact scenario-to-execution evidence, active-delta/baseline resolution, complete coverage of declarations discovered outside the active delta, malformed/unknown archives, source/plan mutation, invalid and stale supplied live vision entries, waiver expiry, and all release consumer isolation. The proposal is reviewable now; a full checker patch is **not** represented as approval-ready or green. Root gates stay red until an approved implementation and independent review satisfy those obligations.
