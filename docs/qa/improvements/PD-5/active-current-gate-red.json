@@ -5,7 +5,7 @@
   "tests": 3,
   "pass": 2,
   "fail": 1,
-  "testSha256": "cb89b885ac432e49b665afc40f0b8402a9f9513800c99fde6748843dc1944522",
+  "testSha256": "3050ec462bd39000c2d97b23529882faf56294b081831d3f271bfcd996a09340",
   "producerSha256": "8989afcbfeecf5a9c855c84e937b329fcade848fa73083c1e1d87a79fc83999d",
   "limits": [
     "The existing active-mode implementation was already present when this narrower self-verification RED was discovered; that sequencing deviation is retained in the PD-5 implementation attempt logs.",
