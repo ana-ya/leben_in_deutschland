@@ -1,6 +1,6 @@
 {
-  "createdAt": "2026-12-02T23:34:14.799Z",
-  "gitHead": "e8135957b863795f31ed22a0e69bc2499414dca9",
+  "createdAt": "2026-12-02T23:36:43.008Z",
+  "gitHead": "3c5a5a763f2e80925120aaff2097f5e63b7afe87",
   "files": {
     ".claude/workflows/eval-suite.js": "f93c99d868b812cfa7412927f52b62d1042525396a9d0265f16cfe435b9c6098",
     ".claude/workflows/review-gate.js": "7295d8e94ba347213120b9d190b9ebbb88dee373173cfc7daba2114b726ca76b",
@@ -34,6 +34,6 @@
     "scripts/qa-verify.mjs": "98e4e0fd5c2be3ee98e6200f1a61ef5e1904429c81b9fe7fdec9a0d97b4527c2"
   },
   "adaptations": [
-    "PD-15 exit-code accounting: only scope-zero exit-0 runs count as vacuous; exit-1 failures remain retained"
+    "PD-15 recovered-count field reports only exact verified historical IDs; current exit-1 telemetry remains unresolved"
   ]
 }
