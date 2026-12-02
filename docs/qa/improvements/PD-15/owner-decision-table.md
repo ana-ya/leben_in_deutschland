@@ -30,3 +30,10 @@ conditional on the same validator, source identities, independent review, curren
 failure controls and exact-event hashes described in `recovery-procedure.md` and
 `recovery-independent-review.md`. A rejection or request to retain any row unresolved is valid;
 the validator must preserve that row as blocking. No count-based blanket resolution is allowed.
+
+## Owner approval (2026-12-03)
+
+The owner approved all eleven recommended dispositions in one consolidated approval, conditional
+on the installed validator, per-event evidence and independent review. The machine-readable
+approval is `owner-dispositions.json`; it does not rewrite this historical table or turn unknown
+producer output into product evidence. Any failed condition remains unresolved.
