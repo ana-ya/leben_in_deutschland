@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "kind": "LOCAL_REPRODUCTION_NOT_REMOTE_CI_OR_FULL_FR85",
+  "generatedAt": "2026-12-02T18:06:17+01:00",
+  "head": "4187580c459a37804db1a472f84d03d6b1bb4511",
+  "host": {
+    "node": "v24.10.0",
+    "npm": "11.21.3",
+    "platform": "darwin"
+  },
+  "sourceHashes": {
+    "README.md": "6274fc4dffeddb3fbab4af30561b9d7027aa723f13de0fb8d4b716d727cb16ce",
+    ".github/workflows/ci.yml": "a46d0bf61db98e8ebd5e6bb594a5abb797333a1dbf1484d7450f462c293ef94f",
+    "package.json": "49833f41b6ee7df7808302d9bf996c73eb8a34bed5e2cec6a746812d11f7d152",
+    "package-lock.json": "f8ad487468701b3cf32bcceddb737bd17a69682c28699e53d38324cce7e7b506",
+    "vitest.config.mts": "9fa9b1d452af35d69838bcf2019546c5a91bfaecfc09f55d78d00d7ab9e60b8c",
+    "scripts/run-tests.mjs": "05e513b6c55f6962b6b5ab4a70da9b3d8cc13594f61380985d20bd601ac39855",
+    "scripts/content/ingest.ts": "da2e4877ec2960d45e03c98237023af95eb83598b3552e919d2caabe4fcb9346",
+    "scripts/content/check.ts": "aae2521c127b175ea7e36e8f55b2a36621ee2bdcca21448190c207e78e029cc6",
+    "scripts/install-hooks.mjs": "9fafad0fb613a5340e5811baf55ef158a43cd55682047cc2bc5c71d386cfb4af",
+    "content/topic-mapping.json": "ebe0faa3a9919da6cdfe7331ce030e0349b144c60135a0058188a130513f5a60",
+    "content/topic-review.md": "12a9770cbd26f30d03b19b6d2690c76f0f448ee9eee7b25e95840c4b76e089c6",
+    "docs/content-preparation.md": "241a6f55cef52779042a481434b2aa6a8594c900055af63a1ae9f008c5187d71",
+    "tests/helpers/content-fixture.ts": "96432c75d6f2c009787f9d3f199b1043fcaf5621f00905544dcee741c1dff4c3",
+    "lib/content/local-dataset.test.ts": "685fa48c06def85095b8ff45e233666d1b1cbda43d1f2e811db5c65809205d5d"
+  },
+  "readme": {
+    "initialGeneratedAbsent": true,
+    "initialLocalAbsent": true,
+    "sourceOrigin": "Two already approved local PDF files copied privately; no network fetch.",
+    "sources": [
+      {
+        "file": "docs/input/sources/bamf-gesamtfragenkatalog-2025-05-07.pdf",
+        "sha256": "edd3ed5e56a35241b6cc61aa0630482dc9e64498db508a7d6892ccee2ec707a9"
+      },
+      {
+        "file": "docs/input/sources/lid-einbuergerung-fragen-und-antworten-2026-11-02.pdf",
+        "sha256": "dc464e525cc907a164e19318c6ac1983c4309605e865c7ed8d020b7a8de8a468"
+      }
+    ],
+    "dependencyInstall": "npm install with npm_config_offline=true and private logs dir; all install lifecycle scripts retained; not npm ci or symlinked node_modules.",
+    "orderedCommands": [
+      {
+        "name": "readme-install",
+        "args": [
+          "npm",
+          "install"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "readme-ingest",
+        "args": [
+          "npm",
+          "run",
+          "content:ingest"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "readme-check",
+        "args": [
+          "npm",
+          "run",
+          "content:check"
+        ],
+        "exit": 0
+      }
+    ],
+    "lockUnchanged": true,
+    "hooksPath": ".githooks",
+    "noHandResolutionFile": true,
+    "topicFiles": "Existing committed ID-only mapping and owner decisions reused, unchanged.",
+    "questions": 460,
+    "automaticAnswers": 460,
+    "handAnswers": 0,
+    "images": 100,
+    "imageDescriptionsFromCatalogue": 100,
+    "structuralTopicChecks": 25,
+    "wordForWordQuestions": 460,
+    "wordForWordOptions": 1840,
+    "mismatches": 0,
+    "finalDevOrS1Checked": false
+  },
+  "fixture": {
+    "dependencyInstallExit": 0,
+    "lockUnchanged": true,
+    "environment": {
+      "CONTENT_DIR": "content/fixture",
+      "CONTENT_LOCAL": "unset",
+      "npm_config_offline": "true"
+    },
+    "sourcesAbsentBeforeAndAfter": true,
+    "generatedAbsentBeforeAndAfter": true,
+    "localAbsentBeforeAndAfter": true,
+    "checks": [
+      {
+        "name": "fixture-lint",
+        "args": [
+          "npm",
+          "run",
+          "lint"
+        ],
+        "exit": 0,
+        "noSourcesBefore": true,
+        "noGeneratedBefore": true,
+        "noLocalBefore": true
+      },
+      {
+        "name": "fixture-unit-coverage",
+        "args": [
+          "npm",
+          "run",
+          "test:coverage"
+        ],
+        "exit": 0,
+        "noSourcesBefore": true,
+        "noGeneratedBefore": true,
+        "noLocalBefore": true
+      },
+      {
+        "name": "fixture-content-check",
+        "args": [
+          "npm",
+          "run",
+          "content:check"
+        ],
+        "exit": 0,
+        "noSourcesBefore": true,
+        "noGeneratedBefore": true,
+        "noLocalBefore": true
+      }
+    ],
+    "unitFilesPassed": 28,
+    "unitFilesSkipped": 1,
+    "unitTestsPassed": 385,
+    "unitTestsSkipped": 5,
+    "skipExplanation": "Four generated-dataset assertions explicitly local-only and inactive placeholder; none count as acceptance evidence.",
+    "coverage": {
+      "statements": 93.38,
+      "branches": 86.33,
+      "functions": 91.18,
+      "lines": 94.89
+    },
+    "structuralTopicChecks": 25,
+    "wordForWord": "not applicable to fixture",
+    "lintWarnings": 1,
+    "workflowLimitation": "ci.yml has no CONTENT_DIR assignment. Both explicit fixture-env and as-authored unset-env lint/test:coverage reproduced locally and passed source-free. No remote GitHub Ubuntu/Node22 execution or runtime fixture wiring claim. Build/e2e fixture wiring belongs to slice2 CF07; untouched."
+  },
+  "limitations": [
+    "Local dependency cache used offline; npm install output is not a fresh online security audit.",
+    "No complete FR85 realS1 result: npm run dev/opening S1 not executed; source scheduling conflict remains pending.",
+    "No new implementation, checker, workflow, baseline, source specs or package files changed.",
+    "No RED manufactured for already implemented behavior.",
+    "No push, archive, merge or slice2 work."
+  ],
+  "ciAsAuthoredLocalReproduction": {
+    "environment": {
+      "CONTENT_DIR": "unset",
+      "CONTENT_LOCAL": "unset"
+    },
+    "checks": [
+      {
+        "name": "ci-as-authored-lint",
+        "args": [
+          "npm",
+          "run",
+          "lint"
+        ],
+        "exit": 0,
+        "CONTENT_DIR": "unset",
+        "CONTENT_LOCAL": "unset",
+        "sourcesGeneratedLocalAbsent": true
+      },
+      {
+        "name": "ci-as-authored-unit-coverage",
+        "args": [
+          "npm",
+          "run",
+          "test:coverage"
+        ],
+        "exit": 0,
+        "CONTENT_DIR": "unset",
+        "CONTENT_LOCAL": "unset",
+        "sourcesGeneratedLocalAbsent": true
+      }
+    ],
+    "passedTests": 385,
+    "skippedTests": 5,
+    "filesPassed": 28,
+    "filesSkipped": 1,
+    "sourcesGeneratedLocalAbsentBeforeAndAfter": true,
+    "meaning": "Same current workflow command bodies and relevant content env locally; not a remote GitHub runner or entire CI pass."
+  },
+  "cleanup": {
+    "privateCheckoutsAndDataRemoved": true,
+    "verifiedAt": "2026-12-02T18:07:36+01:00"
+  }
+}
