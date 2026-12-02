@@ -1,0 +1,91 @@
+--- a/scripts/check-trajectory.mjs
++++ b/scripts/check-trajectory.mjs
+@@ -131,6 +131,22 @@
+ 
+ if (slices.length === 0) warn("slices", "no archived slices found under openspec/changes/archive/ (nothing to audit yet)");
+ 
++// Empty archive scope never earns PASS. Product presence / a build-phase
++// claim makes it NOT-EARNED; before that it is visibly SKIP-pending.
++function hasProductCode(dir) {
++  if (!existsSync(join(root, dir))) return false;
++  return readdirSync(join(root, dir)).some((name) => {
++    if (name.startsWith(".") || name === "node_modules") return false;
++    const rel = join(dir, name);
++    return statSync(join(root, rel)).isDirectory() ? hasProductCode(rel)
++      : /\.(m?[jt]sx?|py|go|rs|java|rb|php|vue|svelte)$/.test(name) && !/\.(test|spec|eval)\./.test(name);
++  });
++}
++const claimedPhase = Number((read("docs/current-state.md") ?? "").match(/current phase[^0-9]*(\d+)/i)?.[1]);
++const postPhase = claimedPhase >= 4 || ["app", "src", "lib", "components", "pages", "server"].some(hasProductCode);
++const emptyResult = postPhase || flags.has("--release") ? "NOT-EARNED" : "SKIP-pending";
++const result = () => failures.length ? "FAIL" : slices.length ? "PASS" : emptyResult;
++
+ // ---------- outputs ----------
+ const ok = (b) => (b ? "yes" : "**no**");
+ const report = `# Trajectory Report (generated - do not hand-edit)
+@@ -141,7 +157,7 @@
+ one-commit-per-slice history) — those are graded by the trajectory-eval workflow.
+ 
+ Scope: ${slices.length} archived slice(s).
+-Result: ${failures.length === 0 ? "PASS" : `FAIL (${failures.length} failure${failures.length === 1 ? "" : "s"})`}${warnings.length ? `, ${warnings.length} warning(s)` : ""}
++Result: ${result()}${warnings.length ? `, ${warnings.length} warning(s)` : ""}
+ 
+ | Slice | Review evidence | Trailer commits | design+tasks | lib domains touched |
+ |---|---|---|---|---|
+@@ -164,6 +180,7 @@
+ 
+ const trajectory = {
+   generatedBy: "scripts/check-trajectory.mjs",
++  result: result(),
+   slices: rows,
+   overlaps,
+   failures,
+@@ -185,5 +202,5 @@
+ for (const f of failures) console.error(`FAIL  [${f.check}] ${f.msg}`);
+ console.log(`\nScope: ${slices.length} archived slice(s)`);
+ if (!flags.has("--check-fresh")) console.log(`wrote ${PATHS.reportOut} and ${PATHS.jsonOut}`);
+-console.log(`Result: ${failures.length ? "FAIL" : "PASS"}${warnings.length ? `, ${warnings.length} warning(s)` : ""}`);
+-process.exit(failures.length ? 1 : 0);
++console.log(`Result: ${result()}${warnings.length ? `, ${warnings.length} warning(s)` : ""}`);
++process.exit(["FAIL", "NOT-EARNED"].includes(result()) ? 1 : 0);
+--- a/scripts/hooks-pre-commit.mjs
++++ b/scripts/hooks-pre-commit.mjs
+@@ -7,7 +7,7 @@
+ //   3. tsc --noEmit (whole project, but incremental and fast)
+ //   4. traceability validator (fast, pure file parsing)
+ import { execFileSync, spawnSync } from "node:child_process";
+-import { existsSync } from "node:fs";
++import { existsSync, readFileSync } from "node:fs";
+ import { userInfo } from "node:os";
+ import { runPreCommitGuard } from "./content/guard.mjs";
+ 
+@@ -141,9 +141,25 @@
+ run("git", ["add", "docs/qa/traceability-report.md", "trace/trace.json"]);
+ 
+ // 5 — trajectory (process audit: review evidence, Slice: trailers, scope).
+-// Warns only by default, so it won't block a commit; regenerates + stages its
+-// report so CI --check-fresh stays green.
+-run(process.execPath, ["scripts/check-trajectory.mjs"]);
++// Local milestones can retain an honestly unearned, empty archive audit.
++// This does not relax the checker or global/release gates.
++function runLocalTrajectory() {
++  const r = spawnSync(process.execPath, ["scripts/check-trajectory.mjs"], { encoding: "utf8" });
++  process.stdout.write(r.stdout ?? "");
++  process.stderr.write(r.stderr ?? "");
++  if (r.status === 0) return;
++  let audit;
++  try { audit = JSON.parse(readFileSync("trace/trajectory.json", "utf8")); } catch { /* fail below */ }
++  const finalResult = [...(r.stdout ?? "").matchAll(/^Result:\s*(\S+)/gm)].pop()?.[1];
++  const pendingEmpty = r.status === 1 && finalResult === "NOT-EARNED" &&
++    audit?.generatedBy === "scripts/check-trajectory.mjs" && audit.result === "NOT-EARNED" &&
++    Array.isArray(audit.slices) && audit.slices.length === 0 &&
++    Array.isArray(audit.failures) && audit.failures.length === 0 &&
++    Array.isArray(audit.overlaps) && audit.overlaps.length === 0;
++  if (!pendingEmpty) throw new Error("pre-commit: trajectory audit failed; local commit rejected");
++  console.log("pre-commit: NOT-EARNED archive trajectory retained; local milestone only, archive/merge still blocked");
++}
++runLocalTrajectory();
+ run("git", ["add", "docs/qa/trajectory-report.md", "trace/trajectory.json"]);
+ 
+-console.log("pre-commit: all deterministic checks passed");
++console.log("pre-commit: local commit checks finished; gate results remain as reported");
