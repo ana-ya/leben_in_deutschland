@@ -41,3 +41,38 @@ Review findings: code review F1–F15, security review SEC-1–SEC-10, spec audi
 > Note (2026-12-01, task 7.5): the real-data measurement after the round 1 fixes gives 459 automatic matches and 1
 > unmatched entry (G-014). G-239 matches through the approved typographic folding of the matching key (F8), so the
 > owner's hand resolution under S1-16 is needed for G-014 only. Evidence: `openspec/changes/add-content-foundation/smoke-evidence.txt`.
+
+## Topic review approval (owner, 2026-12-02)
+
+The owner selected **"Approve all 53 proposed topics"** in Codex. All 53 decisions in
+`content/topic-review.md` therefore equal their proposed topic. No mapping overrides.
+The proposal has 300 entries: politik 161, geschichte 67, gesellschaft 72; 33 ambiguous
+and 20 low-confidence entries were explicitly approved. This approves the topic assignments,
+not independent answer-key verification or archive readiness.
+
+## Exact official-name exemption (owner, 2026-12-02)
+
+The owner selected **"Approve the exact-name exemption"** in Codex after the real-data scan
+flagged one exact official Bundesland name in 10 legitimate tracked paths (G-025).
+Exempt only exact names from the existing 16-entry `LANDS` list in short-option text matching
+and the local no-copied-strings-in-source test. Do not exempt longer passages containing a name,
+or PDF/image hashes, answer-key checks, path rules, or other short-option strings.
+Evidence of the original failures: `docs/qa/phase-4/slice-1-review-r2-security.md`;
+regressions and executed red/green: `openspec/changes/add-content-foundation/guard-r2-evidence.txt`.
+
+## Round 2 contract clarifications (2026-12-02)
+
+- Missing hand-resolution files are an error only when answers/descriptions remain unresolved.
+  All-auto ingestion is permitted; no hand answer was invented.
+- Invalid topic diagnostics identify the ID and invalid field without echoing arbitrary values,
+  consistent with the no-content report rule. The original unit assertion expecting `wirtschaft`
+  was deliberately replaced with assertions requiring an invalid-topic label and no raw value;
+  this change resolves a conflict with NFR-32, not a weakening of invalid-topic rejection.
+- Executed failures are preserved in `openspec/changes/add-content-foundation/red-evidence-r2.txt`.
+
+## COR-5 owner disposition (2026-12-02)
+
+The owner selected **"Resolve COR-5 by evidence"** in Codex after reviewing the correction
+summary and the measured 460 automatic / 0 hand result. The independent process auditor records
+the disposition in the existing correction artifact, preserving its original utterance/history.
+This closes the incorrect historical count claim; it does not waive audit, build or baseline-integrity checks.

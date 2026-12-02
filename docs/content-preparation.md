@@ -57,3 +57,10 @@ or `answers.json` is missing or not valid JSON, or `images/` cannot be listed, t
 ("content scan NOT RUN: local dataset unreadable (<path>)"): re-run `npm run content:ingest` or remove the
 folder. Binary files and files over 5 MiB are listed as skipped for the text rules (with the reason) and
 are still hash-checked.
+
+Owner-approved clarification (2026-12-02): the rule 4 short-option branch exempts only whole
+options equal to an exact canonical name in the existing 16-entry `LAND_NAMES` list. Longer passages
+containing a name remain protected. Hash checks cover every staged/tracked blob, including folders
+excluded from text matching; a renamed PDF/image in the synthetic-fixture folder is still refused.
+Evidence: `docs/qa/phase-4/slice-1-owner-decisions.md`,
+`openspec/changes/add-content-foundation/guard-r2-evidence.txt`.

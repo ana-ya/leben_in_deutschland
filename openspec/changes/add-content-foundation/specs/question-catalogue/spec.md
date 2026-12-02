@@ -222,7 +222,7 @@ Covers: FR-7
 #### Scenario: Unknown topic key fails the check
 - **GIVEN** a mapping entry whose topic key is not one of the three general topics
 - **WHEN** the structural check runs (see NFR-32, owned by `content-ingestion`)
-- **THEN** it fails and names the entry's ID and key
+- **THEN** it fails and names the entry's ID and the invalid topic field, without echoing the untrusted value (which may contain content text)
 
 #### Scenario: Duplicate mapping ID fails the check
 - **GIVEN** a mapping file with two entries for the same question ID

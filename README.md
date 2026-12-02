@@ -17,9 +17,11 @@ You build the dataset on your own machine from two PDFs. The source files and th
 
    Both files go into `docs/input/sources/`. Their SHA-256 hashes are recorded in
    `docs/input/sources/README.md`; the ingestion refuses any other version.
-3. **Add the hand resolutions** in `content/local/answer-resolutions.json` (git-ignored). It resolves the
+3. **Add hand resolutions if needed** in `content/local/answer-resolutions.json` (git-ignored). It resolves the
    answer-key entries that do not match automatically and any image without a text alternative. On a
-   fresh machine, run step 4 once: it stops and lists exactly the IDs that need a resolution. Format:
+   fresh machine, run step 4 once: if any entry remains unresolved, it stops and lists exactly the IDs
+   that need a resolution. If every answer and image description resolves automatically, no hand-resolution
+   file is needed. Format:
 
    ```json
    {

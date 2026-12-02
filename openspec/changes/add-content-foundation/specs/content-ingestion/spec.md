@@ -81,9 +81,18 @@ Covers: FR-89
 #### Scenario: Hand-resolution file is missing on a new machine
 
 - **GIVEN** a fresh clone with both source PDFs in place but no `content/local/answer-resolutions.json`
+- **AND** at least one answer-key entry does not match automatically
 - **WHEN** the developer runs `npm run content:ingest`
 - **THEN** the command exits with a non-zero code and lists every question ID that did not match automatically
 - **AND** no file in `content/generated/` is created
+
+#### Scenario: No hand-resolution file is needed when everything resolves automatically
+
+- **GIVEN** both source PDFs are verified, every answer-key entry matches automatically and every image has a catalogue text alternative
+- **AND** no `content/local/answer-resolutions.json` exists
+- **WHEN** the developer runs `npm run content:ingest`
+- **THEN** the command succeeds and reports 460 automatic matches and 0 hand resolutions
+- **AND** the generated dataset passes its intrinsic structural checks
 
 #### Scenario: Image without a text alternative stops the ingestion
 
@@ -183,6 +192,7 @@ Covers: FR-87
 #### Scenario: Short catalogue string copied whole blocks the commit (local only; CI uses the synthetic fixture, FR-88)
 
 - **GIVEN** a complete generated dataset with an option text of 2 to 7 words and at least 20 normalised characters
+- **AND** the whole option is not an exact canonical name from the existing 16-entry `LANDS` list (owner-approved exemption, 2026-12-02)
 - **AND** a staged file outside the content folders contains that whole option text, bounded by non-word characters
 - **WHEN** the developer runs `git commit`
 - **THEN** the pre-commit hook exits non-zero and the output names the path and the question ID, without the text
@@ -414,6 +424,7 @@ Covers: NFR-37
 #### Scenario: Components hold no catalogue content (local only; CI uses the synthetic fixture, FR-88)
 
 - **GIVEN** the committed source under `app/`, `components/` and `lib/` and a complete `content/generated/`
+- **AND** exact canonical names from the existing 16-entry `LANDS` list are excluded from this string search (owner-approved 2026-12-02; longer passages containing a name are not excluded)
 - **WHEN** the source is searched for the question and option strings of `content/generated/`
 - **THEN** no match is found
 

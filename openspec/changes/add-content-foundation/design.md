@@ -36,7 +36,7 @@ gate (code review F1–F15, security review SEC-1–SEC-10, spec audit CF-01–C
 | S1-15 | Reconcile the measured answer counts everywhere through the amendment and correction procedures (COR-5); keep the executed RED/GREEN evidence. | D5 step 5; spec scenarios are count-agnostic |
 | S1-16 | Scope stays slice 1. The owner resolves the remaining unmatched entries by hand (measured: G-014 only) and reviews the flagged topic cases; no archive while owner input is pending. | tasks 6.12, 7.5 |
 
-Dispositions not changed into code: F9 and F14 are **monitor** (§ Risks); CF-07 is **deferred** to slice 2 (§ D6).
+F9 was observed and fixed on 2026-12-02 (resume amendment below); F14 stays **monitor**; CF-07 is **deferred** to slice 2 (§ D6).
 `red-evidence.txt` stays as executed; round 1 adds `red-evidence-r1.txt` (task 7.1).
 
 **How OD-2 reads the carried scenarios.** The requirement text is carried unchanged; only the test fixtures follow
@@ -163,9 +163,9 @@ Owner decision OD-1: ADR-0004 is accepted. `pdfjs-dist` is the fallback, and spi
 **Proportionality (S1-12).** The guard protects against *accidental* disclosure by a developer or an agent: a
 force-added file, a copied PDF or image, a pasted passage, a dumped key. It is not a defence against a
 determined insider (who could paraphrase), so it uses exact hashes and exact normalised word runs, no fuzzy
-similarity, no allowlist machinery and no network.
+similarity, no general allowlist machinery and no network (the owner-approved exact canonical Land-name exception is documented in the resume amendment).
 
-- **`scripts/content/guard.mjs`:** plain ESM with JSDoc types, node built-ins only. It exports pure rule functions
+- **`scripts/content/guard.mjs`:** plain ESM with JSDoc types and Node built-ins; the owner-approved exact-name exception imports the canonical `LAND_NAMES` from erasable TypeScript (Node >=22.18). It exports pure rule functions
   and `runPreCommitGuard()` / `runRepoCheck()`. Rules, in order:
   1. **Path rules** (`PATH_RULES`): `docs/input/sources/*.pdf`, `content/generated/**`, `content/local/**`,
      matched **case-insensitively** on the POSIX path (SEC-6), so `Content/Generated/x` cannot slip through a
@@ -279,7 +279,7 @@ similarity, no allowlist machinery and no network.
      "Bild n" label, which matches like any option text.
 5. **Match:** after the matching normalisation (F8), the marked text must equal exactly 1 of the 4 catalogue
    options; if no option equals it, the numeric-answer rule (below) may select one. Zero or several matches make
-   the entry unmatched. **Current figures, measured 2026-12-01** on the verified PDFs: 441 of 460 match by exact
+   the entry unmatched. **Historical figures, measured 2026-12-01** on the verified PDFs: 441 of 460 match by exact
    text and 19 are unmatched; with the numeric-answer rule and the F8 matching key, 459 match and 1 remains
    (G-014; measured 2026-12-01 in task 7.5, smoke-evidence.txt; G-239 matches through typographic folding). The spec scenarios are count-agnostic ("N match,
    the hand-resolution file resolves the other 460 − N"); the figures live here and in the smoke evidence only
@@ -468,7 +468,30 @@ The real mapping is at `content/topic-mapping.json`; the fixture's is at `conten
 | The guard text scan gives false positives or misses short strings | The 20-character floor (OD-3) and the 8-word shingle rule (D3) keep false positives low; a short whole option of 20+ characters that the project also writes itself is the residual risk, reported by ID so the developer can reword. Strings below the floor are deliberately missed; the path and hash rules cover the sources fully. |
 | A renamed copy of a source PDF or an extracted image is committed | Hash checks over every staged or tracked blob (D3 rules 2–3); the PDF rule needs no dataset and runs in CI. |
 | A corrupt local dataset silently disables the scan | Fail closed (S1-13); only an absent dataset is a skip, and it is printed. |
-| Item-split words in the catalogue text layer (F9, monitor) | Not fixed speculatively. Task 7.5 runs NFR-34 after F1; a fix follows only if mismatches of this kind are observed. |
+| Item-split words in the catalogue text layer (F9, fixed 2026-12-02) | Width-aware 0.1-em joining and source printed-line reconstruction; `f9-evidence.txt`, `red-evidence-r2.txt`, `smoke-evidence.txt`. |
 | An image key without any description (F14, monitor) | Never silent: the ingestion stops and lists the key. All 100 alt texts currently resolve from the catalogue. |
 | Slice 1 does not run the CI build and e2e on the fixture (CF-07, deferred) | Slice 2 must point the CI build and e2e run at `CONTENT_DIR=content/fixture` and prove "CI runs without source PDFs" in full; recorded as a slice 2 task (task 7.6). |
 | Committed evidence contains real content or home paths | Reports hold counts and IDs only, and a test checks this. The existing pre-commit home-path rule applies; RED and smoke logs replace the home prefix with `~`. |
+
+## Resume amendment — 2026-12-02
+
+F9 is confirmed: one same-line split inside a word. PDF extraction retains width and font size;
+fragments with a gap below 0.1 em join without a space. The actual split is 0.002 em; observed normal
+word gaps include 0.227 em. Missing geometry keeps the legacy space join. The source comparator
+reconstructs printed lines directly from raw items, independent of question/option segmentation,
+while retaining actual line breaks for hyphenation. Comparator matching rules were not relaxed.
+Evidence: `f9-evidence.txt`, `red-evidence-r2.txt`, `green-evidence-r2.txt`, `smoke-evidence.txt`.
+
+The verified 2026-12-02 run gives 460 automatic matches and zero hand resolutions. Previous 459/1
+figures remain historical measurements, not current expectations. No hand-resolution file is needed
+when all answers and image descriptions resolve automatically.
+
+Owner-approved D3 clarification (2026-12-02): exact canonical names from `LANDS` are exempt from
+short-option matching only; longer passages containing a name remain scanned. The local source-string
+check has the identical whole-name exemption. Every staged/tracked blob is hash-checked before
+text-scan exemptions, so a renamed PDF or image in an exempt folder is still refused.
+
+Round 2 validation uses strict answer/mapping schemas before loader type narrowing. Check diagnostics
+defensively handle null questions and malformed IDs, topic values and resolution field names without
+echoing those untrusted values. See `docs/qa/phase-4/slice-1-owner-decisions.md` for the deliberate
+invalid-topic assertion amendment.
