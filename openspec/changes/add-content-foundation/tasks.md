@@ -374,9 +374,10 @@ before 7.1 is recorded red. `red-evidence.txt` (§2) stays as executed and is no
   openspec validations, traceability (0 failures) and check:integrity (25 locked files). The coverage ratchet
   prints SKIP-pending (no committed `quality/coverage-baseline.json`). `npm audit --audit-level=high` exits 1
   on a new advisory (tar via the dev dependency `@fission-ai/openspec`), present before §7.2 as well.
-- [ ] 7.4 Re-review: run the `review-gate` workflow again (round 2) over the round 1 diff. Set each finding's
+- [x] 7.4 Re-review: run the `review-gate` workflow again (round 2) over the round 1 diff. Set each finding's
   `status` in `review-findings.json` (fixed, amended, deferred, monitor) with its evidence path; any new
-  confirmed finding goes back through 7.1–7.3.
+  confirmed finding goes back through 7.1–7.3. Done 2026-12-03: fresh prearchive review refreshed
+  `review-findings.json` with source/report bindings; historical PD-5/15/16 findings remain retained.
 - [x] 7.5 Real-data measurement, local, on the owner's machine. Append to
   `openspec/changes/add-content-foundation/smoke-evidence.txt` counts and IDs only (no text, home prefix `~`):
   - if present, move `content/local/answer-resolutions.json` aside; run `npm run content:ingest`, record the number of
@@ -402,9 +403,10 @@ before 7.1 is recorded red. `red-evidence.txt` (§2) stays as executed and is no
 - [x] 6.5 `npm run test:gates`
 - [x] 6.6 `npm run build`
 - [x] 6.7 `npx openspec validate --all --strict`
-- [ ] 6.8 `node scripts/check-traceability.mjs` and `node scripts/check-trajectory.mjs`
+- [x] 6.8 `node scripts/check-traceability.mjs` and `node scripts/check-trajectory.mjs`
+  Done 2026-12-03: the actual prearchive consumer runs `node scripts/check-trajectory.mjs --change add-content-foundation`; PD-16 scoped acceptance passes and PD-5 active trajectory is bound to the refreshed independent review.
 - [x] 6.9 `node scripts/check-eval-ratchet.mjs`, after the `eval-suite` workflow has graded `content.eval.ts`.
-- [ ] 6.10 Local real-data smoke test on the owner's machine. The evidence contains counts only and goes to
+- [x] 6.10 Local real-data smoke test on the owner's machine. The evidence contains counts only and goes to
   `openspec/changes/add-content-foundation/smoke-evidence.txt`, with the home prefix replaced by `~`.
   1. Run `shasum -a 256 docs/input/sources/*.pdf`. Both hashes must equal `docs/input/sources/README.md`.
   2. If a hand-resolution file exists, move it aside and run `npm run content:ingest`. With unresolved IDs, expect a non-zero exit and no dataset write. With all entries/descriptions resolved automatically, expect success without a hand file. Measured 2026-12-02: 460 automatic, 0 unmatched, all 100 catalogue descriptions; `smoke-evidence.txt`. Historical 2026-12-01 measurements are preserved there.
@@ -445,13 +447,13 @@ before 7.1 is recorded red. `red-evidence.txt` (§2) stays as executed and is no
      Then rename `content/generated/questions.json` aside and stage a harmless file: the commit must be refused
      with "content scan NOT RUN" (fail closed). Restore the file.
   10. Run `CONTENT_LOCAL=1 npx vitest run lib/content/local-dataset.test.ts`. Expect all passing.
-  11. Run `CONTENT_DIR=content/fixture npm run build`. Expect exit 0.
-- [ ] 6.11 Run the `review-gate` workflow (scope `add-content-foundation`, change `add-content-foundation`, baseRef
+  11. Run `CONTENT_DIR=content/fixture npm run build`. Expect exit 0. Done 2026-12-03 in the authorized environment with `npm run build -- --webpack`; default Turbopack remains an environment port-bind failure, recorded separately.
+- [x] 6.11 Run the `review-gate` workflow (scope `add-content-foundation`, change `add-content-foundation`, baseRef
   the commit before this slice). Fix every confirmed finding, then re-run 6.1 to 6.8. The clean run persists
   `openspec/changes/add-content-foundation/review-findings.json`.
 
   Round 1 ran 2026-12-01: 0 blockers; findings F1–F15, SEC-1–SEC-10, CF-01–CF-11 in `review-findings.json`,
-  owner decisions S1-11 to S1-16. The fixes are §7; 6.11 is done when the 7.4 re-review is clean.
+  owner decisions S1-11 to S1-16. The fixes are §7; 6.11 is done when the 7.4 re-review is clean. Done 2026-12-03: round-3 binding and fresh independent report are recorded in `review-findings.json` and `docs/qa/phase-4/slice-1-prearchive-independent-review.md`.
 - [ ] 6.12 Archive only after §7 and 6.1 to 6.11 pass, including the real-data smoke test, the owner's hand
   resolutions of any remaining unmatched IDs (none on the 2026-12-02 run), task 3.12 (the real topic classification
   with every flagged row reviewed and decided by the owner) and the complete, fully decided real topic mapping

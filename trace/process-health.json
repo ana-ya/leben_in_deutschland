@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-02T12:50:54.408Z",
+  "generatedAt": "2026-12-02T23:30:23.141Z",
   "ledger": {
     "path": "trace/ledger.jsonl",
     "present": true,
-    "eventCount": 192,
+    "eventCount": 254,
     "malformedLines": 0
   },
   "productCodePresent": true,
@@ -15,80 +15,84 @@
     "declared": 215
   },
   "metrics": {
+    "zeroScopeObservations": {
+      "count": 22,
+      "recovered": 11
+    },
     "vacuousPasses": {
       "count": 11,
       "events": [
         {
-          "ts": "2026-11-30T09:52:16.416Z",
+          "ts": "2026-11-30T09:52:16.479Z",
+          "check": "recordings"
+        },
+        {
+          "ts": "2026-11-30T09:52:16.550Z",
+          "check": "acceptance-artifacts"
+        },
+        {
+          "ts": "2026-11-30T09:52:16.613Z",
+          "check": "visual-fidelity"
+        },
+        {
+          "ts": "2026-11-30T12:42:50.889Z",
+          "check": "recordings"
+        },
+        {
+          "ts": "2026-11-30T12:42:50.949Z",
+          "check": "acceptance-artifacts"
+        },
+        {
+          "ts": "2026-11-30T12:42:51.013Z",
+          "check": "visual-fidelity"
+        },
+        {
+          "ts": "2026-11-30T16:27:11.562Z",
+          "check": "recordings"
+        },
+        {
+          "ts": "2026-12-02T17:03:07.694Z",
           "check": "trajectory"
         },
         {
-          "ts": "2026-11-30T09:52:17.367Z",
-          "check": "unit-tests"
+          "ts": "2026-12-02T17:03:07.756Z",
+          "check": "recordings"
         },
         {
-          "ts": "2026-11-30T09:52:18.041Z",
-          "check": "db-integration-tests"
-        },
-        {
-          "ts": "2026-11-30T09:52:18.848Z",
-          "check": "browser-e2e-tests"
-        },
-        {
-          "ts": "2026-11-30T09:52:18.907Z",
-          "check": "eval-ratchet"
-        },
-        {
-          "ts": "2026-11-30T12:42:50.828Z",
+          "ts": "2026-12-02T23:17:49.301Z",
           "check": "trajectory"
         },
         {
-          "ts": "2026-11-30T12:42:51.731Z",
-          "check": "unit-tests"
-        },
-        {
-          "ts": "2026-11-30T12:42:52.308Z",
-          "check": "db-integration-tests"
-        },
-        {
-          "ts": "2026-11-30T12:42:53.122Z",
-          "check": "browser-e2e-tests"
-        },
-        {
-          "ts": "2026-11-30T12:42:53.181Z",
-          "check": "eval-ratchet"
-        },
-        {
-          "ts": "2026-11-30T16:27:11.503Z",
-          "check": "trajectory"
+          "ts": "2026-12-02T23:17:49.363Z",
+          "check": "recordings"
         }
       ]
     },
     "warningsByClass": {},
     "notEarned": {
-      "count": 21
+      "count": 25
     },
     "warningTrendByClass": {},
     "retriesPerCheck": {
       "traceability": {
-        "runs": 4,
+        "runs": 6,
         "failures": 0,
         "retries": 0
       },
       "trajectory": {
-        "runs": 4,
-        "failures": 0,
-        "retries": 0
+        "runs": 6,
+        "failures": 2,
+        "retries": 1
       },
       "recordings": {
-        "runs": 4,
-        "failures": 3,
-        "retries": 2
+        "runs": 6,
+        "failures": 5,
+        "retries": 4
       },
       "acceptance-artifacts": {
-        "runs": 4,
-        "failures": 3,
-        "retries": 2
+        "runs": 6,
+        "failures": 5,
+        "retries": 4
       },
       "visual-fidelity": {
         "runs": 3,
@@ -121,22 +125,22 @@
         "retries": 0
       },
       "qa-verify": {
-        "runs": 4,
-        "failures": 4,
-        "retries": 3
+        "runs": 6,
+        "failures": 6,
+        "retries": 5
       },
       "gate-status": {
-        "runs": 15,
-        "failures": 14,
-        "retries": 13
+        "runs": 20,
+        "failures": 19,
+        "retries": 18
       },
       "pre-commit": {
-        "runs": 64,
+        "runs": 88,
         "failures": 4,
         "retries": 4
       },
       "commit-msg": {
-        "runs": 60,
+        "runs": 83,
         "failures": 0,
         "retries": 0
       },
@@ -176,7 +180,7 @@
         "trajectory": {
           "episodes": [],
           "avgMs": null,
-          "stillRed": false
+          "stillRed": true
         },
         "recordings": {
           "episodes": [],
@@ -1019,9 +1023,9 @@
       "total": 181
     },
     "uncommittedWork": {
-      "dirtyStreakEvents": 192,
+      "dirtyStreakEvents": 254,
       "since": "2026-11-30T00:58:46.281Z",
-      "ageMs": 215420551
+      "ageMs": 253891742
     },
     "corrections": {
       "total": 5,

@@ -1,0 +1,30 @@
+{
+  "generatedBy": "scripts/check-active-trajectory.mjs",
+  "scope": "prearchive",
+  "selectedChange": "add-content-foundation",
+  "result": "PASS",
+  "slices": [
+    {
+      "slice": "add-content-foundation",
+      "active": true,
+      "reviewEvidence": "clean",
+      "trailerCommits": 6,
+      "libDomains": [],
+      "processComplete": true
+    }
+  ],
+  "overlaps": [],
+  "pendingLifecycleTasks": [
+    {
+      "id": "6.12",
+      "text": "Archive only after §7 and 6.1 to 6.11 pass, including the real-data smoke test, the owner's hand"
+    },
+    {
+      "id": "6.13",
+      "text": "After the archive, correct the `## Purpose` text of `openspec/specs/question-catalogue/spec.md`, which"
+    }
+  ],
+  "currentGateVerification": [],
+  "failures": [],
+  "notEarned": []
+}
