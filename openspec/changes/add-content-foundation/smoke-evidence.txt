@@ -55,3 +55,90 @@ $ npm run content:ingest                     -> exit 1
      image-hash check skipped: no local dataset (content/generated/ does not exist)
    runPreCommitGuard (0 staged paths): exit 0, the same three skip lines.
    Guard with the dataset PRESENT: not run (no content/generated/ until the G-014 hand resolution).
+
+2026-12-02 — Codex resume, F9 geometry fix applied; no hand-resolution file present.
+$ npm run content:ingest
+
+> leben-in-deutschland@0.0.0 content:ingest
+> node scripts/content/ingest.ts
+
+Sources verified: bamf-gesamtfragenkatalog-2025-05-07.pdf, lid-einbuergerung-fragen-und-antworten-2026-11-02.pdf (SHA-256 match).
+1 answer-key entry did not match automatically and has no hand resolution:
+  G-014
+  Add one entry per ID to content/local/answer-resolutions.json, with the correct option as a letter A–D, for example:
+    { "id": "G-014", "correct": "<A, B, C or D>" }
+  File format: { "schemaVersion": 1, "resolutions": [{ "id": "<question ID>", "correct": "<A|B|C|D>" }], "imageDescriptions": [{ "image": "<image key>", "alt": "<German description>" }] }
+  Verify each answer in the BAMF Online-Testcenter before adding it.
+  Nothing was written: the dataset was not created or changed (an existing one is left as it was).
+
+EXIT 1
+
+2026-12-02 — refined F9 cutoff, all 53 owner topic decisions recorded.
+$ npm run content:ingest
+
+> leben-in-deutschland@0.0.0 content:ingest
+> node scripts/content/ingest.ts
+
+Sources verified: bamf-gesamtfragenkatalog-2025-05-07.pdf, lid-einbuergerung-fragen-und-antworten-2026-11-02.pdf (SHA-256 match).
+Dataset written to content/generated:
+  questions: 460 (general 300, Bundesland 16 × 10 = 160)
+  image questions: 43 (question images 24, picture-option questions 19)
+  image files: 100
+  image descriptions: 100 from the catalogue + 0 by hand = 100
+  answers: 460 matched automatically + 0 by hand = 460
+
+EXIT 0
+
+2026-12-02 — refined F9 cutoff, all 53 owner topic decisions recorded.
+$ npm run content:check
+
+> leben-in-deutschland@0.0.0 content:check
+> node scripts/content/check.ts
+
+content:check on content/generated: 25 of 25 checks without problems.
+word-for-word: fail — 460 questions and 1840 options compared against the page text stream of bamf-gesamtfragenkatalog-2025-05-07.pdf, 1 mismatches
+  - mismatch: G-014 B
+Report: docs/qa/content-check-report.md
+
+EXIT 1
+
+2026-12-02 — source stream respects printed lines and split-word geometry.
+$ npm run content:check
+
+> leben-in-deutschland@0.0.0 content:check
+> node scripts/content/check.ts
+
+content:check on content/generated: 25 of 25 checks without problems.
+word-for-word: pass — 460 questions and 1840 options compared against the page text stream of bamf-gesamtfragenkatalog-2025-05-07.pdf, 0 mismatches
+Report: docs/qa/content-check-report.md
+
+EXIT 0
+
+2026-12-02 — remaining real-data smoke; negative commit cases isolated in a temporary local git repository; primary index untouched.
+Generated images: 100
+Hash-mismatch negative: refused with expected/actual hashes; all 103 generated files byte-identical.
+Missing-PDF negative: refused with both source filenames, URL and destination; generated files unchanged.
+Commit guard source PDF: refused; offending path named; no commit created.
+Commit guard generated JSON: refused; offending path named; no commit created.
+Commit guard resolution file: refused; offending path named; no commit created.
+Commit guard copied passage: refused; offending path named; no commit created.
+Commit guard renamed source PDF: refused; offending path named; no commit created.
+Commit guard renamed PDF in excluded folder: refused; offending path named; no commit created.
+Commit guard copied image: refused; offending path named; no commit created.
+Commit guard answer key pairs: refused; offending path named; no commit created.
+Commit guard corrupt dataset: failed closed with content scan NOT RUN; dataset restored.
+Guard dataset absent: explicit text/answer/image skip; path and source-hash rules ran.
+Guard dataset present: text/answer/image checks ran; no violations with zero staged files.
+Primary protected paths remain git-ignored; primary dataset byte-identical after negative probes.
+$ CONTENT_LOCAL=1 npx --no-install vitest run lib/content/local-dataset.test.ts
+
+ RUN  v5.1.2 ~/Work/leben_in_deutschland
+
+
+ Test Files  1 passed (1)
+      Tests  4 passed | 1 skipped (5)
+   Start at  01:28:39
+   Duration  244ms (tests 64%, import 26%, transform 9%, worker 1%)
+
+
+EXIT 0

@@ -275,7 +275,7 @@ and FAIL when `CONTENT_LOCAL=1` is set and the dataset is missing.
   2. an AI-assisted local classification of `content/generated/` into an ID-only draft;
   3. write `content/topic-mapping.json` and `content/topic-review.md`;
   4. the owner decides the flagged rows, and the overriding decisions are applied to the mapping.
-- [ ] 3.12 Local, on the owner's machine: run the documented classification and commit the ID-only
+- [x] 3.12 Local, on the owner's machine: run the documented classification and commit the ID-only
   `content/topic-mapping.json` and `content/topic-review.md`. The owner records a decision for every flagged
   row (FR-82). CI does not depend on this (OD-2); task 6.10 step 5 gates the archive on it.
 
@@ -292,9 +292,9 @@ and FAIL when `CONTENT_LOCAL=1` is set and the dataset is missing.
 - [x] 5.2 `node scripts/check-traceability.mjs`: every owned FR and NFR has spec, test and `@trace` links, with no
   gaps.
 - [x] 5.3 `npm run check:integrity`: no integrity-locked file changed.
-- [ ] 5.4 The orchestrator updates `docs/current-state.md` with the active change, the claims and their evidence
+- [x] 5.4 The orchestrator updates `docs/current-state.md` with the active change, the claims and their evidence
   paths. ADR-0004 is Accepted (owner 2026-12-01). After review round 1 it also records the round 1 status,
-  COR-5 and the pending owner inputs (G-014, task 3.12) (CF-11).
+  COR-5 and the latest owner-input status (CF-11). Updated 2026-12-02: no topic/hand-answer input remains; archive blocked on audit/build. Evidence: `docs/current-state.md`, `docs/qa/phase-4/slice-1-blockers.md`.
 
 ## 7. Review round 1 fixes (runs before §6; owner decisions S1-11 to S1-16)
 
@@ -377,12 +377,12 @@ before 7.1 is recorded red. `red-evidence.txt` (§2) stays as executed and is no
 - [ ] 7.4 Re-review: run the `review-gate` workflow again (round 2) over the round 1 diff. Set each finding's
   `status` in `review-findings.json` (fixed, amended, deferred, monitor) with its evidence path; any new
   confirmed finding goes back through 7.1–7.3.
-- [ ] 7.5 Real-data measurement, local, on the owner's machine. Append to
+- [x] 7.5 Real-data measurement, local, on the owner's machine. Append to
   `openspec/changes/add-content-foundation/smoke-evidence.txt` counts and IDs only (no text, home prefix `~`):
-  - move `content/local/answer-resolutions.json` aside, run `npm run content:ingest`, record the number of
+  - if present, move `content/local/answer-resolutions.json` aside; run `npm run content:ingest`, record the number of
     automatic matches and the unmatched IDs (measured 2026-12-01: 459 and G-014; before the rule 441 and 19; the expected 458 + G-239 was
     superseded, design D5 and task 6.10 updated, recorded in COR-5); the spec scenarios stay count-agnostic;
-  - restore the file; the owner resolves G-014 by hand (S1-16);
+  - no hand-resolution file exists or is needed on the 2026-12-02 all-auto run; do not invent a hand answer;
   - run `npm run content:check` and record the word-for-word counts and mismatch count after F1; decide F9
     (monitor) from it;
   - run the guard once with the dataset present and once with `content/generated/` moved aside, and record the
@@ -395,22 +395,19 @@ before 7.1 is recorded red. `red-evidence.txt` (§2) stays as executed and is no
 
 §6 runs after §7.
 
-- [ ] 6.1 `npm run lint`
-- [ ] 6.2 `npm run typecheck`
-- [ ] 6.3 `npm run test:run`, then `npm run test:coverage` and `node scripts/check-coverage-ratchet.mjs`
-- [ ] 6.4 `npm run test:integration`
-- [ ] 6.5 `npm run test:gates`
-- [ ] 6.6 `npm run build`
-- [ ] 6.7 `npx openspec validate --all --strict`
+- [x] 6.1 `npm run lint`
+- [x] 6.2 `npm run typecheck`
+- [x] 6.3 `npm run test:run`, then `npm run test:coverage` and `node scripts/check-coverage-ratchet.mjs`
+- [x] 6.4 `npm run test:integration`
+- [x] 6.5 `npm run test:gates`
+- [x] 6.6 `npm run build`
+- [x] 6.7 `npx openspec validate --all --strict`
 - [ ] 6.8 `node scripts/check-traceability.mjs` and `node scripts/check-trajectory.mjs`
-- [ ] 6.9 `node scripts/check-eval-ratchet.mjs`, after the `eval-suite` workflow has graded `content.eval.ts`.
+- [x] 6.9 `node scripts/check-eval-ratchet.mjs`, after the `eval-suite` workflow has graded `content.eval.ts`.
 - [ ] 6.10 Local real-data smoke test on the owner's machine. The evidence contains counts only and goes to
   `openspec/changes/add-content-foundation/smoke-evidence.txt`, with the home prefix replaced by `~`.
   1. Run `shasum -a 256 docs/input/sources/*.pdf`. Both hashes must equal `docs/input/sources/README.md`.
-  2. Move `content/local/answer-resolutions.json` aside and run `npm run content:ingest`. Expect a non-zero exit
-     that lists every unmatched ID and every image ID without a catalogue description, and no
-     `content/generated/`. Current figures, measured 2026-12-01: 19 unmatched without the numeric-answer rule;
-     1 with it (G-014), measured in task 7.5. Restore the file.
+  2. If a hand-resolution file exists, move it aside and run `npm run content:ingest`. With unresolved IDs, expect a non-zero exit and no dataset write. With all entries/descriptions resolved automatically, expect success without a hand file. Measured 2026-12-02: 460 automatic, 0 unmatched, all 100 catalogue descriptions; `smoke-evidence.txt`. Historical 2026-12-01 measurements are preserved there.
   3. Run `npm run content:ingest`. Expect exit 0 and the printed counts: 460 questions, 300 general, 16 × 10,
      43 image questions (24 question images, 19 picture-option questions), 100 image files, descriptions from
      the catalogue plus by hand = 100, and N automatic plus 460 − N by hand (measured 2026-12-01: 441 + 19
@@ -456,7 +453,7 @@ before 7.1 is recorded red. `red-evidence.txt` (§2) stays as executed and is no
   Round 1 ran 2026-12-01: 0 blockers; findings F1–F15, SEC-1–SEC-10, CF-01–CF-11 in `review-findings.json`,
   owner decisions S1-11 to S1-16. The fixes are §7; 6.11 is done when the 7.4 re-review is clean.
 - [ ] 6.12 Archive only after §7 and 6.1 to 6.11 pass, including the real-data smoke test, the owner's hand
-  resolutions of the remaining unmatched IDs (G-014, S1-16), task 3.12 (the real topic classification
+  resolutions of any remaining unmatched IDs (none on the 2026-12-02 run), task 3.12 (the real topic classification
   with every flagged row reviewed and decided by the owner) and the complete, fully decided real topic mapping
   and review (6.10 step 5, OD-2). While any owner input is pending, stop before archiving:
   `npx openspec archive add-content-foundation --yes`. Then run `npx openspec validate --all --strict`,
@@ -466,3 +463,44 @@ before 7.1 is recorded red. `red-evidence.txt` (§2) stays as executed and is no
 - [ ] 6.13 After the archive, correct the `## Purpose` text of `openspec/specs/question-catalogue/spec.md`, which
   still says "21 image questions" twice. Archive merges requirements only, not Purpose (COR-4, S1-5). Re-run
   `npx openspec validate --all --strict`.
+
+## Resume checkpoint — 2026-12-02 (not an archive verdict)
+
+- Task 3.12: classification and all 53 owner decisions recorded, no overrides; the commit portion remains pending.
+  Evidence: `content/topic-mapping.json`, `content/topic-review.md`, `docs/qa/phase-4/slice-1-owner-decisions.md`.
+- Tasks 5.4 and 7.5: handoff reconciled; real dataset now 460 automatic + 0 hand, 100 images/descriptions,
+  25/25 structural/topic checks and 460/1,840/0 word-for-word. Evidence: `smoke-evidence.txt`, `docs/qa/content-check-report.md`.
+- F9 and round 2 findings: test-first fixes recorded in `f9-evidence.txt`, `red-evidence-r2.txt`,
+  `green-evidence-r2.txt`, `guard-r2-evidence.txt`; reviewed independently in the three
+  `docs/qa/phase-4/slice-1-review-r2-*.md` reports. Review aggregation keeps the audit finding open.
+- Checked final validation tasks above cite `docs/qa/phase-4/slice-1-resume-battery.txt`.
+  Unit 388 pass / 1 inactive-placeholder skip; integration 66 pass. Coverage baseline newly created
+  (lines94.89/statements93.38/functions91.18/branches86.33), eval baseline error-clarity100 from
+  three independent judges (`docs/qa/eval-report.md`); baselines remain uncommitted.
+- Task 6.8: traceability exit0, but trajectory has 0 archived slices (SKIP-pending, not PASS).
+- Tasks 6.6 and 6.10 step11: both default and fixture production builds blocked by Turbopack worker
+  port EPERM; even the escalation retry failed. Evidence: `docs/qa/phase-4/slice-1-build-evidence.txt`.
+  Remaining real-data smoke steps were executed in an isolated temporary local git repository, leaving
+  the primary index/dataset unchanged; `smoke-evidence.txt`. No real-content commit succeeded.
+- Tasks 7.4/6.11/6.12 remain unchecked: review rechecks ran, but dependency audit is still red
+  (`docs/qa/phase-4/slice-1-audit.json`) and build validation is blocked. Do not archive, merge or
+  start slice 2. No UI was changed; no vision/a11y evidence is claimed for this data-only slice.
+
+- Inherited COR-5 was resolved by the independent process auditor under explicit owner disposition on
+  2026-12-02 (`docs/qa/phase-4/slice-1-process-handoff.md`); corrections check now exits0.
+  New coverage/eval baselines still need review/commit and an authorized
+  integrity-sealing procedure; existing integrity exit0 does not prove integrity for those unsealed files.
+  Evidence: `docs/qa/phase-4/slice-1-blockers.md`, `docs/qa/phase-4/slice-1-resume-battery.txt`.
+
+## Incremental commit checkpoint — 2026-12-02
+
+- dbd2aa5: F9 parser/PDF geometry, unchanged original execution evidence and independent sequencing audit.
+- 52224b7: malformed-data/report/comparison fixes with original red/green execution logs.
+- be9ffd8: guarded hash scope and explicit owner-approved exact-name exception.
+- b2f209e: ID-only topic mapping/all53 owner decisions, contract documents and COR5 disposition.
+- Applicable milestone validation: `docs/qa/phase-4/slice-1-milestone-validation.txt`; fresh build:
+  `docs/qa/phase-4/slice-1-milestone-build.txt`. Scope is local commits, not G4/archive approval.
+- Missed RED-only Git checkpoints are agent execution failures, explicitly recorded in
+  `docs/qa/phase-4/slice-1-tdd-sequencing-deviation.md`; execution evidence retained without
+  retrospective RED commits, Git history rewriting or a waiver. Future slices commit executed RED before implementation.
+- All archive/review completion boxes remain subject to PD5/15/16 resolution and fresh applicable gates.

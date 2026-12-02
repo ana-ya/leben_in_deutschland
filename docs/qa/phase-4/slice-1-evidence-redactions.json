@@ -1,0 +1,33 @@
+{
+  "scope": "Only machine-specific temporary paths redacted. Test outcomes, assertion text, exit codes unchanged. Original executed RED/GREEN evidence files under openspec were not modified. Byte-identical diagnostic originals preserved git-ignored locally.",
+  "files": [
+    {
+      "file": "docs/qa/phase-4/slice-1-build-diagnosis-approved.txt",
+      "originalSha256": "58396b599a7c93510a3da91d97dca6eabe58ea1886dfecce74485b204fe9c03f",
+      "redactedSha256": "97a59e548a1f22b002bb794a2f922db906bf7f9c0c6faefbd7a1e8b57fce27e1",
+      "replacements": 2,
+      "localOriginal": "content/local/preserved-diagnostic-originals/slice-1-build-diagnosis-approved.txt"
+    },
+    {
+      "file": "docs/qa/phase-4/slice-1-build-diagnosis-sandbox.txt",
+      "originalSha256": "73acde4ef8998f1b081029f37abd4bd61e7e717bb773e53967d952467c843075",
+      "redactedSha256": "c910224179141c8eaa692258c1b85a08f9aeb5d42bc9c5da63b63f3c0a86bc3c",
+      "replacements": 1,
+      "localOriginal": "content/local/preserved-diagnostic-originals/slice-1-build-diagnosis-sandbox.txt"
+    },
+    {
+      "file": "docs/qa/phase-4/slice-1-build-evidence.txt",
+      "originalSha256": "30a7619ef1a767d0b68be126186faa048256c8fd88b73135d169f3fdf1a60606",
+      "redactedSha256": "a6ab7b0e5095a904dd4c1c1a8819c39f00dcac1216e821359a009ea6b9efb186",
+      "replacements": 2,
+      "localOriginal": "content/local/preserved-diagnostic-originals/slice-1-build-evidence.txt"
+    },
+    {
+      "file": "docs/qa/phase-4/slice-1-resume-baseline.txt",
+      "originalSha256": "fe5d3d8ca5f8b3e70e408dc9387466a16e82f274f51835c8beb2f688e35ebd3d",
+      "redactedSha256": "c73b37e0d2af1cb768c6aecdaf62bcc942730eafe7e1a699ee964d8a0af71c88",
+      "replacements": 1,
+      "localOriginal": "content/local/preserved-diagnostic-originals/slice-1-resume-baseline.txt"
+    }
+  ]
+}

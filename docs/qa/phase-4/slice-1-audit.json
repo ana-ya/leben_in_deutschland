@@ -1,0 +1,98 @@
+{
+  "auditReportVersion": 2,
+  "vulnerabilities": {
+    "@fission-ai/openspec": {
+      "name": "@fission-ai/openspec",
+      "severity": "high",
+      "isDirect": true,
+      "via": [
+        "skills"
+      ],
+      "effects": [],
+      "range": ">=2.1.0",
+      "nodes": [
+        "node_modules/@fission-ai/openspec"
+      ],
+      "fixAvailable": {
+        "name": "@fission-ai/openspec",
+        "version": "2.0.0",
+        "isSemVerMajor": true
+      }
+    },
+    "skills": {
+      "name": "skills",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "tar"
+      ],
+      "effects": [
+        "@fission-ai/openspec"
+      ],
+      "range": ">=1.8.1",
+      "nodes": [
+        "node_modules/skills"
+      ],
+      "fixAvailable": {
+        "name": "@fission-ai/openspec",
+        "version": "2.0.0",
+        "isSemVerMajor": true
+      }
+    },
+    "tar": {
+      "name": "tar",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1251052,
+          "name": "tar",
+          "dependency": "tar",
+          "title": "node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance)",
+          "url": "https://github.com/advisories/GHSA-25mm-r35j-6hgm",
+          "severity": "high",
+          "cwe": [
+            "CWE-667",
+            "CWE-696",
+            "CWE-911"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=7.5.22 <8.0.0"
+        }
+      ],
+      "effects": [
+        "skills"
+      ],
+      "range": ">=7.5.22 <8.0.0",
+      "nodes": [
+        "node_modules/tar"
+      ],
+      "fixAvailable": {
+        "name": "@fission-ai/openspec",
+        "version": "2.0.0",
+        "isSemVerMajor": true
+      }
+    }
+  },
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 3,
+      "critical": 0,
+      "total": 3
+    },
+    "dependencies": {
+      "prod": 21,
+      "dev": 498,
+      "optional": 111,
+      "peer": 36,
+      "peerOptional": 0,
+      "total": 556
+    }
+  }
+}
