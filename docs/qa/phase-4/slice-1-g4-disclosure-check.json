@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-02",
+  "scope": 73,
+  "counts": {
+    "paths": 0,
+    "hashes": 0,
+    "text": 0,
+    "answers": 0,
+    "homePaths": 0
+  },
+  "problems": {
+    "paths": [],
+    "hashes": [],
+    "text": [],
+    "answers": [],
+    "homePaths": []
+  }
+}

@@ -1,0 +1,259 @@
+TAP version 13
+# Subtest: RED R1: later UI is visible not-due, while slice 1 trace evidence is checked
+not ok 1 - RED R1: later UI is visible not-due, while slice 1 trace evidence is checked
+  ---
+  duration_ms: 52.853334
+  type: 'test'
+  location: '<repo>/docs/qa/improvements/PD-16/regression.test.mjs:65:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Scope: 2 tagged requirement(s)
+    acceptance (artifact): 2 contract(s) across 2 requirement(s) — 1 failure(s), 0 warning(s), 0 pending
+    Result: FAIL
+    FAIL  [FR-16] e2e: no e2e artifact found (expected: test-results/.last-run.json | docs/qa/e2e-report.json | playwright-report/index.html | docs/qa/e2e-report.md) — run the e2e mechanism and commit its report
+    
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    file://<repo>/docs/qa/improvements/PD-16/regression.test.mjs:68:10
+    fixture (file://<repo>/docs/qa/improvements/PD-16/regression.test.mjs:58:5)
+    TestContext.<anonymous> (file://<repo>/docs/qa/improvements/PD-16/regression.test.mjs:65:92)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1106:25)
+    Test.start (node:internal/test_runner/test:1003:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+  ...
+# Subtest: RED R2: FR-4 dataset due now, a11y due with practice; ID ownership alone is insufficient
+not ok 2 - RED R2: FR-4 dataset due now, a11y due with practice; ID ownership alone is insufficient
+  ---
+  duration_ms: 47.980292
+  type: 'test'
+  location: '<repo>/docs/qa/improvements/PD-16/regression.test.mjs:72:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Scope: 1 tagged requirement(s)
+    acceptance (artifact): 2 contract(s) across 1 requirement(s) — 1 failure(s), 0 warning(s), 0 pending
+    Result: FAIL
+    FAIL  [FR-4] a11y: no a11y artifact found (expected: docs/qa/a11y-report.md | docs/qa/a11y-report.json | docs/qa/a11y-report.html) — run the a11y mechanism and commit its report
+    
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    file://<repo>/docs/qa/improvements/PD-16/regression.test.mjs:75:10
+    fixture (file://<repo>/docs/qa/improvements/PD-16/regression.test.mjs:58:5)
+    TestContext.<anonymous> (file://<repo>/docs/qa/improvements/PD-16/regression.test.mjs:72:104)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1106:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+    Test.postRun (node:internal/test_runner/test:1235:19)
+    Test.run (node:internal/test_runner/test:1163:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+  ...
+# Subtest: RED R3: Future row is distinct not-due, never artifact-ok or waived
+not ok 3 - RED R3: Future row is distinct not-due, never artifact-ok or waived
+  ---
+  duration_ms: 44.118041
+  type: 'test'
+  location: '<repo>/docs/qa/improvements/PD-16/regression.test.mjs:78:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Scope: 2 tagged requirement(s)
+    acceptance (artifact): 2 contract(s) across 2 requirement(s) — 1 failure(s), 0 warning(s), 0 pending
+    Result: FAIL
+    FAIL  [FR-43] e2e: no e2e artifact found (expected: test-results/.last-run.json | docs/qa/e2e-report.json | playwright-report/index.html | docs/qa/e2e-report.md) — run the e2e mechanism and commit its report
+    
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    file://<repo>/docs/qa/improvements/PD-16/regression.test.mjs:81:10
+    fixture (file://<repo>/docs/qa/improvements/PD-16/regression.test.mjs:58:5)
+    TestContext.<anonymous> (file://<repo>/docs/qa/improvements/PD-16/regression.test.mjs:78:83)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1106:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+    Test.postRun (node:internal/test_runner/test:1235:19)
+    Test.run (node:internal/test_runner/test:1163:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+  ...
+# Subtest: RED R4: unknown change must fail closed even when all artifacts happen to exist
+not ok 4 - RED R4: unknown change must fail closed even when all artifacts happen to exist
+  ---
+  duration_ms: 43.505625
+  type: 'test'
+  location: '<repo>/docs/qa/improvements/PD-16/regression.test.mjs:84:1'
+  failureType: 'testCodeFailure'
+  error: 'Expected "actual" to be strictly unequal to: 0'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 0
+  operator: 'notStrictEqual'
+  stack: |-
+    file://<repo>/docs/qa/improvements/PD-16/regression.test.mjs:86:10
+    fixture (file://<repo>/docs/qa/improvements/PD-16/regression.test.mjs:58:5)
+    TestContext.<anonymous> (file://<repo>/docs/qa/improvements/PD-16/regression.test.mjs:84:95)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1106:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+    Test.postRun (node:internal/test_runner/test:1235:19)
+    Test.run (node:internal/test_runner/test:1163:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+  ...
+# Subtest: RED R5: unmapped declared method must fail closed, not disappear from scoped audit
+not ok 5 - RED R5: unmapped declared method must fail closed, not disappear from scoped audit
+  ---
+  duration_ms: 43.612959
+  type: 'test'
+  location: '<repo>/docs/qa/improvements/PD-16/regression.test.mjs:88:1'
+  failureType: 'testCodeFailure'
+  error: 'Expected "actual" to be strictly unequal to: 0'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 0
+  operator: 'notStrictEqual'
+  stack: |-
+    file://<repo>/docs/qa/improvements/PD-16/regression.test.mjs:90:10
+    fixture (file://<repo>/docs/qa/improvements/PD-16/regression.test.mjs:58:5)
+    TestContext.<anonymous> (file://<repo>/docs/qa/improvements/PD-16/regression.test.mjs:88:98)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1106:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+    Test.postRun (node:internal/test_runner/test:1235:19)
+    Test.run (node:internal/test_runner/test:1163:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+  ...
+# Subtest: RED R6: duplicate binding must fail closed even with a passing trace
+not ok 6 - RED R6: duplicate binding must fail closed even with a passing trace
+  ---
+  duration_ms: 43.815542
+  type: 'test'
+  location: '<repo>/docs/qa/improvements/PD-16/regression.test.mjs:92:1'
+  failureType: 'testCodeFailure'
+  error: 'Expected "actual" to be strictly unequal to: 0'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 0
+  operator: 'notStrictEqual'
+  stack: |-
+    file://<repo>/docs/qa/improvements/PD-16/regression.test.mjs:94:10
+    fixture (file://<repo>/docs/qa/improvements/PD-16/regression.test.mjs:58:5)
+    TestContext.<anonymous> (file://<repo>/docs/qa/improvements/PD-16/regression.test.mjs:92:84)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1106:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+    Test.postRun (node:internal/test_runner/test:1235:19)
+    Test.run (node:internal/test_runner/test:1163:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+  ...
+# Subtest: RED R7: current UI obligation becomes due before archive, avoiding circular archive prerequisite
+not ok 7 - RED R7: current UI obligation becomes due before archive, avoiding circular archive prerequisite
+  ---
+  duration_ms: 88.507958
+  type: 'test'
+  location: '<repo>/docs/qa/improvements/PD-16/regression.test.mjs:96:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Scope: 1 tagged requirement(s)
+    acceptance (artifact): 1 contract(s) across 1 requirement(s) — 0 failure(s), 1 warning(s), 0 pending
+    Result: PASS, 1 warning(s)
+    WARN  [FR-4] vision-verify: vision evidence not due yet (due with slice(s) 5, none archived) — not a pass, not a failure
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 0
+  operator: 'notStrictEqual'
+  stack: |-
+    file://<repo>/docs/qa/improvements/PD-16/regression.test.mjs:99:10
+    fixture (file://<repo>/docs/qa/improvements/PD-16/regression.test.mjs:58:5)
+    TestContext.<anonymous> (file://<repo>/docs/qa/improvements/PD-16/regression.test.mjs:96:112)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1106:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+    Test.postRun (node:internal/test_runner/test:1235:19)
+    Test.run (node:internal/test_runner/test:1163:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+  ...
+# Subtest: RED R8: arbitrary --ids selection is rejected, never an escape hatch
+not ok 8 - RED R8: arbitrary --ids selection is rejected, never an escape hatch
+  ---
+  duration_ms: 42.381167
+  type: 'test'
+  location: '<repo>/docs/qa/improvements/PD-16/regression.test.mjs:101:1'
+  failureType: 'testCodeFailure'
+  error: 'Expected "actual" to be strictly unequal to: 0'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 0
+  operator: 'notStrictEqual'
+  stack: |-
+    file://<repo>/docs/qa/improvements/PD-16/regression.test.mjs:103:10
+    fixture (file://<repo>/docs/qa/improvements/PD-16/regression.test.mjs:58:5)
+    TestContext.<anonymous> (file://<repo>/docs/qa/improvements/PD-16/regression.test.mjs:101:84)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1106:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+    Test.postRun (node:internal/test_runner/test:1235:19)
+    Test.run (node:internal/test_runner/test:1163:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+  ...
+# Subtest: CONTROL C1: missing slice-1 trace still fails in scoped invocation
+ok 9 - CONTROL C1: missing slice-1 trace still fails in scoped invocation
+  ---
+  duration_ms: 43.663667
+  type: 'test'
+  ...
+# Subtest: CONTROL C2: default global mode stays red until all declared artifacts exist
+ok 10 - CONTROL C2: default global mode stays red until all declared artifacts exist
+  ---
+  duration_ms: 45.769292
+  type: 'test'
+  ...
+# Subtest: CONTROL C3: stale due artifact remains a failure
+ok 11 - CONTROL C3: stale due artifact remains a failure
+  ---
+  duration_ms: 44.860625
+  type: 'test'
+  ...
+# Subtest: CONTROL C4: fresh failing run vetoes sibling HTML evidence
+ok 12 - CONTROL C4: fresh failing run vetoes sibling HTML evidence
+  ---
+  duration_ms: 44.197958
+  type: 'test'
+  ...
+# Subtest: CONTROL C5: archived earlier obligation is not hidden by selecting a later change
+ok 13 - CONTROL C5: archived earlier obligation is not hidden by selecting a later change
+  ---
+  duration_ms: 44.30575
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 5
+# fail 8
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 688.482833

@@ -6,13 +6,16 @@
 
 ## Last Updated
 
-- **Date and time:** 2026-12-01 12:30:00 (Europe/Berlin)
-- **Current phase:** Phase 3
+- **Date and time:** 2026-12-02 13:00:29 (Europe/Berlin)
+- **Current phase:** Phase 4
 - **Last completed gate:** G3
-- **Active change:** none
-- **Progress:** G1 approved 2026-11-30 (redistribution condition: third-party content is generated locally only, FR-83 to FR-89). WX-3 closed 2026-11-30: the owner approved the product design, the prototype and Klar 1.2; the handoff is in `design/product/` and `design/klar/` (1.2); the owner decisions F-1 to F-8 are reconciled into the requirements (FR-90 added; FR-14, FR-27, FR-28, FR-47, FR-53, NFR-25, NFR-27, TC-4 amended or annotated; § 5.1 design-derived acceptance criteria). Scope: FR 64 MVP / 26 Future, NFR 30 / 11, TC 12 / 1, BC 11 / 1. Work is on branch `docs/reconcile-f1-f8` (owner pushes and opens the PR).
-- **Next task:** the owner reviews and merges PR #2 (capability plan, G3). After merge, Phase 4 starts with slice 1 `add-content-foundation` only when the owner says so (slices 1–3 sequential; executed RED evidence per slice). README legal text approved 2026-12-01 (`docs/qa/phase-3/readme-legal-approved.md`). `npm run check:vision` and `qa-verify` report NOT-EARNED [no-evidence-due] until slice 2 is archived; from then on `check:vision` must be a blocking CI step (`tests/ci-vision-wiring.test.mjs`).
+- **Active change:** `add-content-foundation` (slice 1), branch `slice/1-content-foundation`; not archived.
+- **Progress:** Owner authorized Codex to resume slice 1 on 2026-12-02 and explicitly approved all 53 proposed topic assignments plus the narrow exact-Land-name exemption. Implemented F9 and round 2 correctness/security fixes with executed red→green evidence. Real ingestion: 460 automatic answers, 0 hand resolutions, 100 images/descriptions; real check: 25/25 structural/topic checks and 460 questions / 1,840 options / 0 mismatches. Evidence: `openspec/changes/add-content-foundation/f9-evidence.txt`, `openspec/changes/add-content-foundation/red-evidence-r2.txt`, `openspec/changes/add-content-foundation/guard-r2-evidence.txt`, `openspec/changes/add-content-foundation/smoke-evidence.txt`, `docs/qa/content-check-report.md`.
+- **Next task:** Review/approve concrete mechanism changes for PD-15/16 (currently proposals with reproduced failures, not applied fixes), retain PD-5's live zero-scope trajectory defect, and finish applicable slice1 evidence/task/review reconciliation before archive. G4 classification:16 current local-verification pairs present,141 later-MVP pairs,58 Future pairs; raw181 missing-artifact failures belong to later/Future scope. All11 historical detector candidates explicitly carry NOT-EARNED metadata, so none was blanket-resolved; current trajectory still emits PASS at scope0. Evidence: `docs/qa/phase-4/slice-1-g4-classification.md`, `docs/qa/phase-4/slice-1-g4-history.md`, `docs/qa/process-defects.json`. Independent dependency/PD14 review completed; focused local commits5dcd586 and2f4e91f. Slice1 remains active; no push/archive/slice2.
 - **Claims:**
+  - Resume test battery: lint/typecheck, 388 unit tests (1 inactive-placeholder skip), 66 integration tests, gate regression suite, strict OpenSpec 10/10, traceability and integrity checks succeeded — evidence: `docs/qa/phase-4/slice-1-resume-battery.txt`. E2E and archive trajectory have zero scope; they are SKIP-pending / NOT-EARNED, never PASS.
+  - Real-data negative smoke probes refused source/generated/local files, copied passage/PDF/image/key and corrupt datasets without changing the primary index/dataset — evidence: `openspec/changes/add-content-foundation/smoke-evidence.txt` (2026-12-02 section).
+  - Three independently judged synthetic error-clarity cases scored 100; coverage and eval baselines newly established locally, awaiting commit/review — evidence: `docs/qa/eval-report.md`, `evals/results/latest.json`, `quality/coverage-baseline.json`, `quality/eval-baseline.json`, `docs/qa/phase-4/slice-1-resume-battery.txt`.
   - G0 earned — evidence: `docs/phase-0-checklist.md` § 3.1; GitHub CI run 46441685399 green
   - G1 approved — evidence: `docs/qa/phase-1/g1-signoff.md`, `docs/qa/phase-1/g1-battery-2026-11-30.txt`
   - Klar design system integrated — evidence: `docs/qa/phase-0-audit/design-integration-2026-11-30.txt`
@@ -47,13 +50,16 @@ npx openspec validate --all --strict   # 2026-12-01: exit 0, 9 specs passed
 npx openspec list
 ```
 
-Archived changes: none.
+Active change: `add-content-foundation` (slice 1). Archived changes: none.
+
+The previous Phase 3 / no-active-change header was stale; branch history and slice artifacts establish Phase 4. Historical G0–G3 approvals below do not mean the current audit/build passes. Scope NOT delivered: slice 1 archive/merge; slices 2–8; deployment. See `docs/qa/phase-4/slice-1-blockers.md`.
 
 ## Validation Commands
 
 ```bash
 npm run lint && npm run typecheck && npm run build
-npm run test:run && npm run test:integration && npm run test:e2e   # 0 tests → SKIP-pending
+npm run test:run && npm run test:integration
+npm run test:e2e   # 0 e2e files → SKIP-pending (not a pass)
 node scripts/qa-verify.mjs   # NOT-EARNED until evidence exists (strict mode: app/ present)
 node scripts/gate-status.mjs
 npx openspec validate --all --strict
@@ -62,7 +68,7 @@ npx openspec validate --all --strict
 ## Environment / Deployment
 
 - GitHub remote `origin` (the owner pushes; no push or deploy without explicit owner approval). Not deployed (BC-10).
-- Design system: Klar 1.2, `docs/design-system.md` (ADR-0003). Approved product design: `design/product/`. Stack: `docs/adr/0001-default-stack.md`. No DB/auth/email yet. Node 24 locally, Node 22 in CI.
+- Design system: Klar 1.2, `docs/design-system.md` (ADR-0003). Approved product design: `design/product/`. Stack: `docs/adr/0001-default-stack.md`. No DB/auth/email in the MVP. Node >=22.18 (native TS stripping); Node 24 locally, Node 22 in CI.
 
 ## Agent Rules / Gotchas
 

@@ -1,0 +1,9 @@
+2026-12-02 — current recurrence after PD14 commit5dcd586; no archive exists. This raw verdict is NOT an earned G4 PASS.
+$ node scripts/check-trajectory.mjs
+
+Scope: 0 archived slice(s)
+wrote docs/qa/trajectory-report.md and trace/trajectory.json
+Result: PASS, 1 warning(s)
+WARN  [slices] no archived slices found under openspec/changes/archive/ (nothing to audit yet)
+
+EXIT 0
