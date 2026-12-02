@@ -8,7 +8,7 @@
 
 - **Date and time:** 2026-12-03 00:45:00 (Europe/Berlin)
 - **Current phase:** Phase 4
-- **Last completed gate:** G4 (prearchive slice-1 consumer scope)
+- **Last completed gate:** G3 (post-archive global frontier; slice-1 prearchive G4 consumer scope passed before archive)
 - **Active change:** none. `add-content-foundation` (slice 1) is archived as `2026-12-03-add-content-foundation` on branch `slice/1-content-foundation`; no merge or push was performed.
 - **Progress:** Owner authorized Codex to resume slice 1 on 2026-12-02 and explicitly approved all 53 proposed topic assignments plus the narrow exact-Land-name exemption. Implemented F9 and round 2 correctness/security fixes with executed red→green evidence. Real ingestion: 460 automatic answers, 0 hand resolutions, 100 images/descriptions; real check: 25/25 structural/topic checks and 460 questions / 1,840 options / 0 mismatches. Evidence: `openspec/changes/add-content-foundation/f9-evidence.txt`, `openspec/changes/add-content-foundation/red-evidence-r2.txt`, `openspec/changes/add-content-foundation/guard-r2-evidence.txt`, `openspec/changes/add-content-foundation/smoke-evidence.txt`, `docs/qa/content-check-report.md`.
 - **Next task:** Owner review of the archived slice-1 local commits, then a separately authorized merge/push decision. Slice 2 is not started. The native process ratchet baseline was earned from measured 26/215 acceptance coverage and zero vacuous passes; its acyclic procedure and strict result are evidenced in `docs/qa/phase-4/slice-1-process-baseline-evidence.md`. Global recordings, global acceptance, release trajectory and visual evidence remain strict later/release obligations. No push/merge/history rewrite/slice2.
