@@ -1,0 +1,34 @@
+$ npx --no-install vitest run tests/content/dependency-compat.test.ts
+
+ RUN  v5.1.2 ~/Work/leben_in_deutschland
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  12:48:32
+   Duration  289ms (tests 83%, transform 11%, import 4%, worker 2%)
+
+
+EXIT 0
+$ npx --no-install openspec validate --all --strict
+✓ change/add-content-foundation
+✓ spec/app-shell
+✓ spec/content-ingestion
+✓ spec/exam-simulation
+✓ spec/information-and-legal
+✓ spec/learning-progress
+✓ spec/onboarding-and-settings
+✓ spec/practice-modes
+✓ spec/practice-session
+✓ spec/question-catalogue
+Totals: 10 passed, 0 failed (10 items)
+
+EXIT 0
+$ npm ls tar
+leben-in-deutschland@0.0.0 ~/Work/leben_in_deutschland
+└─┬ @fission-ai/openspec@2.1.1
+  └─┬ skills@1.8.1
+    └── tar@8.0.5 overridden
+
+
+EXIT 0
