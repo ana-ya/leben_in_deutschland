@@ -30,6 +30,12 @@ import { readdirSync, readFileSync, statSync, existsSync, mkdirSync, writeFileSy
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 
+// PD-5: explicit prearchive scope has separate strict checks and separate artifacts.
+if (process.argv.slice(2).some(arg => arg === "--change" || arg.startsWith("--change="))) {
+  const { runActiveTrajectory } = await import("./check-active-trajectory.mjs");
+  process.exit(runActiveTrajectory(process.argv.slice(2)));
+}
+
 const root = process.cwd();
 const flags = new Set(process.argv.slice(2));
 const PATHS = {
