@@ -1,0 +1,18 @@
+{
+  "status": "SUPPLEMENTAL_EXECUTED_RED",
+  "command": "node --test tests/pd16-source-binding.test.mjs",
+  "executedAtUTC": "2026-12-02T17:21:36.097785+00:00",
+  "head": "8856795520552698ed3e8b702845e40a42cd3d49",
+  "exitCode": 1,
+  "tests": 6,
+  "pass": 2,
+  "fail": 4,
+  "sha256": {
+    "tests/pd16-source-binding.test.mjs": "78801ffe1b7c52d7f497a9b4067d1e0c4b1067aaf964b65da80fe77f802c4ccd",
+    "scripts/check-acceptance-methods.mjs": "4484bace7c65c24edcc481c1cdb603e4b2e6720c864796c821cc0ab07f050d77",
+    "scripts/check-acceptance-scope.mjs": "15db69d34feb62accc834a435231299942ea9141b47c66b5121b8e9c71608509",
+    "docs/qa/improvements/PD-16/validated-bindings.json": "259ca777d3d2c235b6c3043567eebebf6348cb68209c3e7522d68318f91755b6"
+  },
+  "evidence": "docs/qa/improvements/PD-16/source-binding-red-evidence.txt",
+  "limits": "Parent must commit RED before corrective implementation. Original38-case assertions are unchanged; these6 separately cover discovered implementation/fixture/report inventory gaps."
+}
