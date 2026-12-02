@@ -192,7 +192,10 @@ function computeMetrics(events, contracts, corrections) {
   })();
   const eventId = (e) => `sha256:${createHash("sha256").update(`${JSON.stringify(e)}\n`).digest("hex")}`;
   const observations = events.filter((e) => e.scope_n === 0 && (e.meta?.productCode === true || e.meta?.notEarned === true));
-  const vacuous = observations.filter((e) => !recovered.has(eventId(e)));
+  // Only an exit-0 empty run can be a vacuous-pass defect. Exit-1
+  // NOT-EARNED/FAIL observations remain visible in zeroScopeObservations but
+  // must not be reclassified as successful passes by the process ratchet.
+  const vacuous = observations.filter((e) => e.exitCode === 0 && !recovered.has(eventId(e)));
   const notEarned = events.filter((e) => e.event === "not-earned" || e.result === "NOT-EARNED" || e.meta?.notEarned === true);
 
   // Per-class warning trend: first half vs second half of the event stream.
