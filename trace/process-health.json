@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-02T23:30:23.141Z",
+  "generatedAt": "2026-12-02T23:36:22.279Z",
   "ledger": {
     "path": "trace/ledger.jsonl",
     "present": true,
-    "eventCount": 254,
+    "eventCount": 269,
     "malformedLines": 0
   },
   "productCodePresent": true,
   "result": "PASS",
-  "vacuousPasses": 11,
+  "vacuousPasses": 0,
   "warningsByClass": {},
   "acceptanceCoverage": {
     "covered": 26,
@@ -20,53 +20,8 @@
       "recovered": 11
     },
     "vacuousPasses": {
-      "count": 11,
-      "events": [
-        {
-          "ts": "2026-11-30T09:52:16.479Z",
-          "check": "recordings"
-        },
-        {
-          "ts": "2026-11-30T09:52:16.550Z",
-          "check": "acceptance-artifacts"
-        },
-        {
-          "ts": "2026-11-30T09:52:16.613Z",
-          "check": "visual-fidelity"
-        },
-        {
-          "ts": "2026-11-30T12:42:50.889Z",
-          "check": "recordings"
-        },
-        {
-          "ts": "2026-11-30T12:42:50.949Z",
-          "check": "acceptance-artifacts"
-        },
-        {
-          "ts": "2026-11-30T12:42:51.013Z",
-          "check": "visual-fidelity"
-        },
-        {
-          "ts": "2026-11-30T16:27:11.562Z",
-          "check": "recordings"
-        },
-        {
-          "ts": "2026-12-02T17:03:07.694Z",
-          "check": "trajectory"
-        },
-        {
-          "ts": "2026-12-02T17:03:07.756Z",
-          "check": "recordings"
-        },
-        {
-          "ts": "2026-12-02T23:17:49.301Z",
-          "check": "trajectory"
-        },
-        {
-          "ts": "2026-12-02T23:17:49.363Z",
-          "check": "recordings"
-        }
-      ]
+      "count": 0,
+      "events": []
     },
     "warningsByClass": {},
     "notEarned": {
@@ -130,17 +85,17 @@
         "retries": 5
       },
       "gate-status": {
-        "runs": 20,
-        "failures": 19,
-        "retries": 18
+        "runs": 23,
+        "failures": 22,
+        "retries": 21
       },
       "pre-commit": {
-        "runs": 88,
+        "runs": 94,
         "failures": 4,
         "retries": 4
       },
       "commit-msg": {
-        "runs": 83,
+        "runs": 89,
         "failures": 0,
         "retries": 0
       },
@@ -1023,9 +978,9 @@
       "total": 181
     },
     "uncommittedWork": {
-      "dirtyStreakEvents": 254,
+      "dirtyStreakEvents": 269,
       "since": "2026-11-30T00:58:46.281Z",
-      "ageMs": 253891742
+      "ageMs": 254250421
     },
     "corrections": {
       "total": 5,

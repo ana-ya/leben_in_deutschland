@@ -338,7 +338,7 @@
   "generatedBy": "review-gate (Codex orchestration; independent reviewer agents)",
   "scope": "add-content-foundation",
   "baseRef": "6ae2f7e",
-  "headRef": "8eddd08 + current validated tree",
+  "headRef": "1c4843b + current validated tree",
   "generatedAt": "2026-12-02T23:30:08Z",
   "reviewBinding": {
     "generatedAt": "2026-12-02T23:30:08Z",
@@ -347,10 +347,10 @@
     "sources": {
       "openspec/changes/add-content-foundation/design.md": "9732f0ff52ace52872cd96ebb401311ce69da73a91cf4b3a5585c9d5adc6319a",
       "openspec/changes/add-content-foundation/tasks.md": "66db5c86e3ad8e903f7c36f85a28a3ec2de3984367ab344731b2e8b495ddb70e",
-      "tests/pd15-recovery.test.mjs": "fe51f8a47e817ef814f1ed0abcd6c544068f9885fc76d02a10f44cfce260fc0b"
+      "tests/pd15-recovery.test.mjs": "22784860ee444be6552e4ba27ab06fae14399f056317a2460b3bfaac5a70afae"
     },
     "reports": [
-      {"path":"docs/qa/phase-4/slice-1-prearchive-independent-review.md","sha256":"ffdb701ff768ac8fce7dd9de9c41db8fcb3ceae8510bded1e167deb67b981505"}
+      {"path":"docs/qa/phase-4/slice-1-prearchive-independent-review.md","sha256":"e48e172c628366a9ac50ef6fb2f866c68c6f126e3575fd9eba17b5047a44e1a0"}
     ],
     "lifecycleTasks": [
       {"id":"6.12","kind":"archive"},

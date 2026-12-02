@@ -12,9 +12,9 @@ Validated 2026-12-03 (Europe/Berlin), after PD-15 reseal `71cd83c`.
 
 ## Intentionally blocking
 
-- `check-process-ratchet --strict`: FAIL, 9 current zero-scope observations remain after excluding only the 11 verified historical records.
+- `check-process-ratchet --strict`: NOT-EARNED, because `quality/process-baseline.json` remains the factory template. Current exit-1 NOT-EARNED telemetry is retained and no longer misclassified as vacuous passes; the baseline is not created or weakened here.
 - `qa-verify`: FAIL, 181 acceptance-artifact failures; recordings and trajectory are NOT-EARNED with scope 0.
-- `gate-status`: G4/G6/G7 FAIL; global/release checks remain strict.
+- `gate-status --change add-content-foundation`: active trajectory PASS and active acceptance PASS; G4 is NOT-EARNED only on process-ratchet baseline. G6/G7 remain global/release failures and stay strict.
 - Active OpenSpec review/task evidence is not clean, so archive conditions are not earned.
 
 ## Build diagnosis

@@ -17,3 +17,8 @@ PD-5 active trajectory, PD-15 accounting recovery, and PD-16 scoped acceptance a
 consumed by the prearchive G4 path. Historical findings remain retained in the original review
 records; current review metadata is refreshed only after source/report hashes are bound. No global
 acceptance, recording, release, or later-slice obligation is waived.
+
+Follow-up independent check: the PD-15 accounting filter counts only scope-zero exit-0 events as
+vacuous; exit-1 NOT-EARNED events remain retained but do not become vacuous-pass blockers. The
+recovered-count field now counts only the 11 exact verified historical IDs. `node tests/pd15-recovery.test.mjs`
+passes; the process ratchet remains NOT-EARNED solely because its process baseline is still the template.
