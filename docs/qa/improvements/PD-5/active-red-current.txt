@@ -1,0 +1,13 @@
+PD-5 active-slice applicability RED
+
+Command: node --test --test-reporter=spec tests/pd5-active-trajectory.test.mjs
+Observed exit: 1
+Observed scope: 36 tests; 23 controls passed; 13 intended active-mode failures.
+
+The unchanged producer still audits only archived changes. Valid active evidence therefore returns
+NOT-EARNED over zero archived slices; active selectors are ignored; active reports overwrite the
+archive/default output; and the prearchive qa-verify/gate-status consumer bindings are absent.
+The controls confirm default/release empty-scope strictness and current review/process negatives.
+
+This is genuine RED evidence for the approved bounded active-slice repair. No implementation or
+archive mutation is represented by this file. Source identities are recorded in active-red-current.json.
