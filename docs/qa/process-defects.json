@@ -265,6 +265,19 @@
       "proposalReview2026-12-02": {
         "evidence": "docs/qa/phase-4/slice-1-g4-fix-proposal-review.md",
         "finding": "Exact uninstalled producer+local-hook candidate independently exercised. Truthful empty-archive NOT-EARNED permits only a bounded local milestone; default/release still fail, real failure branch rejects. Framework producer/consumer issue, not the cause of agent commit-sequencing omission. No resolution or waiver."
+      },
+      "implementationMilestone2026-12-02": {
+        "scope": "Approved trajectory producer and narrow local-hook adaptation only; status remains open.",
+        "redCommit": "d24e4e92aacd813296e2f6b87ba1c15d224819f4",
+        "greenCommit": "4187580c459a37804db1a472f84d03d6b1bb4511",
+        "evidence": [
+          "docs/qa/improvements/PD-5/red-current.json",
+          "docs/qa/improvements/PD-5/green-evidence-current.txt",
+          "docs/qa/improvements/PD-5/independent-review.md",
+          "docs/qa/improvements/PD-5/green-current.json"
+        ],
+        "finding": "Persistent RED assertions retained unchanged; 26 GREEN cases and 20 CI release scenarios independently reviewed. Independent review preceded approved mechanical reseal; 27 existing targets retained, only trajectory producer hash changed. Empty product/default/release scope remains NOT-EARNED/nonzero; local milestone exception does not approve archive/release. Hook consumer remains outside existing lock-target collection, with source identity recorded in independent review.",
+        "limits": "No G4/archive/merge clearance, no historical ledger disposition and no resolution of PD-15/PD-16. Historical fields and open status preserved."
       }
     },
     {
@@ -577,6 +590,11 @@
       "proposalReview2026-12-02": {
         "evidence": "docs/qa/phase-4/slice-1-g4-fix-proposal-review.md",
         "finding": "This annotation supersedes earlier proposal-readiness wording only: current exact two-file accounting/provenance candidate exercised in isolation. Actual legacy11 remain ambiguous and red in default/strict/release; no historical disposition, baseline or hard guard edit. Broader older proposedFix is historical, not the current approval scope. Framework metadata mismatch is distinct from agent misuse and missed commits; status unchanged."
+      },
+      "recoveryAudit2026-12-02": {
+        "evidence": "docs/qa/improvements/PD-15/recovery-procedure.md",
+        "eventManifest": "docs/qa/improvements/PD-15/recovery-events.proposed.json",
+        "finding": "Eleven immutable original records retained with NOT-EARNED wrapper metadata, dirty git context and correlated non-success batteries. Authentic Git-retained raw PASS confirms last trajectory event; other ten raw verdicts remain unknown. Native empty producers and unchanged QA classifier reproduced in isolation. Finite mechanism-repaired/ambiguity-retained recovery is proposed only, conditional on source-pinned repair/review evidence and owner-reviewed exact-event decisions. No effective disposition or PD status change; original two-file candidate alone does not clear historical events."
       }
     },
     {
