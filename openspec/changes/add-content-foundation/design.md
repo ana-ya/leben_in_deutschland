@@ -82,7 +82,7 @@ UI scenarios are verified by the slice that builds the screen. This slice verifi
 | Carried scenario | Verified in |
 |---|---|
 | FR-83 "App reads the generated dataset" (`npm run dev`, S4) | slice 5 |
-| FR-85 "README setup steps reach a working app" (S1) | slice 2 (S0 / S1 switch); README content verified here |
+| FR-85 "README setup steps reach a working app" (S1) | slice 1: README/setup and ingestion; slice 2: complete/incomplete shell switch; slice 4: full fresh-clone real S1 endpoint (owner-approved reconciliation, 2026-12-02) |
 | NFR-37 "Switching datasets needs no code change" (app runs) | slice 5; loader-level equivalent here |
 | FR-4 S4/S8 question-image and picture-option rendering, caption language, axe | slices 5 and 7 |
 | FR-7 S3 grouping note; FR-8 badge and card names | slices 5 and 6 |

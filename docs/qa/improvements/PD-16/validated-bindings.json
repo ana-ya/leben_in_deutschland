@@ -1,18 +1,18 @@
 {
-  "status": "VALIDATED_SCOPE_WITH_OPEN_BLOCKERS_NOT_A_GATE",
+  "status": "VALIDATED_SCOPE_READY_FOR_RED_IMPLEMENTATION_NOT_A_GATE",
   "selectedChange": "add-content-foundation",
   "inputs": {
     "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md": "74c1ab3249f5dbbd7b5badde39fcd232dec5e98e0bf1d630f043d9bd252c1930",
     "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md": "75155055ddeef238f47d6cea168f30e54eeeb95d0b68347ad3e162454ae85955",
     "docs/requirements.md": "85b26c7d36eb5e2626787de08e2c72510b2ad1283660ed0ae1ad449621533e80",
     "docs/mvp-capability-plan.md": "08381357611fe2fbaca4f7a62e0c871c2c8d3627648e1f83377f02c469fffcf8",
-    "openspec/changes/add-content-foundation/design.md": "1615c3b00bb6e57223a746cea7580f0681ac1ba6ab9d36acb780243b90935bd0",
+    "openspec/changes/add-content-foundation/design.md": "9732f0ff52ace52872cd96ebb401311ce69da73a91cf4b3a5585c9d5adc6319a",
     "docs/qa/phase-4/slice-1-g4-evidence-classification.json": "2944e0b6f27f47ff505fd0d824fa84798426a3a4d23b1476d6fbf0d869f2abd3"
   },
   "limits": [
     "Not a product gate or normative source amendment.",
     "Exactly 215 pairs /106 active scenarios /120 parts retained.",
-    "90 current data parts:88 automated assertion-bound and2 local clean-checkout command-evidence-bound;29 later MVP parts include1proposedS1 source-conflicted part;1Future crossreference.",
+    "90 current data parts:88 automated assertion-bound and2 local clean-checkout command-evidence-bound;29 later MVP parts including approved fullrealS1slice4;1Future crossreference.",
     "Default/global artifact/existence/release/full-MVP checks unchanged; no waiver.",
     "Only add-content-foundation opt-in may eventually be supported; unsupported selectors fail closed.",
     "Later UI acceptance methods a11y/vision retain live freshness/binding checks; no future expansion inferred.",
@@ -58,8 +58,8 @@
         2,
         4
       ],
-      "rule": "README+ingestion now; switch2; complete S1 endpoint4 requires explicit approval.",
-      "validationStatus": "BLOCKED_OWNER_SOURCE_RECONCILIATION"
+      "rule": "Owner-approved2026-12-02: README/setup+ingestion1; complete/incomplete shellswitch2; exactfreshclone realS1endpoint4. No normative endpoint removal.",
+      "validationStatus": "VALIDATED_OWNER_APPROVED_SCHEDULE"
     },
     {
       "id": "FR-88",
@@ -6957,19 +6957,30 @@
         },
         {
           "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::README documents the content setup::README setup steps reach a working app (manual, local only)::3",
-          "part": "full fresh-clone outcome at real S1; proposed reconciliation requiring owner decision",
+          "part": "full fresh-clone outcome at real S1; owner-approved slice4schedule",
           "method": "local-verifiable",
           "proposedDue": 4,
-          "status": "BLOCKING_SOURCE_CONFLICT",
-          "evidenceBinding": "Design table says slice2 S0/S1 switch; canonical capability plan owns realS1 at slice4. Amend explicit schedule/design with owner decision; do not lower full endpoint to placeholder.",
+          "status": "NOT_DUE_LATER_MVP",
+          "evidenceBinding": "Exact normative fresh-clone realS1 endpoint retained; due slice4byexplicitownerreconciliation. Not executed or passed in slice1.",
           "origin": [
             "ACTIVE_MODIFIED_BASELINE",
             "ACTIVE_NORMATIVE_SCENARIO",
             "EXPLICIT_SPLIT_DATA_VS_RENDERING"
           ],
           "scopeStatus": "NOT_DUE_LATER_MVP",
-          "bindingValidation": "CONFLICT_REQUIRES_OWNER_RECONCILIATION",
-          "executionEvidence": []
+          "bindingValidation": "VALIDATED_OWNER_APPROVED_SCHEDULE",
+          "executionEvidence": [],
+          "findingHistory": [
+            {
+              "issue": "B1",
+              "priorStatus": "BLOCKING_SOURCE_CONFLICT",
+              "priorBindingValidation": "CONFLICT_REQUIRES_OWNER_RECONCILIATION",
+              "priorEvidenceBinding": "Design table says slice2 S0/S1 switch; canonical capability plan owns realS1 at slice4. Amend explicit schedule/design with owner decision; do not lower full endpoint to placeholder.",
+              "disposition": "CLOSED_BY_EXPLICIT_OWNER_SCHEDULE_RECONCILIATION",
+              "reviewedAt": "2026-12-02T18:11:10+01:00",
+              "report": "docs/qa/phase-4/pd16-binding-validation.md#owner-approval-checkpoint-fr-85"
+            }
+          ]
         }
       ]
     },
@@ -9353,15 +9364,23 @@
     }
   ],
   "schemaVersion": 1,
-  "approvedApproach": "Owner approved validating slice-scoped applicability; no normative conflict amendment inferred.",
+  "approvedApproach": "Owner approved bounded slice1opt-in and explicitly reconciled FR85 schedule on2026-12-02; no gate or release waiver.",
   "sourceResolution": {
     "rule": "Active MODIFIED requirement replaces same-named baseline requirement; active ADDED appends; all untouched baseline duties survive. No removal in active delta. Full 106 active scenarios retained; inherited FR-86 scenarios owned by slice 2 remain not-due, never discharged.",
     "baselineSources": {
+      "openspec/specs/app-shell/spec.md": "4b560d9d5328908a98ff5ad375d198f948a1bce074e9624d247956e1228df2ba",
       "openspec/specs/content-ingestion/spec.md": "b6f2796019db953daf995499d72deb50f6fbb9f2cb066e56f5af426b099848a3",
+      "openspec/specs/exam-simulation/spec.md": "fc0f823c544fefbf6844b7232342a3f6df6fbb20d4feff1925cb068dc22ab49d",
+      "openspec/specs/information-and-legal/spec.md": "a4050d5af392a801bcfb30854f4345c8a8f7c0a4d60732ca373a1bff88c990e0",
+      "openspec/specs/learning-progress/spec.md": "d66a27d412503f9e9f1ffb1dad16e32fc5fc982506a125dc9b0aa8d68af8818e",
+      "openspec/specs/onboarding-and-settings/spec.md": "882ec2643456049b4a656ac0fb7d93475cca08526371e86800a213588f9599e2",
+      "openspec/specs/practice-modes/spec.md": "5409b5d555cf556902b9202b989f38ee49d39db85bc9b2bd7cc3d31d55574069",
+      "openspec/specs/practice-session/spec.md": "a21a320d3ff86dd0a09b077d64dcb62cac7a6a1cba54c102d5fdef23aeb29f90",
       "openspec/specs/question-catalogue/spec.md": "062bbe0451f9730d969613f1cf2b019aff86048ae52110ffd98a643078cffefa"
     },
     "archivedChanges": [],
-    "archiveRule": "Union every previous archived duty, including unrelated dependency branches; malformed, unknown or incompletely mapped archive fails closed."
+    "archiveRule": "Union every previous archived duty, including unrelated dependency branches; malformed, unknown or incompletely mapped archive fails closed.",
+    "baselineInventoryRule": "All9canonicalbaseline specs are pinned, including untouched/later domains; inventory additions, removals or byte mutations require reconciliation, not implicit not-due exclusion."
   },
   "execution": {
     "command": "CONTENT_LOCAL=1 npx vitest run lib/content tests/content --reporter=json --outputFile=/tmp/pd16-binding-vitest.json",
@@ -9375,15 +9394,7 @@
     "priorCommittedRun": "docs/qa/phase-4/slice-1-milestone-validation.txt",
     "note": "Exact assertion results below are extracted from fresh Vitest JSON. The one inactive-placeholder skip is not acceptance evidence."
   },
-  "blockingIssues": [
-    {
-      "id": "B1",
-      "kind": "source-conflict",
-      "scenarioIndex": 59,
-      "part": 3,
-      "message": "Explicit owner reconciliation required for FR-85 realS1 endpoint slice4 vs design switch2."
-    }
-  ],
+  "blockingIssues": [],
   "summary": {
     "pairs": 215,
     "pairCategories": {
@@ -9408,14 +9419,16 @@
       "MANUAL_EXECUTION_EVIDENCE_BOUND": 2
     },
     "currentExecutionGaps": 0,
-    "remainingSourceConflicts": 1
+    "remainingSourceConflicts": 0
   },
   "validationAssertions": {
     "215PairsExactlyEqualLiveTrace": true,
-    "allOriginalInputHashesMatch": true,
+    "allOriginalInputHashesMatch": false,
     "106Scenario120PartKeysPreserved": true,
     "archiveDirectoryAbsent": false,
-    "noGateChanged": true
+    "noGateChanged": true,
+    "allCurrentSourceHashesMatch": true,
+    "originalDesignHashSupersededByApprovedAmendment": true
   },
   "resolvedIssues": [
     {
@@ -9463,6 +9476,34 @@
           "sha256": "7beb19e10ac601fe95aa3a7daf2e8a3038df008f7e77bcae6dcc71d1886368c2"
         }
       ]
+    },
+    {
+      "id": "B1",
+      "kind": "source-conflict",
+      "scenarioIndex": 59,
+      "part": 3,
+      "message": "Explicit owner reconciliation required for FR-85 realS1 endpoint slice4 vs design switch2.",
+      "status": "CLOSED_BY_EXPLICIT_OWNER_SCHEDULE_RECONCILIATION",
+      "reviewedAt": "2026-12-02T18:11:10+01:00",
+      "approvedSource": "openspec/changes/add-content-foundation/design.md",
+      "approvedSourceSha256": "9732f0ff52ace52872cd96ebb401311ce69da73a91cf4b3a5585c9d5adc6319a"
     }
-  ]
+  ],
+  "sourceAmendmentHistory": [
+    {
+      "source": "openspec/changes/add-content-foundation/design.md",
+      "priorSha256": "1615c3b00bb6e57223a746cea7580f0681ac1ba6ab9d36acb780243b90935bd0",
+      "approvedSha256": "9732f0ff52ace52872cd96ebb401311ce69da73a91cf4b3a5585c9d5adc6319a",
+      "ownerDecision": "Explicit owner approval 2026-12-02 reported in parent task: slice1README/setup+ingestion; slice2complete/incomplete shell; slice4realS1.",
+      "reviewedAt": "2026-12-02T18:11:10+01:00",
+      "normativeS1EndpointUnchanged": true
+    }
+  ],
+  "hashSemantics": {
+    "inputs": "SHA-256 of exact whole source-file bytes, including newlines.",
+    "sourceResolution.baselineSources": "SHA-256 of exact whole baseline-spec bytes.",
+    "scenarios[].sourceSha256": "SHA-256 of UTF-8 exact raw scenario section including heading, body and trailing newlines; section runs from its #### Scenario heading through immediately before next #### Scenario or end of its parsed requirement section. Same regex/parser as build-proposed-bindings.mjs; not whole source-file hash.",
+    "executionEvidence[].fileSha256": "SHA-256 of exact whole test-file bytes.",
+    "manualEvidence[].sha256": "SHA-256 of exact whole retained evidence-file bytes."
+  }
 }
