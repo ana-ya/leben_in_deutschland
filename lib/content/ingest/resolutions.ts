@@ -38,7 +38,10 @@ export function applyResolutions(input: ResolutionInput, file: unknown | null): 
       for (const issue of parsed.error.issues) {
         const where = issuePath(issue.path);
         const hint = where.endsWith(".correct") ? " (must be one of A, B, C, D)" : "";
-        errors.push(`${where}: ${issue.code === "invalid_value" || issue.code === "invalid_format" ? "invalid value" : issue.message}${hint}`);
+        // Zod's unrecognized_keys message embeds arbitrary input property names (possibly content).
+        const message = issue.code === "unrecognized_keys" ? "unexpected field(s); use only the documented fields"
+          : issue.code === "invalid_value" || issue.code === "invalid_format" ? "invalid value" : issue.message;
+        errors.push(`${where}: ${message}${hint}`);
       }
     } else {
       resolutions = parsed.data.resolutions;

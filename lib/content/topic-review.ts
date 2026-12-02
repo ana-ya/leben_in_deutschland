@@ -98,7 +98,10 @@ export function checkTopicReview(mapping: unknown, rows: readonly ReviewRow[]): 
     raw.forEach((e, i) => {
       const r = topicMappingEntrySchema.safeParse(e);
       if (r.success) entries.push(r.data);
-      else formatIds.push(typeof (e as { id?: unknown })?.id === "string" ? String((e as { id: string }).id) : `entry #${i + 1}`);
+      else {
+        const id = (e as { id?: unknown })?.id;
+        formatIds.push(typeof id === "string" && ID_RE.test(id) ? id : `entry #${i + 1}`);
+      }
     });
 
   const flagged = entries.filter((e) => e.flag !== "none");

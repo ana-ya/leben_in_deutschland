@@ -4,7 +4,7 @@
 // names IDs (question "G-007", option "BY-01 C", Land "Hessen", mapping ID), never content text.
 import { EXPECTED_COUNTS, OPTION_LETTERS, PICTURE_OPTION_IDS, QUESTION_IMAGE_IDS, imageFile, optionImageKey, questionImageKey } from "./images.ts";
 import { GENERAL_COUNT, LANDS, QUESTIONS_PER_LAND, allQuestionIds, generalId, landOfId, landQuestionId } from "./lands.ts";
-import { IMAGE_FILE_PATTERN, manifestSchema, questionSchema, topicMappingEntrySchema } from "./schema.ts";
+import { IMAGE_FILE_PATTERN, answerSchema, manifestSchema, questionSchema, topicMappingEntrySchema, topicMappingSchema } from "./schema.ts";
 import { TOPIC_KEYS, isTopicKey } from "./topics.ts";
 import type { CheckResult } from "./types.ts";
 
@@ -194,6 +194,7 @@ export function validateDataset(data: DatasetInput, io: ValidateIo): ValidationR
         ids.push(`answer ${i + 1}`);
         return;
       }
+      if (!answerSchema.safeParse(a).success) ids.push(id);
       const c = isObject(a) ? a.correct : undefined;
       if (typeof c !== "number" || !Number.isInteger(c) || c < 0 || c > 3) ids.push(id);
       if (!byId.has(id)) ids.push(id);
@@ -328,7 +329,7 @@ function topicChecks(mapping: unknown, qs: LooseQuestion[]): CheckResult[] {
   const out: CheckResult[] = [];
   const valid = isObject(mapping) && mapping.schemaVersion === 1 && Array.isArray(mapping.entries);
   const entries = valid ? (mapping.entries as unknown[]) : [];
-  const formatIds: string[] = valid ? [] : ["topic-mapping.json"];
+  const formatIds: string[] = topicMappingSchema.safeParse(mapping).success ? [] : ["topic-mapping.json"];
   entries.forEach((e, i) => {
     const r = topicMappingEntrySchema.safeParse(e);
     if (!r.success) formatIds.push((isObject(e) ? idOf(e.id) : undefined) ?? `entry ${i + 1}`);
@@ -350,7 +351,7 @@ function topicChecks(mapping: unknown, qs: LooseQuestion[]): CheckResult[] {
     check(
       "topic keys",
       `one of ${TOPIC_KEYS.join(", ")}`,
-      badKeys.length ? `${badKeys.length} unknown: ${badKeys.map((e) => `${e.id} → ${String(e.topic)}`).join(", ")}` : "all known",
+      badKeys.length ? `${badKeys.length} invalid topic value(s)` : "all known",
       badKeys.map((e) => e.id),
     ),
   );

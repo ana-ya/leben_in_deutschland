@@ -7,8 +7,10 @@
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, relative, resolve } from "node:path";
 import { compareWithCatalogue } from "../../lib/content/ingest/compare.ts";
+import { joinTextItems } from "../../lib/content/ingest/join-text-items.ts";
+import { questionIdSchema } from "../../lib/content/schema.ts";
 import { SOURCES_README } from "../../lib/content/ingest/messages.ts";
-import type { PdfDoc } from "../../lib/content/ingest/pdf-types.ts";
+import type { PdfDoc, TextItem } from "../../lib/content/ingest/pdf-types.ts";
 import { SOURCES_DIR } from "../../lib/content/ingest/sources.ts";
 import { ROOT_TOPIC_MAPPING, ROOT_TOPIC_REVIEW, readDatasetFiles, resolveContentDir } from "../../lib/content/loader.ts";
 import { checkTopicReview, parseTopicReview } from "../../lib/content/topic-review.ts";
@@ -62,12 +64,28 @@ async function wordForWord(opts: CheckOptions, questions: unknown): Promise<Word
   } catch (e) {
     return { status: "not run", detail: `the catalogue PDF could not be read (${errorText(e)})` };
   }
-  const stream = doc.pages.map((p) => p.items.map((i) => i.str).join("\n")).join("\n");
-  const qs = (questions as { id?: unknown; text?: unknown; options?: unknown }[]).map((q) => ({
-    id: String(q.id),
-    text: typeof q.text === "string" ? q.text : "",
-    options: Array.isArray(q.options) ? q.options.map((o: { text?: unknown }) => ({ text: typeof o?.text === "string" ? o.text : "" })) : [],
-  }));
+  // Reconstruct printed lines directly from source items, independently of question/option parsing.
+  // A text-item boundary within one word is not a newline; actual line breaks remain for F1.
+  const stream = doc.pages.map((p) => {
+    const lines: TextItem[][] = [];
+    for (const item of p.items) {
+      const last = lines.at(-1);
+      if (last && Math.abs(last[0].y - item.y) <= 2) last.push(item);
+      else lines.push([item]);
+    }
+    return lines.map((items) => joinTextItems(items.toSorted((a, b) => a.x - b.x))).join("\n");
+  }).join("\n");
+  const qs = questions.map((raw: unknown, i: number) => {
+    const q = typeof raw === "object" && raw !== null ? raw as Record<string, unknown> : {};
+    const id = questionIdSchema.safeParse(q.id);
+    return {
+      id: id.success ? id.data : `question ${i + 1}`,
+      text: typeof q.text === "string" ? q.text : "",
+      options: Array.isArray(q.options) ? q.options.map((o: unknown) => ({
+        text: typeof o === "object" && o !== null && "text" in o && typeof o.text === "string" ? o.text : "",
+      })) : [],
+    };
+  });
   const r = compareWithCatalogue(qs, stream);
   const mismatches = r.mismatches.map((m) => `${m.id} ${m.position}`);
   const ok = r.questionsCompared > 0 && r.mismatches.length === 0;

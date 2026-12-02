@@ -74,6 +74,60 @@ async function check(contentDir: string, catalogue: PdfDoc) {
 }
 
 describe("CF-03: a word-for-word mismatch is printed by ID and position on the terminal AND in the report", () => {
+  for (const altered of [false, true]) {
+    it(`F9: same-line split-word stream ${altered ? "still rejects an altered option" : "matches the joined dataset word"}`, async () => {
+      const dir = generatedCopy();
+      const qs = readQuestions(dir);
+      const catalogue = catalogueOf(qs);
+      const target = "Synthetische Antwort G-002 B";
+      const page = catalogue.pages.find((p) => p.items.some((i) => i.str === target))!;
+      const index = page.items.findIndex((i) => i.str === target);
+      const original = page.items[index];
+      page.items.splice(index, 1,
+        { ...original, str: "Synthe", width: 30, fontSize: 10 },
+        { ...original, str: "tische Antwort G-002 B", x: original.x + 30.02, width: 100, fontSize: 10 },
+      );
+      if (altered) {
+        qs.find((q) => q.id === "G-002")!.options[1].text = "Veränderte Antwort G-002 B";
+        writeJson(join(dir, "questions.json"), qs);
+      }
+      const r = await check(dir, catalogue);
+      expect(r.exitCode, r.output).toBe(altered ? 1 : 0);
+      expect(r.report).toContain(altered ? "1 mismatches" : "0 mismatches");
+      if (altered) expect(r.output).toMatch(/G-002\W+B/);
+    });
+  }
+
+  it("round 2: generated-kind comparison never prints a malformed ID as content", async () => {
+    const dir = generatedCopy();
+    const qs = readQuestions(dir);
+    const catalogue = catalogueOf(qs);
+    const invalidId = "SYNTHETIC CONTENT LEAK PROBE";
+    qs[16].id = invalidId;
+    qs[16].text = "Veränderte Frage ohne Katalogtreffer";
+    writeJson(join(dir, "questions.json"), qs);
+    const r = await check(dir, catalogue);
+    expect(r.exitCode).toBe(1);
+    expect(r.output).toContain("question 17");
+    expect(r.report).toContain("question 17");
+    expect(r.output).not.toContain(invalidId);
+    expect(r.report).not.toContain(invalidId);
+  });
+
+  it("round 2: a null question reports incomplete content without throwing", async () => {
+    const dir = generatedCopy();
+    const qs = readQuestions(dir);
+    const catalogue = catalogueOf(qs);
+    const malformed: unknown[] = [...qs];
+    malformed[16] = null;
+    writeJson(join(dir, "questions.json"), malformed);
+    const r = await check(dir, catalogue);
+    expect(r.exitCode).toBe(1);
+    expect(r.report).toContain("question 17");
+    expect(r.output).toContain("question 17");
+    expect(r.output).not.toContain("TypeError");
+  });
+
   it("control: the unaltered generated copy compares with 0 mismatches and exits 0", async () => {
     const dir = generatedCopy();
     const r = await check(dir, catalogueOf(readQuestions(dir)));

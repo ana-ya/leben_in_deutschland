@@ -1,0 +1,276 @@
+2026-12-02 — round 2 malformed dataset regressions, before implementation. Synthetic data only.
+$ npx --no-install vitest run lib/content/malformed-dataset.r2.test.ts tests/content/check.r1.int.test.ts
+
+ RUN  v5.1.2 ~/Work/leben_in_deutschland
+
+ ❯ |unit| lib/content/malformed-dataset.r2.test.ts (2 tests | 2 failed) 70ms
+   ❯ round 2: strict schemas are enforced before loading (2)
+     × answers.json with an unknown field fails validation and returns incomplete 39ms
+     × topic-mapping.json with an unknown field fails validation and returns incomplete 30ms
+ ❯ |integration| tests/content/check.r1.int.test.ts (6 tests | 1 failed) 1027ms
+   ❯ CF-03: a word-for-word mismatch is printed by ID and position on the terminal AND in the report (3)
+     × round 2: a null question reports incomplete content without throwing 61ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |integration| tests/content/check.r1.int.test.ts > CF-03: a word-for-word mismatch is printed by ID and position on the terminal AND in the report > round 2: a null question reports incomplete content without throwing
+TypeError: Cannot read properties of null (reading 'id')
+ ❯ scripts/content/check.ts:67:18
+     65|   const stream = doc.pages.map((p) => p.items.map((i) => i.str).join("…
+     66|   const qs = (questions as { id?: unknown; text?: unknown; options?: u…
+     67|     id: String(q.id),
+       |                  ^
+     68|     text: typeof q.text === "string" ? q.text : "",
+     69|     options: Array.isArray(q.options) ? q.options.map((o: { text?: unk…
+ ❯ wordForWord scripts/content/check.ts:66:83
+ ❯ runCheck scripts/content/check.ts:127:14
+ ❯ check tests/content/check.r1.int.test.ts:66:13
+ ❯ tests/content/check.r1.int.test.ts:84:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |unit| lib/content/malformed-dataset.r2.test.ts > round 2: strict schemas are enforced before loading > answers.json with an unknown field fails validation and returns incomplete
+ FAIL  |unit| lib/content/malformed-dataset.r2.test.ts > round 2: strict schemas are enforced before loading > topic-mapping.json with an unknown field fails validation and returns incomplete
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ lib/content/malformed-dataset.r2.test.ts:23:72
+     21|         writeFileSync(path, JSON.stringify(value));
+     22|         const files = readDatasetFiles({ dir });
+     23|         expect(validateDataset(files, { imageExists: () => true }).ok)…
+       |                                                                        ^
+     24|         await expect(loadContent({ dir })).resolves.toMatchObject({ st…
+     25|       } finally {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  3 failed | 5 passed (8)
+   Start at  01:22:01
+   Duration  1.21s (tests 86%, import 8%, transform 6%)
+
+
+EXIT 1
+
+Added generated-kind invalid-ID disclosure regression before implementation.
+$ npx --no-install vitest run lib/content/malformed-dataset.r2.test.ts tests/content/check.r1.int.test.ts
+
+ RUN  v5.1.2 ~/Work/leben_in_deutschland
+
+ ❯ |unit| lib/content/malformed-dataset.r2.test.ts (2 tests | 2 failed) 80ms
+   ❯ round 2: strict schemas are enforced before loading (2)
+     × answers.json with an unknown field fails validation and returns incomplete 45ms
+     × topic-mapping.json with an unknown field fails validation and returns incomplete 34ms
+ ❯ |integration| tests/content/check.r1.int.test.ts (7 tests | 2 failed) 1141ms
+   ❯ CF-03: a word-for-word mismatch is printed by ID and position on the terminal AND in the report (4)
+     × round 2: generated-kind comparison never prints a malformed ID as content 915ms
+     × round 2: a null question reports incomplete content without throwing 35ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| lib/content/malformed-dataset.r2.test.ts > round 2: strict schemas are enforced before loading > answers.json with an unknown field fails validation and returns incomplete
+ FAIL  |unit| lib/content/malformed-dataset.r2.test.ts > round 2: strict schemas are enforced before loading > topic-mapping.json with an unknown field fails validation and returns incomplete
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ lib/content/malformed-dataset.r2.test.ts:23:72
+     21|         writeFileSync(path, JSON.stringify(value));
+     22|         const files = readDatasetFiles({ dir });
+     23|         expect(validateDataset(files, { imageExists: () => true }).ok)…
+       |                                                                        ^
+     24|         await expect(loadContent({ dir })).resolves.toMatchObject({ st…
+     25|       } finally {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |integration| tests/content/check.r1.int.test.ts > CF-03: a word-for-word mismatch is printed by ID and position on the terminal AND in the report > round 2: generated-kind comparison never prints a malformed ID as content
+AssertionError: expected 'content:check on content/generated: 2…' not to contain 'SYNTHETIC CONTENT LEAK PROBE'
+
+- Expected
++ Received
+
+- SYNTHETIC CONTENT LEAK PROBE
++ content:check on content/generated: 20 of 25 checks without problems, 5 failing:
++   - questions: 460 questions — question 17, G-017
++   - question format: 459 of 460 valid — question 17
++   - general questions: 300 — question 17
++   - exactly one correct answer: 459 of 460 — G-017, question 17
++   - topic mapping IDs in the dataset: 1 unknown — G-017
++ word-for-word: fail — 460 questions and 1840 options compared against the page text stream of test-katalog.pdf, 1 mismatches
++   - mismatch: SYNTHETIC CONTENT LEAK PROBE question
++ Report: docs/qa/content-check-report.md
+
+ ❯ tests/content/check.r1.int.test.ts:89:26
+     87|     expect(r.output).toContain("question 17");
+     88|     expect(r.report).toContain("question 17");
+     89|     expect(r.output).not.toContain(invalidId);
+       |                          ^
+     90|     expect(r.report).not.toContain(invalidId);
+     91|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |integration| tests/content/check.r1.int.test.ts > CF-03: a word-for-word mismatch is printed by ID and position on the terminal AND in the report > round 2: a null question reports incomplete content without throwing
+TypeError: Cannot read properties of null (reading 'id')
+ ❯ scripts/content/check.ts:67:18
+     65|   const stream = doc.pages.map((p) => p.items.map((i) => i.str).join("…
+     66|   const qs = (questions as { id?: unknown; text?: unknown; options?: u…
+     67|     id: String(q.id),
+       |                  ^
+     68|     text: typeof q.text === "string" ? q.text : "",
+     69|     options: Array.isArray(q.options) ? q.options.map((o: { text?: unk…
+ ❯ wordForWord scripts/content/check.ts:66:83
+ ❯ runCheck scripts/content/check.ts:127:14
+ ❯ check tests/content/check.r1.int.test.ts:66:13
+ ❯ tests/content/check.r1.int.test.ts:100:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  4 failed | 5 passed (9)
+   Start at  01:22:15
+   Duration  1.34s (tests 86%, import 8%, transform 5%)
+
+
+EXIT 1
+
+F9 stream regression (real CLI measured G-014 B mismatch). Before stream implementation.
+$ npx --no-install vitest run --project integration tests/content/check.r1.int.test.ts
+
+ RUN  v5.1.2 ~/Work/leben_in_deutschland
+
+ ❯ |integration| tests/content/check.r1.int.test.ts (9 tests | 1 failed) 1165ms
+   ❯ CF-03: a word-for-word mismatch is printed by ID and position on the terminal AND in the report (6)
+     × F9: same-line split-word stream matches the joined dataset word 836ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |integration| tests/content/check.r1.int.test.ts > CF-03: a word-for-word mismatch is printed by ID and position on the terminal AND in the report > F9: same-line split-word stream matches the joined dataset word
+AssertionError: content:check on content/generated: 25 of 25 checks without problems.
+word-for-word: fail — 460 questions and 1840 options compared against the page text stream of test-katalog.pdf, 1 mismatches
+  - mismatch: G-002 B
+Report: docs/qa/content-check-report.md: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/content/check.r1.int.test.ts:95:36
+     93|       }
+     94|       const r = await check(dir, catalogue);
+     95|       expect(r.exitCode, r.output).toBe(altered ? 1 : 0);
+       |                                    ^
+     96|       expect(r.report).toContain(altered ? "1 mismatches" : "0 mismatc…
+     97|       if (altered) expect(r.output).toMatch(/G-002\W+B/);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (9)
+   Start at  01:23:42
+   Duration  1.34s (tests 93%, import 4%, transform 3%)
+
+
+EXIT 1
+
+Security review output-label regressions, before implementation.
+$ npx --no-install vitest run --project unit lib/content/malformed-dataset.r2.test.ts
+
+ RUN  v5.1.2 ~/Work/leben_in_deutschland
+
+ ❯ |unit| lib/content/malformed-dataset.r2.test.ts (4 tests | 2 failed) 79ms
+   × malformed mapping IDs are reported by entry position without echoing content 6ms
+   × resolution schema errors do not echo arbitrary unknown field names 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| lib/content/malformed-dataset.r2.test.ts > malformed mapping IDs are reported by entry position without echoing content
+AssertionError: expected '[{"name":"topic review rows match fla…' to contain 'entry #1'
+
+Expected: "entry #1"
+Received: "[{"name":"topic review rows match flagged entries","expected":"1 row per flagged entry, none for unflagged IDs","actual":"0 flagged, 0 rows","status":"fail","ids":["SYNTHETIC CONTENT LEAK PROBE"]},{"name":"topic review decisions made","expected":"every review row has an owner decision","actual":"0 of 0 decided","status":"pass","ids":[]},{"name":"topic review decisions in the mapping","expected":"the mapping topic equals the owner decision","actual":"0 stale","status":"pass","ids":[]}]"
+
+ ❯ lib/content/malformed-dataset.r2.test.ts:15:34
+     13|   const checks = checkTopicReview({ schemaVersion: 1, entries: [{ id: …
+     14|   expect(checks.some((c) => c.status === "fail")).toBe(true);
+     15|   expect(JSON.stringify(checks)).toContain("entry #1");
+       |                                  ^
+     16|   expect(JSON.stringify(checks)).not.toContain(sentinel);
+     17| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |unit| lib/content/malformed-dataset.r2.test.ts > resolution schema errors do not echo arbitrary unknown field names
+AssertionError: expected '(file): Unrecognized key: "SYNTHETIC …' not to contain 'SYNTHETIC CONTENT LEAK PROBE'
+
+Expected: "SYNTHETIC CONTENT LEAK PROBE"
+Received: "(file): Unrecognized key: "SYNTHETIC CONTENT LEAK PROBE""
+
+ ❯ lib/content/malformed-dataset.r2.test.ts:25:35
+     23|   });
+     24|   expect(r.errors.length).toBeGreaterThan(0);
+     25|   expect(r.errors.join("\n")).not.toContain(sentinel);
+       |                                   ^
+     26| });
+     27|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed (4)
+   Start at  01:24:42
+   Duration  238ms (tests 52%, import 28%, transform 18%, worker 1%)
+
+
+EXIT 1
+
+Spec-review invalid topic disclosure regression, before fix.
+$ npx --no-install vitest run --project unit lib/content/malformed-dataset.r2.test.ts
+
+ RUN  v5.1.2 ~/Work/leben_in_deutschland
+
+ ❯ |unit| lib/content/malformed-dataset.r2.test.ts (5 tests | 1 failed) 116ms
+   × invalid topic values fail without echoing their content 46ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| lib/content/malformed-dataset.r2.test.ts > invalid topic values fail without echoing their content
+AssertionError: expected '{"ok":false,"checks":[{"name":"manife…' not to contain 'SYNTHETIC CONTENT LEAK PROBE'
+
+Expected: "SYNTHETIC CONTENT LEAK PROBE"
+Received: "{"ok":false,"checks":[{"name":"manifest counts","expected":"schemaVersion 1; counts questions 460, general 300, bundesland 160, imageQuestions 43, questionImages 24, pictureOptionQuestions 19, imageFiles 100","actual":"declared counts equal the constants","status":"pass","ids":[]},{"name":"questions","expected":"460 questions (300 general + 16 × 10 Bundesland), each ID once","actual":"460 questions","status":"pass","ids":[]},{"name":"question format","expected":"every question matches the dataset schema","actual":"460 of 460 valid","status":"pass","ids":[]},{"name":"general questions","expected":"300 (numbers 1–300, each once)","actual":"300","status":"pass","ids":[]},{"name":"Bundesland questions","expected":"16 × 10 (per Land numbers 1–10, each once)","actual":"160","status":"pass","ids":[]},{"name":"question text","expected":"every question has a non-empty text","actual":"460 of 460","status":"pass","ids":[]},{"name":"4 options per question","expected":"4 non-empty options per question","actual":"460 of 460","status":"pass","ids":[]},{"name":"exactly one correct answer","expected":"1 correct option (0–3) per question","actual":"460 of 460","status":"pass","ids":[]},{"name":"question images","expected":"24 (G-055 … G-235 and <Land>-08), each with a text alternative","actual":"24","status":"pass","ids":[]},{"name":"picture-option questions","expected":"19 × 4 (G-021, G-209, G-226 and <Land>-01), an image on every option","actual":"19 × 4","status":"pass","ids":[]},{"name":"image kinds","expected":"no question mixes picture and plain options or has both kinds of image","actual":"0 mixed","status":"pass","ids":[]},{"name":"image questions","expected":"43 (24 question images + 19 picture-option questions)","actual":"43","status":"pass","ids":[]},{"name":"image files","expected":"100 files (images/<id>.png, images/<id>-<n>.png), each existing and referenced once","actual":"100 references, 100 distinct files, 100 valid","status":"pass","ids":[]},{"name":"image text alternatives","expected":"100 non-empty text alternatives","actual":"100 non-empty","status":"pass","ids":[]},{"name":"topic mapping format","expected":"schemaVersion 1; entries of {id, topic, flag} only","actual":"300 entries","status":"fail","ids":["topic-mapping.json","G-001"]},{"name":"topic for every general question","expected":"300 general questions, each with exactly 1 entry","actual":"300 mapped","status":"pass","ids":[]},{"name":"topic keys","expected":"one of politik, geschichte, gesellschaft","actual":"1 unknown: G-001 → SYNTHETIC CONTENT LEAK PROBE","status":"fail","ids":["G-001"]},{"name":"topic mapping IDs unique","expected":"each ID once","actual":"0 duplicated","status":"pass","ids":[]},{"name":"no Bundesland ID in the mapping","expected":"Bundesland questions use the derived topic Bundesland (FR-8)","actual":"0 Bundesland IDs","status":"pass","ids":[]},{"name":"topic mapping IDs in the dataset","expected":"every mapping ID is a question of the dataset","actual":"0 unknown","status":"pass","ids":[]},{"name":"all 3 topics used","expected":"each general topic has at least 1 question","actual":"3 of 3 used","status":"pass","ids":[]}]}"
+
+ ❯ lib/content/malformed-dataset.r2.test.ts:38:35
+     36|     const r = validateDataset(files, { imageExists: () => true });
+     37|     expect(r.ok).toBe(false);
+     38|     expect(JSON.stringify(r)).not.toContain(sentinel);
+       |                                   ^
+     39|   } finally {
+     40|     tmp.cleanup();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  01:25:48
+   Duration  319ms (tests 52%, import 27%, transform 19%, worker 1%)
+
+
+EXIT 1

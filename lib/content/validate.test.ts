@@ -220,11 +220,12 @@ describe("topic mapping (FR-7, FR-8)", () => {
     expectFailNaming(r.checks, "G-100");
   });
 
-  it("an unknown topic key fails and names the entry's ID and key", () => {
+  it("an unknown topic key fails and names the ID and invalid field without echoing its value", () => {
     const r = run((d) => (d.mapping.entries.find((e) => e.id === "G-101")!.topic = "wirtschaft"));
     expect(r.ok).toBe(false);
     expectFailNaming(r.checks, "G-101");
-    expect(JSON.stringify(failing(r.checks))).toContain("wirtschaft");
+    expect(JSON.stringify(failing(r.checks))).toContain("invalid topic");
+    expect(JSON.stringify(failing(r.checks))).not.toContain("wirtschaft");
   });
 
   it("a duplicate mapping ID fails and names it", () => {
