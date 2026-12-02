@@ -302,7 +302,7 @@ function computeMetrics(events, contracts, corrections) {
   const openCorrections = corrections.filter((c) => !validDisposition(c.disposition));
 
   return {
-    zeroScopeObservations: { count: observations.length, recovered: observations.length - vacuous.length },
+    zeroScopeObservations: { count: observations.length, recovered: observations.filter((e) => recovered.has(eventId(e))).length },
     vacuousPasses: { count: vacuous.length, events: vacuous.map((e) => ({ ts: e.ts ?? null, check: e.check ?? null })) },
     warningsByClass,
     notEarned: { count: notEarned.length },

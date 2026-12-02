@@ -1,0 +1,5 @@
+PD-15 GREEN evidence — recovered-count semantics
+Date: 2026-12-03 Europe/Berlin
+Command: node tests/pd15-recovery.test.mjs
+Result: PASS.
+`zeroScopeObservations.recovered` now counts only the 11 exact verified historical event IDs; current exit-1 NOT-EARNED observations remain unresolved telemetry. The strict process ratchet remains NOT-EARNED only because its process baseline is still the factory template.
