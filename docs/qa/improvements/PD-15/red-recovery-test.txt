@@ -1,0 +1,6 @@
+PD-15 RED evidence
+Date: 2026-12-03 Europe/Berlin
+Command: node tests/pd15-recovery.test.mjs
+Result: FAIL (expected before implementation)
+Failure: scripts/check-pd15-recovery.mjs is not installed (MODULE_NOT_FOUND); desired validator/report and ratchet recovery contract are therefore absent.
+No historical ledger, owner table, or product evidence was modified.
