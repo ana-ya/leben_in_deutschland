@@ -23,6 +23,8 @@ assert.equal(report.summary.rawPassRetained, true);
 // non-empty success or an unrelated event is not historical recovery.
 const digest = run(["scripts/ledger-report.mjs"]);
 assert.equal(digest.status, 0, digest.stdout + digest.stderr);
+const health = JSON.parse(readFileSync("trace/process-health.json", "utf8"));
+assert.equal(health.metrics.zeroScopeObservations.recovered, 11);
 const ratchet = run(["scripts/check-process-ratchet.mjs", "--strict"]);
 assert.equal(ratchet.status, 1, ratchet.stdout + ratchet.stderr);
 assert.match(ratchet.stdout + ratchet.stderr, /NOT-EARNED \(pending baseline/);
