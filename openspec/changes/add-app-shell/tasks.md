@@ -24,5 +24,5 @@
   without weakening assertions.
 - [x] 3.2 Run the focused accessibility/reflow/localization checks and capture the required fixture evidence.
 - [x] 3.3 Complete an independent review and record RED/GREEN evidence, then update the change review findings.
-- [ ] 3.4 Archive slice 2 only after running the full applicable G4 battery, updating `docs/current-state.md`, and
+- [x] 3.4 Archive slice 2 only after running the full applicable G4 battery, updating `docs/current-state.md`, and
   confirming slice-2 gates plus real smoke/build evidence pass.

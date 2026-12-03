@@ -47,7 +47,7 @@
     "reviewer": "fresh slice2_independent_review2 checker",
     "sources": {
       "openspec/changes/add-app-shell/design.md": "138cca23e8f315e254197d78d5573f1faf44ab78970af08d46d6b4b6cef185e9",
-      "openspec/changes/add-app-shell/tasks.md": "6c78c606a515d0df598e799cfdeb3cc9263a03e107ffdff7a9962b04c975c5c6",
+      "openspec/changes/add-app-shell/tasks.md": "258ac7272a85d33a6466e000735ef993fcf21c3d6987ce3523823e744bb048d0",
       "app/globals.css": "fd6dbd199127b3112a6fd3e8d5acadd7d9f25621ad6c69ac1989ab234f0f7c53",
       "app/page.tsx": "720cd7e496546ab87ec84d20729305980ad70d4b558306fd3d7fb73ec1358bcc",
       "e2e/app-shell.spec.ts": "206556d726523260956aaf32c8e9566b6adafa633c65af82b6e0c1b8d8d2e783",
