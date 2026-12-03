@@ -1,0 +1,14 @@
+PD-16 RED regression — archived slice has no incremental CI consumer
+Commands:
+  node --test tests/pd16-ci-incremental.test.mjs
+  node scripts/check-acceptance-methods.mjs --mode=artifact --change add-content-foundation
+Exit: 1 for both commands.
+
+Observed:
+  The workflow has no PD-16 incremental acceptance invocation or push-only
+  final acceptance step. The existing scoped checker resolves the selected
+  change as NOT-EARNED because its reviewed source is archived and the active
+  openspec/changes/add-content-foundation/specs path is absent.
+
+The global artifact audit remains red on later obligations. This evidence does
+not waive that audit; it identifies the missing incremental consumer only.

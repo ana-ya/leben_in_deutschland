@@ -79,6 +79,17 @@ test("PD-5 nonempty clean archive with real Git Slice trailer earns release PASS
   assert.equal(audit.slices[0].reviewEvidence, "clean");
   assert.equal(audit.slices[0].processComplete, true);
 });
+test("PD-5 generated trajectory evidence commits do not create a freshness cycle", (t) => {
+  const dir = fixture(t);
+  archive(dir);
+  put(dir, "docs/qa/trajectory-report.md", "generated\n");
+  put(dir, "trace/trajectory.json", "{}\n");
+  put(dir, "trace/ledger.jsonl", "generated\n");
+  execFileSync("git", ["add", "docs/qa/trajectory-report.md", "trace/trajectory.json", "trace/ledger.jsonl"], { cwd: dir });
+  execFileSync("git", ["-c", "core.hooksPath=/dev/null", "-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", "-c", "commit.gpgsign=false", "commit", "-qm", "Generated trajectory evidence\n\nSlice: example\n\nRefs: PD-5"], { cwd: dir });
+  const audit = assertVerdict(dir, run(dir, ["--release"]), "PASS", 0, 1);
+  assert.equal(audit.slices[0].trailerCommits, 1, "strictly generated evidence must not inflate the trailer count");
+});
 for (const [name, options, check] of [["unclean review", { clean: false }, "review-evidence"], ["missing trailer", { trailer: false }, "trailer"], ["incomplete process", { complete: false }, "process"]]) {
   test(`PD-5 release rejects nonempty ${name}`, (t) => {
     const dir = fixture(t);
