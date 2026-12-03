@@ -1,0 +1,75 @@
+{
+  "change": "add-app-shell",
+  "round": 1,
+  "date": "2026-12-03",
+  "reviewers": [
+    "slice2_independent_review4"
+  ],
+  "blockers": 0,
+  "clean": true,
+  "findings": [
+    {
+      "id": "S2-REVIEW-1",
+      "source": "slice2_independent_review4",
+      "severity": "major",
+      "disposition": "fix",
+      "note": "Initial fixture captures were unstyled because Tailwind source scopes omitted app and lib; explicit scopes were added and fresh Chromium/WebKit captures were re-reviewed.",
+      "status": "fixed",
+      "evidence": "openspec/changes/add-app-shell/green-evidence.txt"
+    },
+    {
+      "id": "S2-REVIEW-2",
+      "source": "slice2_independent_review4",
+      "severity": "minor",
+      "disposition": "accept",
+      "note": "The four synthetic-fixture screenshots are readable and unclipped at 375 px and 1440 px in Chromium and WebKit; no product blocker remains.",
+      "status": "accepted",
+      "evidence": "docs/qa/vision-report.json"
+    }
+  ],
+  "reviewBinding": {
+    "generatedAt": "2026-12-03T10:44:01Z",
+    "maker": "codex-slice2-implementer",
+    "reviewer": "slice2_independent_review4",
+    "sources": {
+      "openspec/changes/add-app-shell/design.md": "138cca23e8f315e254197d78d5573f1faf44ab78970af08d46d6b4b6cef185e9",
+      "openspec/changes/add-app-shell/tasks.md": "6c78c606a515d0df598e799cfdeb3cc9263a03e107ffdff7a9962b04c975c5c6",
+      "app/page.tsx": "720cd7e496546ab87ec84d20729305980ad70d4b558306fd3d7fb73ec1358bcc",
+      "e2e/app-shell.spec.ts": "206556d726523260956aaf32c8e9566b6adafa633c65af82b6e0c1b8d8d2e783",
+      "e2e/security.spec.ts": "740fa50fdff62ca9800e54955eaf55cec66e573c912f0ca578f36d3f672f8eed",
+      "e2e/setup.spec.ts": "9e91596a73e5b000bda76141cb3f1d5ba3a1aa4b1834c2b28212960d6b6fe57d",
+      "lib/app-shell/Button.tsx": "751ff7505bbf90548be30e4fc608c085ae74450bc4286613435caee4e5a5fd2c",
+      "lib/app-shell/Icon.tsx": "888bad53014a3ed3a4157848b2124d96c22699bf5b972c16cb5557c7eabda2ef",
+      "lib/app-shell/LanguageDialog.tsx": "1b6abd472cdab54ad47f0c92a24751085862c7fc6cb505c182f52c043eba2fd3",
+      "lib/app-shell/SetupScreen.tsx": "8044273ccf023817733433a54bda0dd119351f3fa6fd165f17f51031a6e30e82",
+      "lib/app-shell/Shell.tsx": "930932fc6b8dac1a66d432860ed61691c11ee4906369e625375ea0d55c982435",
+      "lib/app-shell/content-state.test.ts": "261db95de2adf658896168c10e31a9cd67dbb8454e5a293e8ac23cbbb0c09674",
+      "lib/app-shell/content-state.ts": "6659256556c122455df93057606b1af6cd3285ca9fb33fabcda175e6fb9117a4",
+      "lib/app-shell/locale.test.ts": "32a9a2130a6a8422e0c3f593cf3935230995fba5e6505ddad427bf063b216de7",
+      "lib/app-shell/locale.ts": "a23ad834e330e37c3913fc8f344962efb295bc1328ff9a6e2a1edf64c93cb647",
+      "lib/app-shell/messages.test.ts": "b048b6d6b283272ef41054a7f1eb44036022bf25842bf7aeb1f57fe9591f65f1",
+      "lib/app-shell/messages.ts": "e3cc504152fea68e921376ca4294e815ce5b621abd292038395b456b7aae6c18",
+      "lib/app-shell/render.test.tsx": "eb785dd3fbf9f4174e51c7d4d1d08db33cd7db7e4bd6bda21266ee4020c13118"
+    },
+    "reports": [
+      {
+        "path": "openspec/changes/add-app-shell/green-evidence.txt",
+        "sha256": "2811297af9effd13e0f666b46c26b807d15fa1cb925662efa1eddab678f88db2"
+      },
+      {
+        "path": "openspec/changes/add-app-shell/red-evidence.txt",
+        "sha256": "ef5de223f0bc36de446184225b0c86d1e8903b18b4a5e5d9a541ee024feb14a6"
+      },
+      {
+        "path": "docs/qa/vision-report.json",
+        "sha256": "f3e8415700f3d6757324041a8eef80ba3a88898627fd4ba16e9dd4dc0cf20934"
+      }
+    ],
+    "lifecycleTasks": [
+      {
+        "id": "3.4",
+        "kind": "archive"
+      }
+    ]
+  }
+}

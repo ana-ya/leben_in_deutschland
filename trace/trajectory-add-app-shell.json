@@ -1,0 +1,41 @@
+{
+  "generatedBy": "scripts/check-active-trajectory.mjs",
+  "scope": "prearchive",
+  "selectedChange": "add-app-shell",
+  "result": "FAIL",
+  "slices": [
+    {
+      "slice": "add-app-shell",
+      "active": true,
+      "reviewEvidence": "clean",
+      "trailerCommits": 0,
+      "libDomains": [],
+      "processComplete": true
+    },
+    {
+      "slice": "2026-12-03-add-content-foundation",
+      "active": false,
+      "reviewEvidence": "clean",
+      "trailerCommits": 16,
+      "libDomains": [
+        "content"
+      ],
+      "processComplete": true
+    }
+  ],
+  "overlaps": [],
+  "pendingLifecycleTasks": [
+    {
+      "id": "3.4",
+      "text": "Archive slice 2 only after running the full applicable G4 battery, updating `docs/current-state.md`, and"
+    }
+  ],
+  "currentGateVerification": [],
+  "failures": [
+    {
+      "check": "trailer",
+      "msg": "add-app-shell: no HEAD ancestor has the exact Slice trailer"
+    }
+  ],
+  "notEarned": []
+}
