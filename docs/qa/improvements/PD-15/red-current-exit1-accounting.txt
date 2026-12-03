@@ -1,0 +1,6 @@
+PD-15 RED evidence — current exit-1 accounting
+Date: 2026-12-03 Europe/Berlin
+Command: node tests/pd15-recovery.test.mjs
+Expected: FAIL before the minimal accounting correction.
+Observed: the test expected strict process-ratchet PASS after exact historical recovery, but the unchanged reporter counted 11 current exit=1 NOT-EARNED observations as vacuous passes and returned FAIL.
+Required invariant: only zero-scope exit-0 observations can be vacuous-pass blockers; exit-1 current failures remain retained telemetry and continue to fail their own gates.

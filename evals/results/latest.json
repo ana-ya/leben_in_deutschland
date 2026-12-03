@@ -1,0 +1,48 @@
+{
+  "generatedAt": "2026-12-02T00:27:07.428022+00:00",
+  "threshold": 70,
+  "dimensions": {
+    "error-clarity": 100.0
+  },
+  "cases": [
+    {
+      "id": "eval-content-missing-source-pdf",
+      "dimension": "error-clarity",
+      "trace": [
+        "FR-84"
+      ],
+      "capability": "content-ingestion",
+      "score": 100,
+      "pass": true,
+      "judges": 1,
+      "disagreement": false,
+      "notes": "All six criteria are directly evidenced by the complete output. It names the PDF, supplies the public download URL and exact destination, gives the re-run command, and explicitly states that no dataset was created or changed; the concise, neutral instructions expose no stack trace or internals."
+    },
+    {
+      "id": "eval-content-hash-mismatch",
+      "dimension": "error-clarity",
+      "trace": [
+        "FR-84"
+      ],
+      "capability": "content-ingestion",
+      "score": 100,
+      "pass": true,
+      "judges": 1,
+      "disagreement": false,
+      "notes": "All five rubric criteria are directly evidenced in the supplied output, including the critical absence of stack traces and library internals. The affected filename and both hash labels make the mismatch identifiable, while the named source, exact destination path, rerun command, and reviewed-hash alternative give actionable recovery steps. The final sentence explicitly preserves the existing dataset, so the output merits 100 and a passing verdict."
+    },
+    {
+      "id": "eval-content-unresolved-answers",
+      "dimension": "error-clarity",
+      "trace": [
+        "FR-89"
+      ],
+      "capability": "content-ingestion",
+      "score": 100,
+      "pass": true,
+      "judges": 1,
+      "disagreement": false,
+      "notes": "All five rubric criteria are directly evidenced in the captured output, including the critical restriction against exposing question, option or answer text. The message lists the two unresolved IDs, supplies the exact resolution path and entry-format guidance, and explicitly states that no dataset was created or changed."
+    }
+  ]
+}

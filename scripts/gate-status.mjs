@@ -49,6 +49,14 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const root = process.cwd();
 const here = dirname(fileURLToPath(import.meta.url));
 const has = (rel) => existsSync(join(root, rel));
+// PD-5: only explicit prearchive G4 gets selected-slice evidence; G6/G7 stay global.
+let selectedChange = null;
+if (process.argv.slice(2).some(arg => arg === "--change" || arg.startsWith("--change="))) {
+  try {
+    const { activeSelection } = await import("./check-active-trajectory.mjs");
+    selectedChange = activeSelection(process.argv.slice(2)).change;
+  } catch (error) { console.error(`FAIL [active-selection] ${error.message}`); process.exit(2); }
+}
 
 // ---------------------------------------------------------------------------
 // GATE_COMMANDS — single source of truth for every check invocation a gate
@@ -82,6 +90,10 @@ const GATE_COMMANDS = {
     releaseTier: true,
   },
 };
+if (selectedChange) {
+  GATE_COMMANDS.activeTrajectory = { script: "check-trajectory", args: ["--change", selectedChange] };
+  GATE_COMMANDS.activeAcceptance = { script: "check-acceptance-methods", args: ["--mode=artifact", "--change", selectedChange] };
+}
 const cmdLabel = (key) => {
   const { script, args } = GATE_COMMANDS[key];
   return [script.replace(/^check-/, ""), ...args].join(" ");
@@ -191,7 +203,7 @@ const GATES = [
   { g: "G1", desc: "requirements signed off", keys: [], fixed: () => (has("docs/requirements.md") ? "needs sign-off" : "FAIL") },
   { g: "G2", desc: "baseline specs", keys: ["traceability"] },
   { g: "G3", desc: "capability plan + acceptance methods exist", keys: ["acceptanceExistence"], fixed: (fold) => worst(has("docs/mvp-capability-plan.md") ? "needs sign-off" : "FAIL", fold) },
-  { g: "G4", desc: "per-slice", keys: ["traceability", "trajectory", "acceptanceArtifact", "integrity"] },
+  { g: "G4", desc: selectedChange ? `prearchive ${selectedChange}` : "per-slice", keys: selectedChange ? ["traceability", "activeTrajectory", "activeAcceptance", "processRatchet", "integrity"] : ["traceability", "trajectory", "acceptanceArtifact", "integrity"] },
   { g: "G5", desc: "hardening (coverage)", keys: ["coverage"] },
   { g: "G6", desc: "QA proof", keys: ["recordings", "evals", "acceptanceArtifact", "visual"] },
   { g: "G7", desc: "release", keys: ["traceabilityRelease", "trajectoryRelease", "recordings", "acceptanceArtifact", "integrity"] },

@@ -1,12 +1,18 @@
 {
   "generatedBy": "scripts/check-trajectory.mjs",
-  "slices": [],
+  "result": "PASS",
+  "slices": [
+    {
+      "slice": "2026-12-03-add-content-foundation",
+      "reviewEvidence": "clean",
+      "trailerCommits": 57,
+      "libDomains": [
+        "content"
+      ],
+      "processComplete": true
+    }
+  ],
   "overlaps": [],
   "failures": [],
-  "warnings": [
-    {
-      "check": "slices",
-      "msg": "no archived slices found under openspec/changes/archive/ (nothing to audit yet)"
-    }
-  ]
+  "warnings": []
 }

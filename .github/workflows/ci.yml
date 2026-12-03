@@ -60,6 +60,18 @@ jobs:
         run: |
           node scripts/check-trajectory.mjs --check-fresh
           node scripts/check-trajectory.mjs ${{ ((github.base_ref || github.ref_name) == 'main' || (github.base_ref || github.ref_name) == 'master') && steps.release.outputs.flag || '' }}
+      # PD-16: pull requests verify the current/previously completed slice
+      # through the reviewed applicability matrix. This is intentionally
+      # separate from the complete-MVP release audit below.
+      - name: Incremental acceptance (PD-16)
+        if: github.event_name == 'pull_request'
+        run: node scripts/check-acceptance-methods.mjs --mode=artifact --change add-content-foundation --incremental
+      # Final product release remains a complete-MVP artifact gate. It runs on
+      # pushes to the protected release branches, never as a later-slice debt
+      # exemption on an incremental PR.
+      - name: Final release acceptance (complete MVP)
+        if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
+        run: node scripts/check-acceptance-methods.mjs --mode=artifact
       - name: Design tokens match design/klar/tokens.json (ADR-0003)
         run: npm run check:tokens
       - name: OpenSpec strict validation
@@ -72,6 +84,8 @@ jobs:
         run: npm run test:coverage
       - name: Coverage ratchet
         run: node scripts/check-coverage-ratchet.mjs
+      - name: Eval ratchet
+        run: node scripts/check-eval-ratchet.mjs
       - name: Integration tests (real-DB once a persistence slice lands)
         run: npm run test:integration
       - name: Install Playwright browsers

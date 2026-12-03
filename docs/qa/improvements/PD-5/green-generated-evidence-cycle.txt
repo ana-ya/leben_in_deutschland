@@ -1,0 +1,14 @@
+PD-5 GREEN regression — generated evidence trailer inflation
+Command: node --test tests/pd5-trajectory.test.mjs
+Exit: 0 (27 passed, 0 failed)
+
+The generated-only fixture now reports one real Slice trailer commit. Its
+report refresh commit still carries the required Slice trailer but is excluded
+only because every changed path is an exact generated trajectory artifact.
+Mixed commits remain counted; release/empty-scope and local-consumer controls
+remain covered by the same 27-case suite.
+
+Freshness proof:
+  node scripts/check-trajectory.mjs --check-fresh -> exit 1 before regeneration
+  node scripts/check-trajectory.mjs -> exit 0, regenerated report
+  node scripts/check-trajectory.mjs --check-fresh -> exit 0

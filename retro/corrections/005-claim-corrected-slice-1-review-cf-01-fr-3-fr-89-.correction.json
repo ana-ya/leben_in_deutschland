@@ -1,0 +1,21 @@
+{
+  "id": "COR-5",
+  "ts": "2026-12-01T15:30:17.788Z",
+  "utterance": "Claim corrected (slice 1 review, CF-01): FR-3, FR-89, A-24, the slice 1 spec delta, design D5 and task 6.10 state that 414 of 460 answer-key entries match automatically and 46 need hand resolution; the real ingestion matches 441 automatically and leaves 19, and with the approved numeric-answer rule (S1-14) the remainder is expected to be 2 (G-014, G-239).",
+  "contradictedClaim": "docs/requirements.md:52",
+  "mappedReqIds": [
+    "FR-3",
+    "FR-89"
+  ],
+  "gateThatShouldHaveCaught": null,
+  "failureMode": "wrong-claim",
+  "failureModeSource": "explicit",
+  "source": "human",
+  "autoKey": null,
+  "disposition": {
+    "status": "resolved",
+    "by": "ana-ya (project owner; explicitly selected \"Resolve COR-5 by evidence\" in Codex on 2026-12-02, recorded by the independent process-auditor)",
+    "ts": "2026-12-02T00:34:11Z",
+    "note": "Owner decision, verbatim: \"Resolve COR-5 by evidence\". The original 414 automatic / 46 hand-resolution claim was false. Subsequent 441/19 and 459/1 figures are historical measurements; the final independently rechecked pinned sources yield 460 automatic matches and 0 unresolved entries after the approved numeric rule, typographic folding and split-text reconstruction. Normative behavior is count-agnostic: remaining unresolved entries require hand resolution; all-auto ingestion requires no hand file and no answer was invented. Evidence: docs/qa/phase-4/slice-1-review-r2-correctness.md (Independent recheck — original findings resolved), docs/qa/phase-4/slice-1-review-r2-spec.md (Follow-up recheck — findings closure), docs/qa/content-check-report.md, docs/qa/phase-4/slice-1-owner-decisions.md, openspec/changes/add-content-foundation/smoke-evidence.txt. Resolved by evidence and explicit owner disposition, not by waiver. The dependency audit, default/fixture production builds and unsealed quality baselines remain separate unresolved blockers/limitations."
+  }
+}

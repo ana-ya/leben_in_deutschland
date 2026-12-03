@@ -1,0 +1,342 @@
+Guard round 2 hash-scope regression evidence. Synthetic inputs only.
+Date UTC: 2026-12-02T00:25:54.622341+00:00
+RED before production change
+$ node_modules/.bin/vitest run --project integration tests/content/guard.r2.int.test.ts
+Exit: 1
+
+ RUN  v5.1.2 ~/Work/leben_in_deutschland
+
+ ❯ |integration| tests/content/guard.r2.int.test.ts (8 tests | 6 failed) 625ms
+   ❯ hash checks over staged blobs in text-exempt folders (4)
+     × blocks pinned source PDF bytes renamed to docs/input/sources/renamed.bin 84ms
+     × blocks pinned source PDF bytes renamed to content/fixture/renamed.bin 72ms
+     × blocks a generated-image copy inside the synthetic fixture folder 77ms
+   ❯ hash checks over tracked blobs in text-exempt folders (4)
+     × blocks pinned source PDF bytes renamed to docs/input/sources/renamed.bin 70ms
+     × blocks pinned source PDF bytes renamed to content/fixture/renamed.bin 70ms
+     × blocks a generated-image copy inside the synthetic fixture folder 68ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |integration| tests/content/guard.r2.int.test.ts > hash checks over staged blobs in text-exempt folders > blocks pinned source PDF bytes renamed to docs/input/sources/renamed.bin
+ FAIL  |integration| tests/content/guard.r2.int.test.ts > hash checks over staged blobs in text-exempt folders > blocks pinned source PDF bytes renamed to content/fixture/renamed.bin
+AssertionError: content guard: path rules ran over 1 staged path(s): 0 violation(s)
+content guard: source PDF hash check ran over 0 staged file(s): 0 copy(ies)
+content guard: text scan skipped: no local dataset (content/generated/ does not exist)
+content guard: answer-key check skipped: no local dataset (content/generated/ does not exist)
+content guard: image-hash check skipped: no local dataset (content/generated/ does not exist)
+content guard: 1 staged path(s) checked: no protected content: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ check tests/content/guard.r2.int.test.ts:19:39
+     17|       if (mode === "staged") {
+     18|         const code = runPreCommitGuard({ cwd: dir, log: (l: string) =>…
+     19|         expect(code, logs.join("\n")).toBe(kind ? 1 : 0);
+       |                                       ^
+     20|       } else {
+     21|         const result = runRepoCheck({ cwd: dir, log: (l: string) => lo…
+ ❯ tests/content/guard.r2.int.test.ts:36:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |integration| tests/content/guard.r2.int.test.ts > hash checks over staged blobs in text-exempt folders > blocks a generated-image copy inside the synthetic fixture folder
+AssertionError: content guard: path rules ran over 1 staged path(s): 0 violation(s)
+content guard: source PDF hash check ran over 0 staged file(s): 0 copy(ies)
+content guard: image-hash check ran over 0 staged file(s): 0 copy(ies)
+content guard: text scan and answer-key check ran: 0 staged file(s) scanned, 0 skipped (binary or too large), 0 violation(s)
+content guard: 1 staged path(s) checked: no protected content: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ check tests/content/guard.r2.int.test.ts:19:39
+     17|       if (mode === "staged") {
+     18|         const code = runPreCommitGuard({ cwd: dir, log: (l: string) =>…
+     19|         expect(code, logs.join("\n")).toBe(kind ? 1 : 0);
+       |                                       ^
+     20|       } else {
+     21|         const result = runRepoCheck({ cwd: dir, log: (l: string) => lo…
+ ❯ tests/content/guard.r2.int.test.ts:44:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |integration| tests/content/guard.r2.int.test.ts > hash checks over tracked blobs in text-exempt folders > blocks pinned source PDF bytes renamed to docs/input/sources/renamed.bin
+AssertionError: expected [] to deeply equal [ { …(2) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "kind": "source-pdf",
+-     "path": "docs/input/sources/renamed.bin",
+-   },
+- ]
++ []
+
+ ❯ check tests/content/guard.r2.int.test.ts:23:39
+     21|         const result = runRepoCheck({ cwd: dir, log: (l: string) => lo…
+     22|         expect(result.violations).toEqual([]);
+     23|         expect(result.hashViolations).toEqual(kind ? [{ path, kind, ..…
+       |                                       ^
+     24|         expect(result.textViolations).toEqual([]);
+     25|         expect(result.answerKeyLeaks).toEqual([]);
+ ❯ tests/content/guard.r2.int.test.ts:36:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |integration| tests/content/guard.r2.int.test.ts > hash checks over tracked blobs in text-exempt folders > blocks pinned source PDF bytes renamed to content/fixture/renamed.bin
+AssertionError: expected [] to deeply equal [ { …(2) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "kind": "source-pdf",
+-     "path": "content/fixture/renamed.bin",
+-   },
+- ]
++ []
+
+ ❯ check tests/content/guard.r2.int.test.ts:23:39
+     21|         const result = runRepoCheck({ cwd: dir, log: (l: string) => lo…
+     22|         expect(result.violations).toEqual([]);
+     23|         expect(result.hashViolations).toEqual(kind ? [{ path, kind, ..…
+       |                                       ^
+     24|         expect(result.textViolations).toEqual([]);
+     25|         expect(result.answerKeyLeaks).toEqual([]);
+ ❯ tests/content/guard.r2.int.test.ts:36:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |integration| tests/content/guard.r2.int.test.ts > hash checks over tracked blobs in text-exempt folders > blocks a generated-image copy inside the synthetic fixture folder
+AssertionError: expected [] to deeply equal [ { …(3) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "key": "G-055",
+-     "kind": "generated-image",
+-     "path": "content/fixture/renamed.bin",
+-   },
+- ]
++ []
+
+ ❯ check tests/content/guard.r2.int.test.ts:23:39
+     21|         const result = runRepoCheck({ cwd: dir, log: (l: string) => lo…
+     22|         expect(result.violations).toEqual([]);
+     23|         expect(result.hashViolations).toEqual(kind ? [{ path, kind, ..…
+       |                                       ^
+     24|         expect(result.textViolations).toEqual([]);
+     25|         expect(result.answerKeyLeaks).toEqual([]);
+ ❯ tests/content/guard.r2.int.test.ts:44:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 2 passed (8)
+   Start at  01:25:53
+   Duration  759ms (tests 94%, transform 4%, import 2%)
+
+
+Verification after hash-scope fix
+$ node_modules/.bin/vitest run --project integration tests/content/guard.r2.int.test.ts tests/content/guard.int.test.ts tests/content/guard.r1.int.test.ts
+Exit: 0
+
+ RUN  v5.1.2 ~/Work/leben_in_deutschland
+
+
+ Test Files  3 passed (3)
+      Tests  27 passed (27)
+   Start at  01:26:07
+   Duration  3.02s (tests 98%, transform 1%, import 1%)
+
+
+Verification after hash-scope fix
+$ node_modules/.bin/vitest run --project unit tests/content/guard.r1.test.ts tests/content/guard.test.ts tests/content/repo-guard.test.ts
+Exit: 1
+
+ RUN  v5.1.2 ~/Work/leben_in_deutschland
+
+ ❯ |unit| tests/content/repo-guard.test.ts (5 tests | 1 failed) 1089ms
+   ❯ repository check on this repository (2)
+     × runRepoCheck reports no violation on this repository 1010ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/content/repo-guard.test.ts > repository check on this repository > runRepoCheck reports no violation on this repository
+AssertionError: expected [ { …(2) }, { …(2) }, { …(2) }, …(7) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "path": "design/klar/docs/localization.md",
++     "questionId": "G-025",
++   },
++   {
++     "path": "design/product/prototype/index.html",
++     "questionId": "G-025",
++   },
++   {
++     "path": "design/product/prototype/src/data.js",
++     "questionId": "G-025",
++   },
++   {
++     "path": "design/product/spec/product-design-specification.md",
++     "questionId": "G-025",
++   },
++   {
++     "path": "design/product/validation/report.md",
++     "questionId": "G-025",
++   },
++   {
++     "path": "lib/content/lands.ts",
++     "questionId": "G-025",
++   },
++   {
++     "path": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md",
++     "questionId": "G-025",
++   },
++   {
++     "path": "openspec/specs/onboarding-and-settings/spec.md",
++     "questionId": "G-025",
++   },
++   {
++     "path": "openspec/specs/question-catalogue/spec.md",
++     "questionId": "G-025",
++   },
++   {
++     "path": "tests/helpers/content-fixture.ts",
++     "questionId": "G-025",
++   },
++ ]
+
+ ❯ tests/content/repo-guard.test.ts:33:30
+     31|     const r = await runRepoCheck({ cwd: REPO_ROOT, log: (l: string) =>…
+     32|     expect(r.violations).toEqual([]);
+     33|     expect(r.textViolations).toEqual([]);
+       |                              ^
+     34|     expect(["run", "skipped"]).toContain(r.textScan);
+     35|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 66 passed (67)
+   Start at  01:26:10
+   Duration  2.02s (tests 98%, import 1%, transform 1%)
+
+
+Verification after hash-scope fix
+$ node_modules/.bin/eslint scripts/content/guard.mjs tests/content/guard.r2.int.test.ts
+Exit: 0
+
+Verification after hash-scope fix
+$ node_modules/.bin/tsc --noEmit -p .
+Exit: 2
+tests/content/check.r1.int.test.ts(87,39): error TS2353: Object literal may only specify known properties, and 'width' does not exist in type 'TextItem'.
+
+Interpretation: new regression suite and existing synthetic guard integrations pass (27 tests). Unit guard run: 66 pass, 1 fails because the newly present real dataset reports existing G-025 text overlaps in this repository; parent is investigating that separate blocker. TypeScript check failed in independently edited tests/content/check.r1.int.test.ts:87 (outside this task). Focused lint passes. No claim of full green battery.
+
+Owner-approved exact Land-name exemption — RED before production edit
+Exemption applies only to entire short option text equal to a canonical Land name; passage rules unchanged.
+$ node_modules/.bin/vitest run --project integration tests/content/guard.r2.int.test.ts
+Exit: 1
+
+ RUN  v5.1.2 ~/Work/leben_in_deutschland
+
+ ❯ |integration| tests/content/guard.r2.int.test.ts (12 tests | 1 failed) 611ms
+   ❯ owner-approved exact Land-name exemption for short options (4)
+     × does not flag exact names from the canonical 16-Land list as short options 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |integration| tests/content/guard.r2.int.test.ts > owner-approved exact Land-name exemption for short options > does not flag exact names from the canonical 16-Land list as short options
+AssertionError: expected [ { path: 'lib/synthetic.ts', …(1) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "path": "lib/synthetic.ts",
++     "questionId": "G-042",
++   },
++ ]
+
+ ❯ tests/content/guard.r2.int.test.ts:67:77
+     65|     expect(longName.length).toBeGreaterThanOrEqual(20);
+     66|     for (const name of LAND_NAMES) {
+     67|       expect(findTextViolations(file(name.toUpperCase()), catalogue(na…
+       |                                                                             ^
+     68|     }
+     69|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 passed (12)
+   Start at  01:27:08
+   Duration  774ms (tests 91%, transform 6%, import 3%)
+
+
+Verification after owner-approved exact-name exemption
+$ node_modules/.bin/vitest run --project integration tests/content/guard.r2.int.test.ts tests/content/guard.int.test.ts tests/content/guard.r1.int.test.ts
+Exit: 0
+
+ RUN  v5.1.2 ~/Work/leben_in_deutschland
+
+
+ Test Files  3 passed (3)
+      Tests  31 passed (31)
+   Start at  01:27:29
+   Duration  3.49s (tests 98%, transform 1%, import 1%)
+
+
+Verification after owner-approved exact-name exemption
+$ node_modules/.bin/vitest run --project unit tests/content/guard.r1.test.ts tests/content/guard.test.ts tests/content/repo-guard.test.ts
+Exit: 0
+
+ RUN  v5.1.2 ~/Work/leben_in_deutschland
+
+
+ Test Files  3 passed (3)
+      Tests  67 passed (67)
+   Start at  01:27:33
+   Duration  1.94s (tests 97%, import 1%, transform 1%)
+
+
+Verification after owner-approved exact-name exemption
+$ node_modules/.bin/eslint scripts/content/guard.mjs tests/content/guard.r2.int.test.ts
+Exit: 0
+
+Verification after owner-approved exact-name exemption
+$ node_modules/.bin/tsc --noEmit -p .
+Exit: 0
+
+Verification after owner-approved exact-name exemption
+$ node scripts/content/guard.mjs
+Exit: 0
+content guard: path rules ran over 0 staged path(s): 0 violation(s)
+content guard: source PDF hash check ran over 0 staged file(s): 0 copy(ies)
+content guard: image-hash check ran over 0 staged file(s): 0 copy(ies)
+content guard: text scan and answer-key check ran: 0 staged file(s) scanned, 0 skipped (binary or too large), 0 violation(s)
+content guard: 0 staged path(s) checked: no protected content

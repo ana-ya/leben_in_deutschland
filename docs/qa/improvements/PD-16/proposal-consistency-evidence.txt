@@ -1,0 +1,14 @@
+✔ proposal source hashes are fresh; proposal is explicitly unapproved (1.194375ms)
+✔ all 215 diagnostic pairs retain every raw field and status (1.360667ms)
+✔ every active-delta scenario represented once with exact title, requirement, source line and hash (0.951292ms)
+✔ every current data pair has a due-now scenario part and no evidence completion is invented (0.368042ms)
+✔ FR85, FR88 and NFR37 exact split decisions retain now and later (0.328459ms)
+✔ FR4 current data and practice/exam duties are distinct; approved vision schedule preserved (0.128834ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 62.357667

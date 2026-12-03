@@ -1,0 +1,104 @@
+$ npm run lint
+
+> leben-in-deutschland@0.0.0 lint
+> eslint
+
+
+~/Work/leben_in_deutschland/docs/qa/improvements/PD-15/run-regression.mjs
+  8:7  warning  'root' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+✖ 1 problem (0 errors, 1 warning)
+
+
+EXIT 0
+$ npm run typecheck
+
+> leben-in-deutschland@0.0.0 typecheck
+> tsc --noEmit
+
+
+EXIT 0
+$ npm run test:gates
+
+> leben-in-deutschland@0.0.0 test:gates
+> node tests/ci-release-mode.test.mjs && node tests/check-vision.test.mjs && node tests/acceptance-vision.test.mjs && node tests/waivers.test.mjs && node tests/ci-vision-wiring.test.mjs && node --test tests/pd5-trajectory.test.mjs
+
+FAIL  PR → main, unarchived change: release hygiene FAILS on the PR
+      expected flag="--release" traceability=fail [active-changes] trajectory=pass; got flag="--release"/"--release" traceability=fail trajectory=fail
+      FAIL  [active-changes] active change "add-fixture" is not archived
+FAIL  PR → master, unarchived change: release hygiene FAILS on the PR
+      expected flag="--release" traceability=fail [active-changes] trajectory=pass; got flag="--release"/"--release" traceability=fail trajectory=fail
+      FAIL  [active-changes] active change "add-fixture" is not archived
+PASS  PR → main, archived change with clean review: PASSES
+PASS  PR → main, archived change without review evidence: trajectory FAILS on the PR
+PASS  PR → main as CI checks it out (merge commit, full history), archived slice with trailer on an earlier commit: PASSES
+PASS  PR → feature branch (stacked PR), unarchived change: no release flag
+PASS  PR → main before the capability plan (Phases 0–2): no release flag
+FAIL  PD-12: plan committed, then deleted (no changes, no phase record): release stays ON and traceability FAILS
+      expected flag="--release" traceability=fail [plan-ownership] trajectory=pass; got flag="--release"/"--release" traceability=fail trajectory=fail
+      FAIL  [plan-ownership] docs/mvp-capability-plan.md not found - ownership check skipped (expected before Phase 3; mandatory at --release)
+FAIL  PD-12: plan AND Phase 4 record committed, then both deleted: release stays ON and traceability FAILS
+      expected flag="--release" traceability=fail [plan-ownership] trajectory=pass; got flag="--release"/"--release" traceability=fail trajectory=fail
+      FAIL  [plan-ownership] docs/mvp-capability-plan.md not found - ownership check skipped (expected before Phase 3; mandatory at --release)
+PASS  PD-12: shallow checkout after the plan was deleted (history unreadable): the CI release step FAILS closed
+FAIL  PD-12: only a Phase 4 record was ever committed, then lowered to Phase 3 (no plan, no change): release stays ON
+      expected flag="--release" traceability=fail [plan-ownership] trajectory=pass; got flag="--release"/"--release" traceability=fail trajectory=fail
+      FAIL  [plan-ownership] docs/mvp-capability-plan.md not found - ownership check skipped (expected before Phase 3; mandatory at --release)
+FAIL  PD-12: lower-case "**current phase:** phase 4" header raised then lowered: release stays ON (case-insensitive, like the tree check)
+      expected flag="--release" traceability=fail [plan-ownership] trajectory=pass; got flag="--release"/"--release" traceability=fail trajectory=fail
+      FAIL  [plan-ownership] docs/mvp-capability-plan.md not found - ownership check skipped (expected before Phase 3; mandatory at --release)
+FAIL  PD-12: only an OpenSpec change was ever committed, then deleted (no plan, no phase record): release stays ON
+      expected flag="--release" traceability=fail [plan-ownership] trajectory=pass; got flag="--release"/"--release" traceability=fail trajectory=fail
+      FAIL  [plan-ownership] docs/mvp-capability-plan.md not found - ownership check skipped (expected before Phase 3; mandatory at --release)
+FAIL  PD-12: Phase 4 claim buried under > 1 MiB of later handoff edits: release stays ON (bounded queries)
+      expected flag="--release" traceability=fail [plan-ownership] trajectory=pass; got flag="--release"/"--release" traceability=fail trajectory=fail
+      FAIL  [plan-ownership] docs/mvp-capability-plan.md not found - ownership check skipped (expected before Phase 3; mandatory at --release)
+FAIL  PD-12: Phase 4 claim that exists only in a merge commit (evil merge), later lowered: release stays ON
+      expected flag="--release" traceability=fail [plan-ownership] trajectory=pass; got flag="--release"/"--release" traceability=fail trajectory=fail
+      FAIL  [plan-ownership] docs/mvp-capability-plan.md not found - ownership check skipped (expected before Phase 3; mandatory at --release)
+PASS  PD-12: a plan on an UNMERGED branch does not switch release mode on for PRs into main
+PASS  PD-12 guard: loose files under openspec/changes (archive/.gitkeep, README.md, archive/.DS_Store) never count: release stays OFF
+PASS  PD-12: not a git work tree: the CI release step FAILS closed
+FAIL  push → main, unarchived change: still FAILS (unchanged behaviour)
+      expected flag="--release" traceability=fail [active-changes] trajectory=pass; got flag="--release"/"--release" traceability=fail trajectory=fail
+      FAIL  [active-changes] active change "add-fixture" is not archived
+PASS  push → feature branch, unarchived change: no release flag (unchanged)
+
+Scope: 20 scenario(s)
+Result: FAIL, 10 scenario(s)
+
+EXIT 1
+$ npm run test:run
+
+> leben-in-deutschland@0.0.0 test:run
+> node scripts/run-tests.mjs unit
+
+Scope: 29 test file(s) in layer 'unit'
+
+ RUN  v5.1.2 ~/Work/leben_in_deutschland
+
+
+ Test Files  29 passed (29)
+      Tests  389 passed | 1 skipped (390)
+   Start at  17:54:09
+   Duration  2.89s (tests 84%, import 12%, transform 3%, worker 1%)
+
+
+EXIT 0
+$ npm run test:integration
+
+> leben-in-deutschland@0.0.0 test:integration
+> node scripts/run-tests.mjs integration
+
+Scope: 7 test file(s) in layer 'integration'
+
+ RUN  v5.1.2 ~/Work/leben_in_deutschland
+
+
+ Test Files  7 passed (7)
+      Tests  66 passed (66)
+   Start at  17:54:12
+   Duration  3.74s (tests 96%, import 2%, transform 1%)
+
+
+EXIT 0

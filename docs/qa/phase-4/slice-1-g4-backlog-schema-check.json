@@ -1,0 +1,5 @@
+{
+  "schema": "templates/retro/process-defects.schema.json",
+  "valid": true,
+  "errors": []
+}

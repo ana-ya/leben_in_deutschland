@@ -1,0 +1,74 @@
+unchanged scripts/ledger-report.mjs sha256=0ddc8efd33de658ab3ebe6f96ff5bc6812630988987c5677fbeddd0389df4ac1
+unchanged scripts/check-process-ratchet.mjs sha256=a824c3bf4a36e4c1979c09d899242dbe4ac1cdf6e08bf227fca5b4772f331a03
+
+A: retained actual historical11 plus current successful scope1 (expected blocker reproduced)
+$ node scripts/ledger-report.mjs
+Scope: 12 ledger event(s)
+ledger-report: wrote docs/qa/process-health.md + trace/process-health.json; wrote docs/qa/process-defects.json (1 deterministic defect(s))
+Result: PASS, 1 warning(s)
+WARN  11 vacuous pass(es) in the ledger (exit 0 on scope 0 with product code)
+
+EXIT 0
+$ node scripts/check-process-ratchet.mjs --strict
+SKIP-pending  dead-@trace guard: no @trace annotations yet
+
+Scope: 3 guard(s) (phase 4, product code: yes)
+Result: FAIL (1 failure(s))
+FAIL  [vacuous-pass] 11 vacuous pass(es) recorded in trace/process-health.json — a PASS on scope 0 is not evidence; must be 0 once product code exists
+
+EXIT 1
+digest vacuousPasses=11; notEarned=11
+
+B: separate synthetic healthy-history control, never a repository ledger edit
+$ node scripts/ledger-report.mjs
+Scope: 1 ledger event(s)
+ledger-report: wrote docs/qa/process-health.md + trace/process-health.json; wrote docs/qa/process-defects.json (0 deterministic defect(s))
+Result: PASS
+
+EXIT 0
+$ node scripts/check-process-ratchet.mjs --strict
+SKIP-pending  dead-@trace guard: no @trace annotations yet
+
+Scope: 3 guard(s) (phase 4, product code: yes)
+Result: PASS
+
+EXIT 0
+digest vacuousPasses=0; notEarned=0
+
+C: explicit SKIP-pending exit0/scope0 still counted as vacuous (classification defect)
+$ node scripts/ledger-report.mjs
+Scope: 1 ledger event(s)
+ledger-report: wrote docs/qa/process-health.md + trace/process-health.json; wrote docs/qa/process-defects.json (1 deterministic defect(s))
+Result: PASS, 1 warning(s)
+WARN  1 vacuous pass(es) in the ledger (exit 0 on scope 0 with product code)
+
+EXIT 0
+$ node scripts/check-process-ratchet.mjs --strict
+SKIP-pending  dead-@trace guard: no @trace annotations yet
+
+Scope: 3 guard(s) (phase 4, product code: yes)
+Result: FAIL (1 failure(s))
+FAIL  [vacuous-pass] 1 vacuous pass(es) recorded in trace/process-health.json — a PASS on scope 0 is not evidence; must be 0 once product code exists
+
+EXIT 1
+digest vacuousPasses=1; notEarned=0
+
+D: actual explicit false PASS remains red (must remain a guard after any fix)
+$ node scripts/ledger-report.mjs
+Scope: 1 ledger event(s)
+ledger-report: wrote docs/qa/process-health.md + trace/process-health.json; wrote docs/qa/process-defects.json (1 deterministic defect(s))
+Result: PASS, 1 warning(s)
+WARN  1 vacuous pass(es) in the ledger (exit 0 on scope 0 with product code)
+
+EXIT 0
+$ node scripts/check-process-ratchet.mjs --strict
+SKIP-pending  dead-@trace guard: no @trace annotations yet
+
+Scope: 3 guard(s) (phase 4, product code: yes)
+Result: FAIL (1 failure(s))
+FAIL  [vacuous-pass] 1 vacuous pass(es) recorded in trace/process-health.json — a PASS on scope 0 is not evidence; must be 0 once product code exists
+
+EXIT 1
+digest vacuousPasses=1; notEarned=0
+
+All four fixture assertions matched existing behavior. This is executed defect reproduction + healthy/negative controls, NOT a fixed implementation red-to-green proof. No prototype mechanism was applied; future approval/implementation must earn its own tests. Scripts copied unchanged, no repository ledger/digest/baseline/lock/CI/checker mutation, no --update or --init-lock.

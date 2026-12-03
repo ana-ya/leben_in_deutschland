@@ -1,0 +1,21 @@
+{
+  "status": "EXECUTED_RED_NOT_IMPLEMENTED",
+  "executedAtUTC": "2026-12-02T17:13:59.333014+00:00",
+  "command": "node --test tests/pd16-acceptance.test.mjs",
+  "exitCode": 1,
+  "tests": 38,
+  "pass": 28,
+  "fail": 10,
+  "skipped": 0,
+  "testSha256": "995f753af7b6314d62a466ca8014e5fac7c34b441dfe8559f24626c83250be56",
+  "checkerSha256": "f9a1c516657348d0290adac2c21dded19d873a0a670e3ec5b8d12b2c03207767",
+  "matrixSha256": "259ca777d3d2c235b6c3043567eebebf6348cb68209c3e7522d68318f91755b6",
+  "head": "df7061e076e61ed1af4c4f32f643735925e63ce2",
+  "evidence": "docs/qa/improvements/PD-16/red-current-evidence.txt",
+  "fixture": "Real project-owned tracked files plus actual current scripts; no git database, source PDFs, generated/local datasets or linked node_modules. Checker copied byte-identically. All fixture directories removed in finally.",
+  "limits": [
+    "No implementation or gate clearance.",
+    "Controls passing against the unchanged global audit do not prove the unimplemented scoped checks.",
+    "Parent must commit this executed RED checkpoint before production implementation begins."
+  ]
+}

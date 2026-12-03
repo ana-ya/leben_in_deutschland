@@ -1,0 +1,70 @@
+Unmodified ledger SHA256 5066899e9180ab7c7f8ee11d5f96fded8539693ab6c0dfb35347d604bd22ca70; historical candidate events 11
+
+PD-5 ORIGINAL RED (expected mismatch to desired non-success):
+
+Scope: 0 archived slice(s)
+wrote docs/qa/trajectory-report.md and trace/trajectory.json
+Result: PASS, 2 warning(s)
+WARN  [git] not a git work tree — trailer/scope checks skipped
+WARN  [slices] no archived slices found under openspec/changes/archive/ (nothing to audit yet)
+
+GREEN empty default NOT-EARNED exit1
+GREEN empty --release NOT-EARNED exit1
+GREEN prephase empty SKIP-pending exit0
+GREEN prephase release empty remains exit1
+GREEN nonempty earned release PASS
+GREEN nonempty unclean release FAIL
+Scope: 0 archived slice(s)
+Result: NOT-EARNED
+pre-commit: NOT-EARNED archive trajectory retained; local milestone only, archive/merge still blocked
+Result: NOT-EARNED
+GREEN hook rejects failure
+Result: NOT-EARNED
+GREEN hook rejects nonempty
+Result: NOT-EARNED
+GREEN hook rejects missing-health
+Result: UNKNOWN
+GREEN hook rejects unknown-result
+
+PD-15 ORIGINAL RED (honest explicit provenance still miscounted):
+SKIP-pending  dead-@trace guard: no @trace annotations yet
+
+Scope: 3 guard(s) (phase 4, product code: yes)
+Result: FAIL (1 failure(s))
+FAIL  [vacuous-pass] 1 vacuous pass(es) recorded in trace/process-health.json — a PASS on scope 0 is not evidence; must be 0 once product code exists
+
+GREEN truthful NOT-EARNED: retained observation1 risk0; separate coverage1/1
+GREEN truthful SKIP-pending: retained observation1 risk0; separate coverage1/1
+GREEN known wrapper SKIP-to-NOT-EARNED promotion is truthful non-success
+GREEN negative legacy11 default blocked risk=11
+GREEN negative legacy11+nonempty default blocked risk=11
+GREEN negative new-false-pass default blocked risk=1
+GREEN negative failed-raw-pass default blocked risk=1
+GREEN negative unknown default blocked risk=1
+GREEN negative missing-raw default blocked risk=1
+GREEN negative contradiction default blocked risk=1
+GREEN negative top-level-contradiction default blocked risk=1
+GREEN negative legacy11 --strict blocked risk=11
+GREEN negative legacy11+nonempty --strict blocked risk=11
+GREEN negative new-false-pass --strict blocked risk=1
+GREEN negative failed-raw-pass --strict blocked risk=1
+GREEN negative unknown --strict blocked risk=1
+GREEN negative missing-raw --strict blocked risk=1
+GREEN negative contradiction --strict blocked risk=1
+GREEN negative top-level-contradiction --strict blocked risk=1
+GREEN negative legacy11 --release --strict blocked risk=11
+GREEN negative legacy11+nonempty --release --strict blocked risk=11
+GREEN negative new-false-pass --release --strict blocked risk=1
+GREEN negative failed-raw-pass --release --strict blocked risk=1
+GREEN negative unknown --release --strict blocked risk=1
+GREEN negative missing-raw --release --strict blocked risk=1
+GREEN negative contradiction --release --strict blocked risk=1
+GREEN negative top-level-contradiction --release --strict blocked risk=1
+GREEN current nonempty success control
+GREEN missing evidence {"missingHealth":true} strict NOT-EARNED
+GREEN missing evidence {"missingBaseline":true} strict NOT-EARNED
+GREEN truthful SKIP never satisfies due artifact: independent coverage guard remains FAIL
+Root ledger original bytes preserved; concurrent appended bytes=0; after SHA256 5066899e9180ab7c7f8ee11d5f96fded8539693ab6c0dfb35347d604bd22ca70
+GREEN additive rawResult parser retains unknown and absent verdicts
+
+All proposal-only assertions matched. Historical11 remain BLOCKED; no implementation, historical disposition, baseline update or lock rewrite.

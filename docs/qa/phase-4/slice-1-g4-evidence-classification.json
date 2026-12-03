@@ -1,0 +1,2169 @@
+{
+  "scope": "diagnostic classification only; does not replace or suppress any G4 gate",
+  "inputs": {
+    "docs/requirements.md": "85b26c7d36eb5e2626787de08e2c72510b2ad1283660ed0ae1ad449621533e80",
+    "docs/mvp-capability-plan.md": "08381357611fe2fbaca4f7a62e0c871c2c8d3627648e1f83377f02c469fffcf8",
+    "trace/acceptance-contracts.json": "5e8abae78c85c281187b309c5dbcd359b0c529aad73398b1428ffa18997f0614"
+  },
+  "counts": {
+    "slice1_required": 16,
+    "later_slices": 141,
+    "future_milestone": 58
+  },
+  "rawFailuresByCategory": {
+    "later_slices": 131,
+    "future_milestone": 50
+  },
+  "contracts": [
+    {
+      "id": "FR-1",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 1,
+      "category": "slice1_required",
+      "rawStatus": "artifact-ok",
+      "artifact": "lib/content/loader.test.ts",
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-2",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 1,
+      "category": "slice1_required",
+      "rawStatus": "artifact-ok",
+      "artifact": "lib/content/loader.test.ts",
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-3",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 1,
+      "category": "slice1_required",
+      "rawStatus": "artifact-ok",
+      "artifact": "lib/content/ingest/match.r1.test.ts",
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-4",
+      "method": "a11y",
+      "phase": "MVP",
+      "dueSlice": 5,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "FR-4 rendered-image scenario; design D6/visual schedule due slice5"
+    },
+    {
+      "id": "FR-4",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 1,
+      "category": "slice1_required",
+      "rawStatus": "artifact-ok",
+      "artifact": "tests/content/ingest.int.test.ts",
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-4",
+      "method": "vision-verify",
+      "phase": "MVP",
+      "dueSlice": 5,
+      "category": "later_slices",
+      "rawStatus": "not-due",
+      "artifact": null,
+      "reason": "FR-4 rendered-image scenario; design D6/visual schedule due slice5"
+    },
+    {
+      "id": "FR-5",
+      "method": "e2e",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "FR-5",
+      "method": "local-verifiable",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "FR-6",
+      "method": "e2e",
+      "phase": "MVP",
+      "dueSlice": 8,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-6",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 8,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-7",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 1,
+      "category": "slice1_required",
+      "rawStatus": "artifact-ok",
+      "artifact": "tests/content/check.int.test.ts",
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-8",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 1,
+      "category": "slice1_required",
+      "rawStatus": "artifact-ok",
+      "artifact": "lib/content/loader.test.ts",
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-82",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 1,
+      "category": "slice1_required",
+      "rawStatus": "artifact-ok",
+      "artifact": "tests/content/check.int.test.ts",
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-9",
+      "method": "a11y",
+      "phase": "MVP",
+      "dueSlice": 5,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-9",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 5,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-10",
+      "method": "e2e",
+      "phase": "MVP",
+      "dueSlice": 4,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-10",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 4,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-11",
+      "method": "e2e",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "FR-11",
+      "method": "local-verifiable",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "FR-12",
+      "method": "e2e",
+      "phase": "MVP",
+      "dueSlice": 4,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-12",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 4,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-13",
+      "method": "e2e",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "FR-13",
+      "method": "local-verifiable",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "FR-14",
+      "method": "e2e",
+      "phase": "MVP",
+      "dueSlice": 2,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-14",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 2,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-15",
+      "method": "local-verifiable",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "FR-16",
+      "method": "e2e",
+      "phase": "MVP",
+      "dueSlice": 5,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-16",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 5,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-16",
+      "method": "vision-verify",
+      "phase": "MVP",
+      "dueSlice": 5,
+      "category": "later_slices",
+      "rawStatus": "not-due",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-17",
+      "method": "e2e",
+      "phase": "MVP",
+      "dueSlice": 5,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-17",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 5,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-18",
+      "method": "a11y",
+      "phase": "MVP",
+      "dueSlice": 5,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-18",
+      "method": "e2e",
+      "phase": "MVP",
+      "dueSlice": 5,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-18",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 5,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-19",
+      "method": "e2e",
+      "phase": "MVP",
+      "dueSlice": 5,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-19",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 5,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-19",
+      "method": "vision-verify",
+      "phase": "MVP",
+      "dueSlice": 5,
+      "category": "later_slices",
+      "rawStatus": "not-due",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-20",
+      "method": "e2e",
+      "phase": "MVP",
+      "dueSlice": 5,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-20",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 5,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-21",
+      "method": "e2e",
+      "phase": "MVP",
+      "dueSlice": 5,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-21",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 5,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-22",
+      "method": "e2e",
+      "phase": "MVP",
+      "dueSlice": 5,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-22",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 5,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-23",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 5,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-24",
+      "method": "e2e",
+      "phase": "MVP",
+      "dueSlice": 6,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-24",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 6,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-25",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 6,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-26",
+      "method": "e2e",
+      "phase": "MVP",
+      "dueSlice": 6,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-26",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 6,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-27",
+      "method": "e2e",
+      "phase": "MVP",
+      "dueSlice": 6,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-27",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 6,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-28",
+      "method": "e2e",
+      "phase": "MVP",
+      "dueSlice": 6,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-28",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 6,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-29",
+      "method": "e2e",
+      "phase": "MVP",
+      "dueSlice": 6,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-29",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 6,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-30",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 6,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-31",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 6,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-90",
+      "method": "e2e",
+      "phase": "MVP",
+      "dueSlice": 6,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-90",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 6,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-32",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 6,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-33",
+      "method": "e2e",
+      "phase": "MVP",
+      "dueSlice": 6,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-33",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 6,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-34",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 6,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-35",
+      "method": "e2e",
+      "phase": "MVP",
+      "dueSlice": 6,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-35",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 6,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-36",
+      "method": "e2e",
+      "phase": "MVP",
+      "dueSlice": 6,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-36",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 6,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-37",
+      "method": "e2e",
+      "phase": "MVP",
+      "dueSlice": 7,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-37",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 7,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-38",
+      "method": "e2e",
+      "phase": "MVP",
+      "dueSlice": 7,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-38",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 7,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-39",
+      "method": "e2e",
+      "phase": "MVP",
+      "dueSlice": 7,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-39",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 7,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-40",
+      "method": "e2e",
+      "phase": "MVP",
+      "dueSlice": 7,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-40",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 7,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-41",
+      "method": "e2e",
+      "phase": "MVP",
+      "dueSlice": 7,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-41",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 7,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-42",
+      "method": "e2e",
+      "phase": "MVP",
+      "dueSlice": 7,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-42",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 7,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-43",
+      "method": "a11y",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "FR-43",
+      "method": "e2e",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "FR-43",
+      "method": "local-verifiable",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "FR-44",
+      "method": "e2e",
+      "phase": "MVP",
+      "dueSlice": 7,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-44",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 7,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-45",
+      "method": "e2e",
+      "phase": "MVP",
+      "dueSlice": 7,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-45",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 7,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-46",
+      "method": "e2e",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "FR-46",
+      "method": "local-verifiable",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "FR-47",
+      "method": "e2e",
+      "phase": "MVP",
+      "dueSlice": 7,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-47",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 7,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-81",
+      "method": "e2e",
+      "phase": "MVP",
+      "dueSlice": 7,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-81",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 7,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-48",
+      "method": "e2e",
+      "phase": "MVP",
+      "dueSlice": 7,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-48",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 7,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-49",
+      "method": "e2e",
+      "phase": "MVP",
+      "dueSlice": 7,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-49",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 7,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-50",
+      "method": "local-verifiable",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "FR-51",
+      "method": "local-verifiable",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "FR-52",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 3,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-53",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 3,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-54",
+      "method": "e2e",
+      "phase": "MVP",
+      "dueSlice": 3,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-54",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 3,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-55",
+      "method": "e2e",
+      "phase": "MVP",
+      "dueSlice": 3,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-55",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 3,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-56",
+      "method": "e2e",
+      "phase": "MVP",
+      "dueSlice": 3,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-56",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 3,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-57",
+      "method": "e2e",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "FR-57",
+      "method": "local-verifiable",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "FR-58",
+      "method": "e2e",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "FR-58",
+      "method": "local-verifiable",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "FR-59",
+      "method": "e2e",
+      "phase": "MVP",
+      "dueSlice": 3,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-59",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 3,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-60",
+      "method": "e2e",
+      "phase": "MVP",
+      "dueSlice": 4,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-60",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 4,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-61",
+      "method": "e2e",
+      "phase": "MVP",
+      "dueSlice": 4,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-61",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 4,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-62",
+      "method": "e2e",
+      "phase": "MVP",
+      "dueSlice": 3,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-62",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 3,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-63",
+      "method": "local-verifiable",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "FR-64",
+      "method": "e2e",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "FR-64",
+      "method": "local-verifiable",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "FR-65",
+      "method": "e2e",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "FR-65",
+      "method": "local-verifiable",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "FR-66",
+      "method": "e2e",
+      "phase": "MVP",
+      "dueSlice": 8,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-66",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 8,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-80",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 8,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-67",
+      "method": "e2e",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "FR-67",
+      "method": "local-verifiable",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "FR-68",
+      "method": "deploy-gated",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "waived",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "FR-68",
+      "method": "e2e",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "waived",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "FR-69",
+      "method": "local-verifiable",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "FR-70",
+      "method": "a11y",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "FR-70",
+      "method": "local-verifiable",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "FR-71",
+      "method": "a11y",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "FR-71",
+      "method": "local-verifiable",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "FR-72",
+      "method": "e2e",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "FR-72",
+      "method": "local-verifiable",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "FR-73",
+      "method": "local-verifiable",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "FR-74",
+      "method": "e2e",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "FR-74",
+      "method": "local-verifiable",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "FR-75",
+      "method": "local-verifiable",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "FR-76",
+      "method": "local-verifiable",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "FR-77",
+      "method": "local-verifiable",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "FR-78",
+      "method": "local-verifiable",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "FR-79",
+      "method": "e2e",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "FR-79",
+      "method": "local-verifiable",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "FR-83",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 1,
+      "category": "slice1_required",
+      "rawStatus": "artifact-ok",
+      "artifact": "tests/content/ingest.int.test.ts",
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-84",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 1,
+      "category": "slice1_required",
+      "rawStatus": "artifact-ok",
+      "artifact": "tests/content/ingest.int.test.ts",
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-85",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 1,
+      "category": "slice1_required",
+      "rawStatus": "artifact-ok",
+      "artifact": "tests/content/dependency-compat.test.ts",
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-86",
+      "method": "e2e",
+      "phase": "MVP",
+      "dueSlice": 2,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-86",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 2,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-87",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 1,
+      "category": "slice1_required",
+      "rawStatus": "artifact-ok",
+      "artifact": "tests/content/guard.int.test.ts",
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-88",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 1,
+      "category": "slice1_required",
+      "rawStatus": "artifact-ok",
+      "artifact": "lib/content/fixture.test.ts",
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "FR-89",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 1,
+      "category": "slice1_required",
+      "rawStatus": "artifact-ok",
+      "artifact": "tests/content/guard.test.ts",
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "NFR-1",
+      "method": "e2e",
+      "phase": "MVP",
+      "dueSlice": 4,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "NFR-1",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 4,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "NFR-2",
+      "method": "e2e",
+      "phase": "MVP",
+      "dueSlice": 3,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "NFR-2",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 3,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "NFR-3",
+      "method": "e2e",
+      "phase": "MVP",
+      "dueSlice": 2,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "NFR-3",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 2,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "NFR-4",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 2,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "NFR-5",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 2,
+      "category": "later_slices",
+      "rawStatus": "artifact-ok",
+      "artifact": "tests/content/dependency-compat.test.ts",
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "NFR-6",
+      "method": "local-verifiable",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "NFR-38",
+      "method": "deploy-gated",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "waived",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "NFR-7",
+      "method": "e2e",
+      "phase": "MVP",
+      "dueSlice": 2,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "NFR-7",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 2,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "NFR-8",
+      "method": "e2e",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "NFR-8",
+      "method": "local-verifiable",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "NFR-9",
+      "method": "e2e",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "NFR-9",
+      "method": "local-verifiable",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "NFR-10",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 2,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "NFR-11",
+      "method": "deploy-gated",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "waived",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "NFR-12",
+      "method": "deploy-gated",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "waived",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "NFR-13",
+      "method": "deploy-gated",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "waived",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "NFR-14",
+      "method": "deploy-gated",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "waived",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "NFR-14",
+      "method": "e2e",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "waived",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "NFR-15",
+      "method": "e2e",
+      "phase": "MVP",
+      "dueSlice": 2,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "NFR-15",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 2,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "NFR-16",
+      "method": "e2e",
+      "phase": "MVP",
+      "dueSlice": 2,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "NFR-16",
+      "method": "vision-verify",
+      "phase": "MVP",
+      "dueSlice": 2,
+      "category": "later_slices",
+      "rawStatus": "not-due",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "NFR-17",
+      "method": "e2e",
+      "phase": "MVP",
+      "dueSlice": 2,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "NFR-17",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 2,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "NFR-39",
+      "method": "e2e",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "NFR-39",
+      "method": "local-verifiable",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "NFR-18",
+      "method": "a11y",
+      "phase": "MVP",
+      "dueSlice": 2,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "NFR-18",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 2,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "NFR-19",
+      "method": "a11y",
+      "phase": "MVP",
+      "dueSlice": 2,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "NFR-19",
+      "method": "e2e",
+      "phase": "MVP",
+      "dueSlice": 2,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "NFR-19",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 2,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "NFR-20",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 2,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "NFR-20",
+      "method": "vision-verify",
+      "phase": "MVP",
+      "dueSlice": 2,
+      "category": "later_slices",
+      "rawStatus": "not-due",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "NFR-21",
+      "method": "vision-verify",
+      "phase": "MVP",
+      "dueSlice": 5,
+      "category": "later_slices",
+      "rawStatus": "not-due",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "NFR-22",
+      "method": "a11y",
+      "phase": "MVP",
+      "dueSlice": 2,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "NFR-22",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 2,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "NFR-40",
+      "method": "a11y",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "NFR-23",
+      "method": "e2e",
+      "phase": "MVP",
+      "dueSlice": 5,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "NFR-23",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 5,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "NFR-24",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 2,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "NFR-25",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 5,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "NFR-25",
+      "method": "vision-verify",
+      "phase": "MVP",
+      "dueSlice": 5,
+      "category": "later_slices",
+      "rawStatus": "not-due",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "NFR-26",
+      "method": "eval",
+      "phase": "MVP",
+      "dueSlice": 2,
+      "category": "later_slices",
+      "rawStatus": "artifact-ok",
+      "artifact": "evals/results/latest.json",
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "NFR-26",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 2,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "NFR-27",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 2,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "NFR-28",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 2,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "NFR-29",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 2,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "NFR-30",
+      "method": "e2e",
+      "phase": "MVP",
+      "dueSlice": 2,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "NFR-30",
+      "method": "vision-verify",
+      "phase": "MVP",
+      "dueSlice": 2,
+      "category": "later_slices",
+      "rawStatus": "not-due",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "NFR-31",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 2,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "NFR-32",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 1,
+      "category": "slice1_required",
+      "rawStatus": "artifact-ok",
+      "artifact": "tests/content/check.int.test.ts",
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "NFR-33",
+      "method": "local-verifiable",
+      "phase": "Future",
+      "dueSlice": null,
+      "category": "future_milestone",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Canonical requirement is Future; not a current-slice PASS or waiver"
+    },
+    {
+      "id": "NFR-34",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 1,
+      "category": "slice1_required",
+      "rawStatus": "artifact-ok",
+      "artifact": "tests/content/check.int.test.ts",
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "NFR-41",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 8,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "NFR-35",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 3,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "NFR-36",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 3,
+      "category": "later_slices",
+      "rawStatus": "missing-artifact",
+      "artifact": null,
+      "reason": "Approved capability plan ownership"
+    },
+    {
+      "id": "NFR-37",
+      "method": "local-verifiable",
+      "phase": "MVP",
+      "dueSlice": 1,
+      "category": "slice1_required",
+      "rawStatus": "artifact-ok",
+      "artifact": "lib/content/boundaries.test.ts",
+      "reason": "Approved capability plan ownership"
+    }
+  ]
+}

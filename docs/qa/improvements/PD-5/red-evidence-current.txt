@@ -1,0 +1,235 @@
+2026-12-02 — executed against unchanged root mechanisms BEFORE approved patch implementation.
+$ node --test tests/pd5-trajectory.test.mjs
+PD-5 tested scripts/check-trajectory.mjs SHA256 425e584d4f3618871110440b65e05b3890aaff395fefc4697aa0b0ea1c166cfb
+PD-5 tested scripts/hooks-pre-commit.mjs SHA256 c95bf5d008deb9c91f89ab36ff119573e6b00f0d49015688fcff946d993f8dd6
+✖ PD-5 empty product default: NOT-EARNED on every surface, exit1 (62.7455ms)
+✖ PD-5 empty product --release: NOT-EARNED on every surface, exit1 (49.358917ms)
+✖ PD-5 build-phase claim alone makes empty scope NOT-EARNED (48.624875ms)
+✖ PD-5 pre-build empty scope is visibly SKIP-pending, exit0 (47.857541ms)
+✖ PD-5 release never accepts pre-build empty scope (49.952791ms)
+✖ PD-5 nonempty clean archive with real Git Slice trailer earns release PASS (127.846958ms)
+✔ PD-5 release rejects nonempty unclean review (108.966542ms)
+✔ PD-5 release rejects nonempty missing trailer (107.214541ms)
+✔ PD-5 release rejects nonempty incomplete process (106.84675ms)
+✔ PD-5 --check-fresh rejects missing report even with clean earned archive (109.718833ms)
+✔ PD-5 --check-fresh rejects stale report even with clean earned archive (114.067625ms)
+✖ PD-5 local consumer accepts only exact empty NOT-EARNED exit1 and states limitation (41.182583ms)
+✔ PD-5 local consumer rejects malformed JSON (40.324167ms)
+✔ PD-5 local consumer rejects missing JSON (40.666583ms)
+✔ PD-5 local consumer rejects null audit (40.132625ms)
+✔ PD-5 local consumer rejects unknown stdout (38.148584ms)
+✔ PD-5 local consumer rejects no stdout verdict (40.339375ms)
+✔ PD-5 local consumer rejects contradictory final verdict (39.880708ms)
+✔ PD-5 local consumer rejects wrong producer (39.359417ms)
+✔ PD-5 local consumer rejects unknown JSON verdict (39.189792ms)
+✔ PD-5 local consumer rejects real failures (39.390792ms)
+✔ PD-5 local consumer rejects nonempty scope (39.787334ms)
+✔ PD-5 local consumer rejects scope overlaps (39.363667ms)
+✔ PD-5 local consumer rejects missing failure array (39.231708ms)
+✔ PD-5 local consumer rejects wrong exit code (39.207083ms)
+✖ PD-5 actual producer + local consumer retain empty debt while release stays blocked (49.157917ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 18
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1692.636792
+
+✖ failing tests:
+
+test at tests/pd5-trajectory.test.mjs:57:3
+✖ PD-5 empty product default: NOT-EARNED on every surface, exit1 (62.7455ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^Result: NOT-EARNED(?:,|$)/m. Input:
+  
+  '\n' +
+    'Scope: 0 archived slice(s)\n' +
+    'wrote docs/qa/trajectory-report.md and trace/trajectory.json\n' +
+    'Result: PASS, 2 warning(s)\n'
+  
+      at assertVerdict (file://<repo>/tests/pd5-trajectory.test.mjs:37:10)
+      at TestContext.<anonymous> (file://<repo>/tests/pd5-trajectory.test.mjs:59:5)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.start (node:internal/test_runner/test:1003:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '\nScope: 0 archived slice(s)\nwrote docs/qa/trajectory-report.md and trace/trajectory.json\nResult: PASS, 2 warning(s)\n',
+    expected: /^Result: NOT-EARNED(?:,|$)/m,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/pd5-trajectory.test.mjs:57:3
+✖ PD-5 empty product --release: NOT-EARNED on every surface, exit1 (49.358917ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^Result: NOT-EARNED(?:,|$)/m. Input:
+  
+  '\n' +
+    'Scope: 0 archived slice(s)\n' +
+    'wrote docs/qa/trajectory-report.md and trace/trajectory.json\n' +
+    'Result: PASS, 2 warning(s)\n'
+  
+      at assertVerdict (file://<repo>/tests/pd5-trajectory.test.mjs:37:10)
+      at TestContext.<anonymous> (file://<repo>/tests/pd5-trajectory.test.mjs:59:5)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '\nScope: 0 archived slice(s)\nwrote docs/qa/trajectory-report.md and trace/trajectory.json\nResult: PASS, 2 warning(s)\n',
+    expected: /^Result: NOT-EARNED(?:,|$)/m,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/pd5-trajectory.test.mjs:62:1
+✖ PD-5 build-phase claim alone makes empty scope NOT-EARNED (48.624875ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^Result: NOT-EARNED(?:,|$)/m. Input:
+  
+  '\n' +
+    'Scope: 0 archived slice(s)\n' +
+    'wrote docs/qa/trajectory-report.md and trace/trajectory.json\n' +
+    'Result: PASS, 2 warning(s)\n'
+  
+      at assertVerdict (file://<repo>/tests/pd5-trajectory.test.mjs:37:10)
+      at TestContext.<anonymous> (file://<repo>/tests/pd5-trajectory.test.mjs:64:3)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '\nScope: 0 archived slice(s)\nwrote docs/qa/trajectory-report.md and trace/trajectory.json\nResult: PASS, 2 warning(s)\n',
+    expected: /^Result: NOT-EARNED(?:,|$)/m,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/pd5-trajectory.test.mjs:66:1
+✖ PD-5 pre-build empty scope is visibly SKIP-pending, exit0 (47.857541ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^Result: SKIP-pending(?:,|$)/m. Input:
+  
+  '\n' +
+    'Scope: 0 archived slice(s)\n' +
+    'wrote docs/qa/trajectory-report.md and trace/trajectory.json\n' +
+    'Result: PASS, 2 warning(s)\n'
+  
+      at assertVerdict (file://<repo>/tests/pd5-trajectory.test.mjs:37:10)
+      at TestContext.<anonymous> (file://<repo>/tests/pd5-trajectory.test.mjs:68:3)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '\nScope: 0 archived slice(s)\nwrote docs/qa/trajectory-report.md and trace/trajectory.json\nResult: PASS, 2 warning(s)\n',
+    expected: /^Result: SKIP-pending(?:,|$)/m,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/pd5-trajectory.test.mjs:70:1
+✖ PD-5 release never accepts pre-build empty scope (49.952791ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^Result: NOT-EARNED(?:,|$)/m. Input:
+  
+  '\n' +
+    'Scope: 0 archived slice(s)\n' +
+    'wrote docs/qa/trajectory-report.md and trace/trajectory.json\n' +
+    'Result: PASS, 2 warning(s)\n'
+  
+      at assertVerdict (file://<repo>/tests/pd5-trajectory.test.mjs:37:10)
+      at TestContext.<anonymous> (file://<repo>/tests/pd5-trajectory.test.mjs:72:3)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '\nScope: 0 archived slice(s)\nwrote docs/qa/trajectory-report.md and trace/trajectory.json\nResult: PASS, 2 warning(s)\n',
+    expected: /^Result: NOT-EARNED(?:,|$)/m,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/pd5-trajectory.test.mjs:74:1
+✖ PD-5 nonempty clean archive with real Git Slice trailer earns release PASS (127.846958ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'PASS'
+  
+      at assertVerdict (file://<repo>/tests/pd5-trajectory.test.mjs:40:10)
+      at TestContext.<anonymous> (file://<repo>/tests/pd5-trajectory.test.mjs:77:17)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'PASS',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/pd5-trajectory.test.mjs:128:1
+✖ PD-5 local consumer accepts only exact empty NOT-EARNED exit1 and states limitation (41.182583ms)
+  node:child_process:964
+      throw err;
+      ^
+  
+  Error: Command failed: /opt/homebrew/Cellar/node/24.10.0/bin/node scripts/check-trajectory.mjs
+      at genericNodeError (node:internal/errors:985:15)
+      at wrappedFn (node:internal/errors:539:14)
+      at checkExecSyncError (node:child_process:925:11)
+      at execFileSync (node:child_process:961:15)
+      at run (file://<repo>/tests/pd5-trajectory.test.mjs:118:26)
+      at evalmachine.<anonymous>:4:1
+      at Script.runInContext (node:vm:149:12)
+      at Script.runInNewContext (node:vm:154:17)
+      at runInNewContext (node:vm:310:38)
+      at localConsumer (file://<repo>/tests/pd5-trajectory.test.mjs:113:3) {
+    status: 1,
+    signal: null,
+    output: [ null, <Buffer 52 65 73 75 6c 74 3a 20 4e 4f 54 2d 45 41 52 4e 45 44 0a>, <Buffer > ],
+    pid: 49200,
+    stdout: <Buffer 52 65 73 75 6c 74 3a 20 4e 4f 54 2d 45 41 52 4e 45 44 0a>,
+    stderr: <Buffer >
+  }
+
+test at tests/pd5-trajectory.test.mjs:154:1
+✖ PD-5 actual producer + local consumer retain empty debt while release stays blocked (49.157917ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /local milestone only, archive\/merge still blocked/. Input:
+  
+  ''
+  
+      at TestContext.<anonymous> (file://<repo>/tests/pd5-trajectory.test.mjs:157:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: /local milestone only, archive\/merge still blocked/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+EXIT 1

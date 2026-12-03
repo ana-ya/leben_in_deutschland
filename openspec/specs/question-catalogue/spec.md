@@ -4,12 +4,12 @@
 
 Defines the in-app question dataset model and how exam content is presented as data: 300 general questions
 (Teil I) and 160 Bundesland questions (Teil II) of the BAMF Gesamtfragenkatalog (Stand 07.05.2025), each with
-4 options and exactly one correct answer, 21 image questions with German text alternatives, the topic
+4 options and exactly one correct answer, 43 image questions with German text alternatives, the topic
 assignment (three BAMF topics plus "Bundesland"), the committed ID-only topic mapping (`content/topic-mapping.json`) and review file (`content/topic-review.md`), and the
 rule that exam content stays German (`lang="de"`) and official names are never translated. The real dataset is
 generated locally into the git-ignored `content/generated/` (located via `CONTENT_DIR`, read only by
 `lib/content/loader.ts`, schema in `content/schema/`); the committed synthetic fixture in `content/fixture/` (see FR-88, owned by `content-ingestion`)
-deliberately has the full real structure (300 general in 3 topics, 16 × 10 Bundesland questions, 21 image
+deliberately has the full real structure (300 general in 3 topics, 16 × 10 Bundesland questions, 43 image
 questions with project-owned synthetic image files), so every structural scenario holds for it with the same
 counts (its texts match `^Synthetische (Frage|Antwort|Bildbeschreibung) [A-Z0-9-]{1,12}( [A-D])?$`); scenarios that need the generated dataset are marked "(local only; CI uses the synthetic fixture,
 FR-88)". Text assertions expect U+00A0 between a number and its noun ("Nr. 12") or normalise whitespace.
@@ -118,46 +118,89 @@ Covers: FR-3
 
 ### Requirement: Image questions with text alternatives
 
-Each of the 21 image questions SHALL show its image with a visible German text alternative below it, labelled
-"Bildbeschreibung" in German UI; the image element SHALL have `alt=""` so the description is not read twice.
-Images and descriptions SHALL come from the dataset, not from committed files other than the fixture.
+The dataset SHALL hold 43 image questions, each image with its own German text alternative: 24 with one
+question image, shown with `alt=""` and a visible caption labelled "Bildbeschreibung" in German UI, and 19 whose
+4 options are pictures, each selectable, announced by its text alternative and showing it visibly. Images and
+descriptions SHALL come from the dataset, not from committed files other than the fixture.
 
 Covers: FR-4
 
-#### Scenario: Dataset has 21 image questions with descriptions
+#### Scenario: Dataset has image questions with descriptions
 - **GIVEN** the committed synthetic fixture (and, local only, the generated dataset)
 - **WHEN** `lib/content/loader.ts` reads it
-- **THEN** exactly 21 questions carry an image reference
-- **AND** each image reference resolves to an existing image file (in the fixture: a project-owned synthetic image) and has a non-empty text alternative
+- **THEN** exactly 24 questions carry a question image: G-055, G-070, G-130, G-176, G-181, G-187, G-216, G-235 and `<Land>-08` for each of the 16 Bundesländer
+- **AND** exactly 19 questions carry an image on each of their 4 options: G-021, G-209, G-226 and `<Land>-01` for each of the 16 Bundesländer
+- **AND** no question carries both kinds of image, and no question mixes picture and plain options
+- **AND** the 100 image references resolve to 100 distinct existing files (in the fixture: project-owned synthetic images), each with a non-empty text alternative
+
+#### Scenario: Picture options use the same answer key
+- **GIVEN** the committed synthetic fixture and its answer key
+- **WHEN** a unit test inspects the 19 picture-option questions
+- **THEN** each has exactly one correct option index in the range 0 to 3, and the option at that index carries an image
 
 #### Scenario: Image shown with visible description on the practice screen
-- **GIVEN** an image question is open on the practice screen (Design: S4) with app language Deutsch
+- **GIVEN** a question-image question is open on the practice screen (Design: S4) with app language Deutsch
 - **WHEN** the screen renders
 - **THEN** the image is shown with `alt=""`
 - **AND** directly below it a visible caption reads "Bildbeschreibung:" followed by the question's text alternative
 - **AND** the text alternative element carries `lang="de"`
 
 #### Scenario: Image shown with description in the exam
-- **GIVEN** an image question is open in the exam (Design: S8) with app language Deutsch
+- **GIVEN** a question-image question is open in the exam (Design: S8) with app language Deutsch
 - **WHEN** the screen renders
 - **THEN** the image has `alt=""` and the caption "Bildbeschreibung:" with the text alternative in `lang="de"` is visible
 
 #### Scenario: Caption label follows the app language, description stays German
-- **GIVEN** an image question is open on S4 with app language English
+- **GIVEN** a question-image question is open on S4 with app language English
 - **WHEN** the screen renders
 - **THEN** the caption label reads "Image description:" and the description equals the German dataset string, marked `lang="de"`
 - **AND** with app language Русский the label reads "Описание изображения:" and the description is unchanged
 
+#### Scenario: Picture options are shown as selectable image cards
+- **GIVEN** picture-option question G-021 of the synthetic fixture is open on S4 with app language Deutsch
+- **WHEN** the screen renders
+- **THEN** the answer area is one group of exactly 4 selectable options, each showing its option image (layout: a 2×2 grid of image cards, S1-8)
+- **AND** below each image its German text alternative is visible and carries `lang="de"`
+- **AND** no text option is shown in addition to the 4 picture options
+
+#### Scenario: Picture option is announced by its text alternative
+- **GIVEN** picture-option question G-021 is open on S4
+- **WHEN** the accessible name of each of the 4 option controls is computed
+- **THEN** each name contains that option's German text alternative exactly once
+- **AND** the option controls are exposed as one radio group (or equivalent single-choice group) to assistive technology
+
+#### Scenario: Picture option can be selected by pointer and by keyboard
+- **GIVEN** picture-option question G-021 is open on S4 with no option selected
+- **WHEN** the learner clicks the third picture card, and in a second run moves focus to it with the keyboard and presses Space
+- **THEN** in both runs exactly that option is selected (checked state true) and the other 3 are not
+
+#### Scenario: Picture options in the exam
+- **GIVEN** picture-option question BY-01 is open in the exam (Design: S8) with app language English
+- **WHEN** the screen renders
+- **THEN** 4 selectable picture options are shown, each with its visible German text alternative in `lang="de"` and an accessible name containing it
+
 #### Scenario: Image question in the accessibility gate
-- **GIVEN** the S4 image-question state in the light theme
+- **GIVEN** the S4 question-image state and the S4 picture-option state, each in the light theme
 - **WHEN** the axe gate runs
-- **THEN** it reports 0 violations for that state (gate: see NFR-18, owned by `app-shell`)
+- **THEN** it reports 0 violations for both states (gate: see NFR-18, owned by `app-shell`)
 
 #### Scenario: Image question with missing description is rejected (derived)
-- **GIVEN** a copy of the fixture in which one image question has an empty text alternative or references a missing file
+- **GIVEN** a copy of the fixture in which question image G-055 or option image C of BY-01 has an empty text alternative or references a missing file
 - **WHEN** `lib/content/loader.ts` validates it
-- **THEN** validation fails and names the affected question ID
+- **THEN** validation fails and names the affected question ID, and for an option image the option letter
 - **AND** the app shows the dataset as incomplete instead of crashing (see FR-86, owned by `content-ingestion`)
+
+#### Scenario: Picture-option question with a missing option image is rejected (derived)
+- **GIVEN** a copy of the fixture in which picture-option question G-209 has images on only 3 of its 4 options
+- **WHEN** `lib/content/loader.ts` validates it
+- **THEN** validation fails and names G-209
+- **AND** the app shows the dataset as incomplete instead of crashing (see FR-86, owned by `content-ingestion`)
+
+#### Scenario: Image file name outside the naming rule is rejected without a file probe (derived)
+- **GIVEN** a copy of the fixture in which the question image of G-055 references `../outside.png` or `images/G-055.png/../../x.png` instead of `images/G-055.png`
+- **WHEN** `lib/content/loader.ts` validates it
+- **THEN** schema validation fails and names G-055
+- **AND** the loader performs no file-existence check or read for the rejected reference
 
 #### Scenario: Image attribution is specified elsewhere
 - **GIVEN** the use of catalogue images
@@ -200,7 +243,7 @@ Covers: FR-7
 #### Scenario: Unknown topic key fails the check
 - **GIVEN** a mapping entry whose topic key is not one of the three general topics
 - **WHEN** the structural check runs (see NFR-32, owned by `content-ingestion`)
-- **THEN** it fails and names the entry's ID and key
+- **THEN** it fails and names the entry's ID and the invalid topic field, without echoing the untrusted value (which may contain content text)
 
 #### Scenario: Duplicate mapping ID fails the check
 - **GIVEN** a mapping file with two entries for the same question ID

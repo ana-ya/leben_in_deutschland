@@ -1,0 +1,35 @@
+2026-12-02 — round 2 malformed content fixes.
+$ npx --no-install vitest run lib/content/malformed-dataset.r2.test.ts tests/content/check.r1.int.test.ts
+
+ RUN  v5.1.2 ~/Work/leben_in_deutschland
+
+
+ Test Files  2 passed (2)
+      Tests  9 passed (9)
+   Start at  01:23:21
+   Duration  1.27s (tests 86%, import 7%, transform 7%)
+
+
+EXIT 0
+
+F9 source stream reconstruction; strict comparison retained.
+$ npx --no-install vitest run lib/content/malformed-dataset.r2.test.ts tests/content/check.r1.int.test.ts lib/content/ingest/compare.test.ts lib/content/ingest/compare.r1.test.ts
+
+ RUN  v5.1.2 ~/Work/leben_in_deutschland
+
+
+ Test Files  4 passed (4)
+      Tests  29 passed (29)
+   Start at  01:24:12
+   Duration  1.53s (tests 80%, import 10%, transform 9%, worker 1%)
+
+
+EXIT 0
+
+2026-12-02 — final regression battery includes every added round2 red test.
+Evidence: docs/qa/phase-4/slice-1-resume-battery.txt (388 unit pass, 1 inactive-placeholder skip;
+66 integration pass; lint/typecheck exit0). The prior unknown-topic assertion was deliberately
+amended to reject without echoing the raw invalid value, as documented in the owner-decisions
+report and the revised scenario; no rejection assertion was removed.
+Security/spec independent rechecks: docs/qa/phase-4/slice-1-review-r2-security.md and
+docs/qa/phase-4/slice-1-review-r2-spec.md. No overall slice pass is claimed: audit/build blocked.

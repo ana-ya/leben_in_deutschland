@@ -1,0 +1,182 @@
+PD-5 active implementation GREEN execution. No G4/archive/release clearance; actual active review/tasks still block.
+RED checkpoints: a303321 and corrected self-gate RED18f31f7.
+Active39-case output:
+✔ exact current-gate task 6.8 is the only permitted self-verification exception (156.343292ms)
+✔ current-gate commands must match traceability plus selected trajectory exactly (118.096917ms)
+✔ current-gate fails when traceability execution fails or is empty (199.35575ms)
+✔ valid active first slice earns a strict prearchive audit without creating an archive (159.595416ms)
+✔ active reports never overwrite the archive/default report or JSON (151.737667ms)
+✔ CONTROL default and release still reject empty archive scope after a valid active audit (285.29725ms)
+✔ active evidence cannot satisfy default release freshness (203.730292ms)
+✔ active CLI rejects release mixed with active (132.359209ms)
+✔ active CLI rejects unknown flag (133.766ms)
+✔ active CLI rejects unknown change (135.757625ms)
+✔ active CLI rejects traversal change (132.601542ms)
+✔ active CLI rejects duplicate selector (136.864792ms)
+✔ active CLI rejects missing selector value (133.68425ms)
+✔ missing active independent review is blocking (148.897792ms)
+✔ unclean active independent review is blocking (153.969958ms)
+✔ a clean flag cannot hide open confirmed findings (155.74175ms)
+✔ a clean flag cannot hide contested findings (151.711625ms)
+✔ missing independent source bindings are blocking (152.497584ms)
+✔ stale recorded review is blocking even if the file was just copied (151.588083ms)
+✔ maker and reviewer cannot be the same identity (150.183333ms)
+✔ missing independent review report is blocking (152.425083ms)
+✔ changed review report invalidates the pinned verdict (154.04775ms)
+✔ changed implementation invalidates the recorded review (155.906916ms)
+✔ new product code in a genuine slice commit must be bound by the review (196.03575ms)
+✔ missing active design is blocking (152.886042ms)
+✔ unchecked build task remains blocking after source hashes are refreshed (149.545458ms)
+✔ an archive-looking task is not exempt without its explicit lifecycle ID (149.015958ms)
+✔ a build task cannot be laundered into the archive lifecycle allowlist (151.448041ms)
+✔ missing exact Slice trailer remains blocking (145.748916ms)
+✔ mentioning a Slice trailer inside prose is not an anchored trailer (162.063917ms)
+✔ a longer slice name cannot satisfy the selected Slice trailer (142.34975ms)
+✔ unreadable Git history is blocking rather than a skipped scope check (143.81625ms)
+✔ valid prior archive obligations stay in the active audit (200.90325ms)
+✔ invalid prior archive cannot be hidden behind a valid selected active change (199.200208ms)
+✔ active/prior domain overlap is strict without requiring an extra strictness flag (202.832833ms)
+✔ qa-verify explicit prearchive selector invokes active trajectory and scoped acceptance (812.852458ms)
+✔ qa-verify default invocation never infers an active selector (722.891666ms)
+✔ gate-status explicit prearchive selector invokes active trajectory and scoped acceptance (1550.190084ms)
+✔ gate-status default invocation never infers an active selector (1439.79375ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9714.906416
+
+
+$ node tests/ci-release-mode.test.mjs
+PASS  PR → main, unarchived change: release hygiene FAILS on the PR
+PASS  PR → master, unarchived change: release hygiene FAILS on the PR
+PASS  PR → main, archived change with clean review: PASSES
+PASS  PR → main, archived change without review evidence: trajectory FAILS on the PR
+PASS  PR → main as CI checks it out (merge commit, full history), archived slice with trailer on an earlier commit: PASSES
+PASS  PR → feature branch (stacked PR), unarchived change: no release flag
+PASS  PR → main before the capability plan (Phases 0–2): no release flag
+PASS  PD-12: plan committed, then deleted (no changes, no phase record): release stays ON and traceability FAILS
+PASS  PD-12: plan AND Phase 4 record committed, then both deleted: release stays ON and traceability FAILS
+PASS  PD-12: shallow checkout after the plan was deleted (history unreadable): the CI release step FAILS closed
+PASS  PD-12: only a Phase 4 record was ever committed, then lowered to Phase 3 (no plan, no change): release stays ON
+PASS  PD-12: lower-case "**current phase:** phase 4" header raised then lowered: release stays ON (case-insensitive, like the tree check)
+PASS  PD-12: only an OpenSpec change was ever committed, then deleted (no plan, no phase record): release stays ON
+PASS  PD-12: Phase 4 claim buried under > 1 MiB of later handoff edits: release stays ON (bounded queries)
+PASS  PD-12: Phase 4 claim that exists only in a merge commit (evil merge), later lowered: release stays ON
+PASS  PD-12: a plan on an UNMERGED branch does not switch release mode on for PRs into main
+PASS  PD-12 guard: loose files under openspec/changes (archive/.gitkeep, README.md, archive/.DS_Store) never count: release stays OFF
+PASS  PD-12: not a git work tree: the CI release step FAILS closed
+PASS  push → main, unarchived change: still FAILS (unchanged behaviour)
+PASS  push → feature branch, unarchived change: no release flag (unchanged)
+
+Scope: 20 scenario(s)
+Result: PASS
+
+EXIT: 0
+
+$ node --test tests/pd5-trajectory.test.mjs
+PD-5 tested scripts/check-trajectory.mjs SHA256 8989afcbfeecf5a9c855c84e937b329fcade848fa73083c1e1d87a79fc83999d
+PD-5 tested scripts/hooks-pre-commit.mjs SHA256 fc4ccff5c2fec38c627729e70e66762032e60e89e4d974b4b4961f2d559edfda
+✔ PD-5 empty product default: NOT-EARNED on every surface, exit1 (51.227875ms)
+✔ PD-5 empty product --release: NOT-EARNED on every surface, exit1 (47.931ms)
+✔ PD-5 build-phase claim alone makes empty scope NOT-EARNED (48.632917ms)
+✔ PD-5 pre-build empty scope is visibly SKIP-pending, exit0 (47.181292ms)
+✔ PD-5 release never accepts pre-build empty scope (47.858208ms)
+✔ PD-5 nonempty clean archive with real Git Slice trailer earns release PASS (108.050416ms)
+✔ PD-5 release rejects nonempty unclean review (107.564042ms)
+✔ PD-5 release rejects nonempty missing trailer (107.688417ms)
+✔ PD-5 release rejects nonempty incomplete process (106.426625ms)
+✔ PD-5 --check-fresh rejects missing report even with clean earned archive (105.898667ms)
+✔ PD-5 --check-fresh rejects stale report even with clean earned archive (107.579208ms)
+✔ PD-5 local consumer accepts only exact empty NOT-EARNED exit1 and states limitation (40.175291ms)
+✔ PD-5 local consumer rejects malformed JSON (39.251041ms)
+✔ PD-5 local consumer rejects missing JSON (78.142209ms)
+✔ PD-5 local consumer rejects null audit (79.511791ms)
+✔ PD-5 local consumer rejects unknown stdout (38.938042ms)
+✔ PD-5 local consumer rejects no stdout verdict (38.83725ms)
+✔ PD-5 local consumer rejects contradictory final verdict (40.202541ms)
+✔ PD-5 local consumer rejects wrong producer (39.409666ms)
+✔ PD-5 local consumer rejects unknown JSON verdict (38.53325ms)
+✔ PD-5 local consumer rejects real failures (39.459292ms)
+✔ PD-5 local consumer rejects nonempty scope (38.418834ms)
+✔ PD-5 local consumer rejects scope overlaps (38.984875ms)
+✔ PD-5 local consumer rejects missing failure array (39.185875ms)
+✔ PD-5 local consumer rejects wrong exit code (39.64275ms)
+✔ PD-5 actual producer + local consumer retain empty debt while release stays blocked (92.474708ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1667.610708
+
+EXIT: 0
+
+$ node --test tests/pd16-acceptance.test.mjs
+✔ current slice evidence earns only 90 parts; all 215 method pairs and 120 scenario parts remain visible (261.56375ms)
+✔ scoped evidence never overwrites the global/release acceptance artifact (262.390208ms)
+✔ CONTROL global artifact audit still rejects missing later/full-MVP evidence (462.244375ms)
+✔ CONTROL global existence gate keeps its approved mechanisms and waivers (157.176958ms)
+✔ CLI fails closed: unknown selected change (158.969292ms)
+✔ CLI fails closed: future UI change remains unsupported (156.437917ms)
+✔ CLI fails closed: unknown flag (158.500292ms)
+✔ CLI fails closed: arbitrary ID escape hatch (158.522542ms)
+✔ CLI fails closed: duplicate selection (155.318333ms)
+✔ CLI fails closed: path traversal selection (161.79775ms)
+✔ CLI fails closed: release plus active selector (159.161333ms)
+✔ CLI fails closed: existence plus active selector (157.665708ms)
+✔ reviewed matrix rejects missing method binding (165.531084ms)
+✔ reviewed matrix rejects duplicate method binding (163.870542ms)
+✔ reviewed matrix rejects unknown method binding (161.552167ms)
+✔ reviewed matrix rejects missing scenario (162.854791ms)
+✔ reviewed matrix rejects duplicate scenario part (158.07775ms)
+✔ reviewed matrix rejects current scenario silently deferred (163.705542ms)
+✔ reviewed matrix rejects faked executed assertion (162.268125ms)
+✔ reviewed matrix rejects empty current scope (168.688125ms)
+✔ missing reviewed matrix cannot fall back to requirement ID traces (160.014458ms)
+✔ malformed reviewed matrix cannot fall back to a passing file-presence heuristic (158.834917ms)
+✔ source drift invalidates applicability: docs/requirements.md (171.542375ms)
+✔ source drift invalidates applicability: docs/mvp-capability-plan.md (168.786042ms)
+✔ source drift invalidates applicability: openspec/specs/app-shell/spec.md (167.545208ms)
+✔ source drift invalidates applicability: openspec/changes/add-content-foundation/specs/content-ingestion/spec.md (169.450458ms)
+✔ new baseline capability cannot disappear from the reviewed scope inventory (172.38275ms)
+✔ missing exact executed assertion source fails rather than accepting another @trace file (164.627416ms)
+✔ changed assertion source invalidates the historical execution binding (166.127292ms)
+✔ changed manual setup evidence cannot be treated as the reviewed transcript (184.391833ms)
+✔ missing manual source-free/setup evidence stays unearned (185.461791ms)
+✔ recorded current execution must remain fresh (203.614375ms)
+✔ an unmapped archive from any dependency branch fails closed (172.5855ms)
+✔ fresh failed later E2E evidence vetoes a not-due label and successful sibling HTML (248.880958ms)
+✔ a waiver cannot hide a known fresh failed later run (249.05375ms)
+✔ malformed supplied live vision verdict vetoes deferred vision evidence (252.845458ms)
+✔ unbound supplied met:true vision verdict cannot earn or hide acceptance (246.2745ms)
+✔ stale supplied vision verdict is never suppressed as later/not-due (250.497833ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7307.61575
+
+EXIT: 0
+
+$ npx eslint scripts/check-active-trajectory.mjs scripts/check-trajectory.mjs scripts/qa-verify.mjs scripts/gate-status.mjs
+
+EXIT: 0
+
+Source identities:
+{
+  "scripts/check-active-trajectory.mjs": "9fcdf446504727cc6ad03247740d385a0a4139a2eed45a31ddcedd41f0e2e663",
+  "scripts/check-trajectory.mjs": "8989afcbfeecf5a9c855c84e937b329fcade848fa73083c1e1d87a79fc83999d",
+  "scripts/qa-verify.mjs": "98e4e0fd5c2be3ee98e6200f1a61ef5e1904429c81b9fe7fdec9a0d97b4527c2",
+  "scripts/gate-status.mjs": "dc370f0b1b564315bd0b0c2a14cf0a4b00d1531eccb1688291d7aa9507332595",
+  "tests/pd5-active-trajectory.test.mjs": "a7cb04afad15d1176dc78b777b76f9cb3e843d9f3fb04439df2c4eee95c9b88a",
+  "tests/pd5-active-current-gate.test.mjs": "3050ec462bd39000c2d97b23529882faf56294b081831d3f271bfcd996a09340"
+}

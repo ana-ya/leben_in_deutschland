@@ -1,0 +1,102 @@
+✖ current slice evidence earns only 90 parts; all 215 method pairs and 120 scenario parts remain visible (176.142166ms)
+✖ scoped evidence never overwrites the global/release acceptance artifact (165.117916ms)
+✔ CONTROL global artifact audit still rejects missing later/full-MVP evidence (458.001708ms)
+✔ CONTROL global existence gate keeps its approved mechanisms and waivers (158.109084ms)
+✔ CLI fails closed: unknown selected change (163.191166ms)
+✔ CLI fails closed: future UI change remains unsupported (258.353584ms)
+✔ CLI fails closed: unknown flag (153.147583ms)
+✔ CLI fails closed: arbitrary ID escape hatch (155.241833ms)
+✔ CLI fails closed: duplicate selection (155.771917ms)
+✔ CLI fails closed: path traversal selection (154.82475ms)
+✔ CLI fails closed: release plus active selector (153.244541ms)
+✔ CLI fails closed: existence plus active selector (219.898084ms)
+✔ reviewed matrix rejects missing method binding (164.705875ms)
+✔ reviewed matrix rejects duplicate method binding (167.6965ms)
+✔ reviewed matrix rejects unknown method binding (157.746375ms)
+✔ reviewed matrix rejects missing scenario (156.310833ms)
+✔ reviewed matrix rejects duplicate scenario part (162.525584ms)
+✔ reviewed matrix rejects current scenario silently deferred (157.913459ms)
+✔ reviewed matrix rejects faked executed assertion (156.529667ms)
+✔ reviewed matrix rejects empty current scope (157.511375ms)
+✔ missing reviewed matrix cannot fall back to requirement ID traces (157.376542ms)
+✔ malformed reviewed matrix cannot fall back to a passing file-presence heuristic (154.190625ms)
+✔ source drift invalidates applicability: docs/requirements.md (156.693458ms)
+✔ source drift invalidates applicability: docs/mvp-capability-plan.md (154.921458ms)
+✔ source drift invalidates applicability: openspec/specs/app-shell/spec.md (161.817292ms)
+✔ source drift invalidates applicability: openspec/changes/add-content-foundation/specs/content-ingestion/spec.md (159.130875ms)
+✔ new baseline capability cannot disappear from the reviewed scope inventory (158.84025ms)
+✔ missing exact executed assertion source fails rather than accepting another @trace file (166.402167ms)
+✔ changed assertion source invalidates the historical execution binding (157.760709ms)
+✔ changed manual setup evidence cannot be treated as the reviewed transcript (161.328459ms)
+✔ missing manual source-free/setup evidence stays unearned (163.330375ms)
+✔ recorded current execution must remain fresh (161.785167ms)
+✔ an unmapped archive from any dependency branch fails closed (157.948208ms)
+✔ fresh failed later E2E evidence vetoes a not-due label and successful sibling HTML (160.75075ms)
+✔ a waiver cannot hide a known fresh failed later run (160.929708ms)
+✔ malformed supplied live vision verdict vetoes deferred vision evidence (162.354875ms)
+✔ unbound supplied met:true vision verdict cannot earn or hide acceptance (157.2345ms)
+✔ stale supplied vision verdict is never suppressed as later/not-due (160.975042ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 36
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6630.293167
+
+✖ failing tests:
+
+test at tests/pd16-acceptance.test.mjs:62:1
+✖ current slice evidence earns only 90 parts; all 215 method pairs and 120 scenario parts remain visible (176.142166ms)
+  AssertionError [ERR_ASSERTION]: Scope: 131 tagged requirement(s)
+  Scope: 0 current scenario part(s); 0 later part(s), 0 declared method pair(s)
+  Wrote trace/acceptance-add-content-foundation.json (separate from global/release evidence)
+  Result: FAIL
+  FAIL [slice-evidence] Archived obligations exist without a complete reviewed union; scoped audit refuses to omit them
+  
+  
+  1 !== 0
+  
+      at file://~/Work/leben_in_deutschland/tests/pd16-acceptance.test.mjs:64:10
+      at fixture (file://~/Work/leben_in_deutschland/tests/pd16-acceptance.test.mjs:56:5)
+      at TestContext.<anonymous> (file://~/Work/leben_in_deutschland/tests/pd16-acceptance.test.mjs:62:118)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.start (node:internal/test_runner/test:1003:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/pd16-acceptance.test.mjs:76:1
+✖ scoped evidence never overwrites the global/release acceptance artifact (165.117916ms)
+  AssertionError [ERR_ASSERTION]: Scope: 131 tagged requirement(s)
+  Scope: 0 current scenario part(s); 0 later part(s), 0 declared method pair(s)
+  Wrote trace/acceptance-add-content-foundation.json (separate from global/release evidence)
+  Result: FAIL
+  FAIL [slice-evidence] Archived obligations exist without a complete reviewed union; scoped audit refuses to omit them
+  
+  
+  1 !== 0
+  
+      at file://~/Work/leben_in_deutschland/tests/pd16-acceptance.test.mjs:80:10
+      at fixture (file://~/Work/leben_in_deutschland/tests/pd16-acceptance.test.mjs:56:5)
+      at TestContext.<anonymous> (file://~/Work/leben_in_deutschland/tests/pd16-acceptance.test.mjs:76:87)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

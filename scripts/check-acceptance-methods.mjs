@@ -532,6 +532,13 @@ function checkArtifact(id, method, spec) {
   };
 }
 
+// PD-16: opt-in, reviewed slice evidence stays separate from the global/release map.
+// Load only for selected scope so existing global consumers retain their behavior.
+if (argv.some((a) => a === "--change" || a.startsWith("--change="))) {
+  const { auditContentSlice } = await import("./check-acceptance-scope.mjs");
+  process.exit(auditContentSlice({ root, argv, mode, contracts, specFiles, tokens, maxAgeHours, productCode, resolveMechanism, checkArtifact, liveVision, failures }));
+}
+
 // ---------- run the audit ----------
 const entries = []; // { id, method, mechanism, artifact, status, problem? }
 for (const [id, c] of contracts) {

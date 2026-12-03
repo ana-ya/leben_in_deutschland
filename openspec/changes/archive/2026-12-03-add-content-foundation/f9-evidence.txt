@@ -1,0 +1,213 @@
+F9 split-word regression evidence — synthetic input only
+Date UTC: 2026-12-02T00:19:41.607126+00:00
+Test SHA-256 before implementation: ab5332b9ac29af689349a99b3bc3ebc1476069fa568bbecbd887b8b09f71c34b
+
+RED before production edits
+$ node_modules/.bin/vitest run --project unit lib/content/ingest/parse-catalogue.f9.test.ts
+Exit: 1
+
+ RUN  v5.1.2 ~/Work/leben_in_deutschland
+
+ ❯ |unit| lib/content/ingest/parse-catalogue.f9.test.ts (8 tests | 5 failed) 16ms
+   ❯ F9: same-line items split inside a word are joined without a space (4)
+     × two items with width and an x-gap of 0.02 pt join without a space ('Synthe' + 'tische …' → 'Synthetische …') 7ms
+     × an x-gap of 0 pt (items touch) joins without a space 1ms
+     × a slight overlap (negative x-gap from kerning) joins without a space 2ms
+     × the split-word rule also applies to the question text line 1ms
+   ❯ F9: a split option line matches its answer-PDF text (1)
+     × the correct option of G-010, printed as 'Synthe' + 'tische …' with a 0.02 pt gap, matches the answer PDF 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| lib/content/ingest/parse-catalogue.f9.test.ts > F9: same-line items split inside a word are joined without a space > two items with width and an x-gap of 0.02 pt join without a space ('Synthe' + 'tische …' → 'Synthetische …')
+AssertionError: expected 'Synthe tische Antwort G-010 B' to be 'Synthetische Antwort G-010 B' // Object.is equality
+
+Expected: "Synthetische Antwort G-010 B"
+Received: "Synthe tische Antwort G-010 B"
+
+ ❯ lib/content/ingest/parse-catalogue.f9.test.ts:64:20
+     62|     const r = optionText(doc, "B");
+     63|     expect(r.errors).toEqual([]);
+     64|     expect(r.text).toBe("Synthetische Antwort G-010 B");
+       |                    ^
+     65|   });
+     66|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |unit| lib/content/ingest/parse-catalogue.f9.test.ts > F9: same-line items split inside a word are joined without a space > an x-gap of 0 pt (items touch) joins without a space
+AssertionError: expected 'Synthe tische Antwort G-010 B' to be 'Synthetische Antwort G-010 B' // Object.is equality
+
+Expected: "Synthetische Antwort G-010 B"
+Received: "Synthe tische Antwort G-010 B"
+
+ ❯ lib/content/ingest/parse-catalogue.f9.test.ts:69:39
+     67|   it("an x-gap of 0 pt (items touch) joins without a space", () => {
+     68|     const { doc } = splitOption("B", "Synthe", "tische Antwort G-010 B…
+     69|     expect(optionText(doc, "B").text).toBe("Synthetische Antwort G-010…
+       |                                       ^
+     70|   });
+     71|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |unit| lib/content/ingest/parse-catalogue.f9.test.ts > F9: same-line items split inside a word are joined without a space > a slight overlap (negative x-gap from kerning) joins without a space
+AssertionError: expected 'Synthe tische Antwort G-010 B' to be 'Synthetische Antwort G-010 B' // Object.is equality
+
+Expected: "Synthetische Antwort G-010 B"
+Received: "Synthe tische Antwort G-010 B"
+
+ ❯ lib/content/ingest/parse-catalogue.f9.test.ts:74:39
+     72|   it("a slight overlap (negative x-gap from kerning) joins without a s…
+     73|     const { doc } = splitOption("B", "Synthe", "tische Antwort G-010 B…
+     74|     expect(optionText(doc, "B").text).toBe("Synthetische Antwort G-010…
+       |                                       ^
+     75|   });
+     76|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |unit| lib/content/ingest/parse-catalogue.f9.test.ts > F9: same-line items split inside a word are joined without a space > the split-word rule also applies to the question text line
+AssertionError: expected 'Synthetis che Frage G-010' to be 'Synthetische Frage G-010' // Object.is equality
+
+Expected: "Synthetische Frage G-010"
+Received: "Synthetis che Frage G-010"
+
+ ❯ lib/content/ingest/parse-catalogue.f9.test.ts:86:61
+     84|     page.items.splice(idx, 1, item("Synthetis", orig.x, orig.y, 45), i…
+     85|     const r = parseCatalogue(doc);
+     86|     expect(r.questions.find((q) => q.id === "G-010")?.text).toBe("Synt…
+       |                                                             ^
+     87|   });
+     88| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |unit| lib/content/ingest/parse-catalogue.f9.test.ts > F9: a split option line matches its answer-PDF text > the correct option of G-010, printed as 'Synthe' + 'tische …' with a 0.02 pt gap, matches the answer PDF
+AssertionError: expected [ 'G-010' ] to not include 'G-010'
+ ❯ lib/content/ingest/parse-catalogue.f9.test.ts:125:29
+    123|     expect(ans.entries.find((e) => e.id === "G-010")).toEqual({ id: "G…
+    124|     const m = matchAnswers(cat.questions, ans.entries);
+    125|     expect(m.unmatched).not.toContain("G-010");
+       |                             ^
+    126|     expect(m.matched.find((x) => x.id === "G-010")).toEqual({ id: "G-0…
+    127|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 3 passed (8)
+   Start at  01:19:41
+   Duration  150ms (import 32%, tests 32%, transform 28%, worker 7%)
+
+
+GREEN after F9 production edits
+$ node_modules/.bin/vitest run --project unit lib/content/ingest/parse-catalogue.f9.test.ts lib/content/ingest/parse-catalogue.test.ts lib/content/ingest/parse-catalogue.review.test.ts lib/content/ingest/match.test.ts lib/content/ingest/match.review.test.ts
+Exit: 0
+
+ RUN  v5.1.2 ~/Work/leben_in_deutschland
+
+
+ Test Files  3 passed (3)
+      Tests  39 passed (39)
+   Start at  01:20:14
+   Duration  212ms (transform 51%, tests 24%, import 20%, worker 5%)
+
+
+Test SHA-256 after implementation: ab5332b9ac29af689349a99b3bc3ebc1476069fa568bbecbd887b8b09f71c34b
+
+$ node_modules/.bin/vitest run --project unit lib/content/ingest/
+Exit: 0
+
+ RUN  v5.1.2 ~/Work/leben_in_deutschland
+
+
+ Test Files  13 passed (13)
+      Tests  158 passed (158)
+   Start at  01:20:26
+   Duration  419ms (tests 48%, import 32%, transform 14%, worker 5%)
+
+
+$ node_modules/.bin/eslint lib/content/ingest/join-text-items.ts lib/content/ingest/pdf-types.ts lib/content/ingest/parse-catalogue.ts scripts/content/pdf.ts
+Exit: 0
+
+$ node_modules/.bin/tsc --noEmit -p .
+Exit: 0
+
+F9 threshold refinement after local measurement (counts/geometry only): normal gap 2.724 pt / 12 pt = 0.227 em; inside-word gap 0.024 pt / 12 pt = 0.002 em. The original 0.25-em threshold removed two real word spaces. Added two synthetic normal-gap regressions; all original assertions retained.
+RED before threshold edit
+Test SHA-256: d818015b70437c5deeb35880befc4ddbf5882bc3b09bb2367038e1111ac9b70a
+$ node_modules/.bin/vitest run --project unit lib/content/ingest/parse-catalogue.f9.test.ts
+Exit: 1
+
+ RUN  v5.1.2 ~/Work/leben_in_deutschland
+
+ ❯ |unit| lib/content/ingest/parse-catalogue.f9.test.ts (10 tests | 2 failed) 15ms
+   ❯ F9: a normal word gap keeps the space (4)
+     × a measured normal word gap of 0.227 × font size keeps the space 3ms
+     × a gap of exactly 0.1 × font size keeps the space 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| lib/content/ingest/parse-catalogue.f9.test.ts > F9: a normal word gap keeps the space > a measured normal word gap of 0.227 × font size keeps the space
+AssertionError: expected 'SynthetischeAntwort G-010 B' to be 'Synthetische Antwort G-010 B' // Object.is equality
+
+Expected: "Synthetische Antwort G-010 B"
+Received: "SynthetischeAntwort G-010 B"
+
+ ❯ lib/content/ingest/parse-catalogue.f9.test.ts:93:39
+     91|   it("a measured normal word gap of 0.227 × font size keeps the space"…
+     92|     const { doc } = splitOption("B", "Synthetische", "Antwort G-010 B"…
+     93|     expect(optionText(doc, "B").text).toBe("Synthetische Antwort G-010…
+       |                                       ^
+     94|   });
+     95|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |unit| lib/content/ingest/parse-catalogue.f9.test.ts > F9: a normal word gap keeps the space > a gap of exactly 0.1 × font size keeps the space
+AssertionError: expected 'SynthetischeAntwort G-010 B' to be 'Synthetische Antwort G-010 B' // Object.is equality
+
+Expected: "Synthetische Antwort G-010 B"
+Received: "SynthetischeAntwort G-010 B"
+
+ ❯ lib/content/ingest/parse-catalogue.f9.test.ts:98:39
+     96|   it("a gap of exactly 0.1 × font size keeps the space", () => {
+     97|     const { doc } = splitOption("B", "Synthetische", "Antwort G-010 B"…
+     98|     expect(optionText(doc, "B").text).toBe("Synthetische Antwort G-010…
+       |                                       ^
+     99|   });
+    100|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 8 passed (10)
+   Start at  01:21:59
+   Duration  146ms (transform 45%, tests 26%, import 24%, worker 4%)
+
+
+GREEN after 0.1-em cutoff
+$ node_modules/.bin/vitest run --project unit lib/content/ingest/
+Exit: 0
+
+ RUN  v5.1.2 ~/Work/leben_in_deutschland
+
+
+ Test Files  13 passed (13)
+      Tests  160 passed (160)
+   Start at  01:22:10
+   Duration  552ms (tests 50%, import 27%, transform 18%, worker 5%)
+
+
+GREEN after 0.1-em cutoff
+$ node_modules/.bin/eslint lib/content/ingest/join-text-items.ts lib/content/ingest/pdf-types.ts lib/content/ingest/parse-catalogue.ts scripts/content/pdf.ts lib/content/ingest/parse-catalogue.f9.test.ts
+Exit: 0
+
+GREEN after 0.1-em cutoff
+$ node_modules/.bin/tsc --noEmit -p .
+Exit: 0
+
+Refined test SHA-256 after implementation: d818015b70437c5deeb35880befc4ddbf5882bc3b09bb2367038e1111ac9b70a

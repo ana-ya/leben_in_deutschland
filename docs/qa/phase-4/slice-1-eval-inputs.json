@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-02",
+  "cases": [
+    {
+      "id": "eval-content-missing-source-pdf",
+      "trace": [
+        "FR-84"
+      ],
+      "dimension": "error-clarity",
+      "capability": "content-ingestion",
+      "scenario": "`npm run content:ingest` on a fresh clone where the BAMF catalogue PDF has not been downloaded yet.",
+      "rubric": [
+        "CRITICAL: no stack trace, no driver/library internals, no JavaScript error object text",
+        "names the missing file by its file name",
+        "gives the public download URL",
+        "gives the exact target path where to place the file (docs/input/sources/<file>)",
+        "states that nothing was written (the dataset was not created or changed)",
+        "is short, blame-free and tells the developer the next step (download, place, re-run)"
+      ],
+      "output": "Missing source file: bamf-gesamtfragenkatalog-2025-05-07.pdf\n  Download it from: https://www.bamf.de/SharedDocs/Anlagen/DE/Integration/Einbuergerung/gesamtfragenkatalog-lebenindeutschland.pdf?__blob=publicationFile\n  Place it at:      docs/input/sources/bamf-gesamtfragenkatalog-2025-05-07.pdf\n  Then re-run:      npm run content:ingest\n  Nothing was written: the dataset was not created or changed (an existing one is left as it was)."
+    },
+    {
+      "id": "eval-content-hash-mismatch",
+      "trace": [
+        "FR-84"
+      ],
+      "dimension": "error-clarity",
+      "capability": "content-ingestion",
+      "scenario": "`npm run content:ingest` where the answer PDF on disk differs from the recorded version (SHA-256 mismatch).",
+      "rubric": [
+        "CRITICAL: no stack trace and no library internals",
+        "names the affected file",
+        "shows both the expected and the actual SHA-256 hash, clearly labelled",
+        "gives the next step: obtain the recorded version (where) and place it (where), or update the recorded hash deliberately",
+        "states that the existing dataset was left unchanged"
+      ],
+      "output": "Source file differs from the recorded version: lid-einbuergerung-fragen-und-antworten-2026-11-02.pdf\n  Expected SHA-256: dc464e525cc907a164e19318c6ac1983c4309605e865c7ed8d020b7a8de8a468\n  Actual SHA-256:   0000000000000000000000000000000000000000000000000000000000000000\n  Next step: obtain the recorded version from lid-einbuergerung.de and place it at docs/input/sources/lid-einbuergerung-fragen-und-antworten-2026-11-02.pdf, then re-run npm run content:ingest.\n  If the source has deliberately changed, update its sha256 in docs/input/sources/README.md in a reviewed change first.\n  Nothing was written: the dataset was not created or changed (an existing one is left as it was)."
+    },
+    {
+      "id": "eval-content-unresolved-answers",
+      "trace": [
+        "FR-89"
+      ],
+      "dimension": "error-clarity",
+      "capability": "content-ingestion",
+      "scenario": "`npm run content:ingest` where 2 answer-key entries did not match automatically and have no hand resolution.",
+      "rubric": [
+        "CRITICAL: contains no question, option or answer text — question IDs only",
+        "lists exactly the unresolved IDs (G-010, BY-05)",
+        "names the hand-resolution file path content/local/answer-resolutions.json",
+        "gives a format hint for a resolution entry (id plus a letter A-D)",
+        "states that nothing was written"
+      ],
+      "output": "2 answer-key entries did not match automatically and have no hand resolution:\n  G-010, BY-05\n  Add one entry per ID to content/local/answer-resolutions.json, with the correct option as a letter A–D, for example:\n    { \"id\": \"G-010\", \"correct\": \"<A, B, C or D>\" }\n  File format: { \"schemaVersion\": 1, \"resolutions\": [{ \"id\": \"<question ID>\", \"correct\": \"<A|B|C|D>\" }], \"imageDescriptions\": [{ \"image\": \"<image key>\", \"alt\": \"<German description>\" }] }\n  Verify each answer in the BAMF Online-Testcenter before adding it.\n  Nothing was written: the dataset was not created or changed (an existing one is left as it was)."
+    }
+  ]
+}

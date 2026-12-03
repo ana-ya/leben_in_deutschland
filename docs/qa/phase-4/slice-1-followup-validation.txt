@@ -1,0 +1,48 @@
+$ npm run lint
+
+> leben-in-deutschland@0.0.0 lint
+> eslint
+
+
+EXIT 0
+$ npm run typecheck
+
+> leben-in-deutschland@0.0.0 typecheck
+> tsc --noEmit
+
+
+EXIT 0
+$ npm run test:run
+
+> leben-in-deutschland@0.0.0 test:run
+> node scripts/run-tests.mjs unit
+
+Scope: 29 test file(s) in layer 'unit'
+
+ RUN  v5.1.2 ~/Work/leben_in_deutschland
+
+
+ Test Files  29 passed (29)
+      Tests  389 passed | 1 skipped (390)
+   Start at  12:49:22
+   Duration  2.61s (tests 74%, transform 14%, import 11%, worker 1%)
+
+
+EXIT 0
+$ npm run test:integration
+
+> leben-in-deutschland@0.0.0 test:integration
+> node scripts/run-tests.mjs integration
+
+Scope: 7 test file(s) in layer 'integration'
+
+ RUN  v5.1.2 ~/Work/leben_in_deutschland
+
+
+ Test Files  7 passed (7)
+      Tests  66 passed (66)
+   Start at  12:49:26
+   Duration  3.65s (tests 94%, transform 4%, import 3%)
+
+
+EXIT 0

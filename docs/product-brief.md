@@ -143,8 +143,8 @@ sources, the design system and the owner's answers make necessary:
   (33 questions, 60 minutes, optional untimed mode); immediate result with both pass marks and
   per-question review; basic progress tracking; persistence of question status and preferences.
 - Added because the sources require it: the answer key (third-party baseline); a question-to-topic
-  mapping; catalogue version and source attribution in an About section; the 21 catalogue
-  images with text alternatives.
+  mapping; catalogue version and source attribution in an About section; the 100 catalogue
+  images (43 image questions, including picture answer options) with text alternatives.
 - Added because the design system requires it: the untimed exam option (WCAG 2.2.1 as set by
   Klar); the in-app "not an official BAMF offering" note.
 - Added by the owner: README with content attribution, licensing information and BAMF
@@ -211,8 +211,11 @@ What the sources show (catalogue structure examined 2026-11-30; the answers them
   confidence/ambiguity flag, and flagged items are listed for the owner's review (FR-7, FR-82,
   Q-8). It is never presented as official BAMF data. The classification runs locally; only the
   result is committed, by question ID, with no question text.
-- **21 image questions** (5 general and 1 coat-of-arms question per Bundesland). Uncredited BAMF
-  images belong exclusively to BAMF. The owner decided to use them **locally**, with
+- **43 image questions with 100 images** (corrected 2026-12-01 by the slice 1 spike, COR-4; the
+  earlier figure of 21 was wrong). 24 questions show one question image (8 general, plus question
+  8 of every Bundesland); in 19 questions the four answer options are pictures, "Bild 1" to
+  "Bild 4" (3 general, plus question 1 of every Bundesland). Every image has its own German text
+  alternative (FR-4). Uncredited BAMF images belong exclusively to BAMF. The owner decided to use them **locally**, with
   attribution, in this non-commercial study project (FR-4). They are never committed.
 - **Reuse basis (owner):** local use only, non-commercial, study purpose; texts, answer key and
   images are used with content attribution, licensing information and a BAMF non-affiliation

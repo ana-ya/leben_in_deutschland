@@ -1,0 +1,13 @@
+{
+  "score": 100,
+  "pass": true,
+  "criteriaMet": [
+    "CRITICAL: no stack trace and no library internals — the full output consists of the affected source file, labelled hashes, recovery instructions, and the dataset-preservation statement.",
+    "names the affected file — \"Source file differs from the recorded version: lid-einbuergerung-fragen-und-antworten-2026-11-02.pdf\".",
+    "shows both the expected and the actual SHA-256 hash, clearly labelled — \"Expected SHA-256: dc464e525cc907a164e19318c6ac1983c4309605e865c7ed8d020b7a8de8a468\" and \"Actual SHA-256:   0000000000000000000000000000000000000000000000000000000000000000\".",
+    "gives the next step: obtain the recorded version (where) and place it (where), or update the recorded hash deliberately — \"obtain the recorded version from lid-einbuergerung.de and place it at docs/input/sources/lid-einbuergerung-fragen-und-antworten-2026-11-02.pdf, then re-run npm run content:ingest\"; the deliberate-change alternative says to \"update its sha256 in docs/input/sources/README.md in a reviewed change first\".",
+    "states that the existing dataset was left unchanged — \"Nothing was written: the dataset was not created or changed (an existing one is left as it was).\""
+  ],
+  "criteriaMissed": [],
+  "reasoning": "All five rubric criteria are directly evidenced in the supplied output, including the critical absence of stack traces and library internals. The affected filename and both hash labels make the mismatch identifiable, while the named source, exact destination path, rerun command, and reviewed-hash alternative give actionable recovery steps. The final sentence explicitly preserves the existing dataset, so the output merits 100 and a passing verdict."
+}

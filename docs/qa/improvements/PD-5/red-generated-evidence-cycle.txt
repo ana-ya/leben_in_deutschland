@@ -1,0 +1,12 @@
+PD-5 RED regression — generated evidence trailer inflation
+Command: node --test tests/pd5-trajectory.test.mjs
+Exit: 1 (26 passed, 1 failed)
+
+Failing assertion:
+  PD-5 generated trajectory evidence commits do not create a freshness cycle
+  expected trailerCommits 1, observed 2
+
+The fixture adds a commit carrying the required Slice trailer whose tracked
+files are only docs/qa/trajectory-report.md, trace/trajectory.json and
+trace/ledger.jsonl. The current producer counts that evidence-only commit.
+This is genuine RED evidence for the narrowly scoped freshness fix.

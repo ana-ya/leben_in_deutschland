@@ -1,0 +1,82 @@
+Quality baseline proposal — isolated proof (not GitHub CI, not a product test battery)
+Executed 2026-12-02T00:40:04.467694+00:00
+Existing factory-lock entries: 25; mismatches against normalized SHA-256: 0
+Proposed entries: 27; existing hashes changed: .github/workflows/ci.yml only
+CI old SHA-256: 6d96c2cfb39747bb33ab324b5653c8cf4d3fe2339f0a7a752c2e82ed4a8d75e9
+CI proposed SHA-256: a46d0bf61db98e8ebd5e6bb594a5abb797333a1dbf1484d7450f462c293ef94f
+quality/coverage-baseline.json SHA-256: 6d783e451df6eb5c14686017e8a7ea2f69d92597dd94f86c572673ab70e3f29a
+quality/eval-baseline.json SHA-256: 5184adf1ba8d867d80d78dc4ff57b880d364e251a78f9d2cae83c9e9e2a22e5a
+
+Green coverage measurement vs proposed baseline
+$ node scripts/check-coverage-ratchet.mjs
+Scope: 4 coverage metric(s)
+OK    lines 94.89% (baseline 94.89%)
+OK    statements 93.38% (baseline 93.38%)
+OK    functions 91.18% (baseline 91.18%)
+OK    branches 86.33% (baseline 86.33%)
+Result: PASS
+EXIT 0
+Expected exit 0: confirmed
+
+Green eval measurement vs proposed baseline
+$ node scripts/check-eval-ratchet.mjs
+Scope: 3 eval case(s)
+OK    error-clarity 100 (baseline 100)
+Result: PASS
+EXIT 0
+Expected exit 0: confirmed
+
+RED wiring observation: current ci.yml has no eval ratchet or qa:verify invocation. With valid coverage and eval=98, the only current ratchet step remains green; intended eval regression rejection is absent.
+
+Current workflow quality step with eval=98 (missing enforcement demonstrated)
+$ node scripts/check-coverage-ratchet.mjs
+Scope: 4 coverage metric(s)
+OK    lines 94.89% (baseline 94.89%)
+OK    statements 93.38% (baseline 93.38%)
+OK    functions 91.18% (baseline 91.18%)
+OK    branches 86.33% (baseline 86.33%)
+Result: PASS
+EXIT 0
+Expected exit 0: confirmed
+Current workflow wiring assertion: FAIL (required eval command absent). Proposed workflow wiring assertion: PASS (one unconditional step after coverage).
+
+RED fixture under proposed eval step: error-clarity 98 < baseline 100 minus tolerance 1
+$ node scripts/check-eval-ratchet.mjs
+Scope: 3 eval case(s)
+FAIL  eval ratchet: error-clarity dropped 100 -> 98
+Result: FAIL
+EXIT 1
+Expected exit 1: confirmed
+
+GREEN fixture under proposed eval step: restored recorded eval=100
+$ node scripts/check-eval-ratchet.mjs
+Scope: 3 eval case(s)
+OK    error-clarity 100 (baseline 100)
+Result: PASS
+EXIT 0
+Expected exit 0: confirmed
+
+RED coverage fixture: lines 94.0 < baseline 94.89 minus tolerance 0.1
+$ node scripts/check-coverage-ratchet.mjs
+Scope: 4 coverage metric(s)
+FAIL  coverage ratchet: lines dropped 94.89% -> 94%
+OK    statements 93.38% (baseline 93.38%)
+OK    functions 91.18% (baseline 91.18%)
+OK    branches 86.33% (baseline 86.33%)
+Result: FAIL
+EXIT 1
+Expected exit 1: confirmed
+
+GREEN coverage fixture: restored measured summary
+$ node scripts/check-coverage-ratchet.mjs
+Scope: 4 coverage metric(s)
+OK    lines 94.89% (baseline 94.89%)
+OK    statements 93.38% (baseline 93.38%)
+OK    functions 91.18% (baseline 91.18%)
+OK    branches 86.33% (baseline 86.33%)
+Result: PASS
+EXIT 0
+Expected exit 0: confirmed
+
+All commands ran in a throwaway directory using byte-identical copies of current checker scripts/baselines and synthetic modified summaries. No --update or --init-lock was executed. No repository CI, lock, baseline, checker or defect-status edit was applied.
+This proves present-score regression behavior and the proposed command path. It does not prove GitHub CI execution, eval freshness/completeness, absent-summary failure, dependency/build readiness, or slice acceptance.

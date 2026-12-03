@@ -1,0 +1,77 @@
+# PD-16 current evidence — retained counts-only command excerpts
+HEAD: 4187580c459a37804db1a472f84d03d6b1bb4511
+Captured: 2026-12-02T18:06:17+01:00
+Full temporary runner logs are not retained; excerpts omit timing/decorative output and paths.
+
+## readme-install
+Exit: 0
+Native prepare: git core.hooksPath set to .githooks; 452 packages installed; package-lock.json unchanged.
+Offline cached install; no fresh advisory audit asserted.
+
+## readme-ingest
+Exit: 0
+
+> leben-in-deutschland@0.0.0 content:ingest
+> node scripts/content/ingest.ts
+
+Sources verified: bamf-gesamtfragenkatalog-2025-05-07.pdf, lid-einbuergerung-fragen-und-antworten-2026-11-02.pdf (SHA-256 match).
+Dataset written to content/generated:
+  questions: 460 (general 300, Bundesland 16 × 10 = 160)
+  image questions: 43 (question images 24, picture-option questions 19)
+  image files: 100
+  image descriptions: 100 from the catalogue + 0 by hand = 100
+  answers: 460 matched automatically + 0 by hand = 460
+
+## readme-check
+Exit: 0
+
+> leben-in-deutschland@0.0.0 content:check
+> node scripts/content/check.ts
+
+content:check on content/generated: 25 of 25 checks without problems.
+word-for-word: pass — 460 questions and 1840 options compared against the page text stream of bamf-gesamtfragenkatalog-2025-05-07.pdf, 0 mismatches
+Report: docs/qa/content-check-report.md
+
+## fixture-lint
+Exit: 0
+0 errors, 1 warning: docs/qa/improvements/PD-15/run-regression.mjs unused root variable (existing).
+
+## fixture-unit-coverage
+Exit: 0
+Scope: 29 test file(s) in layer 'unit'
+ Test Files  28 passed | 1 skipped (29)
+      Tests  385 passed | 5 skipped (390)
+Statements   : 93.38% ( 1031/1104 )
+Branches     : 86.33% ( 651/754 )
+Functions    : 91.18% ( 207/227 )
+Lines        : 94.89% ( 799/842 )
+
+## fixture-content-check
+Exit: 0
+
+> leben-in-deutschland@0.0.0 content:check
+> node scripts/content/check.ts
+
+content:check on content/fixture: 25 of 25 checks without problems.
+word-for-word: not applicable (fixture): the synthetic fixture has no catalogue to compare against
+Report: docs/qa/content-check-report.md
+
+## ci-as-authored-lint
+Exit: 0
+CONTENT_DIR: unset
+CONTENT_LOCAL: unset
+No PDFs, generated data or local resolutions before and after.
+0 errors, 1 existing unused-root warning in PD15 proposal helper.
+
+## ci-as-authored-unit-coverage
+Exit: 0
+CONTENT_DIR: unset
+CONTENT_LOCAL: unset
+No PDFs, generated data or local resolutions before and after.
+Scope: 29 test file(s) in layer 'unit'
+ Test Files  28 passed | 1 skipped (29)
+      Tests  385 passed | 5 skipped (390)
+Statements   : 93.38% ( 1031/1104 )
+Branches     : 86.33% ( 651/754 )
+Functions    : 91.18% ( 207/227 )
+Lines        : 94.89% ( 799/842 )

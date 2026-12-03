@@ -1,0 +1,53 @@
+Spike evidence: task 1.4 (ADR-0004 go/no-go). Counts and question IDs only; no content text, no image data.
+Date: 2026-12-01 (Europe/Berlin). Run locally on the owner's machine; the spike script is git-ignored and not committed.
+Command:
+  node content/local/spike.mjs docs/input/sources/bamf-gesamtfragenkatalog-2025-05-07.pdf docs/input/sources/lid-einbuergerung-fragen-und-antworten-2026-11-02.pdf
+Every document opened with getDocumentProxy(data, { isEvalSupported: false[, fontExtraProperties: true] }).
+Image XObjects counted from the operator list (paintImageXObject, paintInlineImageXObject, paintImageMaskXObject),
+assigned to the nearest "Aufgabe N" heading above the image's top edge on the same page.
+
+--- output ---
+unpdf 2.2.3; bundled pdf.js 6.5.438; node v24.10.0
+
+ANSWER PDF (lid-einbuergerung-fragen-und-antworten-2026-11-02.pdf)
+pages: 43
+default options (fontExtraProperties:false): font name resolvable for 0 of 3591 non-empty items -> bold NOT detectable without fontExtraProperties
+with fontExtraProperties:true: font base names on all pages: NotoSans-Bold, NotoSans-Regular
+non-empty text items: bold 1916, regular 1675, unresolved 0
+questions segmented (bold number item in the left margin of either column): 460
+options per question histogram: 4:460
+bold options per question histogram: 1:460
+questions with exactly 4 options and exactly 1 bold option: 460
+options with mixed bold/regular continuation lines: 0
+bold position (of the exactly-one-bold questions): A 93, B 150, C 108, D 109
+
+CATALOGUE (bamf-gesamtfragenkatalog-2025-05-07.pdf)
+pages: 191
+page-header logo placements excluded (same XObject placement on all 191 pages): 1
+Land section order matches ISO list (BW..TH, alphabetical by German name): yes
+questions carrying >=1 non-logo image XObject: 43 (general 11, bundesland 32)
+XObjects per image question histogram: 1:24 4:19
+per question (ID: XObject count): G-021:4 G-055:1 G-070:1 G-130:1 G-176:1 G-181:1 G-187:1 G-209:4 G-216:1 G-226:4 G-235:1 BW-01:4 BW-08:1 BY-01:4 BY-08:1 BE-01:4 BE-08:1 BB-01:4 BB-08:1 HB-01:4 HB-08:1 HH-01:4 HH-08:1 HE-01:4 HE-08:1 MV-01:4 MV-08:1 NI-01:4 NI-08:1 NW-01:4 NW-08:1 RP-01:4 RP-08:1 SL-01:4 SL-08:1 SN-01:4 SN-08:1 ST-01:4 ST-08:1 SH-01:4 SH-08:1 TH-01:4 TH-08:1
+--- end output ---
+
+Observations (counts and IDs only):
+- Bold: detectable via the font PostScript name in page.commonObjs, but ONLY when the document is opened with
+  fontExtraProperties: true (without it the font object carries no name: 0 resolvable). ADR-0004's text omits this
+  option. With it: 460 questions segmented, every one with 4 options and exactly 1 bold option.
+  The answer PDF is two-column (option indent differs per column); the tick glyph was not needed.
+- Images: every catalogue page carries 1 page-header logo XObject at an identical placement (191 of 191 pages);
+  it must be excluded.
+- After excluding it, 43 questions carry images, not 21:
+  - 24 questions carry exactly 1 XObject: G-055 G-070 G-130 G-176 G-181 G-187 G-216 G-235 (8 general) plus <Land>-08 for all 16 Länder;
+  - 19 questions carry 4 XObjects, one per answer option (the options are picture references, not text):
+    G-021 G-209 G-226 (3 general) plus <Land>-01 for all 16 Länder.
+  - Total non-logo image XObjects: 24 x 1 + 19 x 4 = 100.
+- The sources README / design expectation ("21 image questions: 5 general + 1 per Land", Question.image?:{file, alt}
+  with 4 text options) does not match the catalogue.
+
+Verdict:
+- Bold detection: GO (requires fontExtraProperties: true).
+- One XObject per image question: NO-GO. 19 questions have 4 XObjects (image answer options); the image-question
+  count is 43 (8 + 3 general, 16 + 16 Land), not 21.
+Per task 1.4 and ADR-0004, ADR-0004 (and the data model / FR-4 image counts) must be amended and re-approved by the
+owner before the ingestion is built. Not amended here.

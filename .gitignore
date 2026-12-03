@@ -24,3 +24,7 @@ next-env.d.ts
 
 # Third-party source documents: not committed until reuse rights are confirmed (see docs/input/sources/README.md)
 docs/input/sources/*.pdf
+
+# Content dataset: generated locally from the git-ignored PDFs; never committed (FR-87, design D3)
+content/generated/
+content/local/

@@ -1,0 +1,13 @@
+{
+  "score": 100,
+  "pass": true,
+  "criteriaMet": [
+    "CRITICAL: contains no question, option or answer text — question IDs only. The output shows IDs and resolution-format placeholders without any question wording, option wording or answer content.",
+    "lists exactly the unresolved IDs (G-010, BY-05): \"G-010, BY-05\".",
+    "names the hand-resolution file path content/local/answer-resolutions.json: \"Add one entry per ID to content/local/answer-resolutions.json\".",
+    "gives a format hint for a resolution entry (id plus a letter A-D): \"with the correct option as a letter A–D\" and '{ \"id\": \"G-010\", \"correct\": \"<A, B, C or D>\" }'.",
+    "states that nothing was written: \"Nothing was written: the dataset was not created or changed (an existing one is left as it was).\""
+  ],
+  "criteriaMissed": [],
+  "reasoning": "All five rubric criteria are directly evidenced in the captured output, including the critical restriction against exposing question, option or answer text. The message lists the two unresolved IDs, supplies the exact resolution path and entry-format guidance, and explicitly states that no dataset was created or changed."
+}

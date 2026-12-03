@@ -1,0 +1,5 @@
+PD-15 GREEN evidence — current exit-code accounting
+Date: 2026-12-03 Europe/Berlin
+Command: node tests/pd15-recovery.test.mjs
+Result: PASS.
+The validator still recovers exactly 11 historical records and retains line-96 raw PASS. The process ratchet no longer reports a vacuous-pass failure for current exit=1 NOT-EARNED observations; it remains NOT-EARNED only because the process baseline is still the factory template. Current failure telemetry is preserved and no gate is waived.

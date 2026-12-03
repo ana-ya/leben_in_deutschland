@@ -30,6 +30,12 @@ import { readdirSync, readFileSync, statSync, existsSync, mkdirSync, writeFileSy
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 
+// PD-5: explicit prearchive scope has separate strict checks and separate artifacts.
+if (process.argv.slice(2).some(arg => arg === "--change" || arg.startsWith("--change="))) {
+  const { runActiveTrajectory } = await import("./check-active-trajectory.mjs");
+  process.exit(runActiveTrajectory(process.argv.slice(2)));
+}
+
 const root = process.cwd();
 const flags = new Set(process.argv.slice(2));
 const PATHS = {
@@ -40,6 +46,17 @@ const PATHS = {
 // lib/<domain>/ dirs that are conventionally shared — never flagged as a
 // cross-slice overlap.
 const SHARED_DOMAINS = new Set(["auth", "db", "shared", "ui", "utils", "common", "email"]);
+// A trajectory refresh is a generated-evidence commit, not a new slice
+// milestone.  Keep the required Slice trailer on that commit, but exclude it
+// from the historical trailer count so regenerating the report cannot make its
+// own freshness check stale.  The allowlist is deliberately exact: a commit
+// that also touches source, tests, specs, hand-authored docs, or any other
+// path remains a real trajectory event and still invalidates the report.
+const GENERATED_TRAJECTORY_FILES = new Set([
+  "docs/qa/trajectory-report.md",
+  "trace/trajectory.json",
+  "trace/ledger.jsonl",
+]);
 
 const failures = [];
 const warnings = [];
@@ -53,6 +70,22 @@ function git(args) {
   const r = spawnSync("git", args, { cwd: root, encoding: "utf8" });
   return { ok: r.status === 0, out: (r.stdout || "").trim() };
 }
+function trajectoryCommits(output) {
+  const commits = [];
+  let current = null;
+  for (const line of output.split("\n")) {
+    if (line.startsWith("commit ")) {
+      if (current) commits.push(current);
+      current = { hash: line.slice("commit ".length).trim(), files: [] };
+    } else if (current && line.trim()) {
+      current.files.push(line.trim().replaceAll("\\", "/"));
+    }
+  }
+  if (current) commits.push(current);
+  return commits;
+}
+const isGeneratedEvidenceOnly = (commit) =>
+  commit.files.length > 0 && commit.files.every((file) => GENERATED_TRAJECTORY_FILES.has(file));
 const isRepo = git(["rev-parse", "--is-inside-work-tree"]).ok;
 if (!isRepo) warn("git", "not a git work tree — trailer/scope checks skipped");
 
@@ -97,9 +130,9 @@ for (const slice of slices) {
     const { ok, out } = git(["log", "--all", `--grep=Slice: ${trailerName}`, "--name-only", "--pretty=format:commit %H"]);
     if (ok) {
       const files = new Set();
-      for (const line of out.split("\n")) {
-        if (line.startsWith("commit ")) trailerCommits += 1;
-        else if (line.trim()) files.add(line.trim());
+      for (const commit of trajectoryCommits(out)) {
+        if (!isGeneratedEvidenceOnly(commit)) trailerCommits += 1;
+        for (const file of commit.files) files.add(file);
       }
       for (const f of files) {
         const m = f.match(/^lib\/([^/]+)\//);
@@ -131,6 +164,22 @@ for (const [domain, owners] of domainToSlices) {
 
 if (slices.length === 0) warn("slices", "no archived slices found under openspec/changes/archive/ (nothing to audit yet)");
 
+// Empty archive scope never earns PASS. Product presence / a build-phase
+// claim makes it NOT-EARNED; before that it is visibly SKIP-pending.
+function hasProductCode(dir) {
+  if (!existsSync(join(root, dir))) return false;
+  return readdirSync(join(root, dir)).some((name) => {
+    if (name.startsWith(".") || name === "node_modules") return false;
+    const rel = join(dir, name);
+    return statSync(join(root, rel)).isDirectory() ? hasProductCode(rel)
+      : /\.(m?[jt]sx?|py|go|rs|java|rb|php|vue|svelte)$/.test(name) && !/\.(test|spec|eval)\./.test(name);
+  });
+}
+const claimedPhase = Number((read("docs/current-state.md") ?? "").match(/current phase[^0-9]*(\d+)/i)?.[1]);
+const postPhase = claimedPhase >= 4 || ["app", "src", "lib", "components", "pages", "server"].some(hasProductCode);
+const emptyResult = postPhase || flags.has("--release") ? "NOT-EARNED" : "SKIP-pending";
+const result = () => failures.length ? "FAIL" : slices.length ? "PASS" : emptyResult;
+
 // ---------- outputs ----------
 const ok = (b) => (b ? "yes" : "**no**");
 const report = `# Trajectory Report (generated - do not hand-edit)
@@ -141,7 +190,7 @@ It does NOT verify test-first ordering or test integrity (not derivable from
 one-commit-per-slice history) — those are graded by the trajectory-eval workflow.
 
 Scope: ${slices.length} archived slice(s).
-Result: ${failures.length === 0 ? "PASS" : `FAIL (${failures.length} failure${failures.length === 1 ? "" : "s"})`}${warnings.length ? `, ${warnings.length} warning(s)` : ""}
+Result: ${result()}${warnings.length ? `, ${warnings.length} warning(s)` : ""}
 
 | Slice | Review evidence | Trailer commits | design+tasks | lib domains touched |
 |---|---|---|---|---|
@@ -164,6 +213,7 @@ ${warnings.length ? warnings.map((w) => `- **${w.check}**: ${w.msg}`).join("\n")
 
 const trajectory = {
   generatedBy: "scripts/check-trajectory.mjs",
+  result: result(),
   slices: rows,
   overlaps,
   failures,
@@ -185,5 +235,5 @@ for (const w of warnings) console.warn(`WARN  [${w.check}] ${w.msg}`);
 for (const f of failures) console.error(`FAIL  [${f.check}] ${f.msg}`);
 console.log(`\nScope: ${slices.length} archived slice(s)`);
 if (!flags.has("--check-fresh")) console.log(`wrote ${PATHS.reportOut} and ${PATHS.jsonOut}`);
-console.log(`Result: ${failures.length ? "FAIL" : "PASS"}${warnings.length ? `, ${warnings.length} warning(s)` : ""}`);
-process.exit(failures.length ? 1 : 0);
+console.log(`Result: ${result()}${warnings.length ? `, ${warnings.length} warning(s)` : ""}`);
+process.exit(["FAIL", "NOT-EARNED"].includes(result()) ? 1 : 0);

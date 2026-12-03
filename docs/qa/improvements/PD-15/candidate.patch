@@ -1,0 +1,87 @@
+--- a/scripts/ledger-report.mjs
++++ b/scripts/ledger-report.mjs
+@@ -176,10 +176,32 @@
+ };
+ 
+ function computeMetrics(events, contracts, corrections) {
+-  // Vacuous passes: exit 0 on scope 0 while product code exists (the disease).
+-  const vacuous = events.filter(
+-    (e) => e.exitCode === 0 && e.scope_n === 0 && (e.meta?.productCode === true || e.meta?.notEarned === true),
++  // Keep the original detector observations; do not rewrite retained history.
++  const observations = events.filter(
++    (e) => e.scope_n === 0 && (e.meta?.productCode === true || e.meta?.notEarned === true),
+   );
++  const classify = (e) => {
++    const raw = e.meta?.rawResult;
++    const status = e.meta?.status;
++    // Contradictory or unknown metadata is unresolved, never a successful repair.
++    if (!["PASS", "FAIL", "NOT-EARNED", "SKIP-pending"].includes(raw)) return "ambiguous";
++    if (raw === "PASS") return "false-success";
++    if (e.result !== undefined && e.result !== raw) return "ambiguous";
++    // qa-verify intentionally promotes product-era SKIP to NOT-EARNED.
++    if (raw === "SKIP-pending" && status === "NOT-EARNED" && e.meta?.notEarned === true && e.exitCode === 0)
++      return "truthful-non-success";
++    if (raw !== status || e.meta?.notEarned !== (raw === "NOT-EARNED")) return "ambiguous";
++    if (raw === "FAIL" && e.exitCode === 0) return "ambiguous";
++    if (raw === "SKIP-pending" && e.exitCode !== 0) return "ambiguous";
++    if (![0, 1].includes(e.exitCode)) return "ambiguous";
++    return "truthful-non-success";
++  };
++  const classified = observations.map((e) => ({
++    ts: e.ts ?? null, check: e.check ?? null,
++    rawResult: e.meta?.rawResult ?? null, status: e.meta?.status ?? null,
++    classification: classify(e),
++  }));
++  const vacuous = observations.filter((e) => classify(e) !== "truthful-non-success");
+   const notEarned = events.filter((e) => e.event === "not-earned" || e.result === "NOT-EARNED" || e.meta?.notEarned === true);
+ 
+   // Per-class warning trend: first half vs second half of the event stream.
+@@ -286,6 +308,7 @@
+   const openCorrections = corrections.filter((c) => !validDisposition(c.disposition));
+ 
+   return {
++    zeroScopeObservations: { count: observations.length, events: classified },
+     vacuousPasses: { count: vacuous.length, events: vacuous.map((e) => ({ ts: e.ts ?? null, check: e.check ?? null })) },
+     warningsByClass,
+     notEarned: { count: notEarned.length },
+@@ -324,7 +347,7 @@
+     add(
+       "vacuous-pass",
+       "P0",
+-      `Exit-0 runs with scope_n=0 while product code exists: ${metrics.vacuousPasses.events.map((e) => `${e.check}@${e.ts}`).join(", ")}`,
++      `False-success or ambiguous zero-scope runs: ${metrics.vacuousPasses.events.map((e) => `${e.check}@${e.ts}`).join(", ")}`,
+       `vacuousPasses=${metrics.vacuousPasses.count}`,
+       "Render these NOT-EARNED (three-valued gate semantics); a check must never pass on an empty scope once product code exists.",
+     );
+@@ -379,7 +402,7 @@
+     exitCode = 0;
+   } else {
+     if (ledger.malformed) warnings.push(`${ledger.malformed} malformed ledger line(s) skipped`);
+-    if (metrics.vacuousPasses.count) warnings.push(`${metrics.vacuousPasses.count} vacuous pass(es) in the ledger (exit 0 on scope 0 with product code)`);
++    if (metrics.vacuousPasses.count) warnings.push(`${metrics.vacuousPasses.count} false-success or ambiguous zero-scope event(s) in the retained ledger`);
+     if (metrics.corrections.open) warnings.push(`${metrics.corrections.open} OPEN correction(s) undispositioned`);
+     if (metrics.claimDivergence.total) warnings.push(`claim divergence: ${metrics.claimDivergence.total} (declared methods without artifacts / divergence events)`);
+     result = "PASS";
+@@ -450,7 +473,7 @@
+         : "No product code detected yet — pre-build emptiness, reported as SKIP-pending (never as PASS).\n")
+     : `| Metric | Value |
+ |---|---|
+-| Vacuous passes (exit 0, scope 0, product code) | **${m.vacuousPasses.count}** ${m.vacuousPasses.count ? "⚠" : ""} |
++| False-success or ambiguous zero-scope events | **${m.vacuousPasses.count}** ${m.vacuousPasses.count ? "⚠" : ""} |
+ | NOT-EARNED events | ${m.notEarned.count} |
+ | Waivers (ledger + contracts) | ${m.waivers.total} |
+ | Claim divergence (events + unmet contracts) | ${m.claimDivergence.total} |
+--- a/scripts/qa-verify.mjs
++++ b/scripts/qa-verify.mjs
+@@ -329,7 +329,10 @@
+     exitCode: result.exitCode,
+     scope_n: scopeN,
+     durationMs: Date.now() - startedMs,
+-    meta: { status, productCode, notEarned: status === "NOT-EARNED" },
++    meta: {
++      status, productCode, notEarned: status === "NOT-EARNED",
++      rawResult: [...result.output.matchAll(/^Result:\s*(\S+)/gm)].pop()?.[1] ?? null,
++    },
+   });
+   if (status === "FAIL") {
+     console.error(`Command failed: ${entry.name}`);

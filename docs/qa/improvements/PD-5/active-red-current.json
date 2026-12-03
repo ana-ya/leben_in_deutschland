@@ -1,0 +1,18 @@
+{
+  "status": "EXECUTED_RED_NOT_IMPLEMENTED",
+  "executedAtUTC": "2026-12-02T19:31:00Z",
+  "command": "node --test --test-reporter=spec tests/pd5-active-trajectory.test.mjs",
+  "exitCode": 1,
+  "tests": 36,
+  "pass": 23,
+  "fail": 13,
+  "skipped": 0,
+  "testSha256": "a7cb04afad15d1176dc78b777b76f9cb3e843d9f3fb04439df2c4eee95c9b88a",
+  "producerSha256": "695996c3bc271facd65df8f174d6e8762944d8e111dd9a5c8fceac07ad7eb21d",
+  "evidence": "docs/qa/improvements/PD-5/active-red-current.txt",
+  "limits": [
+    "The active selector, separate artifacts and prearchive consumer are not implemented.",
+    "Default archive and release behavior remains the installed behavior.",
+    "The RED suite uses disposable synthetic repositories; no production hook is bypassed."
+  ]
+}

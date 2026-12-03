@@ -1,0 +1,46 @@
+✔ current slice evidence earns only 90 parts; all 215 method pairs and 120 scenario parts remain visible (272.273708ms)
+✔ scoped evidence never overwrites the global/release acceptance artifact (251.018333ms)
+✔ CONTROL global artifact audit still rejects missing later/full-MVP evidence (528.264542ms)
+✔ CONTROL global existence gate keeps its approved mechanisms and waivers (162.989916ms)
+✔ CLI fails closed: unknown selected change (157.567417ms)
+✔ CLI fails closed: future UI change remains unsupported (154.044459ms)
+✔ CLI fails closed: unknown flag (157.809792ms)
+✔ CLI fails closed: arbitrary ID escape hatch (153.385792ms)
+✔ CLI fails closed: duplicate selection (153.199541ms)
+✔ CLI fails closed: path traversal selection (156.02ms)
+✔ CLI fails closed: release plus active selector (150.570042ms)
+✔ CLI fails closed: existence plus active selector (151.90375ms)
+✔ reviewed matrix rejects missing method binding (159.614333ms)
+✔ reviewed matrix rejects duplicate method binding (160.669041ms)
+✔ reviewed matrix rejects unknown method binding (156.179792ms)
+✔ reviewed matrix rejects missing scenario (155.704917ms)
+✔ reviewed matrix rejects duplicate scenario part (161.439959ms)
+✔ reviewed matrix rejects current scenario silently deferred (156.454833ms)
+✔ reviewed matrix rejects faked executed assertion (160.303416ms)
+✔ reviewed matrix rejects empty current scope (158.01975ms)
+✔ missing reviewed matrix cannot fall back to requirement ID traces (152.799917ms)
+✔ malformed reviewed matrix cannot fall back to a passing file-presence heuristic (153.406208ms)
+✔ source drift invalidates applicability: docs/requirements.md (158.114916ms)
+✔ source drift invalidates applicability: docs/mvp-capability-plan.md (157.321875ms)
+✔ source drift invalidates applicability: openspec/specs/app-shell/spec.md (159.079458ms)
+✔ source drift invalidates applicability: openspec/changes/add-content-foundation/specs/content-ingestion/spec.md (156.282875ms)
+✔ new baseline capability cannot disappear from the reviewed scope inventory (162.531459ms)
+✔ missing exact executed assertion source fails rather than accepting another @trace file (162.679583ms)
+✔ changed assertion source invalidates the historical execution binding (166.42675ms)
+✔ changed manual setup evidence cannot be treated as the reviewed transcript (167.830208ms)
+✔ missing manual source-free/setup evidence stays unearned (174.45875ms)
+✔ recorded current execution must remain fresh (160.757125ms)
+✔ an unmapped archive from any dependency branch fails closed (159.5285ms)
+✔ fresh failed later E2E evidence vetoes a not-due label and successful sibling HTML (237.083458ms)
+✔ a waiver cannot hide a known fresh failed later run (234.579791ms)
+✔ malformed supplied live vision verdict vetoes deferred vision evidence (235.115833ms)
+✔ unbound supplied met:true vision verdict cannot earn or hide acceptance (236.990333ms)
+✔ stale supplied vision verdict is never suppressed as later/not-due (236.022792ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7086.053583

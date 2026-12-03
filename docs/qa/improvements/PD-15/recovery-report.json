@@ -1,0 +1,132 @@
+{
+  "schema": "PD-15 recovery report v1",
+  "approval": {
+    "approvalId": "PD15-OWNER-2026-12-03-ALL11",
+    "eventCount": 11
+  },
+  "recovered": [
+    {
+      "eventId": "sha256:06434068be6e2c79fcb107badefe0c81503feb5d8b43be6c1f320440c596b17d",
+      "ledgerLine": 26,
+      "family": "trajectory",
+      "disposition": "mechanism-repaired / ambiguity-retained",
+      "conditionsVerified": true,
+      "evidence": [
+        "docs/qa/improvements/PD-5/independent-review.md",
+        "docs/qa/improvements/PD-5/active-green-evidence.txt",
+        "tests/pd15-recovery.test.mjs"
+      ]
+    },
+    {
+      "eventId": "sha256:cf50b30ea3080279d471af6413c189790d256254c86b3b2306c57f51bba6aef1",
+      "ledgerLine": 32,
+      "family": "unit-tests",
+      "disposition": "mechanism-repaired / ambiguity-retained",
+      "conditionsVerified": true,
+      "evidence": [
+        "tests/pd15-recovery.test.mjs"
+      ]
+    },
+    {
+      "eventId": "sha256:d0c127c0d027b9b44e7d352a58416c5275efad4a4330d4742758be00aface994",
+      "ledgerLine": 33,
+      "family": "db-integration-tests",
+      "disposition": "mechanism-repaired / ambiguity-retained",
+      "conditionsVerified": true,
+      "evidence": [
+        "tests/pd15-recovery.test.mjs"
+      ]
+    },
+    {
+      "eventId": "sha256:87c9f87866e94620917bdf199f49cb66aa645095ed1737f3e3fdd74ff53b8da3",
+      "ledgerLine": 34,
+      "family": "browser-e2e-tests",
+      "disposition": "mechanism-repaired / ambiguity-retained",
+      "conditionsVerified": true,
+      "evidence": [
+        "tests/pd15-recovery.test.mjs"
+      ]
+    },
+    {
+      "eventId": "sha256:679884cf6774260bb6157e20e2d66ba3ed676bd7bba77fffe1c5a003ff7fcd7c",
+      "ledgerLine": 35,
+      "family": "eval-ratchet",
+      "disposition": "mechanism-repaired / ambiguity-retained",
+      "conditionsVerified": true,
+      "evidence": [
+        "tests/pd15-recovery.test.mjs"
+      ]
+    },
+    {
+      "eventId": "sha256:7e28e8bb1f6f5121953f6b21dc2ea8cc1b746f491e22510f7e987cded14637b4",
+      "ledgerLine": 58,
+      "family": "trajectory",
+      "disposition": "mechanism-repaired / ambiguity-retained",
+      "conditionsVerified": true,
+      "evidence": [
+        "docs/qa/improvements/PD-5/independent-review.md",
+        "docs/qa/improvements/PD-5/active-green-evidence.txt",
+        "tests/pd15-recovery.test.mjs"
+      ]
+    },
+    {
+      "eventId": "sha256:7f803285ccb5b47cccb454a595467bbdbcf249ee780753f24de857045ecce3e6",
+      "ledgerLine": 64,
+      "family": "unit-tests",
+      "disposition": "mechanism-repaired / ambiguity-retained",
+      "conditionsVerified": true,
+      "evidence": [
+        "tests/pd15-recovery.test.mjs"
+      ]
+    },
+    {
+      "eventId": "sha256:349797a651fafc295da6c6d53a61713185a476a23059abb24fe58a2d1175ad48",
+      "ledgerLine": 65,
+      "family": "db-integration-tests",
+      "disposition": "mechanism-repaired / ambiguity-retained",
+      "conditionsVerified": true,
+      "evidence": [
+        "tests/pd15-recovery.test.mjs"
+      ]
+    },
+    {
+      "eventId": "sha256:d315bf38bb3328b1943c7364a85d96d49d75108cd46996df1a07deab8bfa72bc",
+      "ledgerLine": 66,
+      "family": "browser-e2e-tests",
+      "disposition": "mechanism-repaired / ambiguity-retained",
+      "conditionsVerified": true,
+      "evidence": [
+        "tests/pd15-recovery.test.mjs"
+      ]
+    },
+    {
+      "eventId": "sha256:19b00eaaa5f7f5071e6119c46d15da3d08b09c38748a605a923313e665395d2e",
+      "ledgerLine": 67,
+      "family": "eval-ratchet",
+      "disposition": "mechanism-repaired / ambiguity-retained",
+      "conditionsVerified": true,
+      "evidence": [
+        "tests/pd15-recovery.test.mjs"
+      ]
+    },
+    {
+      "eventId": "sha256:0f7510bb09113e10790ad716bd3fe86d05c8df8322cb585549b2ce39ce70d93a",
+      "ledgerLine": 96,
+      "family": "trajectory",
+      "disposition": "mechanism-repaired / confirmed-incorrect-producer-pass-retained",
+      "conditionsVerified": true,
+      "evidence": [
+        "docs/qa/improvements/PD-5/independent-review.md",
+        "docs/qa/improvements/PD-5/active-green-evidence.txt",
+        "tests/pd15-recovery.test.mjs"
+      ]
+    }
+  ],
+  "summary": {
+    "effective": 11,
+    "unresolved": 0,
+    "historicalRecordsPreserved": true,
+    "rawPassRetained": true
+  },
+  "generatedAt": "2026-12-03T00:00:00+01:00"
+}

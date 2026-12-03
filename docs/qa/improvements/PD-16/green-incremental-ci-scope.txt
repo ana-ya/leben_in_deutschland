@@ -1,0 +1,20 @@
+PD-16 GREEN regression — incremental PR/release separation
+Commands:
+  node --test tests/pd16-acceptance.test.mjs tests/pd16-source-binding.test.mjs tests/pd16-ci-incremental.test.mjs
+  npx eslint scripts/check-trajectory.mjs scripts/check-acceptance-methods.mjs scripts/check-acceptance-scope.mjs tests/pd5-trajectory.test.mjs tests/pd16-acceptance.test.mjs tests/pd16-source-binding.test.mjs tests/pd16-ci-incremental.test.mjs
+  node scripts/check-acceptance-methods.mjs --mode=artifact --change add-content-foundation --incremental
+  node tests/ci-release-mode.test.mjs
+Exit: 0 for every command; 47 focused tests passed, 0 failed.
+
+The archived slice consumes the existing reviewed PD-16 matrix: 90 current
+scenario parts are checked, 30 later parts and all 215 method pairs remain
+visible. The workflow invokes that scope only on pull requests. Complete-MVP
+artifact mode is a separate push-to-main/master step. PD-1 release-mode and
+PD-12 fail-closed history protections remain in the gate regression suite.
+
+The post-archive baseline-source and manual-evidence hashes were refreshed to
+the current merged specs/workflow; historical evidence remains retained.
+
+Independent review correction: incremental mode now fails closed if any
+additional archived change lacks a represented reviewed PD-16 applicability
+union; it never treats design/tasks/review file presence as acceptance proof.

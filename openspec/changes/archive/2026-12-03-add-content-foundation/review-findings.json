@@ -1,0 +1,432 @@
+{
+  "change": "add-content-foundation",
+  "round": 3,
+  "date": "2026-12-03",
+  "reviewers": [
+    "code-reviewer",
+    "security-reviewer",
+    "spec-compliance-auditor",
+    "fresh slice1_final_review checker",
+    "fresh pd16_review_now checker"
+  ],
+  "blockers": 0,
+  "findings": [
+    {
+      "id": "F1",
+      "source": "code-reviewer",
+      "severity": "major",
+      "disposition": "fix",
+      "note": "NFR-34 comparison ignores line-break hyphenation on both sides (S1-11)",
+      "status": "fixed",
+      "evidence": "docs/qa/phase-4/slice-1-review-r2-correctness.md"
+    },
+    {
+      "id": "F2",
+      "source": "code-reviewer",
+      "severity": "major",
+      "disposition": "fix",
+      "note": "hyphen joining keeps the hyphen before conjunctions and for hyphenated compounds (S1-11)",
+      "status": "fixed",
+      "evidence": "docs/qa/phase-4/slice-1-review-r2-correctness.md"
+    },
+    {
+      "id": "F3",
+      "source": "code-reviewer",
+      "severity": "major",
+      "disposition": "fix",
+      "note": "continuation lines accepted only by gap/column; stray lines are parse errors by ID (S1-11)",
+      "status": "fixed",
+      "evidence": "docs/qa/phase-4/slice-1-review-r2-correctness.md"
+    },
+    {
+      "id": "F4",
+      "source": "code-reviewer",
+      "severity": "major",
+      "disposition": "fix",
+      "note": "answer parser asserts 460 entries in allQuestionIds order and 16 Land sections; duplicate/unknown IDs reported (S1-11)",
+      "status": "fixed",
+      "evidence": "docs/qa/phase-4/slice-1-review-r2-correctness.md"
+    },
+    {
+      "id": "F5",
+      "source": "code-reviewer",
+      "severity": "minor",
+      "disposition": "fix",
+      "note": "check report shows IDs/counts only (with SEC-9)",
+      "status": "fixed",
+      "evidence": "docs/qa/phase-4/slice-1-review-r2-correctness.md"
+    },
+    {
+      "id": "F6",
+      "source": "code-reviewer",
+      "severity": "minor",
+      "disposition": "fix",
+      "note": "parity test for guard normalize vs lib normalize",
+      "status": "fixed",
+      "evidence": "docs/qa/phase-4/slice-1-review-r2-correctness.md"
+    },
+    {
+      "id": "F7",
+      "source": "code-reviewer",
+      "severity": "minor",
+      "disposition": "fix",
+      "note": "one font-name error per page with a count",
+      "status": "fixed",
+      "evidence": "docs/qa/phase-4/slice-1-review-r2-correctness.md"
+    },
+    {
+      "id": "F8",
+      "source": "code-reviewer",
+      "severity": "minor",
+      "disposition": "fix",
+      "note": "fold typographic quotes/dashes and NFC for matching only; exactly-one-hit rule kept",
+      "status": "fixed",
+      "evidence": "docs/qa/phase-4/slice-1-review-r2-correctness.md"
+    },
+    {
+      "id": "F9",
+      "source": "code-reviewer",
+      "severity": "minor",
+      "disposition": "monitor",
+      "note": "low confidence; the real NFR-34 run after F1 shows whether item-split words occur; fix only if observed",
+      "status": "fixed",
+      "evidence": "docs/qa/phase-4/slice-1-review-r2-correctness.md"
+    },
+    {
+      "id": "F10",
+      "source": "code-reviewer",
+      "severity": "minor",
+      "disposition": "fix",
+      "note": "Stand pattern tolerates whitespace; message distinguishes layout change from wrong file",
+      "status": "fixed",
+      "evidence": "docs/qa/phase-4/slice-1-review-r2-correctness.md"
+    },
+    {
+      "id": "F11",
+      "source": "code-reviewer",
+      "severity": "nit",
+      "disposition": "fix",
+      "note": "shared CLI helpers; reuse verifySources",
+      "status": "fixed",
+      "evidence": "docs/qa/phase-4/slice-1-review-r2-correctness.md"
+    },
+    {
+      "id": "F12",
+      "source": "code-reviewer",
+      "severity": "nit",
+      "disposition": "fix",
+      "note": "engines node >=22.18",
+      "status": "fixed",
+      "evidence": "docs/qa/phase-4/slice-1-review-r2-correctness.md"
+    },
+    {
+      "id": "F13",
+      "source": "code-reviewer",
+      "severity": "nit",
+      "disposition": "fix",
+      "note": "generator ignores dotfiles",
+      "status": "fixed",
+      "evidence": "docs/qa/phase-4/slice-1-review-r2-correctness.md"
+    },
+    {
+      "id": "F14",
+      "source": "code-reviewer",
+      "severity": "nit",
+      "disposition": "monitor",
+      "note": "never silent (ingest stops and lists the image key); all 100 alts currently resolve",
+      "status": "monitor",
+      "evidence": "docs/qa/phase-4/slice-1-review-r2-correctness.md"
+    },
+    {
+      "id": "F15",
+      "source": "code-reviewer",
+      "severity": "nit",
+      "disposition": "fix",
+      "note": "pin zod exactly",
+      "status": "fixed",
+      "evidence": "docs/qa/phase-4/slice-1-review-r2-correctness.md"
+    },
+    {
+      "id": "SEC-1",
+      "source": "security-reviewer",
+      "severity": "major",
+      "disposition": "fix",
+      "note": "staged/tracked blobs checked against the two README-pinned PDF hashes (also in CI) and, when present, the generated image hashes (S1-12)",
+      "status": "fixed",
+      "evidence": "docs/qa/phase-4/slice-1-review-r2-security.md"
+    },
+    {
+      "id": "SEC-2",
+      "source": "security-reviewer",
+      "severity": "major",
+      "disposition": "fix",
+      "note": "proportionate normalisation (NFC, case-fold, quotes/dashes, escapes) and word-shingle matching; threshold chosen to avoid false positives (S1-12)",
+      "status": "fixed",
+      "evidence": "docs/qa/phase-4/slice-1-review-r2-security.md"
+    },
+    {
+      "id": "SEC-3",
+      "source": "security-reviewer",
+      "severity": "major",
+      "disposition": "fix",
+      "note": "answer-key leak detection above a pair-count threshold, path and count only (S1-12)",
+      "status": "fixed",
+      "evidence": "docs/qa/phase-4/slice-1-review-r2-security.md"
+    },
+    {
+      "id": "SEC-4",
+      "source": "security-reviewer",
+      "severity": "major",
+      "disposition": "fix",
+      "note": "absent dataset = visible skip; existing but corrupt/unreadable dataset fails closed (S1-13)",
+      "status": "fixed",
+      "evidence": "docs/qa/phase-4/slice-1-review-r2-security.md"
+    },
+    {
+      "id": "SEC-5",
+      "source": "security-reviewer",
+      "severity": "minor",
+      "disposition": "fix",
+      "note": "skipped files logged with reason and counted separately",
+      "status": "fixed",
+      "evidence": "docs/qa/phase-4/slice-1-review-r2-security.md"
+    },
+    {
+      "id": "SEC-6",
+      "source": "security-reviewer",
+      "severity": "minor",
+      "disposition": "fix",
+      "note": "content/ path rules case-insensitive",
+      "status": "fixed",
+      "evidence": "docs/qa/phase-4/slice-1-review-r2-security.md"
+    },
+    {
+      "id": "SEC-7",
+      "source": "security-reviewer",
+      "severity": "minor",
+      "disposition": "fix",
+      "note": "prepare script sets core.hooksPath; dataset-free checks run in CI; local-only scans documented",
+      "status": "fixed",
+      "evidence": "docs/qa/phase-4/slice-1-review-r2-security.md"
+    },
+    {
+      "id": "SEC-8",
+      "source": "security-reviewer",
+      "severity": "minor",
+      "disposition": "fix",
+      "note": "schema restricts image file names; no existence probe after a failed name check",
+      "status": "fixed",
+      "evidence": "docs/qa/phase-4/slice-1-review-r2-security.md"
+    },
+    {
+      "id": "SEC-9",
+      "source": "security-reviewer",
+      "severity": "nit",
+      "disposition": "fix",
+      "note": "labels printed only when they match the ID schema (with F5)",
+      "status": "fixed",
+      "evidence": "docs/qa/phase-4/slice-1-review-r2-security.md"
+    },
+    {
+      "id": "SEC-10",
+      "source": "security-reviewer",
+      "severity": "nit",
+      "disposition": "fix",
+      "note": "pre-existing shell interpolation in hooks-pre-commit.mjs replaced by execFileSync (file is not integrity-locked)",
+      "status": "fixed",
+      "evidence": "docs/qa/phase-4/slice-1-review-r2-security.md"
+    },
+    {
+      "id": "CF-01",
+      "source": "spec-compliance-auditor",
+      "severity": "major",
+      "disposition": "amend",
+      "note": "measured counts reconciled in FR-3, FR-89, A-24, spec delta, design D5, task 6.10 (S1-15, COR-5)",
+      "status": "amended",
+      "evidence": "docs/qa/phase-4/slice-1-review-r2-spec.md"
+    },
+    {
+      "id": "CF-02",
+      "source": "spec-compliance-auditor",
+      "severity": "minor",
+      "disposition": "fix",
+      "note": "deterministic numeric-answer rule with ambiguity regression tests (S1-14)",
+      "status": "fixed",
+      "evidence": "docs/qa/phase-4/slice-1-review-r2-spec.md"
+    },
+    {
+      "id": "CF-03",
+      "source": "spec-compliance-auditor",
+      "severity": "major",
+      "disposition": "fix",
+      "note": "terminal prints mismatch ID and position; end-to-end check test",
+      "status": "fixed",
+      "evidence": "docs/qa/phase-4/slice-1-review-r2-spec.md"
+    },
+    {
+      "id": "CF-04",
+      "source": "spec-compliance-auditor",
+      "severity": "major",
+      "disposition": "fix",
+      "note": "same as SEC-1",
+      "status": "fixed",
+      "evidence": "docs/qa/phase-4/slice-1-review-r2-spec.md"
+    },
+    {
+      "id": "CF-05",
+      "source": "spec-compliance-auditor",
+      "severity": "minor",
+      "disposition": "amend",
+      "note": "scenarios state the 20-character floor (OD-3)",
+      "status": "amended",
+      "evidence": "docs/qa/phase-4/slice-1-review-r2-spec.md"
+    },
+    {
+      "id": "CF-06",
+      "source": "spec-compliance-auditor",
+      "severity": "minor",
+      "disposition": "fix",
+      "note": "hand description overriding a catalogue description is an error (consistent with OD-5)",
+      "status": "fixed",
+      "evidence": "docs/qa/phase-4/slice-1-review-r2-spec.md"
+    },
+    {
+      "id": "CF-07",
+      "source": "spec-compliance-auditor",
+      "severity": "minor",
+      "disposition": "defer",
+      "note": "slice 2 points CI build/e2e at the fixture; recorded as a slice 2 task; scenario marked partial",
+      "status": "deferred",
+      "evidence": "docs/qa/phase-4/slice-1-review-r2-spec.md"
+    },
+    {
+      "id": "CF-08",
+      "source": "spec-compliance-auditor",
+      "severity": "minor",
+      "disposition": "fix",
+      "note": "README setup step for the root mapping; 3.12 stays an archive precondition",
+      "status": "fixed",
+      "evidence": "docs/qa/phase-4/slice-1-review-r2-spec.md"
+    },
+    {
+      "id": "CF-09",
+      "source": "spec-compliance-auditor",
+      "severity": "minor",
+      "disposition": "fix",
+      "note": "whole-token matching for options shorter than 3 characters",
+      "status": "fixed",
+      "evidence": "docs/qa/phase-4/slice-1-review-r2-spec.md"
+    },
+    {
+      "id": "CF-10",
+      "source": "spec-compliance-auditor",
+      "severity": "nit",
+      "disposition": "fix",
+      "note": "integration case leaves 2 IDs unresolved",
+      "status": "fixed",
+      "evidence": "docs/qa/phase-4/slice-1-review-r2-spec.md"
+    },
+    {
+      "id": "CF-11",
+      "source": "spec-compliance-auditor",
+      "severity": "nit",
+      "disposition": "fix",
+      "note": "current-state.md updated (task 5.4)",
+      "status": "fixed",
+      "evidence": "docs/qa/phase-4/slice-1-review-r2-spec.md"
+    },
+    {
+      "id": "PB-1",
+      "source": "fresh pd16_review_now checker",
+      "severity": "major",
+      "disposition": "fix",
+      "status": "fixed",
+      "note": "PD-15 recovery test hardcodes missing-baseline result and fails after earned baseline update.",
+      "evidence": "docs/qa/phase-4/slice-1-prearchive-independent-review.md"
+    }
+  ],
+  "generatedBy": "review-gate (Codex orchestration; independent reviewer agents)",
+  "scope": "add-content-foundation",
+  "baseRef": "6ae2f7e",
+  "headRef": "1c4843b + current validated tree",
+  "generatedAt": "2026-12-02T23:47:52.576Z",
+  "reviewBinding": {
+    "generatedAt": "2026-12-02T23:47:52.576Z",
+    "maker": "Codex implementation session",
+    "reviewer": "fresh pd16_review_now checker",
+    "sources": {
+      "openspec/changes/add-content-foundation/design.md": "9732f0ff52ace52872cd96ebb401311ce69da73a91cf4b3a5585c9d5adc6319a",
+      "openspec/changes/add-content-foundation/tasks.md": "cf58c537c6a814c8b73a0fb995c2aed6d748303e30acc09fe603934cefa79928",
+      "tests/pd15-recovery.test.mjs": "2f43c3bdce69701548b6916e310c3c69c4278c65a72cd33526227b559ee4c2bb"
+    },
+    "reports": [
+      {
+        "path": "docs/qa/phase-4/slice-1-prearchive-independent-review.md",
+        "sha256": "6613899e2afc9ebe2575ebb3185213b984181945b7864ca86de92fba62a4e123"
+      }
+    ],
+    "lifecycleTasks": [
+      {
+        "id": "6.12",
+        "kind": "archive"
+      },
+      {
+        "id": "6.13",
+        "kind": "post-archive"
+      }
+    ]
+  },
+  "dimensions": {
+    "correctness": {
+      "confirmed": 0,
+      "contested": 0,
+      "rejected": 0
+    },
+    "security": {
+      "confirmed": 0,
+      "contested": 0,
+      "rejected": 0
+    },
+    "spec-compliance": {
+      "confirmed": 0,
+      "contested": 0,
+      "rejected": 0
+    },
+    "visual": {
+      "confirmed": 0,
+      "contested": 0,
+      "rejected": 0
+    },
+    "process": {
+      "confirmed": 3,
+      "contested": 0,
+      "rejected": 0
+    }
+  },
+  "historicalConfirmedTitles": [
+    "PD-5: trajectory emits PASS over zero archive scope",
+    "PD-15: process accounting cannot safely distinguish historical ambiguity from current false success",
+    "PD-16: G4 lacks approved current-slice method/scenario applicability"
+  ],
+  "confirmedTitles": [],
+  "clean": true,
+  "blockerEvidence": [
+    "docs/qa/phase-4/slice-1-g4-classification.md",
+    "docs/qa/phase-4/slice-1-g4-history.md",
+    "docs/qa/improvements/PD-5/proposal.md",
+    "docs/qa/improvements/PD-15/proposal.md",
+    "docs/qa/improvements/PD-16/proposal.md"
+  ],
+  "round2Reports": [
+    "docs/qa/phase-4/slice-1-review-r2-correctness.md",
+    "docs/qa/phase-4/slice-1-review-r2-security.md",
+    "docs/qa/phase-4/slice-1-review-r2-spec.md"
+  ],
+  "round2FixEvidence": [
+    "openspec/changes/add-content-foundation/red-evidence-r2.txt",
+    "openspec/changes/add-content-foundation/green-evidence-r2.txt",
+    "openspec/changes/add-content-foundation/guard-r2-evidence.txt"
+  ],
+  "notes": "Historical round2 findings and process-defect titles are preserved. Round 3 independently verified PD-5 active trajectory, PD-15 accounting recovery, PD-16 scoped acceptance, recording non-applicability for this data-only slice, and authorized webpack builds. Global/release obligations remain strict and later-slice owned.",
+  "milestoneReview": "docs/qa/phase-4/slice-1-milestone-review.md"
+}

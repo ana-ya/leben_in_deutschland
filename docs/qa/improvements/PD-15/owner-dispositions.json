@@ -1,0 +1,20 @@
+{
+  "schema": "PD-15 consolidated owner approval v1",
+  "approvalId": "PD15-OWNER-2026-12-03-ALL11",
+  "approvedBy": "owner",
+  "approvedAt": "2026-12-03T00:00:00+01:00",
+  "condition": "effective only when check-pd15-recovery.mjs verifies every exact event and family condition",
+  "events": [
+    {"eventId":"sha256:06434068be6e2c79fcb107badefe0c81503feb5d8b43be6c1f320440c596b17d","disposition":"mechanism-repaired / ambiguity-retained"},
+    {"eventId":"sha256:cf50b30ea3080279d471af6413c189790d256254c86b3b2306c57f51bba6aef1","disposition":"mechanism-repaired / ambiguity-retained"},
+    {"eventId":"sha256:d0c127c0d027b9b44e7d352a58416c5275efad4a4330d4742758be00aface994","disposition":"mechanism-repaired / ambiguity-retained"},
+    {"eventId":"sha256:87c9f87866e94620917bdf199f49cb66aa645095ed1737f3e3fdd74ff53b8da3","disposition":"mechanism-repaired / ambiguity-retained"},
+    {"eventId":"sha256:679884cf6774260bb6157e20e2d66ba3ed676bd7bba77fffe1c5a003ff7fcd7c","disposition":"mechanism-repaired / ambiguity-retained"},
+    {"eventId":"sha256:7e28e8bb1f6f5121953f6b21dc2ea8cc1b746f491e22510f7e987cded14637b4","disposition":"mechanism-repaired / ambiguity-retained"},
+    {"eventId":"sha256:7f803285ccb5b47cccb454a595467bbdbcf249ee780753f24de857045ecce3e6","disposition":"mechanism-repaired / ambiguity-retained"},
+    {"eventId":"sha256:349797a651fafc295da6c6d53a61713185a476a23059abb24fe58a2d1175ad48","disposition":"mechanism-repaired / ambiguity-retained"},
+    {"eventId":"sha256:d315bf38bb3328b1943c7364a85d96d49d75108cd46996df1a07deab8bfa72bc","disposition":"mechanism-repaired / ambiguity-retained"},
+    {"eventId":"sha256:19b00eaaa5f7f5071e6119c46d15da3d08b09c38748a605a923313e665395d2e","disposition":"mechanism-repaired / ambiguity-retained"},
+    {"eventId":"sha256:0f7510bb09113e10790ad716bd3fe86d05c8df8322cb585549b2ce39ce70d93a","disposition":"mechanism-repaired / confirmed-incorrect-producer-pass-retained"}
+  ]
+}

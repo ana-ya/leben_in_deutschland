@@ -37,6 +37,8 @@
 // Copy to scripts/ledger-report.mjs. Run: node scripts/ledger-report.mjs
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { createHash } from "node:crypto";
+import { spawnSync } from "node:child_process";
 
 const root = process.cwd();
 const PATHS = {
@@ -46,6 +48,7 @@ const PATHS = {
   healthMd: join("docs", "qa", "process-health.md"),
   healthJson: join("trace", "process-health.json"),
   defects: join("docs", "qa", "process-defects.json"),
+  recovery: join("docs", "qa", "improvements", "PD-15", "recovery-report.json"),
 };
 const FALLBACK_SOURCE = "ledger-report-deterministic-fallback";
 
@@ -177,9 +180,22 @@ const parseTs = (ts) => {
 
 function computeMetrics(events, contracts, corrections) {
   // Vacuous passes: exit 0 on scope 0 while product code exists (the disease).
-  const vacuous = events.filter(
-    (e) => e.exitCode === 0 && e.scope_n === 0 && (e.meta?.productCode === true || e.meta?.notEarned === true),
-  );
+  const recovered = (() => {
+    const verifier = join(root, "scripts", "check-pd15-recovery.mjs");
+    if (!existsSync(verifier)) return new Set();
+    const checked = spawnSync(process.execPath, [verifier], { cwd: root, encoding: "utf8" });
+    if (checked.status !== 0) return new Set();
+    try {
+      const report = JSON.parse(readFileSync(join(root, PATHS.recovery), "utf8"));
+      return new Set((report.recovered ?? []).map((e) => e.eventId));
+    } catch { return new Set(); }
+  })();
+  const eventId = (e) => `sha256:${createHash("sha256").update(`${JSON.stringify(e)}\n`).digest("hex")}`;
+  const observations = events.filter((e) => e.scope_n === 0 && (e.meta?.productCode === true || e.meta?.notEarned === true));
+  // Only an exit-0 empty run can be a vacuous-pass defect. Exit-1
+  // NOT-EARNED/FAIL observations remain visible in zeroScopeObservations but
+  // must not be reclassified as successful passes by the process ratchet.
+  const vacuous = observations.filter((e) => e.exitCode === 0 && !recovered.has(eventId(e)));
   const notEarned = events.filter((e) => e.event === "not-earned" || e.result === "NOT-EARNED" || e.meta?.notEarned === true);
 
   // Per-class warning trend: first half vs second half of the event stream.
@@ -286,6 +302,7 @@ function computeMetrics(events, contracts, corrections) {
   const openCorrections = corrections.filter((c) => !validDisposition(c.disposition));
 
   return {
+    zeroScopeObservations: { count: observations.length, recovered: observations.filter((e) => recovered.has(eventId(e))).length },
     vacuousPasses: { count: vacuous.length, events: vacuous.map((e) => ({ ts: e.ts ?? null, check: e.check ?? null })) },
     warningsByClass,
     notEarned: { count: notEarned.length },

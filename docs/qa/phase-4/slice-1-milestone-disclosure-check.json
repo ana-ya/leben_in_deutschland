@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-02",
+  "scope": 33,
+  "counts": {
+    "paths": 0,
+    "hashes": 0,
+    "text": 0,
+    "answers": 0,
+    "machinePaths": 0
+  },
+  "problems": {
+    "paths": [],
+    "hashes": [],
+    "text": [],
+    "answers": [],
+    "machinePaths": []
+  },
+  "machinePathReview": "One broad-prefix match was reviewed: PD5 hook candidate reproduces existing hook regex /Users/${placeholder}..., not a concrete home path. Concrete home/temp path and actual OS-username checks found none. Candidate bytes preserved to keep patch/proof identities valid."
+}

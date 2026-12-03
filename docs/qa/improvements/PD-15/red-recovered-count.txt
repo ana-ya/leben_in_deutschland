@@ -1,0 +1,5 @@
+PD-15 RED evidence — recovered-count semantics
+Date: 2026-12-03 Europe/Berlin
+Command: node tests/pd15-recovery.test.mjs
+Expected: FAIL before the reporting correction.
+Required invariant: zeroScopeObservations.recovered counts only exact verified historical event IDs; current exit-1 NOT-EARNED observations remain unresolved, not recovered.

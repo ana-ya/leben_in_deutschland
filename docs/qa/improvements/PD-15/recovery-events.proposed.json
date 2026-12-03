@@ -1,0 +1,722 @@
+{
+  "schema": "PD-15 recovery proposal v1 (not installed)",
+  "status": "proposal-only; no historical dispositions applied",
+  "snapshot": {
+    "path": "docs/qa/improvements/PD-15/recovery-ledger.snapshot.jsonl",
+    "sha256": "f32aaee6c836dd151b90d2338c242e1c161b5b43cff235cf6acb950989bc14d9",
+    "bytes": 57117
+  },
+  "retainedReport": {
+    "source": "d24e4e9:docs/qa/automated-verification-latest.md",
+    "gitBlob": "9a4ec11091ca8b29a50892503442d099c2b0dd54",
+    "sha256": "c7b1297702dc2b1b811c58ed1f0d4dee434ccff1c1d6a1f8bd2c5bb93036011e",
+    "path": "docs/qa/improvements/PD-15/recovery-retained-2026-11-30-battery.md"
+  },
+  "closurePolicy": "Every event remains pending; require exact unique raw-line fingerprint, approved implemented mechanism commit, independent test-source identities + outputs, and owner-reviewed event-specific closure. No timestamp cutoff, count floor, waiver, inferred historical stdout, or product acceptance.",
+  "events": [
+    {
+      "eventId": "sha256:06434068be6e2c79fcb107badefe0c81503feb5d8b43be6c1f320440c596b17d",
+      "ledgerLine": 26,
+      "lineHashContract": "SHA256 original UTF-8 bytes including LF",
+      "rawLine": "{\"ts\":\"2026-11-30T09:52:16.416Z\",\"event\":\"check-run\",\"check\":\"trajectory\",\"exitCode\":0,\"failures\":null,\"warnings\":null,\"warningsByClass\":{},\"scope_n\":0,\"phase\":\"0\",\"gitHead\":\"83dfd78dc2b6e04ca99a107829121e87fc38aea5\",\"dirty\":true,\"durationMs\":53,\"meta\":{\"status\":\"NOT-EARNED\",\"productCode\":true,\"notEarned\":true}}\n",
+      "recorded": {
+        "ts": "2026-11-30T09:52:16.416Z",
+        "event": "check-run",
+        "check": "trajectory",
+        "exitCode": 0,
+        "failures": null,
+        "warnings": null,
+        "warningsByClass": {},
+        "scope_n": 0,
+        "phase": "0",
+        "gitHead": "83dfd78dc2b6e04ca99a107829121e87fc38aea5",
+        "dirty": true,
+        "durationMs": 53,
+        "meta": {
+          "status": "NOT-EARNED",
+          "productCode": true,
+          "notEarned": true
+        }
+      },
+      "batteryCorrelation": {
+        "strength": "nearest subsequent battery-run with identical gitHead/phase; no invocation identifier, not cryptographic linkage",
+        "line": 40,
+        "sha256": "909574d3abd54660ce357a004cbceaba03e46c95482e7e92879f6f779a31866b",
+        "rawLine": "{\"ts\":\"2026-11-30T09:52:24.796Z\",\"event\":\"battery-run\",\"check\":\"qa-verify\",\"exitCode\":1,\"failures\":null,\"warnings\":null,\"warningsByClass\":{},\"scope_n\":15,\"phase\":\"0\",\"gitHead\":\"83dfd78dc2b6e04ca99a107829121e87fc38aea5\",\"dirty\":true,\"durationMs\":8498,\"meta\":{\"overall\":\"NOT-EARNED (9 member(s) unearned)\",\"productCode\":true,\"unearned\":9,\"missing\":0}}\n",
+        "recorded": {
+          "ts": "2026-11-30T09:52:24.796Z",
+          "event": "battery-run",
+          "check": "qa-verify",
+          "exitCode": 1,
+          "failures": null,
+          "warnings": null,
+          "warningsByClass": {},
+          "scope_n": 15,
+          "phase": "0",
+          "gitHead": "83dfd78dc2b6e04ca99a107829121e87fc38aea5",
+          "dirty": true,
+          "durationMs": 8498,
+          "meta": {
+            "overall": "NOT-EARNED (9 member(s) unearned)",
+            "productCode": true,
+            "unearned": 9,
+            "missing": 0
+          }
+        }
+      },
+      "historicalFinding": "wrapper recorded NOT-EARNED; producer raw verdict unavailable (not inferred)",
+      "producerSourceReconstruction": "gitHead is recorded provenance only; dirty=true means commit cannot reconstruct exact executed source",
+      "currentRiskFamily": "trajectory",
+      "proposedClosure": {
+        "status": "pending-owner-review",
+        "type": "mechanism repaired / ambiguity retained",
+        "historicalRawVerdict": "unknown",
+        "requiredMechanism": "PD-5 approved GREEN implementation commit + independent empty/default/release and nonempty controls; PD-15 accounting/recovery implementation",
+        "implementationCommit": null,
+        "independentReview": null,
+        "ownerReview": null,
+        "doesNotEarn": "current product acceptance, archive evidence, real DB, browser coverage, eval quality"
+      }
+    },
+    {
+      "eventId": "sha256:cf50b30ea3080279d471af6413c189790d256254c86b3b2306c57f51bba6aef1",
+      "ledgerLine": 32,
+      "lineHashContract": "SHA256 original UTF-8 bytes including LF",
+      "rawLine": "{\"ts\":\"2026-11-30T09:52:17.367Z\",\"event\":\"check-run\",\"check\":\"unit-tests\",\"exitCode\":0,\"failures\":null,\"warnings\":null,\"warningsByClass\":{},\"scope_n\":0,\"phase\":\"0\",\"gitHead\":\"83dfd78dc2b6e04ca99a107829121e87fc38aea5\",\"dirty\":true,\"durationMs\":582,\"meta\":{\"status\":\"NOT-EARNED\",\"productCode\":true,\"notEarned\":true}}\n",
+      "recorded": {
+        "ts": "2026-11-30T09:52:17.367Z",
+        "event": "check-run",
+        "check": "unit-tests",
+        "exitCode": 0,
+        "failures": null,
+        "warnings": null,
+        "warningsByClass": {},
+        "scope_n": 0,
+        "phase": "0",
+        "gitHead": "83dfd78dc2b6e04ca99a107829121e87fc38aea5",
+        "dirty": true,
+        "durationMs": 582,
+        "meta": {
+          "status": "NOT-EARNED",
+          "productCode": true,
+          "notEarned": true
+        }
+      },
+      "batteryCorrelation": {
+        "strength": "nearest subsequent battery-run with identical gitHead/phase; no invocation identifier, not cryptographic linkage",
+        "line": 40,
+        "sha256": "909574d3abd54660ce357a004cbceaba03e46c95482e7e92879f6f779a31866b",
+        "rawLine": "{\"ts\":\"2026-11-30T09:52:24.796Z\",\"event\":\"battery-run\",\"check\":\"qa-verify\",\"exitCode\":1,\"failures\":null,\"warnings\":null,\"warningsByClass\":{},\"scope_n\":15,\"phase\":\"0\",\"gitHead\":\"83dfd78dc2b6e04ca99a107829121e87fc38aea5\",\"dirty\":true,\"durationMs\":8498,\"meta\":{\"overall\":\"NOT-EARNED (9 member(s) unearned)\",\"productCode\":true,\"unearned\":9,\"missing\":0}}\n",
+        "recorded": {
+          "ts": "2026-11-30T09:52:24.796Z",
+          "event": "battery-run",
+          "check": "qa-verify",
+          "exitCode": 1,
+          "failures": null,
+          "warnings": null,
+          "warningsByClass": {},
+          "scope_n": 15,
+          "phase": "0",
+          "gitHead": "83dfd78dc2b6e04ca99a107829121e87fc38aea5",
+          "dirty": true,
+          "durationMs": 8498,
+          "meta": {
+            "overall": "NOT-EARNED (9 member(s) unearned)",
+            "productCode": true,
+            "unearned": 9,
+            "missing": 0
+          }
+        }
+      },
+      "historicalFinding": "wrapper recorded NOT-EARNED; producer raw verdict unavailable (not inferred)",
+      "producerSourceReconstruction": "gitHead is recorded provenance only; dirty=true means commit cannot reconstruct exact executed source",
+      "currentRiskFamily": "unit-tests",
+      "proposedClosure": {
+        "status": "pending-owner-review",
+        "type": "mechanism repaired / ambiguity retained",
+        "historicalRawVerdict": "unknown",
+        "requiredMechanism": "native empty-layer producer + exact qa classify tests, post-product NOT-EARNED and due-evidence hard block; PD-15 accounting/recovery implementation",
+        "implementationCommit": null,
+        "independentReview": null,
+        "ownerReview": null,
+        "doesNotEarn": "current product acceptance, archive evidence, real DB, browser coverage, eval quality"
+      }
+    },
+    {
+      "eventId": "sha256:d0c127c0d027b9b44e7d352a58416c5275efad4a4330d4742758be00aface994",
+      "ledgerLine": 33,
+      "lineHashContract": "SHA256 original UTF-8 bytes including LF",
+      "rawLine": "{\"ts\":\"2026-11-30T09:52:18.041Z\",\"event\":\"check-run\",\"check\":\"db-integration-tests\",\"exitCode\":0,\"failures\":null,\"warnings\":null,\"warningsByClass\":{},\"scope_n\":0,\"phase\":\"0\",\"gitHead\":\"83dfd78dc2b6e04ca99a107829121e87fc38aea5\",\"dirty\":true,\"durationMs\":650,\"meta\":{\"status\":\"NOT-EARNED\",\"productCode\":true,\"notEarned\":true}}\n",
+      "recorded": {
+        "ts": "2026-11-30T09:52:18.041Z",
+        "event": "check-run",
+        "check": "db-integration-tests",
+        "exitCode": 0,
+        "failures": null,
+        "warnings": null,
+        "warningsByClass": {},
+        "scope_n": 0,
+        "phase": "0",
+        "gitHead": "83dfd78dc2b6e04ca99a107829121e87fc38aea5",
+        "dirty": true,
+        "durationMs": 650,
+        "meta": {
+          "status": "NOT-EARNED",
+          "productCode": true,
+          "notEarned": true
+        }
+      },
+      "batteryCorrelation": {
+        "strength": "nearest subsequent battery-run with identical gitHead/phase; no invocation identifier, not cryptographic linkage",
+        "line": 40,
+        "sha256": "909574d3abd54660ce357a004cbceaba03e46c95482e7e92879f6f779a31866b",
+        "rawLine": "{\"ts\":\"2026-11-30T09:52:24.796Z\",\"event\":\"battery-run\",\"check\":\"qa-verify\",\"exitCode\":1,\"failures\":null,\"warnings\":null,\"warningsByClass\":{},\"scope_n\":15,\"phase\":\"0\",\"gitHead\":\"83dfd78dc2b6e04ca99a107829121e87fc38aea5\",\"dirty\":true,\"durationMs\":8498,\"meta\":{\"overall\":\"NOT-EARNED (9 member(s) unearned)\",\"productCode\":true,\"unearned\":9,\"missing\":0}}\n",
+        "recorded": {
+          "ts": "2026-11-30T09:52:24.796Z",
+          "event": "battery-run",
+          "check": "qa-verify",
+          "exitCode": 1,
+          "failures": null,
+          "warnings": null,
+          "warningsByClass": {},
+          "scope_n": 15,
+          "phase": "0",
+          "gitHead": "83dfd78dc2b6e04ca99a107829121e87fc38aea5",
+          "dirty": true,
+          "durationMs": 8498,
+          "meta": {
+            "overall": "NOT-EARNED (9 member(s) unearned)",
+            "productCode": true,
+            "unearned": 9,
+            "missing": 0
+          }
+        }
+      },
+      "historicalFinding": "wrapper recorded NOT-EARNED; producer raw verdict unavailable (not inferred)",
+      "producerSourceReconstruction": "gitHead is recorded provenance only; dirty=true means commit cannot reconstruct exact executed source",
+      "currentRiskFamily": "db-integration-tests",
+      "proposedClosure": {
+        "status": "pending-owner-review",
+        "type": "mechanism repaired / ambiguity retained",
+        "historicalRawVerdict": "unknown",
+        "requiredMechanism": "native empty-layer producer + exact qa classify tests, post-product NOT-EARNED and due-evidence hard block; PD-15 accounting/recovery implementation",
+        "implementationCommit": null,
+        "independentReview": null,
+        "ownerReview": null,
+        "doesNotEarn": "current product acceptance, archive evidence, real DB, browser coverage, eval quality"
+      }
+    },
+    {
+      "eventId": "sha256:87c9f87866e94620917bdf199f49cb66aa645095ed1737f3e3fdd74ff53b8da3",
+      "ledgerLine": 34,
+      "lineHashContract": "SHA256 original UTF-8 bytes including LF",
+      "rawLine": "{\"ts\":\"2026-11-30T09:52:18.848Z\",\"event\":\"check-run\",\"check\":\"browser-e2e-tests\",\"exitCode\":0,\"failures\":null,\"warnings\":null,\"warningsByClass\":{},\"scope_n\":0,\"phase\":\"0\",\"gitHead\":\"83dfd78dc2b6e04ca99a107829121e87fc38aea5\",\"dirty\":true,\"durationMs\":785,\"meta\":{\"status\":\"NOT-EARNED\",\"productCode\":true,\"notEarned\":true}}\n",
+      "recorded": {
+        "ts": "2026-11-30T09:52:18.848Z",
+        "event": "check-run",
+        "check": "browser-e2e-tests",
+        "exitCode": 0,
+        "failures": null,
+        "warnings": null,
+        "warningsByClass": {},
+        "scope_n": 0,
+        "phase": "0",
+        "gitHead": "83dfd78dc2b6e04ca99a107829121e87fc38aea5",
+        "dirty": true,
+        "durationMs": 785,
+        "meta": {
+          "status": "NOT-EARNED",
+          "productCode": true,
+          "notEarned": true
+        }
+      },
+      "batteryCorrelation": {
+        "strength": "nearest subsequent battery-run with identical gitHead/phase; no invocation identifier, not cryptographic linkage",
+        "line": 40,
+        "sha256": "909574d3abd54660ce357a004cbceaba03e46c95482e7e92879f6f779a31866b",
+        "rawLine": "{\"ts\":\"2026-11-30T09:52:24.796Z\",\"event\":\"battery-run\",\"check\":\"qa-verify\",\"exitCode\":1,\"failures\":null,\"warnings\":null,\"warningsByClass\":{},\"scope_n\":15,\"phase\":\"0\",\"gitHead\":\"83dfd78dc2b6e04ca99a107829121e87fc38aea5\",\"dirty\":true,\"durationMs\":8498,\"meta\":{\"overall\":\"NOT-EARNED (9 member(s) unearned)\",\"productCode\":true,\"unearned\":9,\"missing\":0}}\n",
+        "recorded": {
+          "ts": "2026-11-30T09:52:24.796Z",
+          "event": "battery-run",
+          "check": "qa-verify",
+          "exitCode": 1,
+          "failures": null,
+          "warnings": null,
+          "warningsByClass": {},
+          "scope_n": 15,
+          "phase": "0",
+          "gitHead": "83dfd78dc2b6e04ca99a107829121e87fc38aea5",
+          "dirty": true,
+          "durationMs": 8498,
+          "meta": {
+            "overall": "NOT-EARNED (9 member(s) unearned)",
+            "productCode": true,
+            "unearned": 9,
+            "missing": 0
+          }
+        }
+      },
+      "historicalFinding": "wrapper recorded NOT-EARNED; producer raw verdict unavailable (not inferred)",
+      "producerSourceReconstruction": "gitHead is recorded provenance only; dirty=true means commit cannot reconstruct exact executed source",
+      "currentRiskFamily": "browser-e2e-tests",
+      "proposedClosure": {
+        "status": "pending-owner-review",
+        "type": "mechanism repaired / ambiguity retained",
+        "historicalRawVerdict": "unknown",
+        "requiredMechanism": "native empty-layer producer + exact qa classify tests, post-product NOT-EARNED and due-evidence hard block; PD-15 accounting/recovery implementation",
+        "implementationCommit": null,
+        "independentReview": null,
+        "ownerReview": null,
+        "doesNotEarn": "current product acceptance, archive evidence, real DB, browser coverage, eval quality"
+      }
+    },
+    {
+      "eventId": "sha256:679884cf6774260bb6157e20e2d66ba3ed676bd7bba77fffe1c5a003ff7fcd7c",
+      "ledgerLine": 35,
+      "lineHashContract": "SHA256 original UTF-8 bytes including LF",
+      "rawLine": "{\"ts\":\"2026-11-30T09:52:18.907Z\",\"event\":\"check-run\",\"check\":\"eval-ratchet\",\"exitCode\":0,\"failures\":null,\"warnings\":null,\"warningsByClass\":{},\"scope_n\":0,\"phase\":\"0\",\"gitHead\":\"83dfd78dc2b6e04ca99a107829121e87fc38aea5\",\"dirty\":true,\"durationMs\":36,\"meta\":{\"status\":\"NOT-EARNED\",\"productCode\":true,\"notEarned\":true}}\n",
+      "recorded": {
+        "ts": "2026-11-30T09:52:18.907Z",
+        "event": "check-run",
+        "check": "eval-ratchet",
+        "exitCode": 0,
+        "failures": null,
+        "warnings": null,
+        "warningsByClass": {},
+        "scope_n": 0,
+        "phase": "0",
+        "gitHead": "83dfd78dc2b6e04ca99a107829121e87fc38aea5",
+        "dirty": true,
+        "durationMs": 36,
+        "meta": {
+          "status": "NOT-EARNED",
+          "productCode": true,
+          "notEarned": true
+        }
+      },
+      "batteryCorrelation": {
+        "strength": "nearest subsequent battery-run with identical gitHead/phase; no invocation identifier, not cryptographic linkage",
+        "line": 40,
+        "sha256": "909574d3abd54660ce357a004cbceaba03e46c95482e7e92879f6f779a31866b",
+        "rawLine": "{\"ts\":\"2026-11-30T09:52:24.796Z\",\"event\":\"battery-run\",\"check\":\"qa-verify\",\"exitCode\":1,\"failures\":null,\"warnings\":null,\"warningsByClass\":{},\"scope_n\":15,\"phase\":\"0\",\"gitHead\":\"83dfd78dc2b6e04ca99a107829121e87fc38aea5\",\"dirty\":true,\"durationMs\":8498,\"meta\":{\"overall\":\"NOT-EARNED (9 member(s) unearned)\",\"productCode\":true,\"unearned\":9,\"missing\":0}}\n",
+        "recorded": {
+          "ts": "2026-11-30T09:52:24.796Z",
+          "event": "battery-run",
+          "check": "qa-verify",
+          "exitCode": 1,
+          "failures": null,
+          "warnings": null,
+          "warningsByClass": {},
+          "scope_n": 15,
+          "phase": "0",
+          "gitHead": "83dfd78dc2b6e04ca99a107829121e87fc38aea5",
+          "dirty": true,
+          "durationMs": 8498,
+          "meta": {
+            "overall": "NOT-EARNED (9 member(s) unearned)",
+            "productCode": true,
+            "unearned": 9,
+            "missing": 0
+          }
+        }
+      },
+      "historicalFinding": "wrapper recorded NOT-EARNED; producer raw verdict unavailable (not inferred)",
+      "producerSourceReconstruction": "gitHead is recorded provenance only; dirty=true means commit cannot reconstruct exact executed source",
+      "currentRiskFamily": "eval-ratchet",
+      "proposedClosure": {
+        "status": "pending-owner-review",
+        "type": "mechanism repaired / ambiguity retained",
+        "historicalRawVerdict": "unknown",
+        "requiredMechanism": "native empty-layer producer + exact qa classify tests, post-product NOT-EARNED and due-evidence hard block; PD-15 accounting/recovery implementation",
+        "implementationCommit": null,
+        "independentReview": null,
+        "ownerReview": null,
+        "doesNotEarn": "current product acceptance, archive evidence, real DB, browser coverage, eval quality"
+      }
+    },
+    {
+      "eventId": "sha256:7e28e8bb1f6f5121953f6b21dc2ea8cc1b746f491e22510f7e987cded14637b4",
+      "ledgerLine": 58,
+      "lineHashContract": "SHA256 original UTF-8 bytes including LF",
+      "rawLine": "{\"ts\":\"2026-11-30T12:42:50.828Z\",\"event\":\"check-run\",\"check\":\"trajectory\",\"exitCode\":0,\"failures\":null,\"warnings\":null,\"warningsByClass\":{},\"scope_n\":0,\"phase\":\"0\",\"gitHead\":\"25e1616b6b2f7556b89b98f67cf6a1a77a10274a\",\"dirty\":true,\"durationMs\":49,\"meta\":{\"status\":\"NOT-EARNED\",\"productCode\":true,\"notEarned\":true}}\n",
+      "recorded": {
+        "ts": "2026-11-30T12:42:50.828Z",
+        "event": "check-run",
+        "check": "trajectory",
+        "exitCode": 0,
+        "failures": null,
+        "warnings": null,
+        "warningsByClass": {},
+        "scope_n": 0,
+        "phase": "0",
+        "gitHead": "25e1616b6b2f7556b89b98f67cf6a1a77a10274a",
+        "dirty": true,
+        "durationMs": 49,
+        "meta": {
+          "status": "NOT-EARNED",
+          "productCode": true,
+          "notEarned": true
+        }
+      },
+      "batteryCorrelation": {
+        "strength": "nearest subsequent battery-run with identical gitHead/phase; no invocation identifier, not cryptographic linkage",
+        "line": 72,
+        "sha256": "764813e6b8529d8e20f52f6987c657f2bfed5b981bce0a3cf57c128166d1f8cc",
+        "rawLine": "{\"ts\":\"2026-11-30T12:42:59.160Z\",\"event\":\"battery-run\",\"check\":\"qa-verify\",\"exitCode\":1,\"failures\":null,\"warnings\":null,\"warningsByClass\":{},\"scope_n\":15,\"phase\":\"0\",\"gitHead\":\"25e1616b6b2f7556b89b98f67cf6a1a77a10274a\",\"dirty\":true,\"durationMs\":8449,\"meta\":{\"overall\":\"NOT-EARNED (9 member(s) unearned)\",\"productCode\":true,\"unearned\":9,\"missing\":0}}\n",
+        "recorded": {
+          "ts": "2026-11-30T12:42:59.160Z",
+          "event": "battery-run",
+          "check": "qa-verify",
+          "exitCode": 1,
+          "failures": null,
+          "warnings": null,
+          "warningsByClass": {},
+          "scope_n": 15,
+          "phase": "0",
+          "gitHead": "25e1616b6b2f7556b89b98f67cf6a1a77a10274a",
+          "dirty": true,
+          "durationMs": 8449,
+          "meta": {
+            "overall": "NOT-EARNED (9 member(s) unearned)",
+            "productCode": true,
+            "unearned": 9,
+            "missing": 0
+          }
+        }
+      },
+      "historicalFinding": "wrapper recorded NOT-EARNED; producer raw verdict unavailable (not inferred)",
+      "producerSourceReconstruction": "gitHead is recorded provenance only; dirty=true means commit cannot reconstruct exact executed source",
+      "currentRiskFamily": "trajectory",
+      "proposedClosure": {
+        "status": "pending-owner-review",
+        "type": "mechanism repaired / ambiguity retained",
+        "historicalRawVerdict": "unknown",
+        "requiredMechanism": "PD-5 approved GREEN implementation commit + independent empty/default/release and nonempty controls; PD-15 accounting/recovery implementation",
+        "implementationCommit": null,
+        "independentReview": null,
+        "ownerReview": null,
+        "doesNotEarn": "current product acceptance, archive evidence, real DB, browser coverage, eval quality"
+      }
+    },
+    {
+      "eventId": "sha256:7f803285ccb5b47cccb454a595467bbdbcf249ee780753f24de857045ecce3e6",
+      "ledgerLine": 64,
+      "lineHashContract": "SHA256 original UTF-8 bytes including LF",
+      "rawLine": "{\"ts\":\"2026-11-30T12:42:51.731Z\",\"event\":\"check-run\",\"check\":\"unit-tests\",\"exitCode\":0,\"failures\":null,\"warnings\":null,\"warningsByClass\":{},\"scope_n\":0,\"phase\":\"0\",\"gitHead\":\"25e1616b6b2f7556b89b98f67cf6a1a77a10274a\",\"dirty\":true,\"durationMs\":558,\"meta\":{\"status\":\"NOT-EARNED\",\"productCode\":true,\"notEarned\":true}}\n",
+      "recorded": {
+        "ts": "2026-11-30T12:42:51.731Z",
+        "event": "check-run",
+        "check": "unit-tests",
+        "exitCode": 0,
+        "failures": null,
+        "warnings": null,
+        "warningsByClass": {},
+        "scope_n": 0,
+        "phase": "0",
+        "gitHead": "25e1616b6b2f7556b89b98f67cf6a1a77a10274a",
+        "dirty": true,
+        "durationMs": 558,
+        "meta": {
+          "status": "NOT-EARNED",
+          "productCode": true,
+          "notEarned": true
+        }
+      },
+      "batteryCorrelation": {
+        "strength": "nearest subsequent battery-run with identical gitHead/phase; no invocation identifier, not cryptographic linkage",
+        "line": 72,
+        "sha256": "764813e6b8529d8e20f52f6987c657f2bfed5b981bce0a3cf57c128166d1f8cc",
+        "rawLine": "{\"ts\":\"2026-11-30T12:42:59.160Z\",\"event\":\"battery-run\",\"check\":\"qa-verify\",\"exitCode\":1,\"failures\":null,\"warnings\":null,\"warningsByClass\":{},\"scope_n\":15,\"phase\":\"0\",\"gitHead\":\"25e1616b6b2f7556b89b98f67cf6a1a77a10274a\",\"dirty\":true,\"durationMs\":8449,\"meta\":{\"overall\":\"NOT-EARNED (9 member(s) unearned)\",\"productCode\":true,\"unearned\":9,\"missing\":0}}\n",
+        "recorded": {
+          "ts": "2026-11-30T12:42:59.160Z",
+          "event": "battery-run",
+          "check": "qa-verify",
+          "exitCode": 1,
+          "failures": null,
+          "warnings": null,
+          "warningsByClass": {},
+          "scope_n": 15,
+          "phase": "0",
+          "gitHead": "25e1616b6b2f7556b89b98f67cf6a1a77a10274a",
+          "dirty": true,
+          "durationMs": 8449,
+          "meta": {
+            "overall": "NOT-EARNED (9 member(s) unearned)",
+            "productCode": true,
+            "unearned": 9,
+            "missing": 0
+          }
+        }
+      },
+      "historicalFinding": "wrapper recorded NOT-EARNED; producer raw verdict unavailable (not inferred)",
+      "producerSourceReconstruction": "gitHead is recorded provenance only; dirty=true means commit cannot reconstruct exact executed source",
+      "currentRiskFamily": "unit-tests",
+      "proposedClosure": {
+        "status": "pending-owner-review",
+        "type": "mechanism repaired / ambiguity retained",
+        "historicalRawVerdict": "unknown",
+        "requiredMechanism": "native empty-layer producer + exact qa classify tests, post-product NOT-EARNED and due-evidence hard block; PD-15 accounting/recovery implementation",
+        "implementationCommit": null,
+        "independentReview": null,
+        "ownerReview": null,
+        "doesNotEarn": "current product acceptance, archive evidence, real DB, browser coverage, eval quality"
+      }
+    },
+    {
+      "eventId": "sha256:349797a651fafc295da6c6d53a61713185a476a23059abb24fe58a2d1175ad48",
+      "ledgerLine": 65,
+      "lineHashContract": "SHA256 original UTF-8 bytes including LF",
+      "rawLine": "{\"ts\":\"2026-11-30T12:42:52.308Z\",\"event\":\"check-run\",\"check\":\"db-integration-tests\",\"exitCode\":0,\"failures\":null,\"warnings\":null,\"warningsByClass\":{},\"scope_n\":0,\"phase\":\"0\",\"gitHead\":\"25e1616b6b2f7556b89b98f67cf6a1a77a10274a\",\"dirty\":true,\"durationMs\":553,\"meta\":{\"status\":\"NOT-EARNED\",\"productCode\":true,\"notEarned\":true}}\n",
+      "recorded": {
+        "ts": "2026-11-30T12:42:52.308Z",
+        "event": "check-run",
+        "check": "db-integration-tests",
+        "exitCode": 0,
+        "failures": null,
+        "warnings": null,
+        "warningsByClass": {},
+        "scope_n": 0,
+        "phase": "0",
+        "gitHead": "25e1616b6b2f7556b89b98f67cf6a1a77a10274a",
+        "dirty": true,
+        "durationMs": 553,
+        "meta": {
+          "status": "NOT-EARNED",
+          "productCode": true,
+          "notEarned": true
+        }
+      },
+      "batteryCorrelation": {
+        "strength": "nearest subsequent battery-run with identical gitHead/phase; no invocation identifier, not cryptographic linkage",
+        "line": 72,
+        "sha256": "764813e6b8529d8e20f52f6987c657f2bfed5b981bce0a3cf57c128166d1f8cc",
+        "rawLine": "{\"ts\":\"2026-11-30T12:42:59.160Z\",\"event\":\"battery-run\",\"check\":\"qa-verify\",\"exitCode\":1,\"failures\":null,\"warnings\":null,\"warningsByClass\":{},\"scope_n\":15,\"phase\":\"0\",\"gitHead\":\"25e1616b6b2f7556b89b98f67cf6a1a77a10274a\",\"dirty\":true,\"durationMs\":8449,\"meta\":{\"overall\":\"NOT-EARNED (9 member(s) unearned)\",\"productCode\":true,\"unearned\":9,\"missing\":0}}\n",
+        "recorded": {
+          "ts": "2026-11-30T12:42:59.160Z",
+          "event": "battery-run",
+          "check": "qa-verify",
+          "exitCode": 1,
+          "failures": null,
+          "warnings": null,
+          "warningsByClass": {},
+          "scope_n": 15,
+          "phase": "0",
+          "gitHead": "25e1616b6b2f7556b89b98f67cf6a1a77a10274a",
+          "dirty": true,
+          "durationMs": 8449,
+          "meta": {
+            "overall": "NOT-EARNED (9 member(s) unearned)",
+            "productCode": true,
+            "unearned": 9,
+            "missing": 0
+          }
+        }
+      },
+      "historicalFinding": "wrapper recorded NOT-EARNED; producer raw verdict unavailable (not inferred)",
+      "producerSourceReconstruction": "gitHead is recorded provenance only; dirty=true means commit cannot reconstruct exact executed source",
+      "currentRiskFamily": "db-integration-tests",
+      "proposedClosure": {
+        "status": "pending-owner-review",
+        "type": "mechanism repaired / ambiguity retained",
+        "historicalRawVerdict": "unknown",
+        "requiredMechanism": "native empty-layer producer + exact qa classify tests, post-product NOT-EARNED and due-evidence hard block; PD-15 accounting/recovery implementation",
+        "implementationCommit": null,
+        "independentReview": null,
+        "ownerReview": null,
+        "doesNotEarn": "current product acceptance, archive evidence, real DB, browser coverage, eval quality"
+      }
+    },
+    {
+      "eventId": "sha256:d315bf38bb3328b1943c7364a85d96d49d75108cd46996df1a07deab8bfa72bc",
+      "ledgerLine": 66,
+      "lineHashContract": "SHA256 original UTF-8 bytes including LF",
+      "rawLine": "{\"ts\":\"2026-11-30T12:42:53.122Z\",\"event\":\"check-run\",\"check\":\"browser-e2e-tests\",\"exitCode\":0,\"failures\":null,\"warnings\":null,\"warningsByClass\":{},\"scope_n\":0,\"phase\":\"0\",\"gitHead\":\"25e1616b6b2f7556b89b98f67cf6a1a77a10274a\",\"dirty\":true,\"durationMs\":791,\"meta\":{\"status\":\"NOT-EARNED\",\"productCode\":true,\"notEarned\":true}}\n",
+      "recorded": {
+        "ts": "2026-11-30T12:42:53.122Z",
+        "event": "check-run",
+        "check": "browser-e2e-tests",
+        "exitCode": 0,
+        "failures": null,
+        "warnings": null,
+        "warningsByClass": {},
+        "scope_n": 0,
+        "phase": "0",
+        "gitHead": "25e1616b6b2f7556b89b98f67cf6a1a77a10274a",
+        "dirty": true,
+        "durationMs": 791,
+        "meta": {
+          "status": "NOT-EARNED",
+          "productCode": true,
+          "notEarned": true
+        }
+      },
+      "batteryCorrelation": {
+        "strength": "nearest subsequent battery-run with identical gitHead/phase; no invocation identifier, not cryptographic linkage",
+        "line": 72,
+        "sha256": "764813e6b8529d8e20f52f6987c657f2bfed5b981bce0a3cf57c128166d1f8cc",
+        "rawLine": "{\"ts\":\"2026-11-30T12:42:59.160Z\",\"event\":\"battery-run\",\"check\":\"qa-verify\",\"exitCode\":1,\"failures\":null,\"warnings\":null,\"warningsByClass\":{},\"scope_n\":15,\"phase\":\"0\",\"gitHead\":\"25e1616b6b2f7556b89b98f67cf6a1a77a10274a\",\"dirty\":true,\"durationMs\":8449,\"meta\":{\"overall\":\"NOT-EARNED (9 member(s) unearned)\",\"productCode\":true,\"unearned\":9,\"missing\":0}}\n",
+        "recorded": {
+          "ts": "2026-11-30T12:42:59.160Z",
+          "event": "battery-run",
+          "check": "qa-verify",
+          "exitCode": 1,
+          "failures": null,
+          "warnings": null,
+          "warningsByClass": {},
+          "scope_n": 15,
+          "phase": "0",
+          "gitHead": "25e1616b6b2f7556b89b98f67cf6a1a77a10274a",
+          "dirty": true,
+          "durationMs": 8449,
+          "meta": {
+            "overall": "NOT-EARNED (9 member(s) unearned)",
+            "productCode": true,
+            "unearned": 9,
+            "missing": 0
+          }
+        }
+      },
+      "historicalFinding": "wrapper recorded NOT-EARNED; producer raw verdict unavailable (not inferred)",
+      "producerSourceReconstruction": "gitHead is recorded provenance only; dirty=true means commit cannot reconstruct exact executed source",
+      "currentRiskFamily": "browser-e2e-tests",
+      "proposedClosure": {
+        "status": "pending-owner-review",
+        "type": "mechanism repaired / ambiguity retained",
+        "historicalRawVerdict": "unknown",
+        "requiredMechanism": "native empty-layer producer + exact qa classify tests, post-product NOT-EARNED and due-evidence hard block; PD-15 accounting/recovery implementation",
+        "implementationCommit": null,
+        "independentReview": null,
+        "ownerReview": null,
+        "doesNotEarn": "current product acceptance, archive evidence, real DB, browser coverage, eval quality"
+      }
+    },
+    {
+      "eventId": "sha256:19b00eaaa5f7f5071e6119c46d15da3d08b09c38748a605a923313e665395d2e",
+      "ledgerLine": 67,
+      "lineHashContract": "SHA256 original UTF-8 bytes including LF",
+      "rawLine": "{\"ts\":\"2026-11-30T12:42:53.181Z\",\"event\":\"check-run\",\"check\":\"eval-ratchet\",\"exitCode\":0,\"failures\":null,\"warnings\":null,\"warningsByClass\":{},\"scope_n\":0,\"phase\":\"0\",\"gitHead\":\"25e1616b6b2f7556b89b98f67cf6a1a77a10274a\",\"dirty\":true,\"durationMs\":36,\"meta\":{\"status\":\"NOT-EARNED\",\"productCode\":true,\"notEarned\":true}}\n",
+      "recorded": {
+        "ts": "2026-11-30T12:42:53.181Z",
+        "event": "check-run",
+        "check": "eval-ratchet",
+        "exitCode": 0,
+        "failures": null,
+        "warnings": null,
+        "warningsByClass": {},
+        "scope_n": 0,
+        "phase": "0",
+        "gitHead": "25e1616b6b2f7556b89b98f67cf6a1a77a10274a",
+        "dirty": true,
+        "durationMs": 36,
+        "meta": {
+          "status": "NOT-EARNED",
+          "productCode": true,
+          "notEarned": true
+        }
+      },
+      "batteryCorrelation": {
+        "strength": "nearest subsequent battery-run with identical gitHead/phase; no invocation identifier, not cryptographic linkage",
+        "line": 72,
+        "sha256": "764813e6b8529d8e20f52f6987c657f2bfed5b981bce0a3cf57c128166d1f8cc",
+        "rawLine": "{\"ts\":\"2026-11-30T12:42:59.160Z\",\"event\":\"battery-run\",\"check\":\"qa-verify\",\"exitCode\":1,\"failures\":null,\"warnings\":null,\"warningsByClass\":{},\"scope_n\":15,\"phase\":\"0\",\"gitHead\":\"25e1616b6b2f7556b89b98f67cf6a1a77a10274a\",\"dirty\":true,\"durationMs\":8449,\"meta\":{\"overall\":\"NOT-EARNED (9 member(s) unearned)\",\"productCode\":true,\"unearned\":9,\"missing\":0}}\n",
+        "recorded": {
+          "ts": "2026-11-30T12:42:59.160Z",
+          "event": "battery-run",
+          "check": "qa-verify",
+          "exitCode": 1,
+          "failures": null,
+          "warnings": null,
+          "warningsByClass": {},
+          "scope_n": 15,
+          "phase": "0",
+          "gitHead": "25e1616b6b2f7556b89b98f67cf6a1a77a10274a",
+          "dirty": true,
+          "durationMs": 8449,
+          "meta": {
+            "overall": "NOT-EARNED (9 member(s) unearned)",
+            "productCode": true,
+            "unearned": 9,
+            "missing": 0
+          }
+        }
+      },
+      "historicalFinding": "wrapper recorded NOT-EARNED; producer raw verdict unavailable (not inferred)",
+      "producerSourceReconstruction": "gitHead is recorded provenance only; dirty=true means commit cannot reconstruct exact executed source",
+      "currentRiskFamily": "eval-ratchet",
+      "proposedClosure": {
+        "status": "pending-owner-review",
+        "type": "mechanism repaired / ambiguity retained",
+        "historicalRawVerdict": "unknown",
+        "requiredMechanism": "native empty-layer producer + exact qa classify tests, post-product NOT-EARNED and due-evidence hard block; PD-15 accounting/recovery implementation",
+        "implementationCommit": null,
+        "independentReview": null,
+        "ownerReview": null,
+        "doesNotEarn": "current product acceptance, archive evidence, real DB, browser coverage, eval quality"
+      }
+    },
+    {
+      "eventId": "sha256:0f7510bb09113e10790ad716bd3fe86d05c8df8322cb585549b2ce39ce70d93a",
+      "ledgerLine": 96,
+      "lineHashContract": "SHA256 original UTF-8 bytes including LF",
+      "rawLine": "{\"ts\":\"2026-11-30T16:27:11.503Z\",\"event\":\"check-run\",\"check\":\"trajectory\",\"exitCode\":0,\"failures\":null,\"warnings\":null,\"warningsByClass\":{},\"scope_n\":0,\"phase\":\"1\",\"gitHead\":\"dd55a900f679b9712cc0f40849581bcb588790ae\",\"dirty\":true,\"durationMs\":47,\"meta\":{\"status\":\"NOT-EARNED\",\"productCode\":true,\"notEarned\":true}}\n",
+      "recorded": {
+        "ts": "2026-11-30T16:27:11.503Z",
+        "event": "check-run",
+        "check": "trajectory",
+        "exitCode": 0,
+        "failures": null,
+        "warnings": null,
+        "warningsByClass": {},
+        "scope_n": 0,
+        "phase": "1",
+        "gitHead": "dd55a900f679b9712cc0f40849581bcb588790ae",
+        "dirty": true,
+        "durationMs": 47,
+        "meta": {
+          "status": "NOT-EARNED",
+          "productCode": true,
+          "notEarned": true
+        }
+      },
+      "batteryCorrelation": {
+        "strength": "nearest subsequent battery-run with identical gitHead/phase; no invocation identifier, not cryptographic linkage",
+        "line": 99,
+        "sha256": "ade7375abb03f32c612f0508d6c0703a5b29511a3b5d782e96b76d4321e54db9",
+        "rawLine": "{\"ts\":\"2026-11-30T16:27:11.666Z\",\"event\":\"battery-run\",\"check\":\"qa-verify\",\"exitCode\":1,\"failures\":null,\"warnings\":null,\"warningsByClass\":{},\"scope_n\":4,\"phase\":\"1\",\"gitHead\":\"dd55a900f679b9712cc0f40849581bcb588790ae\",\"dirty\":true,\"durationMs\":276,\"meta\":{\"overall\":\"Fail\",\"productCode\":true,\"unearned\":2,\"missing\":0}}\n",
+        "recorded": {
+          "ts": "2026-11-30T16:27:11.666Z",
+          "event": "battery-run",
+          "check": "qa-verify",
+          "exitCode": 1,
+          "failures": null,
+          "warnings": null,
+          "warningsByClass": {},
+          "scope_n": 4,
+          "phase": "1",
+          "gitHead": "dd55a900f679b9712cc0f40849581bcb588790ae",
+          "dirty": true,
+          "durationMs": 276,
+          "meta": {
+            "overall": "Fail",
+            "productCode": true,
+            "unearned": 2,
+            "missing": 0
+          }
+        }
+      },
+      "historicalFinding": "wrapper recorded NOT-EARNED; producer raw PASS confirmed by retained report",
+      "producerSourceReconstruction": "gitHead is recorded provenance only; dirty=true means commit cannot reconstruct exact executed source",
+      "currentRiskFamily": "trajectory",
+      "proposedClosure": {
+        "status": "pending-owner-review",
+        "type": "mechanism repaired / ambiguity retained",
+        "historicalRawVerdict": "PASS",
+        "requiredMechanism": "PD-5 approved GREEN implementation commit + independent empty/default/release and nonempty controls; PD-15 accounting/recovery implementation",
+        "implementationCommit": null,
+        "independentReview": null,
+        "ownerReview": null,
+        "doesNotEarn": "current product acceptance, archive evidence, real DB, browser coverage, eval quality"
+      }
+    }
+  ]
+}

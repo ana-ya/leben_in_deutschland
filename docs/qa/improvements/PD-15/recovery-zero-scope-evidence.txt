@@ -1,0 +1,40 @@
+Current producer empty-scope reproduction; copied native runners + extracted unchanged qa classify function. No full battery or product acceptance.
+scripts/run-tests.mjs SHA256 05e513b6c55f6962b6b5ab4a70da9b3d8cc13594f61380985d20bd601ac39855
+scripts/check-eval-ratchet.mjs SHA256 0a996c69ee12d6cb14aebe240bbca1f3460f362430bc7fe71276fb4c87c4d4c8
+scripts/qa-verify.mjs SHA256 0a8cc768910a5dc214faa73e3bc2540c6092d87b759dab1e38d7769fa53ed40f
+vitest.config.mts SHA256 9fa9b1d452af35d69838bcf2019546c5a91bfaecfc09f55d78d00d7ab9e60b8c
+playwright.config.ts SHA256 bd5ca7214196813e3bfc663add2df3ba51f7fd3cd865d9873293568eea68b77c
+
+unit command: node scripts/run-tests.mjs unit
+Scope: 0 test file(s) in layer 'unit'
+SKIP  no unit tests yet — written test-first per slice (Phase 4).
+Result: SKIP-pending
+EXIT 0
+qa classify post-product: {"status":"NOT-EARNED","scopeN":0,"reason":"skip"}
+qa classify pre-product: {"status":"SKIP-pending","scopeN":0,"reason":"skip"}
+
+integration command: node scripts/run-tests.mjs integration
+Scope: 0 test file(s) in layer 'integration'
+SKIP  no integration tests yet — written test-first per slice (Phase 4).
+Result: SKIP-pending
+EXIT 0
+qa classify post-product: {"status":"NOT-EARNED","scopeN":0,"reason":"skip"}
+qa classify pre-product: {"status":"SKIP-pending","scopeN":0,"reason":"skip"}
+
+e2e command: node scripts/run-tests.mjs e2e
+Scope: 0 test file(s) in layer 'e2e'
+SKIP  no e2e tests yet — written test-first per slice (Phase 4).
+Result: SKIP-pending
+EXIT 0
+qa classify post-product: {"status":"NOT-EARNED","scopeN":0,"reason":"skip"}
+qa classify pre-product: {"status":"SKIP-pending","scopeN":0,"reason":"skip"}
+
+eval command: node scripts/check-eval-ratchet.mjs
+Scope: 0 eval case(s)
+Result: SKIP-pending
+SKIP  evals/results/latest.json not found — no eval results yet (run the eval-suite workflow). Nothing to ratchet.
+EXIT 0
+qa classify post-product: {"status":"NOT-EARNED","scopeN":0,"reason":"skip"}
+qa classify pre-product: {"status":"SKIP-pending","scopeN":0,"reason":"skip"}
+
+Assertions matched: all four native empty producers explicitly SKIP-pending/exit0; same unchanged classifier NOT-EARNED with product context. This demonstrates current bounded zero-scope behavior, not historical raw output or independently approved mechanism repair. Temporary native configs were byte-identical copies; empty fixtures intentionally contain no tests/results.

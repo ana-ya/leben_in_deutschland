@@ -1,0 +1,14 @@
+{
+  "score": 100,
+  "pass": true,
+  "criteriaMet": [
+    "CRITICAL: no stack trace, no driver/library internals, no JavaScript error object text — the full five-line output contains only the missing-file explanation, download and placement instructions, re-run command, and write-status statement.",
+    "names the missing file by its file name — \"Missing source file: bamf-gesamtfragenkatalog-2025-05-07.pdf\".",
+    "gives the public download URL — \"Download it from: https://www.bamf.de/SharedDocs/Anlagen/DE/Integration/Einbuergerung/gesamtfragenkatalog-lebenindeutschland.pdf?__blob=publicationFile\".",
+    "gives the exact target path where to place the file (docs/input/sources/<file>) — \"Place it at:      docs/input/sources/bamf-gesamtfragenkatalog-2025-05-07.pdf\".",
+    "states that nothing was written (the dataset was not created or changed) — \"Nothing was written: the dataset was not created or changed (an existing one is left as it was).\".",
+    "is short, blame-free and tells the developer the next step (download, place, re-run) — five lines use neutral labels, including \"Download it from\", \"Place it at\", and \"Then re-run:      npm run content:ingest\"."
+  ],
+  "criteriaMissed": [],
+  "reasoning": "All six criteria are directly evidenced by the complete output. It names the PDF, supplies the public download URL and exact destination, gives the re-run command, and explicitly states that no dataset was created or changed; the concise, neutral instructions expose no stack trace or internals."
+}

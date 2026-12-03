@@ -1,0 +1,7 @@
+{
+  "scripts/check-trajectory.mjs": "425e584d4f3618871110440b65e05b3890aaff395fefc4697aa0b0ea1c166cfb",
+  "scripts/ledger-report.mjs": "0ddc8efd33de658ab3ebe6f96ff5bc6812630988987c5677fbeddd0389df4ac1",
+  "scripts/check-process-ratchet.mjs": "a824c3bf4a36e4c1979c09d899242dbe4ac1cdf6e08bf227fca5b4772f331a03",
+  "scripts/qa-verify.mjs": "0a8cc768910a5dc214faa73e3bc2540c6092d87b759dab1e38d7769fa53ed40f",
+  "scripts/hooks-pre-commit.mjs": "c95bf5d008deb9c91f89ab36ff119573e6b00f0d49015688fcff946d993f8dd6"
+}

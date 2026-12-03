@@ -42,6 +42,14 @@ import { pathToFileURL } from "node:url";
 // write its report/ledger into it) — observed printing "Overall result: Pass"
 // over a red sandbox during validation. Run this from the project root.
 const root = process.cwd();
+// PD-5: explicit prearchive selection changes only the two slice-aware checks.
+let selectedChange = null;
+if (process.argv.slice(2).some(arg => arg === "--change" || arg.startsWith("--change="))) {
+  try {
+    const { activeSelection } = await import("./check-active-trajectory.mjs");
+    selectedChange = activeSelection(process.argv.slice(2)).change;
+  } catch (error) { console.error(`FAIL [active-selection] ${error.message}`); process.exit(2); }
+}
 
 const commands = [
   {
@@ -141,6 +149,9 @@ const commands = [
     args: ["openspec", "list"],
   },
 ];
+if (selectedChange) {
+  for (const entry of commands) if (["trajectory", "acceptance-artifacts"].includes(entry.name)) entry.args.push("--change", selectedChange);
+}
 
 // ---------------------------------------------------------------------------
 // Fail-open ledger emission (mechanism 1). Import errors and write errors are
@@ -355,7 +366,7 @@ else overall = "Pass";
 const exitCode = failMember ? failMember.exitCode || 1 : overall.startsWith("NOT-EARNED") ? 1 : 0;
 
 const markdown = renderReport({ startedAt, finishedAt, results, overall });
-const outputPath = join(root, "docs", "qa", "automated-verification-latest.md");
+const outputPath = join(root, "docs", "qa", selectedChange ? `automated-verification-${selectedChange}.md` : "automated-verification-latest.md");
 await mkdir(dirname(outputPath), { recursive: true });
 await writeFile(outputPath, markdown, "utf8");
 console.log(`\nWrote ${outputPath}`);

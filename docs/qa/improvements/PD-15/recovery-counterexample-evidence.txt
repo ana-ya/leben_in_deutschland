@@ -1,0 +1,35 @@
+scripts/ledger-report.mjs SHA256 0ddc8efd33de658ab3ebe6f96ff5bc6812630988987c5677fbeddd0389df4ac1
+scripts/check-process-ratchet.mjs SHA256 a824c3bf4a36e4c1979c09d899242dbe4ac1cdf6e08bf227fca5b4772f331a03
+
+exact retained events plus later nonempty success
+$ node scripts/ledger-report.mjs 
+Scope: 12 ledger event(s)
+ledger-report: wrote docs/qa/process-health.md + trace/process-health.json; wrote docs/qa/process-defects.json (1 deterministic defect(s))
+Result: PASS, 1 warning(s)
+WARN  11 vacuous pass(es) in the ledger (exit 0 on scope 0 with product code)
+EXIT 0
+
+exact retained events plus later nonempty success
+$ node scripts/check-process-ratchet.mjs --strict
+SKIP-pending  dead-@trace guard: no @trace annotations yet
+
+Scope: 3 guard(s) (phase 4, product code: yes)
+Result: FAIL (1 failure(s))
+FAIL  [vacuous-pass] 11 vacuous pass(es) recorded in trace/process-health.json — a PASS on scope 0 is not evidence; must be 0 once product code exists
+EXIT 1
+
+separate nonempty synthetic positive control
+$ node scripts/ledger-report.mjs 
+Scope: 1 ledger event(s)
+ledger-report: wrote docs/qa/process-health.md + trace/process-health.json; wrote docs/qa/process-defects.json (0 deterministic defect(s))
+Result: PASS
+EXIT 0
+
+separate nonempty synthetic positive control
+$ node scripts/check-process-ratchet.mjs --strict
+SKIP-pending  dead-@trace guard: no @trace annotations yet
+
+Scope: 3 guard(s) (phase 4, product code: yes)
+Result: PASS
+EXIT 0
+Root ledger original bytes preserved; copied snapshot hash verified; all fixture ledgers unchanged. No historical dispositions, check changes, baseline update, lock write or acceptance approval.

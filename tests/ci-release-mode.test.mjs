@@ -244,28 +244,28 @@ const STATE = (n, extra = "") => `# Current State\n\n- **Current phase:** Phase 
 const pr = (base) => ({ event_name: "pull_request", ref_name: "7/merge", base_ref: base });
 const push = (branch) => ({ event_name: "push", ref_name: branch, base_ref: "" });
 const cases = [
-  { name: "PR → main, unarchived change: release hygiene FAILS on the PR", github: pr("main"), plan: true, change: "unarchived", flag: "--release", trace: "fail", traceTag: "[active-changes]", traj: "pass" },
-  { name: "PR → master, unarchived change: release hygiene FAILS on the PR", github: pr("master"), plan: true, change: "unarchived", flag: "--release", trace: "fail", traceTag: "[active-changes]", traj: "pass" },
+  { name: "PR → main, unarchived change: release hygiene FAILS on the PR", github: pr("main"), plan: true, change: "unarchived", flag: "--release", trace: "fail", traceTag: "[active-changes]", traj: "fail", trajResult: "NOT-EARNED" },
+  { name: "PR → master, unarchived change: release hygiene FAILS on the PR", github: pr("master"), plan: true, change: "unarchived", flag: "--release", trace: "fail", traceTag: "[active-changes]", traj: "fail", trajResult: "NOT-EARNED" },
   { name: "PR → main, archived change with clean review: PASSES", github: pr("main"), plan: true, change: "archived", flag: "--release", trace: "pass", traj: "pass" },
   { name: "PR → main, archived change without review evidence: trajectory FAILS on the PR", github: pr("main"), plan: true, change: "archived-unreviewed", flag: "--release", trace: "pass", traj: "fail", trajTag: "[review-evidence]" },
   { name: `PR → main as CI checks it out (merge commit, ${fullHistory ? "full history" : "shallow clone"}), archived slice with trailer on an earlier commit: PASSES`, github: pr("main"), plan: true, change: "archived", ciCheckout: true, flag: "--release", trace: "pass", traj: "pass" },
   { name: "PR → feature branch (stacked PR), unarchived change: no release flag", github: pr("feature/slice-a"), plan: true, change: "unarchived", flag: "", trace: "pass", traj: "pass" },
   { name: "PR → main before the capability plan (Phases 0–2): no release flag", github: pr("main"), plan: false, change: "none", flag: "", trace: "pass", traj: "pass" },
-  { name: "PD-12: plan committed, then deleted (no changes, no phase record): release stays ON and traceability FAILS", github: pr("main"), plan: true, change: "none", deleteAfter: ["plan"], flag: "--release", trace: "fail", traceTag: "[plan-ownership]", traj: "pass" },
-  { name: "PD-12: plan AND Phase 4 record committed, then both deleted: release stays ON and traceability FAILS", github: pr("main"), plan: true, phaseRecord: true, change: "none", deleteAfter: ["plan", "state"], flag: "--release", trace: "fail", traceTag: "[plan-ownership]", traj: "pass" },
+  { name: "PD-12: plan committed, then deleted (no changes, no phase record): release stays ON and traceability FAILS", github: pr("main"), plan: true, change: "none", deleteAfter: ["plan"], flag: "--release", trace: "fail", traceTag: "[plan-ownership]", traj: "fail", trajResult: "NOT-EARNED" },
+  { name: "PD-12: plan AND Phase 4 record committed, then both deleted: release stays ON and traceability FAILS", github: pr("main"), plan: true, phaseRecord: true, change: "none", deleteAfter: ["plan", "state"], flag: "--release", trace: "fail", traceTag: "[plan-ownership]", traj: "fail", trajResult: "NOT-EARNED" },
   { name: "PD-12: shallow checkout after the plan was deleted (history unreadable): the CI release step FAILS closed", github: pr("main"), plan: true, change: "none", deleteAfter: ["plan"], shallow: true, step: "fail" },
   { name: "PD-12: only a Phase 4 record was ever committed, then lowered to Phase 3 (no plan, no change): release stays ON", github: pr("main"), plan: false, change: "none", reason: "claimed Phase >= 4 before",
     history: ({ put, commit }) => { put("docs/current-state.md", STATE(4)); commit("docs: phase 4"); put("docs/current-state.md", STATE(3)); commit("docs: phase 3"); },
-    flag: "--release", trace: "fail", traceTag: "[plan-ownership]", traj: "pass" },
+    flag: "--release", trace: "fail", traceTag: "[plan-ownership]", traj: "fail", trajResult: "NOT-EARNED" },
   { name: "PD-12: lower-case \"**current phase:** phase 4\" header raised then lowered: release stays ON (case-insensitive, like the tree check)", github: pr("main"), plan: false, change: "none", reason: "claimed Phase >= 4 before",
     history: ({ put, commit }) => { put("docs/current-state.md", "# Current State\n\n- **current phase:** phase 4\n"); commit("docs: phase 4"); put("docs/current-state.md", "# Current State\n\n- **current phase:** phase 3\n"); commit("docs: phase 3"); },
-    flag: "--release", trace: "fail", traceTag: "[plan-ownership]", traj: "pass" },
+    flag: "--release", trace: "fail", traceTag: "[plan-ownership]", traj: "fail", trajResult: "NOT-EARNED" },
   { name: "PD-12: only an OpenSpec change was ever committed, then deleted (no plan, no phase record): release stays ON", github: pr("main"), plan: false, change: "none", reason: "an OpenSpec change was committed before",
     history: ({ put, commit, git: g }) => { put("openspec/changes/add-x/proposal.md", "# add-x\n"); commit("spec: add-x"); g("rm", "-q", "-r", "openspec/changes/add-x"); commit("chore: drop add-x"); },
-    flag: "--release", trace: "fail", traceTag: "[plan-ownership]", traj: "pass" },
+    flag: "--release", trace: "fail", traceTag: "[plan-ownership]", traj: "fail", trajResult: "NOT-EARNED" },
   { name: "PD-12: Phase 4 claim buried under > 1 MiB of later handoff edits: release stays ON (bounded queries)", github: pr("main"), plan: false, change: "none", reason: "claimed Phase >= 4 before",
     history: ({ put, commit }) => { put("docs/current-state.md", STATE(4)); commit("docs: phase 4"); for (let i = 0; i < 24; i += 1) { put("docs/current-state.md", STATE(3, `${String(i).repeat(1)}${"x".repeat(64 * 1024)}\n`)); commit(`docs: edit ${i}`); } },
-    flag: "--release", trace: "fail", traceTag: "[plan-ownership]", traj: "pass" },
+    flag: "--release", trace: "fail", traceTag: "[plan-ownership]", traj: "fail", trajResult: "NOT-EARNED" },
   { name: "PD-12: Phase 4 claim that exists only in a merge commit (evil merge), later lowered: release stays ON", github: pr("main"), plan: false, change: "none", reason: "claimed Phase >= 4 before",
     history: ({ put, commit, git: g }) => {
       put("docs/current-state.md", STATE(2)); commit("docs: phase 2");
@@ -274,7 +274,7 @@ const cases = [
       put("docs/current-state.md", STATE(4)); commit("Merge side into main");
       put("docs/current-state.md", STATE(3)); commit("docs: phase 3");
     },
-    flag: "--release", trace: "fail", traceTag: "[plan-ownership]", traj: "pass" },
+    flag: "--release", trace: "fail", traceTag: "[plan-ownership]", traj: "fail", trajResult: "NOT-EARNED" },
   { name: "PD-12: a plan on an UNMERGED branch does not switch release mode on for PRs into main", github: pr("main"), plan: false, change: "none", ciCheckout: true,
     history: ({ put, commit, git: g }) => { g("checkout", "-q", "-b", "g3-plan"); put("docs/mvp-capability-plan.md", "# Plan\n\n- add-fixture: FR-1\n"); commit("docs: plan draft"); g("checkout", "-q", "main"); },
     flag: "", trace: "pass", traj: "pass" },
@@ -282,7 +282,7 @@ const cases = [
     history: ({ put, commit }) => { put("openspec/changes/README.md", "about changes\n"); put("openspec/changes/archive/.DS_Store", "x"); commit("docs: notes"); },
     flag: "", trace: "pass", traj: "pass" },
   { name: "PD-12: not a git work tree: the CI release step FAILS closed", github: pr("main"), plan: false, change: "none", noGit: true, step: "fail" },
-  { name: "push → main, unarchived change: still FAILS (unchanged behaviour)", github: push("main"), plan: true, change: "unarchived", flag: "--release", trace: "fail", traceTag: "[active-changes]", traj: "pass" },
+  { name: "push → main, unarchived change: still FAILS (unchanged behaviour)", github: push("main"), plan: true, change: "unarchived", flag: "--release", trace: "fail", traceTag: "[active-changes]", traj: "fail", trajResult: "NOT-EARNED" },
   { name: "push → feature branch, unarchived change: no release flag (unchanged)", github: push("feature/slice-a"), plan: true, change: "unarchived", flag: "", trace: "pass", traj: "pass" },
 ];
 
@@ -317,7 +317,7 @@ for (const c of cases) {
     const rTrace = run(dir, "check-traceability", fTrace);
     const rTraj = run(dir, "check-trajectory", fTraj);
     const got = { flag: fTrace, trace: rTrace.status === 0 ? "pass" : "fail", traj: rTraj.status === 0 ? "pass" : "fail" };
-    const tagsOk = (!c.traceTag || rTrace.out.includes(`FAIL  ${c.traceTag}`)) && (!c.trajTag || rTraj.out.includes(`FAIL  ${c.trajTag}`));
+    const tagsOk = (!c.traceTag || rTrace.out.includes(`FAIL  ${c.traceTag}`)) && (!c.trajTag || rTraj.out.includes(`FAIL  ${c.trajTag}`)) && (!c.trajResult || rTraj.out.includes(`Result: ${c.trajResult}`));
     const ok = got.flag === c.flag && fTraj === c.flag && got.trace === c.trace && got.traj === c.traj && tagsOk;
     if (!ok) failed += 1;
     console.log(`${ok ? "PASS" : "FAIL"}  ${c.name}`);

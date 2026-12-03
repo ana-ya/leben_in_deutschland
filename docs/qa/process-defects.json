@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-01T02:00:00Z",
+  "generatedAt": "2026-12-03T03:00:00+01:00",
   "auditedBy": "process-auditor (plain subagent)",
   "trigger": "on-demand",
-  "boundary": "Phase 2 -> Phase 3",
+  "boundary": "Phase 4 / slice 1 G4 blocker investigation",
   "supersedes": "ledger-report-deterministic-fallback of 2026-12-01T01:16:11.908Z (PD-D1 -> PD-5, PD-D2 -> PD-6; substance kept, re-graded with evidence)",
   "inputs": [
     "docs/qa/process-health.md",
@@ -16,11 +16,49 @@
     "docs/qa/phase-1/design-reconciliation.md",
     "docs/qa/phase-1/design-reconciliation-battery-2026-11-30.txt",
     "templates/retro/improvement.template.md",
-    "templates/retro/process-defects.schema.json"
+    "templates/retro/process-defects.schema.json",
+    ".claude/agents/process-auditor.md",
+    "docs/workflow-extensions.md",
+    "docs/current-state.md",
+    "docs/mvp-capability-plan.md",
+    "trace/ledger.jsonl",
+    "scripts/check-acceptance-methods.mjs",
+    "scripts/check-process-ratchet.mjs",
+    "scripts/ledger-report.mjs",
+    "docs/qa/phase-4/slice-1-final-gate-preflight.txt",
+    "docs/qa/phase-4/slice-1-pd14-application.txt",
+    "docs/qa/phase-4/slice-1-quality-baseline-proposal.md",
+    "docs/qa/phase-4/slice-1-quality-baseline-proof.txt",
+    "docs/qa/phase-4/slice-1-quality-baseline-proposed.patch",
+    "docs/qa/phase-4/slice-1-process-handoff.md",
+    "docs/qa/phase-4/slice-1-resume-baseline.txt",
+    "docs/qa/phase-4/slice-1-resume-battery.txt",
+    "docs/qa/phase-4/slice-1-owner-decisions.md",
+    "docs/qa/improvements/PD-12/proposal.md",
+    "docs/qa/phase-4/slice-1-g4-history-fixture.txt",
+    "retro/corrections/004-claim-corrected-slice-1-spike-phase-1-recorded-2.correction.json",
+    "retro/corrections/003-auto-waiver-created-docs-qa-waivers-deploy-gated.correction.json",
+    "retro/corrections/002-claim-corrected-pr-1-review-release-mode-timing-.correction.json",
+    "retro/corrections/005-claim-corrected-slice-1-review-cf-01-fr-3-fr-89-.correction.json",
+    "docs/qa/phase-4/slice-1-followup-independent-review.md",
+    "docs/qa/phase-4/slice-1-g4-classification.md",
+    "docs/qa/phase-4/slice-1-g4-current-trajectory.txt",
+    "docs/qa/phase-4/slice-1-g4-current-checks.txt",
+    "docs/qa/improvements/PD-16/proposal.md",
+    "docs/qa/improvements/PD-16/regression.test.mjs",
+    "docs/qa/improvements/PD-16/red-evidence.txt",
+    "docs/qa/improvements/PD-16/run.json",
+    ".github/workflows/ci.yml",
+    "tests/pd16-ci-incremental.test.mjs",
+    "docs/qa/phase-4/pd17-merge-release-limitation-review.md"
   ],
   "auditorNotes": [
     "Not read (outside the read set): .github/workflows/ci.yml, scripts/*, package.json. Every claim about those files below is taken from the QA reports that describe them, not from the files themselves.",
-    "The owner approval for PD-1 ('Approve fixing F-21 before Phase 3') came to me from the orchestrator. It is not recorded in any file I read. Record it in a docs/qa file before landing."
+    "The owner approval for PD-1 ('Approve fixing F-21 before Phase 3') came to me from the orchestrator. It is not recorded in any file I read. Record it in a docs/qa file before landing.",
+    "2026-12-02 fresh on-demand process audit: owner explicitly extended allowed read scope to scripts/check-acceptance-methods.mjs, scripts/check-process-ratchet.mjs, scripts/ledger-report.mjs, trace ledger and capability plan; writes extended to docs/qa/phase-4 and docs/qa/improvements. Original 13 IDs/statuses preserved. Prior notes describe prior audits, not this extended read set. No product/checker/lock/CI/ledger changes by this auditor.",
+    "Schema normalization only: PD-12/PD-13 metric.expectedMovement now copies each existing metric.target verbatim; original targets, IDs and statuses preserved. This repairs inherited missing required schema keys without claiming implementation or metric movement.",
+    "2026-12-02 independent bounded proposal audit: added proposalReview2026-12-02 annotations for PD-5/15/16 only; all IDs/statuses and historical fields preserved. Exact candidates remain uninstalled; PD15 historical11 unresolved; PD16 execution bindings unresolved. Delayed commits/TDD Git ordering are agent execution deviations, not attributed to those framework defects. Evidence: docs/qa/phase-4/slice-1-g4-fix-proposal-review.md.",
+    "2026-12-03 PD-17 audit: owner accepted the temporary post-merge complete-MVP failure as a limitation, not a waiver. Incremental acceptance passes while global artifact mode remains red; the active main ruleset requires verify. No workflow or gate change was applied. Evidence: docs/qa/phase-4/pd17-merge-release-limitation-review.md."
   ],
   "defects": [
     {
@@ -204,6 +242,11 @@
           "pointer": "docs/qa/process-health.md:7",
           "quote": "Result: PASS, 2 warning(s)",
           "note": "The digest itself headlines PASS while it reports 11 vacuous passes."
+        },
+        {
+          "pointer": "docs/qa/phase-4/slice-1-g4-current-trajectory.txt",
+          "quote": "Result: PASS, 1 warning(s)",
+          "note": "Fresh 2026-12-02 recurrence after PD14 commit5dcd586: scope0 archived slices, exit0. Still-current producer defect, not merely a historical11 incident. A cutoff past this recurrence would conceal unresolved behavior."
         }
       ],
       "metric": {
@@ -218,7 +261,35 @@
         "proposalDir": "deferred — upstream recommendation (no local change approved)"
       },
       "status": "open",
-      "correctionIds": []
+      "correctionIds": [],
+      "audit2026-12-02": {
+        "evidence": "docs/qa/phase-4/slice-1-g4-history.md",
+        "finding": "Lifetime11 are all scope0/exit0 explicitly meta.status NOT-EARNED and meta.notEarned true. Do not equate every event with proven raw PASS stdout; raw trajectory PASS over zero scope remains reproduced in slice-1-resume-battery.txt:418-423. New nonempty unit/integration/eval evidence does not prove zero-scope mechanism fixed. PD-15 separates classification/recovery defect. Status stays open."
+      },
+      "proposalReview2026-12-02": {
+        "evidence": "docs/qa/phase-4/slice-1-g4-fix-proposal-review.md",
+        "finding": "Exact uninstalled producer+local-hook candidate independently exercised. Truthful empty-archive NOT-EARNED permits only a bounded local milestone; default/release still fail, real failure branch rejects. Framework producer/consumer issue, not the cause of agent commit-sequencing omission. No resolution or waiver."
+      },
+      "implementationMilestone2026-12-02": {
+        "scope": "Approved trajectory producer and narrow local-hook adaptation only; status remains open.",
+        "redCommit": "d24e4e92aacd813296e2f6b87ba1c15d224819f4",
+        "greenCommit": "4187580c459a37804db1a472f84d03d6b1bb4511",
+        "evidence": [
+          "docs/qa/improvements/PD-5/red-current.json",
+          "docs/qa/improvements/PD-5/green-evidence-current.txt",
+          "docs/qa/improvements/PD-5/independent-review.md",
+          "docs/qa/improvements/PD-5/green-current.json"
+        ],
+        "finding": "Persistent RED assertions retained unchanged; 26 GREEN cases and 20 CI release scenarios independently reviewed. Independent review preceded approved mechanical reseal; 27 existing targets retained, only trajectory producer hash changed. Empty product/default/release scope remains NOT-EARNED/nonzero; local milestone exception does not approve archive/release. Hook consumer remains outside existing lock-target collection, with source identity recorded in independent review.",
+        "limits": "No G4/archive/merge clearance, no historical ledger disposition and no resolution of PD-15/PD-16. Historical fields and open status preserved."
+      },
+      "prearchiveApplicability2026-12-02": {
+        "evidence": "docs/qa/phase-4/pd5-prearchive-applicability.md",
+        "classification": "Unresolved PD-5 consumer/applicability facet; approved truthful-empty producer/local-hook milestone remains valid; status unchanged.",
+        "finding": "Installed G4/QA trajectory consumes archive-only default scope. An independently executed clean active-change fixture with process files and a real Slice-trailer commit still yields Scope0 NOT-EARNED/exit1 until archive. Under required prearchive gate success this creates a first-slice cycle. Native reference orders trajectory before archive, while master playbook also documents a conflicting archive-then-check sequence; neither permits silently weakening the owner constraint.",
+        "proposal": "Explicit nonempty active-change trajectory mode plus prearchive G4/QA consumer wiring and documented stage semantics; preserve default/release strictness, reject active+release, retain invalid/freshness/source-binding controls. Exact RED-first patch review and approval required before protected changes.",
+        "limits": "No root fix, clean-review claim, NOT-EARNED waiver, disposition, status resolution or archive/G4/merge clearance. Real active review is still unclean; PD-15/PD-16 remain unresolved."
+      }
     },
     {
       "id": "PD-6",
@@ -258,7 +329,11 @@
       },
       "status": "proposed",
       "correctionIds": [],
-      "resolution": "Landing 2026-12-01 in the commit carrying `Refs: PD-6` (owner-approved): vision-verify mechanism scripts/check-vision.mjs (npm run check:vision, qa-verify battery member) with 60 regression scenarios, deploy-gated Future rows waived (docs/qa/waivers/deploy-gated-future-rows.md); G3 acceptance existence green. Stays \"proposed\" until the first slice with due vision evidence shows it working."
+      "resolution": "Landing 2026-12-01 in the commit carrying `Refs: PD-6` (owner-approved): vision-verify mechanism scripts/check-vision.mjs (npm run check:vision, qa-verify battery member) with 60 regression scenarios, deploy-gated Future rows waived (docs/qa/waivers/deploy-gated-future-rows.md); G3 acceptance existence green. Stays \"proposed\" until the first slice with due vision evidence shows it working.",
+      "audit2026-12-02": {
+        "evidence": "docs/mvp-capability-plan.md:6.1",
+        "finding": "Mechanism delivered; due screenshot evidence begins slice2 for shared visual NFRs and slice5 for FR4/16/19. Slice1 data delivery is not proof of first-due visual mechanism success; status proposed retained."
+      }
     },
     {
       "id": "PD-7",
@@ -405,7 +480,11 @@
       "status": "open",
       "correctionIds": [
         "COR-1"
-      ]
+      ],
+      "audit2026-12-02": {
+        "evidence": "retro/corrections/001-g0-is-not-passed-yet.correction.json",
+        "finding": "COR-1 resolved the G0 evidence claim; its disposition explicitly records weak gate-fold root cause. No gate-fold fix proven; status open."
+      }
     },
     {
       "id": "PD-12",
@@ -421,7 +500,8 @@
       "metric": {
         "name": "silent release-mode deactivations",
         "current": "undetected (no check)",
-        "target": "0: deleting the plan after G3 fails CI"
+        "target": "0: deleting the plan after G3 fails CI",
+        "expectedMovement": "0: deleting the plan after G3 fails CI"
       },
       "proposedFix": {
         "targetFile": "scripts/check-release-mode.mjs",
@@ -445,7 +525,8 @@
       "metric": {
         "name": "phase-history false negatives for zero-prefixed numbers",
         "current": "possible ('Phase 04' -> lowered -> OFF)",
-        "target": "0: leading zeros allowed, 'Phase 03' still non-triggering"
+        "target": "0: leading zeros allowed, 'Phase 03' still non-triggering",
+        "expectedMovement": "0: leading zeros allowed, 'Phase 03' still non-triggering"
       },
       "proposedFix": {
         "targetFile": "scripts/check-release-mode.mjs",
@@ -453,6 +534,157 @@
         "proposalDir": "deferred — backlog (owner decision 2026-12-01: record, do not reopen PD-12)"
       },
       "status": "open"
+    },
+    {
+      "id": "PD-14",
+      "class": "missing-check",
+      "severity": "P1",
+      "evidence": [
+        {
+          "pointer": "docs/qa/phase-4/slice-1-quality-baseline-proof.txt:41",
+          "quote": "Current workflow wiring assertion: FAIL (required eval command absent). Proposed workflow wiring assertion: PASS (one unconditional step after coverage).",
+          "note": "Existing eval ratchet omitted from CI; no actual failed-eval CI PASS is alleged. Distinct from ordinary baseline sealing."
+        },
+        {
+          "pointer": "docs/qa/phase-4/slice-1-followup-independent-review.md",
+          "quote": "No additional actionable correctness or security finding was evidenced within this scope.",
+          "note": "Bounded dependency/PD14 review, including exact adaptation correction and isolated regressions; no GitHub CI observation or slice approval."
+        }
+      ],
+      "metric": {
+        "name": "CI invocations of existing eval ratchet",
+        "current": "0 before approved local application",
+        "expectedMovement": "0 -> 1 per successful traversal of CI quality steps; subsequent actual GitHub CI/retro observation required"
+      },
+      "proposedFix": {
+        "targetFile": ".github/workflows/ci.yml, factory-lock.json",
+        "sketch": "Invoke the existing checker immediately after coverage without changing floors/tolerances/logic; seal exact approved coverage/eval baselines. Owner-approved local application is recorded; no G4 waiver.",
+        "proposalDir": "docs/qa/improvements/PD-14/"
+      },
+      "status": "proposed",
+      "correctionIds": [],
+      "approval": {
+        "by": "project owner",
+        "decision": "Approve PD-14 as proposed",
+        "evidence": "docs/qa/phase-4/slice-1-pd14-application.txt"
+      },
+      "resolution": "Owner-approved implementation committed as 5dcd586 (parent-reported); independent bounded review evidence: docs/qa/phase-4/slice-1-followup-independent-review.md. Registry reconciliation follows that implementation commit, rather than being included in it as canonical proposal step 5 requested. Actual GitHub CI/next-retro metric confirmation remains absent, so status stays proposed. Local hook success is not G4 approval."
+    },
+    {
+      "id": "PD-15",
+      "class": "label-drift",
+      "severity": "P1",
+      "evidence": [
+        {
+          "pointer": "docs/qa/phase-4/slice-1-g4-history-fixture.txt",
+          "quote": "digest vacuousPasses=11; notEarned=11",
+          "note": "Unchanged reporter/ratchet count all retained anomalies despite explicit NOT-EARNED metadata and keep strict guard red after a current successful run. Explicit synthetic SKIP is also counted. Historical raw stdout absent; trajectory raw false PASS is separately proven PD5."
+        }
+      ],
+      "metric": {
+        "name": "retained incidents vs current unresolved false-success risk",
+        "current": {
+          "lifetimeReported": 11,
+          "allMetaNotEarned": 11,
+          "recoveryAfterNewGreen": "still FAIL"
+        },
+        "expectedMovement": "Keep immutable history; require evidence-backed per-event disposition and fail on every new/unresolved false-success event; never reduce history to zero"
+      },
+      "proposedFix": {
+        "targetFile": "scripts/ledger-report.mjs, scripts/check-process-ratchet.mjs",
+        "sketch": "Separate retained observed history from unresolved/current risks using explicit provenance and due scope; exact-event, positive-evidence dispositions only. Unknown legacy events stay red; no timestamp cutoff, blanket subtraction, ledger erasure or baseline widening. Exact patch/candidate proof must precede owner approval.",
+        "proposalDir": "docs/qa/improvements/PD-15/"
+      },
+      "status": "proposed",
+      "correctionIds": [],
+      "proposalReadiness": "Design draft + executed unchanged-script reproduction/healthy/negative controls only. No fixed-checker red-to-green proof; no exact implementation diff approved.",
+      "proposalReview2026-12-02": {
+        "evidence": "docs/qa/phase-4/slice-1-g4-fix-proposal-review.md",
+        "finding": "This annotation supersedes earlier proposal-readiness wording only: current exact two-file accounting/provenance candidate exercised in isolation. Actual legacy11 remain ambiguous and red in default/strict/release; no historical disposition, baseline or hard guard edit. Broader older proposedFix is historical, not the current approval scope. Framework metadata mismatch is distinct from agent misuse and missed commits; status unchanged."
+      },
+      "recoveryAudit2026-12-02": {
+        "evidence": "docs/qa/improvements/PD-15/recovery-procedure.md",
+        "eventManifest": "docs/qa/improvements/PD-15/recovery-events.proposed.json",
+        "finding": "Eleven immutable original records retained with NOT-EARNED wrapper metadata, dirty git context and correlated non-success batteries. Authentic Git-retained raw PASS confirms last trajectory event; other ten raw verdicts remain unknown. Native empty producers and unchanged QA classifier reproduced in isolation. Finite mechanism-repaired/ambiguity-retained recovery is proposed only, conditional on source-pinned repair/review evidence and owner-reviewed exact-event decisions. No effective disposition or PD status change; original two-file candidate alone does not clear historical events."
+      }
+    },
+    {
+      "id": "PD-16",
+      "class": "label-drift",
+      "severity": "P1",
+      "evidence": [
+        {
+          "pointer": "docs/qa/phase-4/slice-1-g4-current-checks.txt:11",
+          "quote": "acceptance (artifact): 215 contract(s) across 131 requirement(s) — 181 failure(s), 16 warning(s), 0 pending",
+          "note": "Unscoped global artifact audit is being used for per-slice G4. Current diagnostic attributes 131 failures to later MVP slices and 50 to Future milestones; global/release scope remains deliberately unchanged."
+        },
+        {
+          "pointer": "docs/qa/improvements/PD-16/red-evidence.txt",
+          "quote": "# fail 8",
+          "note": "13 executed unchanged-checker fixture tests: 8 intended RED contract assertions, 5 preservation controls passing; exit1. No candidate fix or green implementation proof."
+        }
+      ],
+      "metric": {
+        "name": "per-change acceptance applicability resolved at method/scenario granularity",
+        "current": {
+          "globalContracts": 215,
+          "slice1LocalPairs": 16,
+          "laterMVPPairs": 141,
+          "FuturePairs": 58,
+          "currentGlobalFailures": 181
+        },
+        "expectedMovement": "Explicit opt-in scoped G4 accounts for every method/scenario, preserves later/Future as visible not-due, fails unknown ownership and every due missing/stale/failing obligation; default/global/release audit scope unchanged."
+      },
+      "proposedFix": {
+        "targetFile": "scripts/check-acceptance-methods.mjs; explicit method/scenario schedule beside capability plan; shared opt-in due resolver with scripts/check-vision.mjs; per-change G4 consumer only",
+        "sketch": "First approve a complete source/scenario binding matrix with active deltas reconciled; unknown or split ownership remains blocking. Then add explicit --change scope retaining archived obligations and making selected current UI due before archive; reject arbitrary --ids/unknown flags and preserve default/global/release behavior. No generic requirement-ID filter.",
+        "proposalDir": "docs/qa/improvements/PD-16/"
+      },
+      "status": "proposed",
+      "correctionIds": [],
+      "proposalReadiness": "Proposal and 13-case unchanged-checker RED contract suite only, not implemented or owner-approved. FR85 fresh-clone S1 scenario (candidate slice4 versus shell/setup slice2) and NFR37 rendered-question scenario (candidate slice5) still need explicit approved binding; current local evidence does not settle split scenarios. No exact checker implementation diff or fixed green proof yet.",
+      "proposalReview2026-12-02": {
+        "evidence": "docs/qa/phase-4/slice-1-g4-fix-proposal-review.md",
+        "finding": "This annotation supersedes older 13-case readiness evidence only: current unchanged-checker regression is 17 tests/10 intended RED/7 controls; proposal consistency6/6 only. Bindings preserve215 pairs/16 current pairs/106 scenarios/120 parts; all executions unresolved. FR85 proposes README+ingest1/switch2/realS1 outcome4 requiring explicit owner amendment. No finished checker implementation or current-due success; framework applicability gap and agent misuse distinguished, status unchanged."
+      }
+    },
+    {
+      "id": "PD-17",
+      "class": "label-drift",
+      "severity": "P1",
+      "evidence": [
+        {
+          "pointer": "docs/qa/phase-4/pd17-merge-release-limitation-review.md",
+          "quote": "Incremental PR scope ... exit 0; 90 current parts, 30 later parts, 215 method pairs",
+          "note": "The reviewed PD-16 consumer earns the current slice without erasing later obligations."
+        },
+        {
+          "pointer": "docs/qa/phase-4/pd17-merge-release-limitation-review.md",
+          "quote": "Complete-MVP scope ... exit 1; 181 failures, 16 warnings",
+          "note": "The unscoped release audit remains strict and is not a waiver of missing evidence."
+        },
+        {
+          "pointer": "https://github.com/ana-ya/leben_in_deutschland/rules/28440748",
+          "quote": "required_status_checks: verify; strict_required_status_checks_policy: true",
+          "note": "The active main ruleset requires the CI verify check."
+        }
+      ],
+      "metric": {
+        "name": "post-merge main verification failures caused by intentionally future-slice release evidence",
+        "current": "1 workflow path: push-to-main runs complete-MVP acceptance after an incremental slice merge",
+        "expectedMovement": "Keep complete-MVP failures visible for release; when explicitly improved, separate release execution so ordinary slice merges do not leave main red"
+      },
+      "proposedFix": {
+        "targetFile": ".github/workflows/ci.yml and the existing PD-16 CI regression tests",
+        "sketch": "Retain the pull_request incremental acceptance consumer and the unchanged strict global acceptance command. If the owner requires a green main between slices, invoke the global command only from an explicit release workflow/event or a non-merge-required release job; do not weaken or waive later requirements.",
+        "proposalDir": "deferred — owner-accepted temporary limitation; no implementation approved"
+      },
+      "status": "proposed",
+      "correctionIds": [],
+      "ownerDisposition": {
+        "decision": "accepted temporary limitation; not a waiver",
+        "evidence": "docs/qa/phase-4/pd17-merge-release-limitation-review.md"
+      }
     }
   ]
 }

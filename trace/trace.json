@@ -165,7 +165,12 @@
         "openspec/specs/question-catalogue/spec.md"
       ],
       "planned": true,
-      "tests": [],
+      "tests": [
+        "lib/content/loader.test.ts",
+        "lib/content/local-dataset.test.ts",
+        "lib/content/schema.test.ts",
+        "lib/content/validate.test.ts"
+      ],
       "recordings": []
     },
     {
@@ -174,16 +179,37 @@
         "openspec/specs/question-catalogue/spec.md"
       ],
       "planned": true,
-      "tests": [],
+      "tests": [
+        "lib/content/loader.test.ts",
+        "lib/content/local-dataset.test.ts",
+        "lib/content/schema.test.ts",
+        "lib/content/validate.test.ts"
+      ],
       "recordings": []
     },
     {
       "id": "FR-3",
       "specs": [
+        "openspec/specs/content-ingestion/spec.md",
         "openspec/specs/question-catalogue/spec.md"
       ],
       "planned": true,
-      "tests": [],
+      "tests": [
+        "lib/content/ingest/match.r1.test.ts",
+        "lib/content/ingest/match.test.ts",
+        "lib/content/ingest/parse-answers.r1.test.ts",
+        "lib/content/ingest/parse-answers.test.ts",
+        "lib/content/ingest/parse-catalogue.f9.test.ts",
+        "lib/content/ingest/parse-catalogue.r1.test.ts",
+        "lib/content/ingest/parse-catalogue.test.ts",
+        "lib/content/ingest/resolutions.test.ts",
+        "lib/content/loader.test.ts",
+        "lib/content/local-dataset.test.ts",
+        "lib/content/malformed-dataset.r2.test.ts",
+        "lib/content/normalize.test.ts",
+        "lib/content/schema.test.ts",
+        "lib/content/validate.test.ts"
+      ],
       "recordings": []
     },
     {
@@ -193,7 +219,17 @@
         "openspec/specs/question-catalogue/spec.md"
       ],
       "planned": true,
-      "tests": [],
+      "tests": [
+        "lib/content/ingest/parse-catalogue.test.ts",
+        "lib/content/ingest/resolutions.r1.test.ts",
+        "lib/content/ingest/resolutions.test.ts",
+        "lib/content/loader.test.ts",
+        "lib/content/local-dataset.test.ts",
+        "lib/content/schema.r1.test.ts",
+        "lib/content/schema.test.ts",
+        "lib/content/validate.test.ts",
+        "tests/content/ingest.int.test.ts"
+      ],
       "recordings": []
     },
     {
@@ -215,7 +251,16 @@
         "openspec/specs/question-catalogue/spec.md"
       ],
       "planned": true,
-      "tests": [],
+      "tests": [
+        "lib/content/fixture.test.ts",
+        "lib/content/malformed-dataset.r2.test.ts",
+        "lib/content/schema.test.ts",
+        "lib/content/topic-review.test.ts",
+        "lib/content/validate.test.ts",
+        "tests/content/check.int.test.ts",
+        "tests/content/readme.r1.test.ts",
+        "tests/content/readme.test.ts"
+      ],
       "recordings": []
     },
     {
@@ -224,7 +269,10 @@
         "openspec/specs/question-catalogue/spec.md"
       ],
       "planned": true,
-      "tests": [],
+      "tests": [
+        "lib/content/loader.test.ts",
+        "lib/content/validate.test.ts"
+      ],
       "recordings": []
     },
     {
@@ -234,7 +282,10 @@
         "openspec/specs/question-catalogue/spec.md"
       ],
       "planned": true,
-      "tests": [],
+      "tests": [
+        "lib/content/topic-review.test.ts",
+        "tests/content/check.int.test.ts"
+      ],
       "recordings": []
     },
     {
@@ -726,7 +777,16 @@
         "openspec/specs/question-catalogue/spec.md"
       ],
       "planned": true,
-      "tests": [],
+      "tests": [
+        "lib/content/ingest/match.r1.test.ts",
+        "lib/content/ingest/match.test.ts",
+        "lib/content/ingest/parse-answers.r1.test.ts",
+        "lib/content/ingest/parse-answers.test.ts",
+        "lib/content/ingest/parse-catalogue.r1.test.ts",
+        "lib/content/ingest/parse-catalogue.test.ts",
+        "lib/content/normalize.test.ts",
+        "tests/content/ingest.int.test.ts"
+      ],
       "recordings": []
     },
     {
@@ -735,7 +795,12 @@
         "openspec/specs/content-ingestion/spec.md"
       ],
       "planned": true,
-      "tests": [],
+      "tests": [
+        "lib/content/ingest/sources.r1.test.ts",
+        "lib/content/ingest/sources.test.ts",
+        "tests/content/ingest.int.test.ts",
+        "evals/cases/content.eval.ts"
+      ],
       "recordings": []
     },
     {
@@ -745,7 +810,11 @@
         "openspec/specs/information-and-legal/spec.md"
       ],
       "planned": true,
-      "tests": [],
+      "tests": [
+        "tests/content/dependency-compat.test.ts",
+        "tests/content/readme.r1.test.ts",
+        "tests/content/readme.test.ts"
+      ],
       "recordings": []
     },
     {
@@ -765,7 +834,15 @@
         "openspec/specs/question-catalogue/spec.md"
       ],
       "planned": true,
-      "tests": [],
+      "tests": [
+        "tests/content/guard.int.test.ts",
+        "tests/content/guard.r1.int.test.ts",
+        "tests/content/guard.r1.test.ts",
+        "tests/content/guard.r2.int.test.ts",
+        "tests/content/guard.test.ts",
+        "tests/content/hooks-install.int.test.ts",
+        "tests/content/repo-guard.test.ts"
+      ],
       "recordings": []
     },
     {
@@ -777,7 +854,11 @@
         "openspec/specs/question-catalogue/spec.md"
       ],
       "planned": true,
-      "tests": [],
+      "tests": [
+        "lib/content/fixture.test.ts",
+        "lib/content/local-dataset.test.ts",
+        "lib/content/schema.test.ts"
+      ],
       "recordings": []
     },
     {
@@ -787,7 +868,14 @@
         "openspec/specs/question-catalogue/spec.md"
       ],
       "planned": true,
-      "tests": [],
+      "tests": [
+        "lib/content/ingest/match.r1.test.ts",
+        "lib/content/ingest/resolutions.r1.test.ts",
+        "lib/content/ingest/resolutions.test.ts",
+        "tests/content/guard.test.ts",
+        "tests/content/ingest.int.test.ts",
+        "evals/cases/content.eval.ts"
+      ],
       "recordings": []
     }
   ],
@@ -795,35 +883,7 @@
   "warnings": [
     {
       "check": "test-trace",
-      "msg": "FR-1 has no test annotated \"@trace FR-1\""
-    },
-    {
-      "check": "test-trace",
-      "msg": "FR-2 has no test annotated \"@trace FR-2\""
-    },
-    {
-      "check": "test-trace",
-      "msg": "FR-3 has no test annotated \"@trace FR-3\""
-    },
-    {
-      "check": "test-trace",
-      "msg": "FR-4 has no test annotated \"@trace FR-4\""
-    },
-    {
-      "check": "test-trace",
       "msg": "FR-6 has no test annotated \"@trace FR-6\""
-    },
-    {
-      "check": "test-trace",
-      "msg": "FR-7 has no test annotated \"@trace FR-7\""
-    },
-    {
-      "check": "test-trace",
-      "msg": "FR-8 has no test annotated \"@trace FR-8\""
-    },
-    {
-      "check": "test-trace",
-      "msg": "FR-82 has no test annotated \"@trace FR-82\""
     },
     {
       "check": "test-trace",
@@ -1023,31 +1083,7 @@
     },
     {
       "check": "test-trace",
-      "msg": "FR-83 has no test annotated \"@trace FR-83\""
-    },
-    {
-      "check": "test-trace",
-      "msg": "FR-84 has no test annotated \"@trace FR-84\""
-    },
-    {
-      "check": "test-trace",
-      "msg": "FR-85 has no test annotated \"@trace FR-85\""
-    },
-    {
-      "check": "test-trace",
       "msg": "FR-86 has no test annotated \"@trace FR-86\""
-    },
-    {
-      "check": "test-trace",
-      "msg": "FR-87 has no test annotated \"@trace FR-87\""
-    },
-    {
-      "check": "test-trace",
-      "msg": "FR-88 has no test annotated \"@trace FR-88\""
-    },
-    {
-      "check": "test-trace",
-      "msg": "FR-89 has no test annotated \"@trace FR-89\""
     },
     {
       "check": "recording-evidence",

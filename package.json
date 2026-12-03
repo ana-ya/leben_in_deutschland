@@ -8,6 +8,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "prepare": "node scripts/install-hooks.mjs",
     "qa:verify": "node scripts/qa-verify.mjs",
     "qa:record-demos": "node scripts/record-demos.mjs",
     "qa:record-proof": "OUT_DIR=${OUT_DIR:-bugfix-recordings/$(date +%F)} node scripts/record-demos.mjs",
@@ -32,16 +33,20 @@
     "test:coverage": "node scripts/run-tests.mjs unit --coverage",
     "tokens:build": "node scripts/build-tokens.mjs design/klar/tokens.json --out design/klar",
     "check:tokens": "node scripts/build-tokens.mjs design/klar/tokens.json --out design/klar --check",
-    "test:gates": "node tests/ci-release-mode.test.mjs && node tests/check-vision.test.mjs && node tests/acceptance-vision.test.mjs && node tests/waivers.test.mjs && node tests/ci-vision-wiring.test.mjs",
-    "check:vision": "node scripts/check-vision.mjs"
+    "test:gates": "node tests/ci-release-mode.test.mjs && node tests/check-vision.test.mjs && node tests/acceptance-vision.test.mjs && node tests/waivers.test.mjs && node tests/ci-vision-wiring.test.mjs && node --test tests/pd5-trajectory.test.mjs",
+    "check:vision": "node scripts/check-vision.mjs",
+    "content:ingest": "node scripts/content/ingest.ts",
+    "content:check": "node scripts/content/check.ts",
+    "content:generate": "node scripts/content/generate.ts"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22.18"
   },
   "dependencies": {
     "next": "16.4.6",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
@@ -56,11 +61,15 @@
     "eslint-config-next": "16.4.6",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
+    "unpdf": "2.2.3",
     "vitest": "^5.1.2"
   },
   "overrides": {
     "@fission-ai/openspec": {
-      "cross-spawn": "7.1.2"
+      "cross-spawn": "7.1.2",
+      "skills": {
+        "tar": "8.0.5"
+      }
     }
   }
 }

@@ -1,0 +1,119 @@
+Supplemental executed RED: unchanged candidate accepts implementation/fixture/report drift.
+6tests,4intendedfailures,2controls,exit1. No corrective source binding installed before this checkpoint.
+
+✔ CONTROL unchanged reviewed source fixture remains valid (278.796084ms)
+✖ changed loader implementation invalidates its recorded assertion execution (266.768459ms)
+✖ new product code cannot escape the recorded source inventory (258.540584ms)
+✖ changed synthetic fixture invalidates recorded fixture assertions (290.608167ms)
+✖ changed assertion execution report is not the reviewed evidence (321.709334ms)
+✔ CONTROL an extra active spec cannot escape applicability reconciliation (183.803333ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 2
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1929.128209
+
+✖ failing tests:
+
+test at tests/pd16-source-binding.test.mjs:60:1
+✖ changed loader implementation invalidates its recorded assertion execution (266.768459ms)
+  AssertionError [ERR_ASSERTION]: Scope: 131 tagged requirement(s)
+  Scope: 90 current scenario part(s); 30 later part(s), 215 declared method pair(s)
+  Wrote trace/acceptance-add-content-foundation.json (separate from global/release evidence)
+  Result: PASS
+  
+      at blocked (file://~/Work/leben_in_deutschland/tests/pd16-source-binding.test.mjs:55:29)
+      at file://~/Work/leben_in_deutschland/tests/pd16-source-binding.test.mjs:63:3
+      at fixture (file://~/Work/leben_in_deutschland/tests/pd16-source-binding.test.mjs:52:5)
+      at TestContext.<anonymous> (file://~/Work/leben_in_deutschland/tests/pd16-source-binding.test.mjs:60:90)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 0,
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/pd16-source-binding.test.mjs:65:1
+✖ new product code cannot escape the recorded source inventory (258.540584ms)
+  AssertionError [ERR_ASSERTION]: Scope: 131 tagged requirement(s)
+  Scope: 90 current scenario part(s); 30 later part(s), 215 declared method pair(s)
+  Wrote trace/acceptance-add-content-foundation.json (separate from global/release evidence)
+  Result: PASS
+  
+      at blocked (file://~/Work/leben_in_deutschland/tests/pd16-source-binding.test.mjs:55:29)
+      at file://~/Work/leben_in_deutschland/tests/pd16-source-binding.test.mjs:67:3
+      at fixture (file://~/Work/leben_in_deutschland/tests/pd16-source-binding.test.mjs:52:5)
+      at TestContext.<anonymous> (file://~/Work/leben_in_deutschland/tests/pd16-source-binding.test.mjs:65:76)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 0,
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/pd16-source-binding.test.mjs:69:1
+✖ changed synthetic fixture invalidates recorded fixture assertions (290.608167ms)
+  AssertionError [ERR_ASSERTION]: Scope: 131 tagged requirement(s)
+  Scope: 90 current scenario part(s); 30 later part(s), 215 declared method pair(s)
+  Wrote trace/acceptance-add-content-foundation.json (separate from global/release evidence)
+  Result: PASS
+  
+      at blocked (file://~/Work/leben_in_deutschland/tests/pd16-source-binding.test.mjs:55:29)
+      at file://~/Work/leben_in_deutschland/tests/pd16-source-binding.test.mjs:72:3
+      at fixture (file://~/Work/leben_in_deutschland/tests/pd16-source-binding.test.mjs:52:5)
+      at TestContext.<anonymous> (file://~/Work/leben_in_deutschland/tests/pd16-source-binding.test.mjs:69:81)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 0,
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/pd16-source-binding.test.mjs:74:1
+✖ changed assertion execution report is not the reviewed evidence (321.709334ms)
+  AssertionError [ERR_ASSERTION]: Scope: 131 tagged requirement(s)
+  Scope: 90 current scenario part(s); 30 later part(s), 215 declared method pair(s)
+  Wrote trace/acceptance-add-content-foundation.json (separate from global/release evidence)
+  Result: PASS
+  
+      at blocked (file://~/Work/leben_in_deutschland/tests/pd16-source-binding.test.mjs:55:29)
+      at file://~/Work/leben_in_deutschland/tests/pd16-source-binding.test.mjs:77:3
+      at fixture (file://~/Work/leben_in_deutschland/tests/pd16-source-binding.test.mjs:52:5)
+      at TestContext.<anonymous> (file://~/Work/leben_in_deutschland/tests/pd16-source-binding.test.mjs:74:79)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 0,
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }

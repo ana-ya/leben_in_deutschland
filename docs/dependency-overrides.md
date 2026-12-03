@@ -17,3 +17,14 @@
 
 Verified at introduction (clean `npm ci`): `npm ls cross-spawn` shows `cross-spawn@7.1.2 overridden` under OpenSpec;
 `npm audit --audit-level=high` exits 0 with "found 0 vulnerabilities"; OpenSpec validation passes 9/9.
+
+## Slice 1 tar override (2026-12-02)
+
+Scoped override `@fission-ai/openspec → skills → tar: 8.0.5` remediates GHSA-25mm-r35j-6hgm.
+This crosses a major version: it is justified by tests against the actual installed skills extractTar
+caller, covering valid archives, byte/file limits, traversal, link exclusion and invalid data.
+Evidence: `docs/qa/phase-4/slice-1-audit-remediation-tests.txt`, `tests/content/dependency-compat.test.ts`,
+`docs/qa/phase-4/slice-1-audit-remediated.json` (zero vulnerabilities). OpenSpec strict validation passes.
+The audit threshold remains high; no exclusions or advisory suppression. Remove this override when
+upstream skills depends on a patched tar itself; rerun compatibility, CLI smoke and audit.
+Independent remediation review is pending; passing six sampled extraction cases is not full API equivalence.

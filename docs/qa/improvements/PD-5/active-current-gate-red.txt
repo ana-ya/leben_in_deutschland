@@ -1,0 +1,6 @@
+PD-5 current-gate RED
+
+The exact current-gate task 6.8 contract failed against the active-mode implementation,
+while command-mismatch and failed/zero-scope traceability controls passed. The intended
+repair is limited to an exact traceability-plus-selected-trajectory verification row;
+build and validation tasks remain strict. No archive or release evidence is earned.
