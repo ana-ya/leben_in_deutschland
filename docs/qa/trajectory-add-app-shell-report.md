@@ -6,7 +6,7 @@ Result: PASS
 
 This prearchive audit cannot satisfy archive/default/release evidence.
 
-- add-app-shell: review clean; 1 trailer commits; process present
+- add-app-shell: review clean; 2 trailer commits; process present
 - 2026-12-03-add-content-foundation: review clean; 16 trailer commits; process present
 
 

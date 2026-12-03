@@ -8,7 +8,7 @@
       "slice": "add-app-shell",
       "active": true,
       "reviewEvidence": "clean",
-      "trailerCommits": 1,
+      "trailerCommits": 2,
       "libDomains": [],
       "processComplete": true
     },
@@ -24,12 +24,7 @@
     }
   ],
   "overlaps": [],
-  "pendingLifecycleTasks": [
-    {
-      "id": "3.4",
-      "text": "Archive slice 2 only after running the full applicable G4 battery, updating `docs/current-state.md`, and"
-    }
-  ],
+  "pendingLifecycleTasks": [],
   "currentGateVerification": [],
   "failures": [],
   "notEarned": []
