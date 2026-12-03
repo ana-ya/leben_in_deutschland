@@ -14,3 +14,7 @@ PD-12 fail-closed history protections remain in the gate regression suite.
 
 The post-archive baseline-source and manual-evidence hashes were refreshed to
 the current merged specs/workflow; historical evidence remains retained.
+
+Independent review correction: incremental mode now fails closed if any
+additional archived change lacks a represented reviewed PD-16 applicability
+union; it never treats design/tasks/review file presence as acceptance proof.

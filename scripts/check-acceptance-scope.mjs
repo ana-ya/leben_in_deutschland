@@ -186,9 +186,8 @@ export function auditContentSlice(context) {
       need(existsSync(join(root, "openspec/changes", CHANGE)), "Selected active change is missing");
     } else {
       need(archivedName && archiveEntries.some((entry) => entry.isDirectory() && entry.name === archivedName), "Selected archived change is missing");
-      for (const entry of archiveEntries.filter((candidate) => candidate.isDirectory())) {
-        need(existsSync(join(archive, entry.name, "design.md")) && existsSync(join(archive, entry.name, "tasks.md")) && existsSync(join(archive, entry.name, "review-findings.json")), `Archived change ${entry.name} is incomplete; incremental scope refuses to omit it`);
-      }
+      const archivedDirs = archiveEntries.filter((candidate) => candidate.isDirectory()).map((entry) => entry.name);
+      need(archivedDirs.every((name) => name === archivedName), "Incremental scope has an archived change without a reviewed PD-16 applicability union; refusing to omit its obligations");
     }
 
     pairs = matrix.pairs;
