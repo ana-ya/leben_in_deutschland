@@ -5,11 +5,12 @@ archived slice took: review evidence, `Slice:` trailers, and module scope.
 It does NOT verify test-first ordering or test integrity (not derivable from
 one-commit-per-slice history) — those are graded by the trajectory-eval workflow.
 
-Scope: 1 archived slice(s).
+Scope: 2 archived slice(s).
 Result: PASS
 
 | Slice | Review evidence | Trailer commits | design+tasks | lib domains touched |
 |---|---|---|---|---|
+| 2026-12-03-add-app-shell | clean | 5 | yes | app-shell |
 | 2026-12-03-add-content-foundation | clean | 59 | yes | content |
 
 ## Cross-slice module overlap
