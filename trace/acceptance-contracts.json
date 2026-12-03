@@ -31,8 +31,8 @@
       {
         "method": "a11y",
         "mechanism": "npm:check:a11y",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "docs/qa/a11y-report.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -103,8 +103,8 @@
       {
         "method": "a11y",
         "mechanism": "npm:check:a11y",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "docs/qa/a11y-report.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -229,8 +229,8 @@
       {
         "method": "a11y",
         "mechanism": "npm:check:a11y",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "docs/qa/a11y-report.json",
+        "status": "artifact-ok"
       },
       {
         "method": "e2e",
@@ -569,8 +569,8 @@
       {
         "method": "a11y",
         "mechanism": "npm:check:a11y",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "docs/qa/a11y-report.json",
+        "status": "artifact-ok"
       },
       {
         "method": "e2e",
@@ -939,8 +939,8 @@
       {
         "method": "a11y",
         "mechanism": "npm:check:a11y",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "docs/qa/a11y-report.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -953,8 +953,8 @@
       {
         "method": "a11y",
         "mechanism": "npm:check:a11y",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "docs/qa/a11y-report.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -1329,8 +1329,8 @@
       {
         "method": "a11y",
         "mechanism": "npm:check:a11y",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "docs/qa/a11y-report.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -1343,8 +1343,8 @@
       {
         "method": "a11y",
         "mechanism": "npm:check:a11y",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "docs/qa/a11y-report.json",
+        "status": "artifact-ok"
       },
       {
         "method": "e2e",
@@ -1385,8 +1385,8 @@
       {
         "method": "a11y",
         "mechanism": "npm:check:a11y",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "docs/qa/a11y-report.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -1399,8 +1399,8 @@
       {
         "method": "a11y",
         "mechanism": "npm:check:a11y",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "docs/qa/a11y-report.json",
+        "status": "artifact-ok"
       }
     ],
     "NFR-23": [
