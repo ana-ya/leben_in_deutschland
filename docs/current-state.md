@@ -6,12 +6,12 @@
 
 ## Last Updated
 
-- **Date and time:** 2026-12-03 10:22:00 (Europe/Berlin)
+- **Date and time:** 2026-12-03 11:30:00 (Europe/Berlin)
 - **Current phase:** Phase 4
 - **Last completed gate:** G3 (post-archive global frontier; slice-1 prearchive G4 consumer scope passed before archive)
-- **Active change:** none. `add-content-foundation` (slice 1) is archived as `2026-12-03-add-content-foundation` on branch `slice/1-content-foundation`; PR #3 is open and owner-authorized for merge after scoped verification remains green.
+- **Active change:** `add-app-shell` (slice 2) on branch `slice/2-app-shell`; slice 1 remains archived on merged main at `a1665e9`.
 - **Progress:** Owner authorized Codex to resume slice 1 on 2026-12-02 and explicitly approved all 53 proposed topic assignments plus the narrow exact-Land-name exemption. Implemented F9 and round 2 correctness/security fixes with executed red→green evidence. Real ingestion: 460 automatic answers, 0 hand resolutions, 100 images/descriptions; real check: 25/25 structural/topic checks and 460 questions / 1,840 options / 0 mismatches. Evidence: `openspec/changes/add-content-foundation/f9-evidence.txt`, `openspec/changes/add-content-foundation/red-evidence-r2.txt`, `openspec/changes/add-content-foundation/guard-r2-evidence.txt`, `openspec/changes/add-content-foundation/smoke-evidence.txt`, `docs/qa/content-check-report.md`.
-- **Next task:** Reconfirm the PD-16 incremental consumer, merge owner-approved PR #3, and monitor the expected post-merge complete-MVP failure. The native process ratchet baseline was earned from measured 26/215 acceptance coverage and zero vacuous passes; its acyclic procedure and strict result are evidenced in `docs/qa/phase-4/slice-1-process-baseline-evidence.md`. Global recordings, global acceptance and visual evidence remain strict final-release obligations.
+- **Next task:** complete the applicable G4 battery for `add-app-shell`, then archive slice 2 only after its strict prearchive conditions pass. Global complete-MVP obligations remain final-release checks; no slice 3 work is authorized.
 - **Claims:**
   - PD16 scoped acceptance implementation GREEN: 44/44 focused regression tests pass, 90 current scenario parts are checked, 30 later parts and 215 method pairs remain visible, and source/execution-report drift fails closed; evidence: `docs/qa/improvements/PD-16/implementation-validation.txt`, `docs/qa/improvements/PD-16/green-evidence-current.txt`, focused independent review. Commit: `ed2fb71`.
   - PD5 active prearchive trajectory implementation GREEN: 39 active/self-gate tests, 20 release-hygiene tests, 26 prior PD5 tests, and 38 PD16 tests pass; active reports remain separate and default/release stay strict. Evidence: `docs/qa/improvements/PD-5/active-green-evidence.txt`, `docs/qa/phase-4/pd5-prearchive-applicability.md`, focused independent review. Commit: `8cb90d8`; integrity reseal covers 29 gate-bearing files.
@@ -32,6 +32,8 @@
   - Independent review of the two framework repairs passed 74 focused regressions and identified one PD-16 omission; the implementation now fails closed on any additional archive without a reviewed applicability union. Review result is retained in the session handoff and the corrected GREEN evidence above; integrity reseal remains the next milestone.
   - Actual PR CI after the repairs: GitHub Actions run `47003758872` passed. Traceability and trajectory freshness, PD-16 incremental acceptance, dependency audit, unit/coverage/eval/integration, E2E and the default Turbopack build all passed; complete-MVP release acceptance was correctly skipped for the pull request. Evidence: [run 47003758872](https://github.com/ana-ya/leben_in_deutschland/actions/runs/47003758872).
   - Owner-accepted temporary merge/release limitation: PD-16 incremental acceptance passes for slice 1, while the strict complete-MVP artifact audit remains red for later-slice evidence on pushes to `main`. This is not a waiver or requirement disposition; the active main ruleset still requires `verify`. Independent process-auditor evidence and proposed future fix: `docs/qa/phase-4/pd17-merge-release-limitation-review.md`; registry entry: `PD-17` in `docs/qa/process-defects.json`.
+  - Owner-accepted temporary framework limitation: the post-merge trajectory freshness check can reject a merge commit until generated reports are refreshed. PD-18 records the reproduction and its relationship to PD-5; no repair or gate weakening was made, and it does not block slice 2. Evidence: `docs/qa/phase-4/pd5-postmerge-trajectory-freshness-review.md`, `docs/qa/process-defects.json`.
+  - Slice 2 shell implementation GREEN: typed de/en/ru messages, S0 missing-content screen, responsive Klar shell, security headers, audit command, fixture build/browser wiring and dedicated S0 E2E are implemented. Targeted evidence and the honest sequencing note are in `openspec/changes/add-app-shell/green-evidence.txt` and `red-evidence.txt`; fresh independent vision evidence is `docs/qa/vision-report.json`.
   - Post-reseal G4 command inventory retained: lint/types/unit/integration/gate regressions/OpenSpec/traceability/integrity/eval pass, trajectory NOT-EARNED and acceptance/process FAIL. Sandboxed build failed on worker port binding; fresh unrestricted build passes without source/config change. Evidence: `docs/qa/phase-4/pd5-postfix-g4-validation.txt`, `docs/qa/phase-4/pd5-postfix-unrestricted-build.txt`, `docs/qa/phase-4/pd5-postfix-native-battery.txt`. G4 remains not earned.
   - PD15 recovery proposal committed e15c338; exact eleven incident identities/provenance independently checked, no disposition or gate waiver. Evidence: `docs/qa/improvements/PD-15/recovery-events.proposed.json`, `docs/qa/improvements/PD-15/recovery-independent-review.md`.
   - Resume test battery: lint/typecheck, 388 unit tests (1 inactive-placeholder skip), 66 integration tests, gate regression suite, strict OpenSpec 10/10, traceability and integrity checks succeeded — evidence: `docs/qa/phase-4/slice-1-resume-battery.txt`. E2E and archive trajectory have zero scope; they are SKIP-pending / NOT-EARNED, never PASS.
@@ -71,9 +73,9 @@ npx openspec validate --all --strict   # 2026-12-01: exit 0, 9 specs passed
 npx openspec list
 ```
 
-Active change: none. Archived change: `2026-12-03-add-content-foundation` (slice 1).
+Active change: `add-app-shell` (slice 2). Archived change: `2026-12-03-add-content-foundation` (slice 1).
 
-The previous Phase 3 / no-active-change header was stale; branch history and slice artifacts establish Phase 4. Historical G0–G3 approvals below do not mean the current audit/build passes. Scope NOT delivered: merge/push; slices 2–8; deployment. See `docs/qa/phase-4/slice-1-blockers.md`.
+Historical G0–G3 approvals below do not mean the current audit/build passes. Scope NOT delivered: slice 2 archive, merge/push of this branch, slices 3–8, deployment. See `openspec/changes/add-app-shell/green-evidence.txt` for the current slice evidence.
 
 ## Validation Commands
 

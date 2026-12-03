@@ -1,6 +1,6 @@
 {
-  "createdAt": "2026-12-03T00:28:12.848Z",
-  "gitHead": "c53de81f4bc225fe64671a06ac2c606eb0549ace",
+  "createdAt": "2026-12-03T10:28:15.028Z",
+  "gitHead": "5630dc6a00d7d319e3ed0c1e68be5863b5993d05",
   "files": {
     ".claude/workflows/eval-suite.js": "f93c99d868b812cfa7412927f52b62d1042525396a9d0265f16cfe435b9c6098",
     ".claude/workflows/review-gate.js": "7295d8e94ba347213120b9d190b9ebbb88dee373173cfc7daba2114b726ca76b",
@@ -10,7 +10,8 @@
     ".claude/workflows/vision-verify.js": "84c893a066088a158d308a3a21cf7cd3b44fdefb4f503ef9bd85507b7364fc69",
     ".githooks/commit-msg": "c6427b364dbc15da31235e4c0f9a8ac74639b7f0512cadce95f301637387fb5c",
     ".githooks/pre-commit": "c64e18049003ddd126e8ac2c61c1ce759923977748f5f044ee34fc1c3212eaea",
-    ".github/workflows/ci.yml": "788efd6282076f467f6850861ee082074b6ddecb64072a4db99f88523c526e90",
+    ".github/workflows/ci.yml": "290a844eb696dbbac6ca45bc1c33750c60278881edc06ee2275e6b4e317324ec",
+    ".github/workflows/vision.yml": "f0e7d3f43ba6c84eb87c5e59e5498b762fb96c7e26c83c2e9d3fdee9c5b4b042",
     "quality/coverage-baseline.json": "6d783e451df6eb5c14686017e8a7ea2f69d92597dd94f86c572673ab70e3f29a",
     "quality/eval-baseline.json": "5184adf1ba8d867d80d78dc4ff57b880d364e251a78f9d2cae83c9e9e2a22e5a",
     "quality/process-baseline.json": "edb67b925176c1264ccb458809eee4a5c1f63d49bb201cba40c0e3fba74ddcfe",
@@ -34,6 +35,7 @@
     "scripts/qa-verify.mjs": "98e4e0fd5c2be3ee98e6200f1a61ef5e1904429c81b9fe7fdec9a0d97b4527c2"
   },
   "adaptations": [
-    "PD-5 generated-evidence trajectory freshness and PD-16 incremental/release CI separation; approved owner scope"
+    "PD-5 generated-evidence trajectory freshness and PD-16 incremental/release CI separation; approved owner scope",
+    "Slice 2 adds the owner-approved PD-6 vision workflow and WebKit fixture acceptance"
   ]
 }

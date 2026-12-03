@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "dataset": "synthetic-fixture",
+  "captures": [
+    {
+      "id": "slice-2-shell-chromium-375",
+      "browser": "chromium",
+      "width": 375,
+      "screenshot": "docs/qa/vision/slice-2-shell-chromium-375.png"
+    },
+    {
+      "id": "slice-2-shell-chromium-1440",
+      "browser": "chromium",
+      "width": 1440,
+      "screenshot": "docs/qa/vision/slice-2-shell-chromium-1440.png"
+    },
+    {
+      "id": "slice-2-shell-webkit-375",
+      "browser": "webkit",
+      "width": 375,
+      "screenshot": "docs/qa/vision/slice-2-shell-webkit-375.png"
+    },
+    {
+      "id": "slice-2-shell-webkit-1440",
+      "browser": "webkit",
+      "width": 1440,
+      "screenshot": "docs/qa/vision/slice-2-shell-webkit-1440.png"
+    }
+  ]
+}

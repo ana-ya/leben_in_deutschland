@@ -89,9 +89,11 @@ jobs:
       - name: Integration tests (real-DB once a persistence slice lands)
         run: npm run test:integration
       - name: Install Playwright browsers
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install --with-deps chromium webkit
       - name: E2E tests
         run: npm run test:e2e
+      - name: S0 setup E2E tests
+        run: npm run test:e2e:setup
 
       # --- production build ---
       - name: Build

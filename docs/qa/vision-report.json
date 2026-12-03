@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "met": true,
+  "entries": [
+    {
+      "id": "slice-2-shell-chromium-375",
+      "slice": 2,
+      "screen": "S2 shell",
+      "requirements": ["NFR-16", "NFR-20", "NFR-30"],
+      "screenshot": "docs/qa/vision/slice-2-shell-chromium-375.png",
+      "screenshotSha256": "19fee933b0e6e06825de3296f5861e96058ff29121a8ad7fed5cabc0059a1f30",
+      "sources": ["app", "lib"],
+      "implementationDigest": "f2dadc783d3cb3af5db3dbe9c5309516c3a644ee2cc608152ba257b04f0680fe",
+      "dataset": "synthetic-fixture",
+      "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
+      "viewport": "375x760",
+      "locale": "de",
+      "verdict": {
+        "met": true,
+        "readable": true,
+        "judge": "vision-judge",
+        "screenshotSha256": "19fee933b0e6e06825de3296f5861e96058ff29121a8ad7fed5cabc0059a1f30"
+      }
+    },
+    {
+      "id": "slice-2-shell-chromium-1440",
+      "slice": 2,
+      "screen": "S2 shell",
+      "requirements": ["NFR-16", "NFR-20", "NFR-30"],
+      "screenshot": "docs/qa/vision/slice-2-shell-chromium-1440.png",
+      "screenshotSha256": "76d357fd400499af60582f708f058cba5343c0178c496a6e7fd1cafee3bcb94d",
+      "sources": ["app", "lib"],
+      "implementationDigest": "f2dadc783d3cb3af5db3dbe9c5309516c3a644ee2cc608152ba257b04f0680fe",
+      "dataset": "synthetic-fixture",
+      "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
+      "viewport": "1440x900",
+      "locale": "de",
+      "verdict": {
+        "met": true,
+        "readable": true,
+        "judge": "vision-judge",
+        "screenshotSha256": "76d357fd400499af60582f708f058cba5343c0178c496a6e7fd1cafee3bcb94d"
+      }
+    },
+    {
+      "id": "slice-2-shell-webkit-375",
+      "slice": 2,
+      "screen": "S2 shell",
+      "requirements": ["NFR-16", "NFR-20", "NFR-30"],
+      "screenshot": "docs/qa/vision/slice-2-shell-webkit-375.png",
+      "screenshotSha256": "72aaa305aa1aa967018e7ee223737cc2838bb2842bbee0333896a65bde95f19b",
+      "sources": ["app", "lib"],
+      "implementationDigest": "f2dadc783d3cb3af5db3dbe9c5309516c3a644ee2cc608152ba257b04f0680fe",
+      "dataset": "synthetic-fixture",
+      "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
+      "viewport": "375x760",
+      "locale": "de",
+      "verdict": {
+        "met": true,
+        "readable": true,
+        "judge": "vision-judge",
+        "screenshotSha256": "72aaa305aa1aa967018e7ee223737cc2838bb2842bbee0333896a65bde95f19b"
+      }
+    },
+    {
+      "id": "slice-2-shell-webkit-1440",
+      "slice": 2,
+      "screen": "S2 shell",
+      "requirements": ["NFR-16", "NFR-20", "NFR-30"],
+      "screenshot": "docs/qa/vision/slice-2-shell-webkit-1440.png",
+      "screenshotSha256": "555ea3e5d3fee80f2f5bcf0c42d09dc27c7a66d32c06cb8b9334446f6ff08954",
+      "sources": ["app", "lib"],
+      "implementationDigest": "f2dadc783d3cb3af5db3dbe9c5309516c3a644ee2cc608152ba257b04f0680fe",
+      "dataset": "synthetic-fixture",
+      "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
+      "viewport": "1440x900",
+      "locale": "de",
+      "verdict": {
+        "met": true,
+        "readable": true,
+        "judge": "vision-judge",
+        "screenshotSha256": "555ea3e5d3fee80f2f5bcf0c42d09dc27c7a66d32c06cb8b9334446f6ff08954"
+      }
+    }
+  ]
+}

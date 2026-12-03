@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
-// @ts-expect-error RED evidence: the slice implementation is intentionally absent.
-import { DEFAULT_LOCALE, getDir, readStoredLocale, supportedLocale } from "./locale.ts";
+import { DEFAULT_LOCALE, getDir, messageFor, readStoredLocale, supportedLocale } from "./locale.ts";
 
 // @trace FR-14, FR-59, NFR-22
 describe("app-shell locale state", () => {
@@ -15,5 +14,9 @@ describe("app-shell locale state", () => {
     expect(readStoredLocale(null)).toBe("de");
     expect(readStoredLocale("fr")).toBe("de");
     expect(readStoredLocale("en")).toBe("en");
+  });
+
+  it("exposes the typed catalogue through the locale helper", () => {
+    expect(messageFor("ru").navigation.settings).toBe("Настройки");
   });
 });

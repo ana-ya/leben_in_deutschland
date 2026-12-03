@@ -19,7 +19,7 @@ Result: PASS, 113 warning(s)
 | FR-9 | yes | yes | - | - |
 | FR-10 | yes | yes | - | - |
 | FR-12 | yes | yes | - | - |
-| FR-14 | yes | yes | 2 | - |
+| FR-14 | yes | yes | 3 | - |
 | FR-16 | yes | yes | - | - |
 | FR-17 | yes | yes | - | - |
 | FR-18 | yes | yes | - | - |
@@ -68,7 +68,7 @@ Result: PASS, 113 warning(s)
 | FR-83 | yes | yes | 8 | - |
 | FR-84 | yes | yes | 4 | - |
 | FR-85 | yes | yes | 4 | - |
-| FR-86 | yes | yes | 1 | - |
+| FR-86 | yes | yes | 2 | - |
 | FR-87 | yes | yes | 7 | - |
 | FR-88 | yes | yes | 3 | - |
 | FR-89 | yes | yes | 6 | - |

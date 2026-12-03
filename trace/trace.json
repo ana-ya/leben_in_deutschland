@@ -330,7 +330,8 @@
       "planned": true,
       "tests": [
         "lib/app-shell/locale.test.ts",
-        "lib/app-shell/messages.test.ts"
+        "lib/app-shell/messages.test.ts",
+        "lib/app-shell/render.test.tsx"
       ],
       "recordings": []
     },
@@ -831,7 +832,8 @@
       ],
       "planned": true,
       "tests": [
-        "lib/app-shell/content-state.test.ts"
+        "lib/app-shell/content-state.test.ts",
+        "lib/app-shell/render.test.tsx"
       ],
       "recordings": []
     },

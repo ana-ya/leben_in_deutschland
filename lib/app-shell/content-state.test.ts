@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-// @ts-expect-error RED evidence: the slice implementation is intentionally absent.
 import { screenForContent } from "./content-state.ts";
 
 // @trace FR-86, FR-85

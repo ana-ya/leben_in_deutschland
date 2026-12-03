@@ -17,3 +17,8 @@ Observed result:
   They are expected to fail until the shell and fixture build wiring exist.
 
 No product implementation was present when this evidence was executed.
+
+Sequencing note: the build/header/audit/vision wiring checks and the CSS source-scope
+regression were added after the initial RED run while closing the implementation. No
+retrospective RED result is claimed; the later GREEN commands are recorded in the
+change's validation evidence.
