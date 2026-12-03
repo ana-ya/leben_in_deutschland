@@ -5,7 +5,7 @@
     {
       "slice": "2026-12-03-add-content-foundation",
       "reviewEvidence": "clean",
-      "trailerCommits": 54,
+      "trailerCommits": 55,
       "libDomains": [
         "content"
       ],
