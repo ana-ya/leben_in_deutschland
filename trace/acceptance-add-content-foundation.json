@@ -3,7 +3,7 @@
   "mode": "artifact",
   "selectedChange": "add-content-foundation",
   "result": "PASS",
-  "matrixSha256": "259ca777d3d2c235b6c3043567eebebf6348cb68209c3e7522d68318f91755b6",
+  "matrixSha256": "fb189b77b35e52f8f3a10e47606c7a31cbdafeb7344e639c021e2149de5e2877",
   "contracts": {
     "FR-1": [
       {

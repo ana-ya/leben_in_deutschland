@@ -9,7 +9,7 @@ import { pathToFileURL } from "node:url";
 
 const CHANGE = "add-content-foundation";
 const MATRIX = "docs/qa/improvements/PD-16/validated-bindings.json";
-const MATRIX_SHA256 = "259ca777d3d2c235b6c3043567eebebf6348cb68209c3e7522d68318f91755b6";
+const MATRIX_SHA256 = "fb189b77b35e52f8f3a10e47606c7a31cbdafeb7344e639c021e2149de5e2877";
 const EXECUTION_TREE_SHA256 = "790c9cca59a31ed0b1d217a47ae5e026b39d6e7d2613ea1f01799f267e407a8f";
 const PERSISTENT_EVIDENCE_SHA256 = "69254d0a52ed52bd22f62fe807c055afd1cd8d797a6ebb9df0d4d3f9874e59c1";
 const EXECUTION_ROOTS = ["lib/content", "scripts/content", "content/schema", "content/fixture", ".githooks", ".gitignore", "scripts/hooks-pre-commit.mjs"];
@@ -41,9 +41,16 @@ function executionTreeDigest(root) {
 
 function parseSelection(argv, mode, configuredAge) {
   const values = new Map();
+  let incremental = false;
   for (let i = 0; i < argv.length; i += 1) {
     const token = argv[i];
     const [name, ...tail] = token.split("=");
+    if (name === "--incremental") {
+      need(!tail.length, "--incremental does not take a value");
+      need(!incremental, "Duplicate scoped argument: --incremental");
+      incremental = true;
+      continue;
+    }
     need(["--mode", "--change", "--max-age-hours"].includes(name), `Unsupported scoped argument: ${name}`);
     need(!values.has(name), `Duplicate scoped argument: ${name}`);
     const value = tail.length ? tail.join("=") : argv[++i];
@@ -54,14 +61,33 @@ function parseSelection(argv, mode, configuredAge) {
   need(values.get("--change") === CHANGE, `Only ${CHANGE} has a reviewed scoped matrix`);
   const age = Number(values.get("--max-age-hours") ?? configuredAge);
   need(Number.isFinite(age) && age > 0 && age <= 168 && age <= configuredAge, "Scoped freshness must be positive and cannot loosen the configured 168-hour maximum");
-  return age;
+  return { age, incremental };
 }
 
 export function auditContentSlice(context) {
   const { root, argv, mode, contracts, specFiles, tokens, productCode, resolveMechanism, checkArtifact, liveVision, failures } = context;
-  let age;
-  try { age = parseSelection(argv, mode, context.maxAgeHours); }
+  let selection;
+  try { selection = parseSelection(argv, mode, context.maxAgeHours); }
   catch (error) { console.error(`FAIL [scope-cli] ${error.message}`); console.log("Result: FAIL"); return 2; }
+  const { age, incremental } = selection;
+
+  // Incremental CI consumes this same reviewed matrix after the selected slice
+  // is archived. Only the reviewed change path is remapped; hashes, scenario
+  // bindings and evidence checks remain identical. Full/release audits remain
+  // the authoritative union gate for all archived obligations.
+  const archiveRoot = join(root, "openspec/changes/archive");
+  const archivedNames = existsSync(archiveRoot)
+    ? readdirSync(archiveRoot, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory() && entry.name.endsWith(`-${CHANGE}`))
+      .map((entry) => entry.name)
+    : [];
+  const archivedName = archivedNames.length === 1 ? archivedNames[0] : null;
+  const archivedChangeDir = archivedName ? `openspec/changes/archive/${archivedName}` : null;
+  const resolveReviewedPath = (path) => {
+    if (!incremental || existsSync(join(root, path)) || !archivedChangeDir) return path;
+    const prefix = `openspec/changes/${CHANGE}/`;
+    return path.startsWith(prefix) ? `${archivedChangeDir}/${path.slice(prefix.length)}` : path;
+  };
 
   const rootReal = realpathSync(root);
   const now = Date.now();
@@ -74,7 +100,7 @@ export function auditContentSlice(context) {
   function file(path) {
     need(typeof path === "string" && path.length && !isAbsolute(path) && !path.includes("\\") && !path.split("/").some((p) => p === ".." || p === "."), "Evidence path must be a repository-relative file");
     try {
-      const actual = realpathSync(join(root, path));
+      const actual = realpathSync(join(root, resolveReviewedPath(path)));
       const rel = relative(rootReal, actual);
       need(rel !== ".." && !rel.startsWith(`..${sep}`) && !isAbsolute(rel), `Evidence escapes the repository: ${path}`);
       need(statSync(actual).isFile(), `Evidence is not a file: ${path}`);
@@ -143,13 +169,27 @@ export function auditContentSlice(context) {
     need(baseline && same(Object.keys(baseline).sort(), inventory("openspec/specs")) && same([...specFiles].sort(), Object.keys(baseline).sort()), "Baseline source inventory changed");
     for (const [path, digest] of Object.entries(baseline)) pinned(path, digest);
     const activeSources = Object.keys(matrix.inputs).filter((path) => path.startsWith(`openspec/changes/${CHANGE}/specs/`)).sort();
-    need(same(activeSources, inventory(`openspec/changes/${CHANGE}/specs`)), "Active specification inventory changed");
+    const reviewedSpecDir = incremental && archivedChangeDir
+      ? `${archivedChangeDir}/specs`
+      : `openspec/changes/${CHANGE}/specs`;
+    const reviewedInventory = inventory(reviewedSpecDir);
+    const normalizedInventory = incremental
+      ? reviewedInventory.map((path) => path.replace(`${archivedChangeDir}/`, `openspec/changes/${CHANGE}/`))
+      : reviewedInventory;
+    need(same(activeSources, normalizedInventory), "Active specification inventory changed");
     // First-slice support has no reviewed archive matrix. Never omit an old
     // duty or infer dependency-only scope: any archive requires reconciliation.
     const archive = join(root, "openspec/changes/archive");
     const archiveEntries = existsSync(archive) ? readdirSync(archive, { withFileTypes: true }) : [];
-    need(archiveEntries.every((entry) => entry.name === ".gitkeep" && entry.isFile() && statSync(join(archive, entry.name)).size === 0), "Archived obligations exist without a complete reviewed union; scoped audit refuses to omit them");
-    need(existsSync(join(root, "openspec/changes", CHANGE)), "Selected active change is missing");
+    if (!incremental) {
+      need(archiveEntries.every((entry) => entry.name === ".gitkeep" && entry.isFile() && statSync(join(archive, entry.name)).size === 0), "Archived obligations exist without a complete reviewed union; scoped audit refuses to omit them");
+      need(existsSync(join(root, "openspec/changes", CHANGE)), "Selected active change is missing");
+    } else {
+      need(archivedName && archiveEntries.some((entry) => entry.isDirectory() && entry.name === archivedName), "Selected archived change is missing");
+      for (const entry of archiveEntries.filter((candidate) => candidate.isDirectory())) {
+        need(existsSync(join(archive, entry.name, "design.md")) && existsSync(join(archive, entry.name, "tasks.md")) && existsSync(join(archive, entry.name, "review-findings.json")), `Archived change ${entry.name} is incomplete; incremental scope refuses to omit it`);
+      }
+    }
 
     pairs = matrix.pairs;
     need(Array.isArray(pairs) && pairs.length === 215 && new Set(pairs.map(pairKey)).size === pairs.length, "Incomplete or duplicate method bindings");

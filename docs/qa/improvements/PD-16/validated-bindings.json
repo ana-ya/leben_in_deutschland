@@ -6931,7 +6931,7 @@
             },
             {
               "path": "docs/qa/phase-4/pd16-current-evidence.json",
-              "sha256": "734f2e1264dcd5b2707ca777e8a54855a300d254392eaf22109dee01e4ac78c5"
+              "sha256": "30abce4a305965614700635ca9abaef721caab95cce0947e948f95733c3cb603"
             },
             {
               "path": "docs/qa/phase-4/pd16-current-evidence.txt",
@@ -7994,7 +7994,7 @@
             },
             {
               "path": "docs/qa/phase-4/pd16-current-evidence.json",
-              "sha256": "734f2e1264dcd5b2707ca777e8a54855a300d254392eaf22109dee01e4ac78c5"
+              "sha256": "30abce4a305965614700635ca9abaef721caab95cce0947e948f95733c3cb603"
             },
             {
               "path": "docs/qa/phase-4/pd16-current-evidence.txt",
@@ -9369,14 +9369,14 @@
     "rule": "Active MODIFIED requirement replaces same-named baseline requirement; active ADDED appends; all untouched baseline duties survive. No removal in active delta. Full 106 active scenarios retained; inherited FR-86 scenarios owned by slice 2 remain not-due, never discharged.",
     "baselineSources": {
       "openspec/specs/app-shell/spec.md": "4b560d9d5328908a98ff5ad375d198f948a1bce074e9624d247956e1228df2ba",
-      "openspec/specs/content-ingestion/spec.md": "b6f2796019db953daf995499d72deb50f6fbb9f2cb066e56f5af426b099848a3",
+    "openspec/specs/content-ingestion/spec.md": "9f9cafacf1c71d3adda4b40550bc584556d68834a3b3879d533b95ff6812face",
       "openspec/specs/exam-simulation/spec.md": "fc0f823c544fefbf6844b7232342a3f6df6fbb20d4feff1925cb068dc22ab49d",
       "openspec/specs/information-and-legal/spec.md": "a4050d5af392a801bcfb30854f4345c8a8f7c0a4d60732ca373a1bff88c990e0",
       "openspec/specs/learning-progress/spec.md": "d66a27d412503f9e9f1ffb1dad16e32fc5fc982506a125dc9b0aa8d68af8818e",
       "openspec/specs/onboarding-and-settings/spec.md": "882ec2643456049b4a656ac0fb7d93475cca08526371e86800a213588f9599e2",
       "openspec/specs/practice-modes/spec.md": "5409b5d555cf556902b9202b989f38ee49d39db85bc9b2bd7cc3d31d55574069",
       "openspec/specs/practice-session/spec.md": "a21a320d3ff86dd0a09b077d64dcb62cac7a6a1cba54c102d5fdef23aeb29f90",
-      "openspec/specs/question-catalogue/spec.md": "062bbe0451f9730d969613f1cf2b019aff86048ae52110ffd98a643078cffefa"
+      "openspec/specs/question-catalogue/spec.md": "768e97082af37577c33edb5c6b9a59d163e30777f03324709916ade50f6b86a8"
     },
     "archivedChanges": [],
     "archiveRule": "Union every previous archived duty, including unrelated dependency branches; malformed, unknown or incompletely mapped archive fails closed.",
@@ -9446,7 +9446,7 @@
         },
         {
           "path": "docs/qa/phase-4/pd16-current-evidence.json",
-          "sha256": "734f2e1264dcd5b2707ca777e8a54855a300d254392eaf22109dee01e4ac78c5"
+          "sha256": "30abce4a305965614700635ca9abaef721caab95cce0947e948f95733c3cb603"
         },
         {
           "path": "docs/qa/phase-4/pd16-current-evidence.txt",
@@ -9469,7 +9469,7 @@
         },
         {
           "path": "docs/qa/phase-4/pd16-current-evidence.json",
-          "sha256": "734f2e1264dcd5b2707ca777e8a54855a300d254392eaf22109dee01e4ac78c5"
+          "sha256": "30abce4a305965614700635ca9abaef721caab95cce0947e948f95733c3cb603"
         },
         {
           "path": "docs/qa/phase-4/pd16-current-evidence.txt",

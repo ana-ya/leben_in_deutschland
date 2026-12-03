@@ -46,6 +46,17 @@ const PATHS = {
 // lib/<domain>/ dirs that are conventionally shared — never flagged as a
 // cross-slice overlap.
 const SHARED_DOMAINS = new Set(["auth", "db", "shared", "ui", "utils", "common", "email"]);
+// A trajectory refresh is a generated-evidence commit, not a new slice
+// milestone.  Keep the required Slice trailer on that commit, but exclude it
+// from the historical trailer count so regenerating the report cannot make its
+// own freshness check stale.  The allowlist is deliberately exact: a commit
+// that also touches source, tests, specs, hand-authored docs, or any other
+// path remains a real trajectory event and still invalidates the report.
+const GENERATED_TRAJECTORY_FILES = new Set([
+  "docs/qa/trajectory-report.md",
+  "trace/trajectory.json",
+  "trace/ledger.jsonl",
+]);
 
 const failures = [];
 const warnings = [];
@@ -59,6 +70,22 @@ function git(args) {
   const r = spawnSync("git", args, { cwd: root, encoding: "utf8" });
   return { ok: r.status === 0, out: (r.stdout || "").trim() };
 }
+function trajectoryCommits(output) {
+  const commits = [];
+  let current = null;
+  for (const line of output.split("\n")) {
+    if (line.startsWith("commit ")) {
+      if (current) commits.push(current);
+      current = { hash: line.slice("commit ".length).trim(), files: [] };
+    } else if (current && line.trim()) {
+      current.files.push(line.trim().replaceAll("\\", "/"));
+    }
+  }
+  if (current) commits.push(current);
+  return commits;
+}
+const isGeneratedEvidenceOnly = (commit) =>
+  commit.files.length > 0 && commit.files.every((file) => GENERATED_TRAJECTORY_FILES.has(file));
 const isRepo = git(["rev-parse", "--is-inside-work-tree"]).ok;
 if (!isRepo) warn("git", "not a git work tree — trailer/scope checks skipped");
 
@@ -103,9 +130,9 @@ for (const slice of slices) {
     const { ok, out } = git(["log", "--all", `--grep=Slice: ${trailerName}`, "--name-only", "--pretty=format:commit %H"]);
     if (ok) {
       const files = new Set();
-      for (const line of out.split("\n")) {
-        if (line.startsWith("commit ")) trailerCommits += 1;
-        else if (line.trim()) files.add(line.trim());
+      for (const commit of trajectoryCommits(out)) {
+        if (!isGeneratedEvidenceOnly(commit)) trailerCommits += 1;
+        for (const file of commit.files) files.add(file);
       }
       for (const f of files) {
         const m = f.match(/^lib\/([^/]+)\//);

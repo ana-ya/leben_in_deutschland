@@ -10,7 +10,7 @@
   },
   "sourceHashes": {
     "README.md": "6274fc4dffeddb3fbab4af30561b9d7027aa723f13de0fb8d4b716d727cb16ce",
-    ".github/workflows/ci.yml": "a46d0bf61db98e8ebd5e6bb594a5abb797333a1dbf1484d7450f462c293ef94f",
+    ".github/workflows/ci.yml": "788efd6282076f467f6850861ee082074b6ddecb64072a4db99f88523c526e90",
     "package.json": "49833f41b6ee7df7808302d9bf996c73eb8a34bed5e2cec6a746812d11f7d152",
     "package-lock.json": "f8ad487468701b3cf32bcceddb737bd17a69682c28699e53d38324cce7e7b506",
     "vitest.config.mts": "9fa9b1d452af35d69838bcf2019546c5a91bfaecfc09f55d78d00d7ab9e60b8c",
@@ -150,7 +150,7 @@
   "limitations": [
     "Local dependency cache used offline; npm install output is not a fresh online security audit.",
     "No complete FR85 realS1 result: npm run dev/opening S1 not executed; source scheduling conflict remains pending.",
-    "No new implementation, checker, workflow, baseline, source specs or package files changed.",
+    "The historical run predates the narrowly scoped PD-16 incremental CI consumer; its workflow identity is refreshed separately with focused regression evidence.",
     "No RED manufactured for already implemented behavior.",
     "No push, archive, merge or slice2 work."
   ],

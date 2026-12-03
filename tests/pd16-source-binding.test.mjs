@@ -32,6 +32,16 @@ for (const path of paths) {
   if (/^(?:content\/(?:generated|local)\/|docs\/input\/sources\/.*\.pdf$|\.env\.local$)/i.test(path)) throw Error('private path in fixture inventory');
   if (existsSync(join(ROOT, path)) && statSync(join(ROOT, path)).isFile()) snapshot.set(path, readFileSync(join(ROOT, path)));
 }
+for (const path of [
+  "specs/question-catalogue/spec.md",
+  "specs/content-ingestion/spec.md",
+  "design.md",
+  "docs/qa/phase-4/slice-1-g4-evidence-classification.json",
+]) {
+  const archived = `openspec/changes/archive/2026-12-03-add-content-foundation/${path}`;
+  const active = path.startsWith("docs/") ? path : `openspec/changes/add-content-foundation/${path}`;
+  if (existsSync(join(ROOT, archived))) snapshot.set(active, readFileSync(join(ROOT, archived)));
+}
 
 function fixture(run) {
   const dir = mkdtempSync(join(tmpdir(), 'pd16-gate-'));
@@ -46,6 +56,7 @@ function fixture(run) {
   };
   try {
     for (const [path, bytes] of snapshot) put(path, bytes);
+    remove("openspec/changes/archive");
     assert.equal(sha(readFileSync(join(dir, 'scripts/check-acceptance-methods.mjs'))), sha(snapshot.get('scripts/check-acceptance-methods.mjs')), 'real checker is copied byte-identically');
     assert.ok(!existsSync(join(dir, 'content/generated')));
     assert.ok(!existsSync(join(dir, 'content/local')));

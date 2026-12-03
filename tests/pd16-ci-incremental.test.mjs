@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
 import { join } from "node:path";
 import test from "node:test";
 
@@ -17,4 +18,17 @@ test("PD-16 PR validation invokes the reviewed incremental acceptance scope", ()
 test("PD-16 full acceptance remains a push-to-main release check", () => {
   assert.match(ci, /name: Final release acceptance[\s\S]*?check-acceptance-methods\.mjs\s+--mode=artifact/);
   assert.match(ci, /Final release acceptance[\s\S]*?github\.event_name\s*!=\s*'pull_request'/);
+});
+
+test("PD-16 archived slice consumer passes without making later evidence pass", () => {
+  const result = spawnSync(process.execPath, [
+    "scripts/check-acceptance-methods.mjs",
+    "--mode=artifact",
+    "--change",
+    "add-content-foundation",
+    "--incremental",
+  ], { cwd: root, encoding: "utf8" });
+  assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
+  assert.match(result.stdout, /90 current scenario part\(s\); 30 later part\(s\)/);
+  assert.match(result.stdout, /Result: PASS/);
 });
