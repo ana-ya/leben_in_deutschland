@@ -1293,8 +1293,8 @@
       {
         "method": "vision-verify",
         "mechanism": "npm:check:vision",
-        "artifact": null,
-        "status": "not-due"
+        "artifact": "docs/qa/vision-report.json",
+        "status": "artifact-ok"
       }
     ],
     "NFR-17": [
@@ -1369,8 +1369,8 @@
       {
         "method": "vision-verify",
         "mechanism": "npm:check:vision",
-        "artifact": null,
-        "status": "not-due"
+        "artifact": "docs/qa/vision-report.json",
+        "status": "artifact-ok"
       }
     ],
     "NFR-21": [
@@ -1487,8 +1487,8 @@
       {
         "method": "vision-verify",
         "mechanism": "npm:check:vision",
-        "artifact": null,
-        "status": "not-due"
+        "artifact": "docs/qa/vision-report.json",
+        "status": "artifact-ok"
       }
     ],
     "NFR-31": [
