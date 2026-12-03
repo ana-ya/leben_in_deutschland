@@ -1,0 +1,19 @@
+Slice 2 RED evidence — 2026-12-03 (Europe/Berlin)
+
+Command:
+  npx vitest run --project unit lib/app-shell/messages.test.ts lib/app-shell/locale.test.ts lib/app-shell/content-state.test.ts
+
+Observed result:
+  FAIL (3 suites, 0 tests executed): the intended implementation modules
+  `lib/app-shell/messages.ts`, `lib/app-shell/locale.ts` and
+  `lib/app-shell/content-state.ts` do not exist yet. The failures are module
+  resolution failures, not syntax errors in the tests.
+
+Command:
+  npx playwright test --list
+
+Observed result:
+  3 slice-2 scenarios discovered in `e2e/app-shell.spec.ts` (Chromium).
+  They are expected to fail until the shell and fixture build wiring exist.
+
+No product implementation was present when this evidence was executed.
