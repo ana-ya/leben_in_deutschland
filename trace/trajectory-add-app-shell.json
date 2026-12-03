@@ -2,13 +2,13 @@
   "generatedBy": "scripts/check-active-trajectory.mjs",
   "scope": "prearchive",
   "selectedChange": "add-app-shell",
-  "result": "FAIL",
+  "result": "PASS",
   "slices": [
     {
       "slice": "add-app-shell",
       "active": true,
       "reviewEvidence": "clean",
-      "trailerCommits": 0,
+      "trailerCommits": 1,
       "libDomains": [],
       "processComplete": true
     },
@@ -31,11 +31,6 @@
     }
   ],
   "currentGateVerification": [],
-  "failures": [
-    {
-      "check": "trailer",
-      "msg": "add-app-shell: no HEAD ancestor has the exact Slice trailer"
-    }
-  ],
+  "failures": [],
   "notEarned": []
 }

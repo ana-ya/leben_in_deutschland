@@ -1,39 +1,42 @@
 {
   "change": "add-app-shell",
+  "scope": "add-app-shell",
   "round": 1,
   "date": "2026-12-03",
-  "reviewers": [
-    "slice2_independent_review4"
-  ],
-  "blockers": 0,
   "clean": true,
+  "blockers": 0,
+  "reviewers": ["fresh slice2_independent_review2 checker"],
   "findings": [
     {
-      "id": "S2-REVIEW-1",
-      "source": "slice2_independent_review4",
+      "id": "VIS-1",
+      "source": "fresh slice2_independent_review2 checker",
       "severity": "major",
       "disposition": "fix",
-      "note": "Initial fixture captures were unstyled because Tailwind source scopes omitted app and lib; explicit scopes were added and fresh Chromium/WebKit captures were re-reviewed.",
+      "note": "The first Slice 2 production captures were raw and unstyled because Tailwind did not scan shared app/lib shell modules; explicit app/lib source scopes and responsive shell display rules were added, then Chromium/WebKit captures were recaptured.",
       "status": "fixed",
       "evidence": "openspec/changes/add-app-shell/green-evidence.txt"
     },
     {
-      "id": "S2-REVIEW-2",
-      "source": "slice2_independent_review4",
+      "id": "PROC-1",
+      "source": "fresh slice2_independent_review2 checker",
       "severity": "minor",
       "disposition": "accept",
-      "note": "The four synthetic-fixture screenshots are readable and unclipped at 375 px and 1440 px in Chromium and WebKit; no product blocker remains.",
+      "note": "The initial RED run predates the build/header/audit/vision wiring and CSS source-scope checks; this sequencing deviation is explicitly recorded rather than presented as retrospective RED evidence.",
       "status": "accepted",
-      "evidence": "docs/qa/vision-report.json"
+      "evidence": "openspec/changes/add-app-shell/red-evidence.txt"
     }
   ],
+  "generatedBy": "fresh independent Slice 2 visual review",
+  "baseRef": "5630dc6",
+  "headRef": "f1e156c",
   "reviewBinding": {
-    "generatedAt": "2026-12-03T10:44:01Z",
-    "maker": "codex-slice2-implementer",
-    "reviewer": "slice2_independent_review4",
+    "generatedAt": "2026-12-03T10:43:54Z",
+    "maker": "Codex implementation session f1e156c",
+    "reviewer": "fresh slice2_independent_review2 checker",
     "sources": {
       "openspec/changes/add-app-shell/design.md": "138cca23e8f315e254197d78d5573f1faf44ab78970af08d46d6b4b6cef185e9",
       "openspec/changes/add-app-shell/tasks.md": "6c78c606a515d0df598e799cfdeb3cc9263a03e107ffdff7a9962b04c975c5c6",
+      "app/globals.css": "fd6dbd199127b3112a6fd3e8d5acadd7d9f25621ad6c69ac1989ab234f0f7c53",
       "app/page.tsx": "720cd7e496546ab87ec84d20729305980ad70d4b558306fd3d7fb73ec1358bcc",
       "e2e/app-shell.spec.ts": "206556d726523260956aaf32c8e9566b6adafa633c65af82b6e0c1b8d8d2e783",
       "e2e/security.spec.ts": "740fa50fdff62ca9800e54955eaf55cec66e573c912f0ca578f36d3f672f8eed",
@@ -49,9 +52,19 @@
       "lib/app-shell/locale.ts": "a23ad834e330e37c3913fc8f344962efb295bc1328ff9a6e2a1edf64c93cb647",
       "lib/app-shell/messages.test.ts": "b048b6d6b283272ef41054a7f1eb44036022bf25842bf7aeb1f57fe9591f65f1",
       "lib/app-shell/messages.ts": "e3cc504152fea68e921376ca4294e815ce5b621abd292038395b456b7aae6c18",
-      "lib/app-shell/render.test.tsx": "eb785dd3fbf9f4174e51c7d4d1d08db33cd7db7e4bd6bda21266ee4020c13118"
+      "lib/app-shell/render.test.tsx": "eb785dd3fbf9f4174e51c7d4d1d08db33cd7db7e4bd6bda21266ee4020c13118",
+      "next.config.ts": "32ffaf9e76f83d6a1993b691539c7f24eefed2954902771203342842b8d1f2e9",
+      "package.json": "98f48451a067a6e1c447fbbe97843f041b0043412b926c40a452f7125a1f4383",
+      "package-lock.json": "b61a901f03b3a6d706464958122951484f6ce974238d765835acdf6f7350375b",
+      "playwright.config.ts": "a81836c4aba0ade84ff9907c414ff418142e1fbb5587d056639c52c46f1745d2",
+      "playwright.setup.config.ts": "ad236131b21e8aa66fbb333ad32bb233d080a9c5d337395f45cfad28c332971d",
+      "scripts/vision-capture.mjs": "3c440f2653a6820acf051e91af6c4a51f558c0bd8c46d54939e33a5f8a6fe371"
     },
     "reports": [
+      {
+        "path": "docs/qa/vision-report.json",
+        "sha256": "f3e8415700f3d6757324041a8eef80ba3a88898627fd4ba16e9dd4dc0cf20934"
+      },
       {
         "path": "openspec/changes/add-app-shell/green-evidence.txt",
         "sha256": "2811297af9effd13e0f666b46c26b807d15fa1cb925662efa1eddab678f88db2"
@@ -61,8 +74,8 @@
         "sha256": "ef5de223f0bc36de446184225b0c86d1e8903b18b4a5e5d9a541ee024feb14a6"
       },
       {
-        "path": "docs/qa/vision-report.json",
-        "sha256": "f3e8415700f3d6757324041a8eef80ba3a88898627fd4ba16e9dd4dc0cf20934"
+        "path": "docs/qa/vision-capture-manifest.json",
+        "sha256": "93ffceebec3061f558aa0278a0aca0bb0e2d211f130e1b88c2ceee2b7a1c6d80"
       }
     ],
     "lifecycleTasks": [
