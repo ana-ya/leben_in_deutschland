@@ -5,16 +5,28 @@
   "date": "2026-12-03",
   "clean": true,
   "blockers": 0,
-  "reviewers": ["fresh slice2_independent_review2 checker"],
+  "reviewers": [
+    "slice2_independent_review4",
+    "fresh slice2_independent_review2 checker"
+  ],
   "findings": [
     {
-      "id": "VIS-1",
-      "source": "fresh slice2_independent_review2 checker",
+      "id": "S2-REVIEW-1",
+      "source": "slice2_independent_review4",
       "severity": "major",
       "disposition": "fix",
-      "note": "The first Slice 2 production captures were raw and unstyled because Tailwind did not scan shared app/lib shell modules; explicit app/lib source scopes and responsive shell display rules were added, then Chromium/WebKit captures were recaptured.",
+      "note": "Initial fixture captures were unstyled because Tailwind source scopes omitted app and lib; explicit scopes were added and fresh Chromium/WebKit captures were re-reviewed.",
       "status": "fixed",
       "evidence": "openspec/changes/add-app-shell/green-evidence.txt"
+    },
+    {
+      "id": "S2-REVIEW-2",
+      "source": "slice2_independent_review4",
+      "severity": "minor",
+      "disposition": "accept",
+      "note": "The four synthetic-fixture screenshots are readable and unclipped at 375 px and 1440 px in Chromium and WebKit; no product blocker remains.",
+      "status": "accepted",
+      "evidence": "docs/qa/vision-report.json"
     },
     {
       "id": "PROC-1",
@@ -26,7 +38,7 @@
       "evidence": "openspec/changes/add-app-shell/red-evidence.txt"
     }
   ],
-  "generatedBy": "fresh independent Slice 2 visual review",
+  "generatedBy": "review-gate (independent Slice 2 visual reviewers)",
   "baseRef": "5630dc6",
   "headRef": "f1e156c",
   "reviewBinding": {
