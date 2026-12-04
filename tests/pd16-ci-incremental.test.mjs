@@ -29,6 +29,6 @@ test("PD-16 archived slice consumer passes without making later evidence pass", 
     "--incremental",
   ], { cwd: root, encoding: "utf8" });
   assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
-  assert.match(result.stdout, /90 current scenario part\(s\); 30 later part\(s\)/);
+  assert.match(result.stdout, /95 current scenario part\(s\); 30 later part\(s\)/);
   assert.match(result.stdout, /Result: PASS/);
 });
