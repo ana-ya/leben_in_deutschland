@@ -198,7 +198,11 @@ export function auditContentSlice(context) {
       .filter((archive) => archive.change === CHANGE)
       .flatMap((archive) => archive.specs.map((spec) => spec.activePath))
       .sort();
-    need(!incremental || same(activeSources, mappedSelectedSources), "Reviewed selected-change specification inventory changed");
+    if (incremental) {
+      need(same(activeSources, mappedSelectedSources), "Reviewed selected-change specification inventory changed");
+    } else {
+      need(same(activeSources, inventory(`openspec/changes/${CHANGE}/specs`)), "Active specification inventory changed");
+    }
     // First-slice support has no reviewed archive matrix. Never omit an old
     // duty or infer dependency-only scope: any archive requires reconciliation.
     const archive = join(root, "openspec/changes/archive");

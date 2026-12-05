@@ -1,7 +1,7 @@
 PD-16 GREEN evidence — 2026-12-05 (Europe/Berlin)
 
-  node --test tests/pd16-acceptance.test.mjs tests/pd16-ci-incremental.test.mjs tests/performance-baseline.test.mjs
-  → 43 passed, 0 failed.
+  node --test tests/pd16-acceptance.test.mjs tests/pd16-source-binding.test.mjs tests/pd16-ci-incremental.test.mjs tests/performance-baseline.test.mjs
+  → 49 passed, 0 failed.
 
   node scripts/check-acceptance-methods.mjs --mode=artifact --change add-content-foundation --incremental
   → PASS; 2 reviewed archived slices, 111 scenarios, 125 parts, 95 current
