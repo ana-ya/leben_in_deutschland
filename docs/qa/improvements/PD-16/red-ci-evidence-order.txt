@@ -1,0 +1,13 @@
+PD-16 RED evidence — 2026-12-05
+
+PR verification run 47453919486 failed at the existing incremental acceptance
+step before E2E execution:
+
+  NOT-EARNED [slice-evidence] Evidence missing or unreadable: test-results/.last-run.json
+
+The reviewed matrix binds current E2E scenario parts to that real Playwright
+result. The workflow invoked incremental acceptance before browser installation
+and both E2E suites, so a clean runner could not satisfy the required evidence.
+The new ordering regression in `tests/pd16-ci-incremental.test.mjs` was run
+before implementation: 3 pass, 1 fail. No acceptance threshold or evidence
+requirement was changed.
