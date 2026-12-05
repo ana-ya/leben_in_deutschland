@@ -163,6 +163,7 @@ test('incremental scope verifies both reviewed archived slices', () => fixture(f
       f.put(path, bytes);
     }
   }
+  f.put('test-results/.last-run.json', readFileSync(join(ROOT, 'test-results/.last-run.json')));
   const r = f.invoke([...scopedArgs, '--incremental']);
   assert.equal(r.status, 0, r.output);
   assert.match(r.output, /95 current scenario part\(s\); 30 later part\(s\)/);

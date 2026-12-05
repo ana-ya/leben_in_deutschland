@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-// @trace FR-14, NFR-3, NFR-16, NFR-17, NFR-18, NFR-19, NFR-20, NFR-22, NFR-24, NFR-28, NFR-30
+// @trace FR-14, NFR-3, NFR-15, NFR-16, NFR-17, NFR-18, NFR-19, NFR-20, NFR-22, NFR-24, NFR-28, NFR-30
 test.describe("app shell on the synthetic fixture", () => {
   test("renders the four destinations and responsive navigation", async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 760 });

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "LOCAL_REPRODUCTION_NOT_REMOTE_CI_OR_FULL_FR85",
   "generatedAt": "2026-12-02T18:06:17+01:00",
-  "head": "4187580c459a37804db1a472f84d03d6b1bb4511",
+  "head": "540918cbc0c8b8f9f59f6d078c920486a7a614a6",
   "host": {
     "node": "v24.10.0",
     "npm": "11.21.3",
@@ -10,9 +10,9 @@
   },
   "sourceHashes": {
     "README.md": "6274fc4dffeddb3fbab4af30561b9d7027aa723f13de0fb8d4b716d727cb16ce",
-    ".github/workflows/ci.yml": "788efd6282076f467f6850861ee082074b6ddecb64072a4db99f88523c526e90",
-    "package.json": "49833f41b6ee7df7808302d9bf996c73eb8a34bed5e2cec6a746812d11f7d152",
-    "package-lock.json": "f8ad487468701b3cf32bcceddb737bd17a69682c28699e53d38324cce7e7b506",
+    ".github/workflows/ci.yml": "290a844eb696dbbac6ca45bc1c33750c60278881edc06ee2275e6b4e317324ec",
+    "package.json": "98f48451a067a6e1c447fbbe97843f041b0043412b926c40a452f7125a1f4383",
+    "package-lock.json": "b61a901f03b3a6d706464958122951484f6ce974238d765835acdf6f7350375b",
     "vitest.config.mts": "9fa9b1d452af35d69838bcf2019546c5a91bfaecfc09f55d78d00d7ab9e60b8c",
     "scripts/run-tests.mjs": "05e513b6c55f6962b6b5ab4a70da9b3d8cc13594f61380985d20bd601ac39855",
     "scripts/content/ingest.ts": "da2e4877ec2960d45e03c98237023af95eb83598b3552e919d2caabe4fcb9346",
@@ -150,9 +150,9 @@
   "limitations": [
     "Local dependency cache used offline; npm install output is not a fresh online security audit.",
     "No complete FR85 realS1 result: npm run dev/opening S1 not executed; source scheduling conflict remains pending.",
-    "The historical run predates the narrowly scoped PD-16 incremental CI consumer; its workflow identity is refreshed separately with focused regression evidence.",
     "No RED manufactured for already implemented behavior.",
-    "No push, archive, merge or slice2 work."
+    "No push, archive, merge or slice2 work.",
+    "The workflow identity was refreshed after the approved PD-16 incremental consumer repair; this remains local reproduction evidence, not a remote CI claim."
   ],
   "ciAsAuthoredLocalReproduction": {
     "environment": {
@@ -195,5 +195,6 @@
   "cleanup": {
     "privateCheckoutsAndDataRemoved": true,
     "verifiedAt": "2026-12-02T18:07:36+01:00"
-  }
+  },
+  "refreshedAt": "2026-12-05T00:00:00+01:00"
 }

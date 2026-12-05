@@ -1,0 +1,12 @@
+PD-16 GREEN evidence — 2026-12-05 (Europe/Berlin)
+
+  node --test tests/pd16-acceptance.test.mjs tests/pd16-ci-incremental.test.mjs tests/performance-baseline.test.mjs
+  → 43 passed, 0 failed.
+
+  node scripts/check-acceptance-methods.mjs --mode=artifact --change add-content-foundation --incremental
+  → PASS; 2 reviewed archived slices, 111 scenarios, 125 parts, 95 current
+    parts and 30 later parts. The separate global/release artifact is unchanged.
+
+The reviewed matrix now maps both archive directories and four delta spec files,
+rejects an unknown third archive, binds five executed slice-2 scenarios, and
+retains NFR-7 as NOT-EARNED because no practice-question flow exists.

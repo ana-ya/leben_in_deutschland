@@ -3,7 +3,7 @@
   "mode": "artifact",
   "selectedChange": "add-content-foundation",
   "result": "PASS",
-  "matrixSha256": "fb189b77b35e52f8f3a10e47606c7a31cbdafeb7344e639c021e2149de5e2877",
+  "matrixSha256": "77e94e5086a594f8c814da41f6837be3f982fe85ef0ed0cd9d61bae69c14e8dc",
   "contracts": {
     "FR-1": [
       {
@@ -221,17 +221,17 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "not-due",
-        "scope": "later_slices",
+        "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
+        "status": "artifact-ok",
+        "scope": "current-data-parts-only",
         "laterObligationsRetained": true
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
-        "artifact": null,
-        "status": "not-due",
-        "scope": "later_slices",
+        "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
+        "status": "artifact-ok",
+        "scope": "current-data-parts-only",
         "laterObligationsRetained": true
       }
     ],
@@ -1373,17 +1373,17 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "not-due",
-        "scope": "later_slices",
+        "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
+        "status": "artifact-ok",
+        "scope": "current-data-parts-only",
         "laterObligationsRetained": true
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
-        "artifact": null,
-        "status": "not-due",
-        "scope": "later_slices",
+        "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
+        "status": "artifact-ok",
+        "scope": "current-data-parts-only",
         "laterObligationsRetained": true
       }
     ],
@@ -1457,17 +1457,17 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "not-due",
-        "scope": "later_slices",
+        "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
+        "status": "artifact-ok",
+        "scope": "current-data-parts-only",
         "laterObligationsRetained": true
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
-        "artifact": null,
-        "status": "not-due",
-        "scope": "later_slices",
+        "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
+        "status": "artifact-ok",
+        "scope": "current-data-parts-only",
         "laterObligationsRetained": true
       }
     ],
@@ -1475,9 +1475,9 @@
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
-        "artifact": null,
-        "status": "not-due",
-        "scope": "later_slices",
+        "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
+        "status": "artifact-ok",
+        "scope": "current-data-parts-only",
         "laterObligationsRetained": true
       }
     ],
@@ -1485,9 +1485,9 @@
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
-        "artifact": null,
-        "status": "not-due",
-        "scope": "later_slices",
+        "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
+        "status": "artifact-ok",
+        "scope": "current-data-parts-only",
         "laterObligationsRetained": true
       }
     ],
@@ -1569,9 +1569,9 @@
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
-        "artifact": null,
-        "status": "not-due",
-        "scope": "later_slices",
+        "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
+        "status": "artifact-ok",
+        "scope": "current-data-parts-only",
         "laterObligationsRetained": true
       }
     ],
@@ -1627,17 +1627,17 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "not-due",
-        "scope": "later_slices",
+        "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
+        "status": "artifact-ok",
+        "scope": "current-data-parts-only",
         "laterObligationsRetained": true
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
-        "artifact": null,
-        "status": "not-due",
-        "scope": "later_slices",
+        "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
+        "status": "artifact-ok",
+        "scope": "current-data-parts-only",
         "laterObligationsRetained": true
       }
     ],
@@ -1645,17 +1645,17 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "not-due",
-        "scope": "later_slices",
+        "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
+        "status": "artifact-ok",
+        "scope": "current-data-parts-only",
         "laterObligationsRetained": true
       },
       {
         "method": "vision-verify",
         "mechanism": "npm:check:vision",
-        "artifact": null,
-        "status": "not-due",
-        "scope": "later_slices",
+        "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
+        "status": "artifact-ok",
+        "scope": "current-data-parts-only",
         "laterObligationsRetained": true
       }
     ],
@@ -1663,17 +1663,17 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "not-due",
-        "scope": "later_slices",
+        "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
+        "status": "artifact-ok",
+        "scope": "current-data-parts-only",
         "laterObligationsRetained": true
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
-        "artifact": null,
-        "status": "not-due",
-        "scope": "later_slices",
+        "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
+        "status": "artifact-ok",
+        "scope": "current-data-parts-only",
         "laterObligationsRetained": true
       }
     ],
@@ -1699,17 +1699,17 @@
       {
         "method": "a11y",
         "mechanism": "npm:check:a11y",
-        "artifact": null,
-        "status": "not-due",
-        "scope": "later_slices",
+        "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
+        "status": "artifact-ok",
+        "scope": "current-data-parts-only",
         "laterObligationsRetained": true
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
-        "artifact": null,
-        "status": "not-due",
-        "scope": "later_slices",
+        "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
+        "status": "artifact-ok",
+        "scope": "current-data-parts-only",
         "laterObligationsRetained": true
       }
     ],
@@ -1717,25 +1717,25 @@
       {
         "method": "a11y",
         "mechanism": "npm:check:a11y",
-        "artifact": null,
-        "status": "not-due",
-        "scope": "later_slices",
+        "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
+        "status": "artifact-ok",
+        "scope": "current-data-parts-only",
         "laterObligationsRetained": true
       },
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "not-due",
-        "scope": "later_slices",
+        "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
+        "status": "artifact-ok",
+        "scope": "current-data-parts-only",
         "laterObligationsRetained": true
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
-        "artifact": null,
-        "status": "not-due",
-        "scope": "later_slices",
+        "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
+        "status": "artifact-ok",
+        "scope": "current-data-parts-only",
         "laterObligationsRetained": true
       }
     ],
@@ -1743,17 +1743,17 @@
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
-        "artifact": null,
-        "status": "not-due",
-        "scope": "later_slices",
+        "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
+        "status": "artifact-ok",
+        "scope": "current-data-parts-only",
         "laterObligationsRetained": true
       },
       {
         "method": "vision-verify",
         "mechanism": "npm:check:vision",
-        "artifact": null,
-        "status": "not-due",
-        "scope": "later_slices",
+        "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
+        "status": "artifact-ok",
+        "scope": "current-data-parts-only",
         "laterObligationsRetained": true
       }
     ],
@@ -1771,17 +1771,17 @@
       {
         "method": "a11y",
         "mechanism": "npm:check:a11y",
-        "artifact": null,
-        "status": "not-due",
-        "scope": "later_slices",
+        "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
+        "status": "artifact-ok",
+        "scope": "current-data-parts-only",
         "laterObligationsRetained": true
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
-        "artifact": null,
-        "status": "not-due",
-        "scope": "later_slices",
+        "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
+        "status": "artifact-ok",
+        "scope": "current-data-parts-only",
         "laterObligationsRetained": true
       }
     ],
@@ -1817,9 +1817,9 @@
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
-        "artifact": null,
-        "status": "not-due",
-        "scope": "later_slices",
+        "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
+        "status": "artifact-ok",
+        "scope": "current-data-parts-only",
         "laterObligationsRetained": true
       }
     ],
@@ -1873,9 +1873,9 @@
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
-        "artifact": null,
-        "status": "not-due",
-        "scope": "later_slices",
+        "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
+        "status": "artifact-ok",
+        "scope": "current-data-parts-only",
         "laterObligationsRetained": true
       }
     ],
@@ -1883,9 +1883,9 @@
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
-        "artifact": null,
-        "status": "not-due",
-        "scope": "later_slices",
+        "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
+        "status": "artifact-ok",
+        "scope": "current-data-parts-only",
         "laterObligationsRetained": true
       }
     ],
@@ -1893,17 +1893,17 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "not-due",
-        "scope": "later_slices",
+        "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
+        "status": "artifact-ok",
+        "scope": "current-data-parts-only",
         "laterObligationsRetained": true
       },
       {
         "method": "vision-verify",
         "mechanism": "npm:check:vision",
-        "artifact": null,
-        "status": "not-due",
-        "scope": "later_slices",
+        "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
+        "status": "artifact-ok",
+        "scope": "current-data-parts-only",
         "laterObligationsRetained": true
       }
     ],
@@ -2708,11 +2708,41 @@
       "dueSlice": 1,
       "dueCurrent": true,
       "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Fixture opens in the shell::1",
+      "dueSlice": 2,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Responsive navigation switches at the desktop breakpoint::1",
+      "dueSlice": 2,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Language switch preserves the route::1",
+      "dueSlice": 2,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-app-shell/specs/content-ingestion/spec.md::Slice 2 switches safely between complete and incomplete content::Missing content shows setup instructions::1",
+      "dueSlice": 2,
+      "dueCurrent": true,
+      "status": "artifact-ok"
+    },
+    {
+      "key": "openspec/changes/add-app-shell/specs/content-ingestion/spec.md::Slice 2 switches safely between complete and incomplete content::Valid fixture shows the shell::1",
+      "dueSlice": 2,
+      "dueCurrent": true,
+      "status": "artifact-ok"
     }
   ],
   "summary": {
-    "currentParts": 90,
-    "checkedCurrentParts": 90,
+    "currentParts": 95,
+    "checkedCurrentParts": 95,
     "laterParts": 30
   },
   "problems": [],

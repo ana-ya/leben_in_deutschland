@@ -6,12 +6,13 @@
 
 ## Last Updated
 
-- **Date and time:** 2026-12-03 11:55:00 (Europe/Berlin)
+- **Date and time:** 2026-12-05 00:00:00 (Europe/Berlin)
 - **Current phase:** Phase 4
 - **Last completed gate:** G3 (post-archive global frontier; slice-1 prearchive G4 consumer scope passed before archive)
 - **Active change:** none; slice 2 is archived locally as `2026-12-03-add-app-shell` on branch `slice/2-app-shell`; slice 1 remains archived on merged main at `a1665e9`.
 - **Progress:** Owner authorized Codex to resume slice 1 on 2026-12-02 and explicitly approved all 53 proposed topic assignments plus the narrow exact-Land-name exemption. Implemented F9 and round 2 correctness/security fixes with executed red→green evidence. Real ingestion: 460 automatic answers, 0 hand resolutions, 100 images/descriptions; real check: 25/25 structural/topic checks and 460 questions / 1,840 options / 0 mismatches. Evidence: `openspec/changes/archive/2026-12-03-add-content-foundation/f9-evidence.txt`, `openspec/changes/archive/2026-12-03-add-content-foundation/red-evidence-r2.txt`, `openspec/changes/archive/2026-12-03-add-content-foundation/guard-r2-evidence.txt`, `openspec/changes/archive/2026-12-03-add-content-foundation/smoke-evidence.txt`, `docs/qa/content-check-report.md`.
 - **Next task:** preserve the strict later-slice and final-release obligations and await explicit authorization for the next capability. No slice 3 work is authorized.
+- **Current PR-4 repair milestone:** PD-16 now has a reviewed two-archive union (slice 1 + slice 2), five executed slice-2 delta bindings, and an incremental consumer GREEN at 95 current / 30 later scenario parts. PD-18 PR-merge freshness remains to be reproduced and repaired narrowly. NFR-10 has an authorized Turbopack first-load baseline; NFR-7 remains NOT-EARNED because practice-question interactions are not implemented. Evidence: `docs/qa/improvements/PD-16/green-two-archive-union.txt`, `docs/qa/phase-4/slice-2-performance-evidence.md`.
 - **Claims:**
   - PD16 scoped acceptance implementation GREEN: 44/44 focused regression tests pass, 90 current scenario parts are checked, 30 later parts and 215 method pairs remain visible, and source/execution-report drift fails closed; evidence: `docs/qa/improvements/PD-16/implementation-validation.txt`, `docs/qa/improvements/PD-16/green-evidence-current.txt`, focused independent review. Commit: `ed2fb71`.
   - PD5 active prearchive trajectory implementation GREEN: 39 active/self-gate tests, 20 release-hygiene tests, 26 prior PD5 tests, and 38 PD16 tests pass; active reports remain separate and default/release stay strict. Evidence: `docs/qa/improvements/PD-5/active-green-evidence.txt`, `docs/qa/phase-4/pd5-prearchive-applicability.md`, focused independent review. Commit: `8cb90d8`; integrity reseal covers 29 gate-bearing files.

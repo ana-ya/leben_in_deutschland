@@ -1,5 +1,5 @@
 {
-  "status": "VALIDATED_SCOPE_READY_FOR_RED_IMPLEMENTATION_NOT_A_GATE",
+  "status": "VALIDATED_UNION_READY_FOR_RED_IMPLEMENTATION",
   "selectedChange": "add-content-foundation",
   "inputs": {
     "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md": "74c1ab3249f5dbbd7b5badde39fcd232dec5e98e0bf1d630f043d9bd252c1930",
@@ -7,7 +7,9 @@
     "docs/requirements.md": "85b26c7d36eb5e2626787de08e2c72510b2ad1283660ed0ae1ad449621533e80",
     "docs/mvp-capability-plan.md": "08381357611fe2fbaca4f7a62e0c871c2c8d3627648e1f83377f02c469fffcf8",
     "openspec/changes/add-content-foundation/design.md": "9732f0ff52ace52872cd96ebb401311ce69da73a91cf4b3a5585c9d5adc6319a",
-    "docs/qa/phase-4/slice-1-g4-evidence-classification.json": "2944e0b6f27f47ff505fd0d824fa84798426a3a4d23b1476d6fbf0d869f2abd3"
+    "docs/qa/phase-4/slice-1-g4-evidence-classification.json": "2944e0b6f27f47ff505fd0d824fa84798426a3a4d23b1476d6fbf0d869f2abd3",
+    "openspec/changes/add-app-shell/specs/app-shell/spec.md": "0e68e8c5d152af3f44fe87d89beb9e19c2ac998987fb6ef73d3cbab335e7d06b",
+    "openspec/changes/add-app-shell/specs/content-ingestion/spec.md": "442a7bab456314e8d2daaf5290a965d9823e84ce5d4855db5310fcd34f82484b"
   },
   "limits": [
     "Not a product gate or normative source amendment.",
@@ -566,7 +568,7 @@
       "method": "e2e",
       "phase": "MVP",
       "dueSlice": 2,
-      "category": "later_slices",
+      "category": "slice2_required",
       "rawStatus": "missing-artifact",
       "artifact": null,
       "reason": "Approved capability plan ownership",
@@ -578,14 +580,19 @@
         "approved-capability-plan",
         "diagnostic-raw-status-preserved"
       ],
-      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX"
+      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX",
+      "scenarioKeys": [
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Fixture opens in the shell::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Responsive navigation switches at the desktop breakpoint::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Language switch preserves the route::1"
+      ]
     },
     {
       "id": "FR-14",
       "method": "local-verifiable",
       "phase": "MVP",
       "dueSlice": 2,
-      "category": "later_slices",
+      "category": "slice2_required",
       "rawStatus": "missing-artifact",
       "artifact": null,
       "reason": "Approved capability plan ownership",
@@ -597,7 +604,12 @@
         "approved-capability-plan",
         "diagnostic-raw-status-preserved"
       ],
-      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX"
+      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX",
+      "scenarioKeys": [
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Fixture opens in the shell::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Responsive navigation switches at the desktop breakpoint::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Language switch preserves the route::1"
+      ]
     },
     {
       "id": "FR-15",
@@ -2975,7 +2987,7 @@
       "method": "e2e",
       "phase": "MVP",
       "dueSlice": 2,
-      "category": "later_slices",
+      "category": "slice2_required",
       "rawStatus": "missing-artifact",
       "artifact": null,
       "reason": "Approved capability plan ownership",
@@ -2987,14 +2999,18 @@
         "approved-capability-plan",
         "diagnostic-raw-status-preserved"
       ],
-      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX"
+      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX",
+      "scenarioKeys": [
+        "openspec/changes/add-app-shell/specs/content-ingestion/spec.md::Slice 2 switches safely between complete and incomplete content::Missing content shows setup instructions::1",
+        "openspec/changes/add-app-shell/specs/content-ingestion/spec.md::Slice 2 switches safely between complete and incomplete content::Valid fixture shows the shell::1"
+      ]
     },
     {
       "id": "FR-86",
       "method": "local-verifiable",
       "phase": "MVP",
       "dueSlice": 2,
-      "category": "later_slices",
+      "category": "slice2_required",
       "rawStatus": "missing-artifact",
       "artifact": null,
       "reason": "Approved capability plan ownership",
@@ -3006,7 +3022,11 @@
         "approved-capability-plan",
         "diagnostic-raw-status-preserved"
       ],
-      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX"
+      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX",
+      "scenarioKeys": [
+        "openspec/changes/add-app-shell/specs/content-ingestion/spec.md::Slice 2 switches safely between complete and incomplete content::Missing content shows setup instructions::1",
+        "openspec/changes/add-app-shell/specs/content-ingestion/spec.md::Slice 2 switches safely between complete and incomplete content::Valid fixture shows the shell::1"
+      ]
     },
     {
       "id": "FR-87",
@@ -3186,7 +3206,7 @@
       "method": "e2e",
       "phase": "MVP",
       "dueSlice": 2,
-      "category": "later_slices",
+      "category": "slice2_required",
       "rawStatus": "missing-artifact",
       "artifact": null,
       "reason": "Approved capability plan ownership",
@@ -3198,14 +3218,19 @@
         "approved-capability-plan",
         "diagnostic-raw-status-preserved"
       ],
-      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX"
+      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX",
+      "scenarioKeys": [
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Fixture opens in the shell::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Responsive navigation switches at the desktop breakpoint::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Language switch preserves the route::1"
+      ]
     },
     {
       "id": "NFR-3",
       "method": "local-verifiable",
       "phase": "MVP",
       "dueSlice": 2,
-      "category": "later_slices",
+      "category": "slice2_required",
       "rawStatus": "missing-artifact",
       "artifact": null,
       "reason": "Approved capability plan ownership",
@@ -3217,14 +3242,19 @@
         "approved-capability-plan",
         "diagnostic-raw-status-preserved"
       ],
-      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX"
+      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX",
+      "scenarioKeys": [
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Fixture opens in the shell::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Responsive navigation switches at the desktop breakpoint::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Language switch preserves the route::1"
+      ]
     },
     {
       "id": "NFR-4",
       "method": "local-verifiable",
       "phase": "MVP",
       "dueSlice": 2,
-      "category": "later_slices",
+      "category": "slice2_required",
       "rawStatus": "missing-artifact",
       "artifact": null,
       "reason": "Approved capability plan ownership",
@@ -3236,14 +3266,19 @@
         "approved-capability-plan",
         "diagnostic-raw-status-preserved"
       ],
-      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX"
+      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX",
+      "scenarioKeys": [
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Fixture opens in the shell::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Responsive navigation switches at the desktop breakpoint::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Language switch preserves the route::1"
+      ]
     },
     {
       "id": "NFR-5",
       "method": "local-verifiable",
       "phase": "MVP",
       "dueSlice": 2,
-      "category": "later_slices",
+      "category": "slice2_required",
       "rawStatus": "artifact-ok",
       "artifact": "tests/content/dependency-compat.test.ts",
       "reason": "Approved capability plan ownership",
@@ -3255,7 +3290,12 @@
         "approved-capability-plan",
         "diagnostic-raw-status-preserved"
       ],
-      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX"
+      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX",
+      "scenarioKeys": [
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Fixture opens in the shell::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Responsive navigation switches at the desktop breakpoint::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Language switch preserves the route::1"
+      ]
     },
     {
       "id": "NFR-6",
@@ -3414,7 +3454,7 @@
       "method": "local-verifiable",
       "phase": "MVP",
       "dueSlice": 2,
-      "category": "later_slices",
+      "category": "slice2_required",
       "rawStatus": "missing-artifact",
       "artifact": null,
       "reason": "Approved capability plan ownership",
@@ -3426,7 +3466,12 @@
         "approved-capability-plan",
         "diagnostic-raw-status-preserved"
       ],
-      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX"
+      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX",
+      "scenarioKeys": [
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Fixture opens in the shell::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Responsive navigation switches at the desktop breakpoint::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Language switch preserves the route::1"
+      ]
     },
     {
       "id": "NFR-11",
@@ -3528,7 +3573,7 @@
       "method": "e2e",
       "phase": "MVP",
       "dueSlice": 2,
-      "category": "later_slices",
+      "category": "slice2_required",
       "rawStatus": "missing-artifact",
       "artifact": null,
       "reason": "Approved capability plan ownership",
@@ -3540,14 +3585,19 @@
         "approved-capability-plan",
         "diagnostic-raw-status-preserved"
       ],
-      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX"
+      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX",
+      "scenarioKeys": [
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Fixture opens in the shell::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Responsive navigation switches at the desktop breakpoint::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Language switch preserves the route::1"
+      ]
     },
     {
       "id": "NFR-15",
       "method": "local-verifiable",
       "phase": "MVP",
       "dueSlice": 2,
-      "category": "later_slices",
+      "category": "slice2_required",
       "rawStatus": "missing-artifact",
       "artifact": null,
       "reason": "Approved capability plan ownership",
@@ -3559,14 +3609,19 @@
         "approved-capability-plan",
         "diagnostic-raw-status-preserved"
       ],
-      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX"
+      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX",
+      "scenarioKeys": [
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Fixture opens in the shell::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Responsive navigation switches at the desktop breakpoint::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Language switch preserves the route::1"
+      ]
     },
     {
       "id": "NFR-16",
       "method": "e2e",
       "phase": "MVP",
       "dueSlice": 2,
-      "category": "later_slices",
+      "category": "slice2_required",
       "rawStatus": "missing-artifact",
       "artifact": null,
       "reason": "Approved capability plan ownership",
@@ -3578,14 +3633,19 @@
         "approved-capability-plan",
         "diagnostic-raw-status-preserved"
       ],
-      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX"
+      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX",
+      "scenarioKeys": [
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Fixture opens in the shell::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Responsive navigation switches at the desktop breakpoint::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Language switch preserves the route::1"
+      ]
     },
     {
       "id": "NFR-16",
       "method": "vision-verify",
       "phase": "MVP",
       "dueSlice": 2,
-      "category": "later_slices",
+      "category": "slice2_required",
       "rawStatus": "not-due",
       "artifact": null,
       "reason": "Approved capability plan ownership",
@@ -3597,14 +3657,19 @@
         "approved-capability-plan",
         "diagnostic-raw-status-preserved"
       ],
-      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX"
+      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX",
+      "scenarioKeys": [
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Fixture opens in the shell::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Responsive navigation switches at the desktop breakpoint::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Language switch preserves the route::1"
+      ]
     },
     {
       "id": "NFR-17",
       "method": "e2e",
       "phase": "MVP",
       "dueSlice": 2,
-      "category": "later_slices",
+      "category": "slice2_required",
       "rawStatus": "missing-artifact",
       "artifact": null,
       "reason": "Approved capability plan ownership",
@@ -3616,14 +3681,19 @@
         "approved-capability-plan",
         "diagnostic-raw-status-preserved"
       ],
-      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX"
+      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX",
+      "scenarioKeys": [
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Fixture opens in the shell::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Responsive navigation switches at the desktop breakpoint::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Language switch preserves the route::1"
+      ]
     },
     {
       "id": "NFR-17",
       "method": "local-verifiable",
       "phase": "MVP",
       "dueSlice": 2,
-      "category": "later_slices",
+      "category": "slice2_required",
       "rawStatus": "missing-artifact",
       "artifact": null,
       "reason": "Approved capability plan ownership",
@@ -3635,7 +3705,12 @@
         "approved-capability-plan",
         "diagnostic-raw-status-preserved"
       ],
-      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX"
+      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX",
+      "scenarioKeys": [
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Fixture opens in the shell::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Responsive navigation switches at the desktop breakpoint::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Language switch preserves the route::1"
+      ]
     },
     {
       "id": "NFR-39",
@@ -3680,7 +3755,7 @@
       "method": "a11y",
       "phase": "MVP",
       "dueSlice": 2,
-      "category": "later_slices",
+      "category": "slice2_required",
       "rawStatus": "missing-artifact",
       "artifact": null,
       "reason": "Approved capability plan ownership",
@@ -3692,14 +3767,19 @@
         "approved-capability-plan",
         "diagnostic-raw-status-preserved"
       ],
-      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX"
+      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX",
+      "scenarioKeys": [
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Fixture opens in the shell::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Responsive navigation switches at the desktop breakpoint::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Language switch preserves the route::1"
+      ]
     },
     {
       "id": "NFR-18",
       "method": "local-verifiable",
       "phase": "MVP",
       "dueSlice": 2,
-      "category": "later_slices",
+      "category": "slice2_required",
       "rawStatus": "missing-artifact",
       "artifact": null,
       "reason": "Approved capability plan ownership",
@@ -3711,14 +3791,19 @@
         "approved-capability-plan",
         "diagnostic-raw-status-preserved"
       ],
-      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX"
+      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX",
+      "scenarioKeys": [
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Fixture opens in the shell::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Responsive navigation switches at the desktop breakpoint::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Language switch preserves the route::1"
+      ]
     },
     {
       "id": "NFR-19",
       "method": "a11y",
       "phase": "MVP",
       "dueSlice": 2,
-      "category": "later_slices",
+      "category": "slice2_required",
       "rawStatus": "missing-artifact",
       "artifact": null,
       "reason": "Approved capability plan ownership",
@@ -3730,14 +3815,19 @@
         "approved-capability-plan",
         "diagnostic-raw-status-preserved"
       ],
-      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX"
+      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX",
+      "scenarioKeys": [
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Fixture opens in the shell::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Responsive navigation switches at the desktop breakpoint::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Language switch preserves the route::1"
+      ]
     },
     {
       "id": "NFR-19",
       "method": "e2e",
       "phase": "MVP",
       "dueSlice": 2,
-      "category": "later_slices",
+      "category": "slice2_required",
       "rawStatus": "missing-artifact",
       "artifact": null,
       "reason": "Approved capability plan ownership",
@@ -3749,14 +3839,19 @@
         "approved-capability-plan",
         "diagnostic-raw-status-preserved"
       ],
-      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX"
+      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX",
+      "scenarioKeys": [
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Fixture opens in the shell::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Responsive navigation switches at the desktop breakpoint::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Language switch preserves the route::1"
+      ]
     },
     {
       "id": "NFR-19",
       "method": "local-verifiable",
       "phase": "MVP",
       "dueSlice": 2,
-      "category": "later_slices",
+      "category": "slice2_required",
       "rawStatus": "missing-artifact",
       "artifact": null,
       "reason": "Approved capability plan ownership",
@@ -3768,14 +3863,19 @@
         "approved-capability-plan",
         "diagnostic-raw-status-preserved"
       ],
-      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX"
+      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX",
+      "scenarioKeys": [
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Fixture opens in the shell::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Responsive navigation switches at the desktop breakpoint::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Language switch preserves the route::1"
+      ]
     },
     {
       "id": "NFR-20",
       "method": "local-verifiable",
       "phase": "MVP",
       "dueSlice": 2,
-      "category": "later_slices",
+      "category": "slice2_required",
       "rawStatus": "missing-artifact",
       "artifact": null,
       "reason": "Approved capability plan ownership",
@@ -3787,14 +3887,19 @@
         "approved-capability-plan",
         "diagnostic-raw-status-preserved"
       ],
-      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX"
+      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX",
+      "scenarioKeys": [
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Fixture opens in the shell::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Responsive navigation switches at the desktop breakpoint::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Language switch preserves the route::1"
+      ]
     },
     {
       "id": "NFR-20",
       "method": "vision-verify",
       "phase": "MVP",
       "dueSlice": 2,
-      "category": "later_slices",
+      "category": "slice2_required",
       "rawStatus": "not-due",
       "artifact": null,
       "reason": "Approved capability plan ownership",
@@ -3806,7 +3911,12 @@
         "approved-capability-plan",
         "diagnostic-raw-status-preserved"
       ],
-      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX"
+      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX",
+      "scenarioKeys": [
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Fixture opens in the shell::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Responsive navigation switches at the desktop breakpoint::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Language switch preserves the route::1"
+      ]
     },
     {
       "id": "NFR-21",
@@ -3832,7 +3942,7 @@
       "method": "a11y",
       "phase": "MVP",
       "dueSlice": 2,
-      "category": "later_slices",
+      "category": "slice2_required",
       "rawStatus": "missing-artifact",
       "artifact": null,
       "reason": "Approved capability plan ownership",
@@ -3844,14 +3954,19 @@
         "approved-capability-plan",
         "diagnostic-raw-status-preserved"
       ],
-      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX"
+      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX",
+      "scenarioKeys": [
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Fixture opens in the shell::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Responsive navigation switches at the desktop breakpoint::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Language switch preserves the route::1"
+      ]
     },
     {
       "id": "NFR-22",
       "method": "local-verifiable",
       "phase": "MVP",
       "dueSlice": 2,
-      "category": "later_slices",
+      "category": "slice2_required",
       "rawStatus": "missing-artifact",
       "artifact": null,
       "reason": "Approved capability plan ownership",
@@ -3863,7 +3978,12 @@
         "approved-capability-plan",
         "diagnostic-raw-status-preserved"
       ],
-      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX"
+      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX",
+      "scenarioKeys": [
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Fixture opens in the shell::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Responsive navigation switches at the desktop breakpoint::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Language switch preserves the route::1"
+      ]
     },
     {
       "id": "NFR-40",
@@ -3927,7 +4047,7 @@
       "method": "local-verifiable",
       "phase": "MVP",
       "dueSlice": 2,
-      "category": "later_slices",
+      "category": "slice2_required",
       "rawStatus": "missing-artifact",
       "artifact": null,
       "reason": "Approved capability plan ownership",
@@ -3939,7 +4059,12 @@
         "approved-capability-plan",
         "diagnostic-raw-status-preserved"
       ],
-      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX"
+      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX",
+      "scenarioKeys": [
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Fixture opens in the shell::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Responsive navigation switches at the desktop breakpoint::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Language switch preserves the route::1"
+      ]
     },
     {
       "id": "NFR-25",
@@ -4041,7 +4166,7 @@
       "method": "local-verifiable",
       "phase": "MVP",
       "dueSlice": 2,
-      "category": "later_slices",
+      "category": "slice2_required",
       "rawStatus": "missing-artifact",
       "artifact": null,
       "reason": "Approved capability plan ownership",
@@ -4053,14 +4178,19 @@
         "approved-capability-plan",
         "diagnostic-raw-status-preserved"
       ],
-      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX"
+      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX",
+      "scenarioKeys": [
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Fixture opens in the shell::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Responsive navigation switches at the desktop breakpoint::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Language switch preserves the route::1"
+      ]
     },
     {
       "id": "NFR-29",
       "method": "local-verifiable",
       "phase": "MVP",
       "dueSlice": 2,
-      "category": "later_slices",
+      "category": "slice2_required",
       "rawStatus": "missing-artifact",
       "artifact": null,
       "reason": "Approved capability plan ownership",
@@ -4072,14 +4202,19 @@
         "approved-capability-plan",
         "diagnostic-raw-status-preserved"
       ],
-      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX"
+      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX",
+      "scenarioKeys": [
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Fixture opens in the shell::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Responsive navigation switches at the desktop breakpoint::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Language switch preserves the route::1"
+      ]
     },
     {
       "id": "NFR-30",
       "method": "e2e",
       "phase": "MVP",
       "dueSlice": 2,
-      "category": "later_slices",
+      "category": "slice2_required",
       "rawStatus": "missing-artifact",
       "artifact": null,
       "reason": "Approved capability plan ownership",
@@ -4091,14 +4226,19 @@
         "approved-capability-plan",
         "diagnostic-raw-status-preserved"
       ],
-      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX"
+      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX",
+      "scenarioKeys": [
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Fixture opens in the shell::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Responsive navigation switches at the desktop breakpoint::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Language switch preserves the route::1"
+      ]
     },
     {
       "id": "NFR-30",
       "method": "vision-verify",
       "phase": "MVP",
       "dueSlice": 2,
-      "category": "later_slices",
+      "category": "slice2_required",
       "rawStatus": "not-due",
       "artifact": null,
       "reason": "Approved capability plan ownership",
@@ -4110,7 +4250,12 @@
         "approved-capability-plan",
         "diagnostic-raw-status-preserved"
       ],
-      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX"
+      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX",
+      "scenarioKeys": [
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Fixture opens in the shell::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Responsive navigation switches at the desktop breakpoint::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Language switch preserves the route::1"
+      ]
     },
     {
       "id": "NFR-31",
@@ -6931,7 +7076,7 @@
             },
             {
               "path": "docs/qa/phase-4/pd16-current-evidence.json",
-              "sha256": "30abce4a305965614700635ca9abaef721caab95cce0947e948f95733c3cb603"
+              "sha256": "e74564e2405eb5ac5db55bfb601bb2cee5fed3e7d4cae5dd91d62fcfd328eb2f"
             },
             {
               "path": "docs/qa/phase-4/pd16-current-evidence.txt",
@@ -7994,7 +8139,7 @@
             },
             {
               "path": "docs/qa/phase-4/pd16-current-evidence.json",
-              "sha256": "30abce4a305965614700635ca9abaef721caab95cce0947e948f95733c3cb603"
+              "sha256": "e74564e2405eb5ac5db55bfb601bb2cee5fed3e7d4cae5dd91d62fcfd328eb2f"
             },
             {
               "path": "docs/qa/phase-4/pd16-current-evidence.txt",
@@ -9361,6 +9506,176 @@
           ]
         }
       ]
+    },
+    {
+      "source": "openspec/changes/add-app-shell/specs/app-shell/spec.md",
+      "requirement": "Slice 2 provides a usable shared shell",
+      "scenario": "Fixture opens in the shell",
+      "line": 1,
+      "sourceSha256": "312b0fb161342ce03fd693548851fdf9bbf2f54fe1ab70f1edd5151e2cc9b0e4",
+      "parts": [
+        {
+          "key": "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Fixture opens in the shell::1",
+          "part": "whole scenario",
+          "method": "local-verifiable",
+          "proposedDue": 2,
+          "status": "ASSERTION_EVIDENCE_BOUND",
+          "evidenceBinding": "Exact executed slice-2 browser assertion mapped to the archived delta scenario.",
+          "origin": [
+            "ARCHIVED_SLICE_2_DELTA",
+            "EXECUTED_BROWSER_EVIDENCE"
+          ],
+          "scopeStatus": "DUE_CURRENT_SHELL",
+          "bindingValidation": "VALIDATED_AGAINST_ARCHIVED_UNION",
+          "executionEvidence": [
+            {
+              "file": "e2e/app-shell.spec.ts",
+              "fileSha256": "e3478bbfa56a98f26cb2dbbb1d0757a6855e14c9181be199ba1cd6a15a1d7398",
+              "testName": "renders the four destinations and responsive navigation",
+              "observedResult": "passed",
+              "assertionLocator": "renders the four destinations and responsive navigation",
+              "execution": "execution.command",
+              "report": "test-results/.last-run.json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "openspec/changes/add-app-shell/specs/app-shell/spec.md",
+      "requirement": "Slice 2 provides a usable shared shell",
+      "scenario": "Responsive navigation switches at the desktop breakpoint",
+      "line": 1,
+      "sourceSha256": "c917322aeebc7e1b4b8b81b5fd4399394517464d2e13ba04eefa1f22f130ac79",
+      "parts": [
+        {
+          "key": "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Responsive navigation switches at the desktop breakpoint::1",
+          "part": "whole scenario",
+          "method": "local-verifiable",
+          "proposedDue": 2,
+          "status": "ASSERTION_EVIDENCE_BOUND",
+          "evidenceBinding": "Exact executed slice-2 browser assertion mapped to the archived delta scenario.",
+          "origin": [
+            "ARCHIVED_SLICE_2_DELTA",
+            "EXECUTED_BROWSER_EVIDENCE"
+          ],
+          "scopeStatus": "DUE_CURRENT_SHELL",
+          "bindingValidation": "VALIDATED_AGAINST_ARCHIVED_UNION",
+          "executionEvidence": [
+            {
+              "file": "e2e/app-shell.spec.ts",
+              "fileSha256": "e3478bbfa56a98f26cb2dbbb1d0757a6855e14c9181be199ba1cd6a15a1d7398",
+              "testName": "renders the four destinations and responsive navigation",
+              "observedResult": "passed",
+              "assertionLocator": "renders the four destinations and responsive navigation",
+              "execution": "execution.command",
+              "report": "test-results/.last-run.json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "openspec/changes/add-app-shell/specs/app-shell/spec.md",
+      "requirement": "Slice 2 provides a usable shared shell",
+      "scenario": "Language switch preserves the route",
+      "line": 1,
+      "sourceSha256": "bb544b21419921fd35a2d57b7890a94ae412750f8ccd6a7391def250aea23386",
+      "parts": [
+        {
+          "key": "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Language switch preserves the route::1",
+          "part": "whole scenario",
+          "method": "local-verifiable",
+          "proposedDue": 2,
+          "status": "ASSERTION_EVIDENCE_BOUND",
+          "evidenceBinding": "Exact executed slice-2 browser assertion mapped to the archived delta scenario.",
+          "origin": [
+            "ARCHIVED_SLICE_2_DELTA",
+            "EXECUTED_BROWSER_EVIDENCE"
+          ],
+          "scopeStatus": "DUE_CURRENT_SHELL",
+          "bindingValidation": "VALIDATED_AGAINST_ARCHIVED_UNION",
+          "executionEvidence": [
+            {
+              "file": "e2e/app-shell.spec.ts",
+              "fileSha256": "e3478bbfa56a98f26cb2dbbb1d0757a6855e14c9181be199ba1cd6a15a1d7398",
+              "testName": "switches language without changing the URL or translating exam content",
+              "observedResult": "passed",
+              "assertionLocator": "switches language without changing the URL or translating exam content",
+              "execution": "execution.command",
+              "report": "test-results/.last-run.json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "openspec/changes/add-app-shell/specs/content-ingestion/spec.md",
+      "requirement": "Slice 2 switches safely between complete and incomplete content",
+      "scenario": "Missing content shows setup instructions",
+      "line": 1,
+      "sourceSha256": "4a8bddfc322d21baa66ef9a800d75cd613df65086f88a207a9768558a32e4ec8",
+      "parts": [
+        {
+          "key": "openspec/changes/add-app-shell/specs/content-ingestion/spec.md::Slice 2 switches safely between complete and incomplete content::Missing content shows setup instructions::1",
+          "part": "whole scenario",
+          "method": "local-verifiable",
+          "proposedDue": 2,
+          "status": "ASSERTION_EVIDENCE_BOUND",
+          "evidenceBinding": "Exact executed slice-2 browser assertion mapped to the archived delta scenario.",
+          "origin": [
+            "ARCHIVED_SLICE_2_DELTA",
+            "EXECUTED_BROWSER_EVIDENCE"
+          ],
+          "scopeStatus": "DUE_CURRENT_SHELL",
+          "bindingValidation": "VALIDATED_AGAINST_ARCHIVED_UNION",
+          "executionEvidence": [
+            {
+              "file": "e2e/setup.spec.ts",
+              "fileSha256": "9e91596a73e5b000bda76141cb3f1d5ba3a1aa4b1834c2b28212960d6b6fe57d",
+              "testName": "shows the safe setup screen when generated content is missing",
+              "observedResult": "passed",
+              "assertionLocator": "shows the safe setup screen when generated content is missing",
+              "execution": "execution.command",
+              "report": "test-results/.last-run.json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "openspec/changes/add-app-shell/specs/content-ingestion/spec.md",
+      "requirement": "Slice 2 switches safely between complete and incomplete content",
+      "scenario": "Valid fixture shows the shell",
+      "line": 1,
+      "sourceSha256": "4059094ef7a89accc52bbf6f1af3ce5c84cb5f0c52f0b7953529e912043e3bd6",
+      "parts": [
+        {
+          "key": "openspec/changes/add-app-shell/specs/content-ingestion/spec.md::Slice 2 switches safely between complete and incomplete content::Valid fixture shows the shell::1",
+          "part": "whole scenario",
+          "method": "local-verifiable",
+          "proposedDue": 2,
+          "status": "ASSERTION_EVIDENCE_BOUND",
+          "evidenceBinding": "Exact executed slice-2 browser assertion mapped to the archived delta scenario.",
+          "origin": [
+            "ARCHIVED_SLICE_2_DELTA",
+            "EXECUTED_BROWSER_EVIDENCE"
+          ],
+          "scopeStatus": "DUE_CURRENT_SHELL",
+          "bindingValidation": "VALIDATED_AGAINST_ARCHIVED_UNION",
+          "executionEvidence": [
+            {
+              "file": "e2e/app-shell.spec.ts",
+              "fileSha256": "e3478bbfa56a98f26cb2dbbb1d0757a6855e14c9181be199ba1cd6a15a1d7398",
+              "testName": "renders the four destinations and responsive navigation",
+              "observedResult": "passed",
+              "assertionLocator": "renders the four destinations and responsive navigation",
+              "execution": "execution.command",
+              "report": "test-results/.last-run.json"
+            }
+          ]
+        }
+      ]
     }
   ],
   "schemaVersion": 1,
@@ -9368,8 +9683,8 @@
   "sourceResolution": {
     "rule": "Active MODIFIED requirement replaces same-named baseline requirement; active ADDED appends; all untouched baseline duties survive. No removal in active delta. Full 106 active scenarios retained; inherited FR-86 scenarios owned by slice 2 remain not-due, never discharged.",
     "baselineSources": {
-      "openspec/specs/app-shell/spec.md": "4b560d9d5328908a98ff5ad375d198f948a1bce074e9624d247956e1228df2ba",
-    "openspec/specs/content-ingestion/spec.md": "9f9cafacf1c71d3adda4b40550bc584556d68834a3b3879d533b95ff6812face",
+      "openspec/specs/app-shell/spec.md": "a0ee856d4fd2ba830f9291de9d512b18305b7b2a2378845ea5aa76f091f41c05",
+      "openspec/specs/content-ingestion/spec.md": "f458f94d57a34f7fca7d478e75bd202b0855f55682741d80d8a6db51f02d34f2",
       "openspec/specs/exam-simulation/spec.md": "fc0f823c544fefbf6844b7232342a3f6df6fbb20d4feff1925cb068dc22ab49d",
       "openspec/specs/information-and-legal/spec.md": "a4050d5af392a801bcfb30854f4345c8a8f7c0a4d60732ca373a1bff88c990e0",
       "openspec/specs/learning-progress/spec.md": "d66a27d412503f9e9f1ffb1dad16e32fc5fc982506a125dc9b0aa8d68af8818e",
@@ -9378,9 +9693,141 @@
       "openspec/specs/practice-session/spec.md": "a21a320d3ff86dd0a09b077d64dcb62cac7a6a1cba54c102d5fdef23aeb29f90",
       "openspec/specs/question-catalogue/spec.md": "768e97082af37577c33edb5c6b9a59d163e30777f03324709916ade50f6b86a8"
     },
-    "archivedChanges": [],
+    "archivedChanges": [
+      {
+        "slice": 1,
+        "name": "2026-12-03-add-content-foundation",
+        "change": "add-content-foundation",
+        "specs": [
+          {
+            "activePath": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md",
+            "archivedPath": "openspec/changes/archive/2026-12-03-add-content-foundation/specs/question-catalogue/spec.md",
+            "sha256": "74c1ab3249f5dbbd7b5badde39fcd232dec5e98e0bf1d630f043d9bd252c1930"
+          },
+          {
+            "activePath": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md",
+            "archivedPath": "openspec/changes/archive/2026-12-03-add-content-foundation/specs/content-ingestion/spec.md",
+            "sha256": "75155055ddeef238f47d6cea168f30e54eeeb95d0b68347ad3e162454ae85955"
+          }
+        ]
+      },
+      {
+        "slice": 2,
+        "name": "2026-12-03-add-app-shell",
+        "change": "add-app-shell",
+        "specs": [
+          {
+            "activePath": "openspec/changes/add-app-shell/specs/app-shell/spec.md",
+            "archivedPath": "openspec/changes/archive/2026-12-03-add-app-shell/specs/app-shell/spec.md",
+            "sha256": "0e68e8c5d152af3f44fe87d89beb9e19c2ac998987fb6ef73d3cbab335e7d06b"
+          },
+          {
+            "activePath": "openspec/changes/add-app-shell/specs/content-ingestion/spec.md",
+            "archivedPath": "openspec/changes/archive/2026-12-03-add-app-shell/specs/content-ingestion/spec.md",
+            "sha256": "442a7bab456314e8d2daaf5290a965d9823e84ce5d4855db5310fcd34f82484b"
+          }
+        ]
+      }
+    ],
     "archiveRule": "Union every previous archived duty, including unrelated dependency branches; malformed, unknown or incompletely mapped archive fails closed.",
-    "baselineInventoryRule": "All9canonicalbaseline specs are pinned, including untouched/later domains; inventory additions, removals or byte mutations require reconciliation, not implicit not-due exclusion."
+    "baselineInventoryRule": "All9canonicalbaseline specs are pinned, including untouched/later domains; inventory additions, removals or byte mutations require reconciliation, not implicit not-due exclusion.",
+    "currentPartKeys": [
+      "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::General question set::Fixture contains 300 general questions::1",
+      "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::General question set::Generated dataset contains 300 general questions::1",
+      "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::General question set::Content is read from the dataset, not from source code::1",
+      "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::General question set::A general question with the wrong option count is rejected (derived)::1",
+      "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Bundesland question set::Fixture contains 16 times 10 Bundesland questions::1",
+      "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Bundesland question set::Bundesland catalogue numbers are per Land::1",
+      "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Bundesland question set::A Bundesland with a missing question is rejected (derived)::1",
+      "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Exactly one correct answer per question::Every question has one correct option::1",
+      "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Exactly one correct answer per question::Missing or ambiguous answer-key entry is rejected (derived)::1",
+      "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Exactly one correct answer per question::Key provenance and use are specified elsewhere::1",
+      "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Image questions with text alternatives::Dataset has image questions with descriptions::1",
+      "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Image questions with text alternatives::Picture options use the same answer key::1",
+      "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Image questions with text alternatives::Image question with missing description is rejected (derived)::1",
+      "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Image questions with text alternatives::Picture-option question with a missing option image is rejected (derived)::1",
+      "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Image questions with text alternatives::Image file name outside the naming rule is rejected without a file probe (derived)::1",
+      "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Topic assignment of general questions::Classification is a documented local step::1",
+      "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Topic assignment of general questions::Every general question maps to exactly one topic::1",
+      "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Topic assignment of general questions::Mapping file contains IDs only::1",
+      "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Topic assignment of general questions::Unmapped general question fails the check::1",
+      "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Topic assignment of general questions::Unknown topic key fails the check::1",
+      "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Topic assignment of general questions::Duplicate mapping ID fails the check::1",
+      "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Topic assignment of general questions::Mapping ID not in the dataset fails the check::1",
+      "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Bundesland topic::Bundesland questions carry the Bundesland topic::1",
+      "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Bundesland topic::Bundesland question given a general topic fails the check::1",
+      "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Topic review file by ID only::All flagged assignments are in the review file::1",
+      "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Topic review file by ID only::Review file contains no content text::1",
+      "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Topic review file by ID only::Undecided entry blocks the content done claim::1",
+      "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Topic review file by ID only::Overriding decision is reflected in the mapping::1",
+      "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Topic review file by ID only::Nothing flagged yields an empty review file::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Local ingestion command generates the dataset::Successful ingestion writes a complete dataset (local only; CI uses the synthetic fixture, FR-88)::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Local ingestion command generates the dataset::A stray catalogue line stops the ingestion instead of being merged::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Source files are verified before generation::Catalogue PDF is missing::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Source files are verified before generation::Answer PDF hash differs::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Source files are verified before generation::Catalogue version is not \"Stand 07.05.2025\"::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Hand resolutions for unmatched answers::All unmatched entries are resolved by hand (local only; CI uses the synthetic fixture, FR-88)::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Hand resolutions for unmatched answers::Unresolved entries stop the ingestion::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Hand resolutions for unmatched answers::Hand-resolution file is missing on a new machine::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Hand resolutions for unmatched answers::No hand-resolution file is needed when everything resolves automatically::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Hand resolutions for unmatched answers::Image without a text alternative stops the ingestion::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Hand resolutions for unmatched answers::Hand description fills a missing text alternative::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Hand resolutions for unmatched answers::Hand description for an image the catalogue already describes is an error::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Hand resolutions for unmatched answers::Hand-resolution file is git-ignored::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::README documents the content setup::README contains every setup item::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::README documents the content setup::README setup steps reach a working app (manual, local only)::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::Staged source PDF blocks the commit::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::Staged generated content blocks the commit::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::Force-added hand-resolution file blocks the commit::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::Protected paths match regardless of letter case::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::Renamed source PDF is blocked by its hash, also in CI::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::Copied generated image is blocked by its hash (local only; CI uses the synthetic fixture, FR-88)::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::Catalogue text copied outside the content folders blocks the commit (local only; CI uses the synthetic fixture, FR-88)::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::Short catalogue string copied whole blocks the commit (local only; CI uses the synthetic fixture, FR-88)::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::Strings below the 20-character floor and partial runs are not flagged (local only; CI uses the synthetic fixture, FR-88)::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::Answer-key dump blocks the commit (local only; CI uses the synthetic fixture, FR-88)::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::A few ID–answer pairs are not an answer-key leak (local only; CI uses the synthetic fixture, FR-88)::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::Absent dataset is a visible skip::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::Corrupt or unreadable dataset fails closed (local only)::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::Files the text scan skips are reported::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::Tracked content fails the CI repository check::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::CI check enforces path rules only::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::Installing dependencies activates the hook::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::Ignore rules cover source, output and local folders::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Committed synthetic fixture for CI and tests::Fixture has the full dataset structure::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Committed synthetic fixture for CI and tests::Fixture mirrors the real image question IDs::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Committed synthetic fixture for CI and tests::Fixture text matches the synthetic pattern::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Committed synthetic fixture for CI and tests::Fixture images are project-owned synthetic files (local only; CI uses the synthetic fixture, FR-88)::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Committed synthetic fixture for CI and tests::Fixture shares no text with the generated dataset (local only; CI uses the synthetic fixture, FR-88)::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Committed synthetic fixture for CI and tests::CI runs without source PDFs::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Automated dataset check::Local check passes on a complete dataset (local only; CI uses the synthetic fixture, FR-88)::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Automated dataset check::Check fails on a broken picture-option question::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Automated dataset check::Check fails on a broken dataset::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Automated dataset check::Report contains no content text (local only; CI uses the synthetic fixture, FR-88)::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Automated dataset check::Missing dataset is a failure, not a pass (derived)::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Automated dataset check::Check output prints only labels that match the ID schema::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Automated dataset check::CI runs the structural checks on the fixture::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Word-for-word comparison with the catalogue PDF::Texts match the catalogue (local only; CI uses the synthetic fixture, FR-88)::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Word-for-word comparison with the catalogue PDF::A mismatch is reported by ID and position only (local only; CI uses the synthetic fixture, FR-88)::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Word-for-word comparison with the catalogue PDF::Line-break hyphenation does not cause a mismatch (unit test on synthetic text)::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Word-for-word comparison with the catalogue PDF::A short option matches only as a whole token (unit test on synthetic text)::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Word-for-word comparison with the catalogue PDF::Catalogue PDF unavailable (derived)::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Word-for-word comparison with the catalogue PDF::Comparison is not part of CI::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Content is data separate from UI code::Switching datasets needs no code change::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Content is data separate from UI code::Only the loader reads the data directory::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Content is data separate from UI code::Components hold no catalogue content (local only; CI uses the synthetic fixture, FR-88)::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Content is data separate from UI code::Only project-owned data is tracked::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Deterministic automatic answer matching::Marked text equals one option after normalisation::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Deterministic automatic answer matching::Marked text equal to two options stays unmatched::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Deterministic automatic answer matching::Numeric-answer rule selects the option the marked text ends in::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Deterministic automatic answer matching::Numeric-answer rule rejects ambiguous or non-numeric cases::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Deterministic automatic answer matching::Answer section with a missing, duplicate or unknown entry stops the ingestion::1",
+      "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Fixture opens in the shell::1",
+      "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Responsive navigation switches at the desktop breakpoint::1",
+      "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Language switch preserves the route::1",
+      "openspec/changes/add-app-shell/specs/content-ingestion/spec.md::Slice 2 switches safely between complete and incomplete content::Missing content shows setup instructions::1",
+      "openspec/changes/add-app-shell/specs/content-ingestion/spec.md::Slice 2 switches safely between complete and incomplete content::Valid fixture shows the shell::1"
+    ]
   },
   "execution": {
     "command": "CONTENT_LOCAL=1 npx vitest run lib/content tests/content --reporter=json --outputFile=/tmp/pd16-binding-vitest.json",
@@ -9402,24 +9849,25 @@
       "later_slices": 141,
       "future_milestone": 58
     },
-    "activeScenarios": 106,
-    "parts": 120,
+    "activeScenarios": 111,
+    "parts": 125,
     "duePartCounts": {
       "1": 90,
+      "2": 12,
+      "4": 1,
       "5": 13,
       "6": 5,
-      "2": 7,
-      "Future": 1,
       "7": 2,
       "8": 1,
-      "4": 1
+      "Future": 1
     },
     "duePartStatuses": {
-      "ASSERTION_EVIDENCE_BOUND": 88,
+      "ASSERTION_EVIDENCE_BOUND": 93,
       "MANUAL_EXECUTION_EVIDENCE_BOUND": 2
     },
     "currentExecutionGaps": 0,
-    "remainingSourceConflicts": 0
+    "remainingSourceConflicts": 0,
+    "currentRequiredPairs": 45
   },
   "validationAssertions": {
     "215PairsExactlyEqualLiveTrace": true,
@@ -9487,6 +9935,13 @@
       "reviewedAt": "2026-12-02T18:11:10+01:00",
       "approvedSource": "openspec/changes/add-content-foundation/design.md",
       "approvedSourceSha256": "9732f0ff52ace52872cd96ebb401311ce69da73a91cf4b3a5585c9d5adc6319a"
+    },
+    {
+      "id": "PD16-S2-UNION",
+      "kind": "archive-union",
+      "status": "REVIEWED_TWO_ARCHIVE_UNION",
+      "reviewedAt": "2026-12-05T00:00:00+01:00",
+      "note": "Slice 1 and slice 2 archive/spec mappings and five executed slice-2 delta scenarios are explicit; NFR-7 remains unearned because no practice flow exists."
     }
   ],
   "sourceAmendmentHistory": [
