@@ -1,7 +1,8 @@
 # PD-16 union repair — independent review
 
-Status: pending focused checker review; the executed GREEN evidence is
-`green-two-archive-union.txt`.
+Status: RED regression found; corrective patch pending. The executed GREEN
+evidence before this finding is `green-two-archive-union.txt`; the active
+inventory RED is `red-active-inventory-regression.txt`.
 
 Scope is limited to the reviewed archive union, explicit current-part binding,
 and the existing incremental consumer. Global/default/release acceptance remains
