@@ -75,7 +75,6 @@ export function auditContentSlice(context) {
   // is archived. Only the reviewed change path is remapped; hashes, scenario
   // bindings and evidence checks remain identical. Full/release audits remain
   // the authoritative union gate for all archived obligations.
-  const archiveRoot = join(root, "openspec/changes/archive");
   const reviewedArchiveNames = new Set();
   const reviewedPathMap = new Map();
   let reviewedArchives = [];
