@@ -31,8 +31,8 @@
       {
         "method": "a11y",
         "mechanism": "npm:check:a11y",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "docs/qa/a11y-report.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -51,8 +51,8 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -65,8 +65,8 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -103,8 +103,8 @@
       {
         "method": "a11y",
         "mechanism": "npm:check:a11y",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "docs/qa/a11y-report.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -117,8 +117,8 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -131,8 +131,8 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -145,8 +145,8 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -159,8 +159,8 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -173,14 +173,14 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "lib/app-shell/locale.test.ts",
+        "status": "artifact-ok"
       }
     ],
     "FR-15": [
@@ -195,8 +195,8 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -215,8 +215,8 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -229,14 +229,14 @@
       {
         "method": "a11y",
         "mechanism": "npm:check:a11y",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "docs/qa/a11y-report.json",
+        "status": "artifact-ok"
       },
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -249,8 +249,8 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -269,8 +269,8 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -283,8 +283,8 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -297,8 +297,8 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -319,8 +319,8 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -341,8 +341,8 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -355,8 +355,8 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -369,8 +369,8 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -383,8 +383,8 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -413,8 +413,8 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -435,8 +435,8 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -457,8 +457,8 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -471,8 +471,8 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -485,8 +485,8 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -499,8 +499,8 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -513,8 +513,8 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -527,8 +527,8 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -541,8 +541,8 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -555,8 +555,8 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -569,14 +569,14 @@
       {
         "method": "a11y",
         "mechanism": "npm:check:a11y",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "docs/qa/a11y-report.json",
+        "status": "artifact-ok"
       },
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -589,8 +589,8 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -603,8 +603,8 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -617,8 +617,8 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -631,8 +631,8 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -645,8 +645,8 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -659,8 +659,8 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -673,8 +673,8 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -719,8 +719,8 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -733,8 +733,8 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -747,8 +747,8 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -761,8 +761,8 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -775,8 +775,8 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -789,22 +789,22 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "lib/app-shell/locale.test.ts",
+        "status": "artifact-ok"
       }
     ],
     "FR-60": [
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -817,8 +817,8 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -831,8 +831,8 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -853,8 +853,8 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -867,8 +867,8 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -881,8 +881,8 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -903,8 +903,8 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -923,8 +923,8 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "waived"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       }
     ],
     "FR-69": [
@@ -939,8 +939,8 @@
       {
         "method": "a11y",
         "mechanism": "npm:check:a11y",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "docs/qa/a11y-report.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -953,8 +953,8 @@
       {
         "method": "a11y",
         "mechanism": "npm:check:a11y",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "docs/qa/a11y-report.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -967,8 +967,8 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -989,8 +989,8 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -1035,8 +1035,8 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -1073,14 +1073,14 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "lib/app-shell/content-state.test.ts",
+        "status": "artifact-ok"
       }
     ],
     "FR-87": [
@@ -1111,8 +1111,8 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -1125,8 +1125,8 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -1139,22 +1139,22 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "e2e/app-shell.spec.ts",
+        "status": "artifact-ok"
       }
     ],
     "NFR-4": [
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "e2e/security.spec.ts",
+        "status": "artifact-ok"
       }
     ],
     "NFR-5": [
@@ -1185,8 +1185,8 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -1199,8 +1199,8 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -1213,8 +1213,8 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -1265,16 +1265,16 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "waived"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       }
     ],
     "NFR-15": [
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -1287,36 +1287,36 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "vision-verify",
         "mechanism": "npm:check:vision",
-        "artifact": null,
-        "status": "not-due"
+        "artifact": "docs/qa/vision-report.json",
+        "status": "artifact-ok"
       }
     ],
     "NFR-17": [
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "e2e/app-shell.spec.ts",
+        "status": "artifact-ok"
       }
     ],
     "NFR-39": [
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -1329,48 +1329,48 @@
       {
         "method": "a11y",
         "mechanism": "npm:check:a11y",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "docs/qa/a11y-report.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "e2e/app-shell.spec.ts",
+        "status": "artifact-ok"
       }
     ],
     "NFR-19": [
       {
         "method": "a11y",
         "mechanism": "npm:check:a11y",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "docs/qa/a11y-report.json",
+        "status": "artifact-ok"
       },
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "e2e/app-shell.spec.ts",
+        "status": "artifact-ok"
       }
     ],
     "NFR-20": [
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "lib/app-shell/render.test.tsx",
+        "status": "artifact-ok"
       },
       {
         "method": "vision-verify",
         "mechanism": "npm:check:vision",
-        "artifact": null,
-        "status": "not-due"
+        "artifact": "docs/qa/vision-report.json",
+        "status": "artifact-ok"
       }
     ],
     "NFR-21": [
@@ -1385,30 +1385,30 @@
       {
         "method": "a11y",
         "mechanism": "npm:check:a11y",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "docs/qa/a11y-report.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "lib/app-shell/locale.test.ts",
+        "status": "artifact-ok"
       }
     ],
     "NFR-40": [
       {
         "method": "a11y",
         "mechanism": "npm:check:a11y",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "docs/qa/a11y-report.json",
+        "status": "artifact-ok"
       }
     ],
     "NFR-23": [
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "local-verifiable",
@@ -1421,8 +1421,8 @@
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "e2e/app-shell.spec.ts",
+        "status": "artifact-ok"
       }
     ],
     "NFR-25": [
@@ -1465,30 +1465,30 @@
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "lib/app-shell/messages.test.ts",
+        "status": "artifact-ok"
       }
     ],
     "NFR-29": [
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "lib/app-shell/messages.test.ts",
+        "status": "artifact-ok"
       }
     ],
     "NFR-30": [
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "missing-artifact"
+        "artifact": "test-results/.last-run.json",
+        "status": "artifact-ok"
       },
       {
         "method": "vision-verify",
         "mechanism": "npm:check:vision",
-        "artifact": null,
-        "status": "not-due"
+        "artifact": "docs/qa/vision-report.json",
+        "status": "artifact-ok"
       }
     ],
     "NFR-31": [

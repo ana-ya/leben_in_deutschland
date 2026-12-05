@@ -1,0 +1,31 @@
+{
+  "generatedBy": "scripts/check-active-trajectory.mjs",
+  "scope": "prearchive",
+  "selectedChange": "add-app-shell",
+  "result": "PASS",
+  "slices": [
+    {
+      "slice": "add-app-shell",
+      "active": true,
+      "reviewEvidence": "clean",
+      "trailerCommits": 2,
+      "libDomains": [],
+      "processComplete": true
+    },
+    {
+      "slice": "2026-12-03-add-content-foundation",
+      "active": false,
+      "reviewEvidence": "clean",
+      "trailerCommits": 16,
+      "libDomains": [
+        "content"
+      ],
+      "processComplete": true
+    }
+  ],
+  "overlaps": [],
+  "pendingLifecycleTasks": [],
+  "currentGateVerification": [],
+  "failures": [],
+  "notEarned": []
+}

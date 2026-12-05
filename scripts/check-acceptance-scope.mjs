@@ -9,7 +9,7 @@ import { pathToFileURL } from "node:url";
 
 const CHANGE = "add-content-foundation";
 const MATRIX = "docs/qa/improvements/PD-16/validated-bindings.json";
-const MATRIX_SHA256 = "fb189b77b35e52f8f3a10e47606c7a31cbdafeb7344e639c021e2149de5e2877";
+const MATRIX_SHA256 = "c98f57230050aeb29e395f66c67be6329208b0403ac4435a1f1de7735cd126f8";
 const EXECUTION_TREE_SHA256 = "790c9cca59a31ed0b1d217a47ae5e026b39d6e7d2613ea1f01799f267e407a8f";
 const PERSISTENT_EVIDENCE_SHA256 = "69254d0a52ed52bd22f62fe807c055afd1cd8d797a6ebb9df0d4d3f9874e59c1";
 const EXECUTION_ROOTS = ["lib/content", "scripts/content", "content/schema", "content/fixture", ".githooks", ".gitignore", "scripts/hooks-pre-commit.mjs"];
@@ -75,18 +75,20 @@ export function auditContentSlice(context) {
   // is archived. Only the reviewed change path is remapped; hashes, scenario
   // bindings and evidence checks remain identical. Full/release audits remain
   // the authoritative union gate for all archived obligations.
-  const archiveRoot = join(root, "openspec/changes/archive");
-  const archivedNames = existsSync(archiveRoot)
-    ? readdirSync(archiveRoot, { withFileTypes: true })
-      .filter((entry) => entry.isDirectory() && entry.name.endsWith(`-${CHANGE}`))
-      .map((entry) => entry.name)
-    : [];
-  const archivedName = archivedNames.length === 1 ? archivedNames[0] : null;
-  const archivedChangeDir = archivedName ? `openspec/changes/archive/${archivedName}` : null;
+  const reviewedArchiveNames = new Set();
+  const reviewedPathMap = new Map();
+  let reviewedArchives = [];
   const resolveReviewedPath = (path) => {
-    if (!incremental || existsSync(join(root, path)) || !archivedChangeDir) return path;
+    if (!incremental || existsSync(join(root, path))) return path;
+    if (reviewedPathMap.has(path)) return reviewedPathMap.get(path);
     const prefix = `openspec/changes/${CHANGE}/`;
-    return path.startsWith(prefix) ? `${archivedChangeDir}/${path.slice(prefix.length)}` : path;
+    if (path.startsWith(prefix)) {
+      const suffix = path.slice(prefix.length);
+      const archive = reviewedArchives.find((candidate) => candidate.change === CHANGE);
+      const candidate = archive ? `openspec/changes/archive/${archive.name}/${suffix}` : null;
+      if (candidate && existsSync(join(root, candidate))) return candidate;
+    }
+    return path;
   };
 
   const rootReal = realpathSync(root);
@@ -164,19 +166,43 @@ export function auditContentSlice(context) {
     need(executionTreeDigest(root) === EXECUTION_TREE_SHA256, "Implementation, fixture or guard source tree differs from the reviewed execution", "NOT-EARNED");
     const matrix = parse(MATRIX);
     need(matrix.schemaVersion === 1 && matrix.selectedChange === CHANGE && matrix.blockingIssues?.length === 0, "Reviewed applicability matrix has unresolved issues");
-    for (const [path, digest] of Object.entries(matrix.inputs)) pinned(path, digest);
+    reviewedArchives = matrix.sourceResolution?.archivedChanges ?? [];
+    need(!incremental || reviewedArchives.length > 0, "Incremental scope has no reviewed archived-slice union");
+    for (const archive of reviewedArchives) {
+      need(typeof archive?.name === "string" && /^\d{4}-\d{2}-\d{2}-add-[a-z0-9-]+$/.test(archive.name), "Reviewed archive union contains an invalid archive name");
+      need(!reviewedArchiveNames.has(archive.name), `Reviewed archive union duplicates ${archive.name}`);
+      reviewedArchiveNames.add(archive.name);
+      need(Array.isArray(archive.specs) && archive.specs.length > 0, `Reviewed archive union has no specs for ${archive.name}`);
+      for (const spec of archive.specs) {
+        need(typeof spec?.activePath === "string" && typeof spec?.archivedPath === "string" && /^[a-f0-9]{64}$/.test(spec.sha256), `Reviewed archive union has an invalid source mapping for ${archive.name}`);
+        need(!reviewedPathMap.has(spec.activePath), `Reviewed archive union maps ${spec.activePath} more than once`);
+        if (incremental) {
+          reviewedPathMap.set(spec.activePath, spec.archivedPath);
+          pinned(spec.archivedPath, spec.sha256);
+        }
+      }
+    }
+    const currentPartKeys = incremental
+      ? matrix.sourceResolution?.currentPartKeys
+      : matrix.scenarios.flatMap((scenario) => scenario.parts.filter((part) => part.proposedDue === 1).map((part) => part.key));
+    need(Array.isArray(currentPartKeys) && new Set(currentPartKeys).size === currentPartKeys.length, "Reviewed current scenario scope is missing its explicit union");
+    for (const [path, digest] of Object.entries(matrix.inputs)) {
+      if (!incremental && path.startsWith("openspec/changes/add-app-shell/")) continue;
+      pinned(path, digest);
+    }
     const baseline = matrix.sourceResolution?.baselineSources;
     need(baseline && same(Object.keys(baseline).sort(), inventory("openspec/specs")) && same([...specFiles].sort(), Object.keys(baseline).sort()), "Baseline source inventory changed");
     for (const [path, digest] of Object.entries(baseline)) pinned(path, digest);
     const activeSources = Object.keys(matrix.inputs).filter((path) => path.startsWith(`openspec/changes/${CHANGE}/specs/`)).sort();
-    const reviewedSpecDir = incremental && archivedChangeDir
-      ? `${archivedChangeDir}/specs`
-      : `openspec/changes/${CHANGE}/specs`;
-    const reviewedInventory = inventory(reviewedSpecDir);
-    const normalizedInventory = incremental
-      ? reviewedInventory.map((path) => path.replace(`${archivedChangeDir}/`, `openspec/changes/${CHANGE}/`))
-      : reviewedInventory;
-    need(same(activeSources, normalizedInventory), "Active specification inventory changed");
+    const mappedSelectedSources = reviewedArchives
+      .filter((archive) => archive.change === CHANGE)
+      .flatMap((archive) => archive.specs.map((spec) => spec.activePath))
+      .sort();
+    if (incremental) {
+      need(same(activeSources, mappedSelectedSources), "Reviewed selected-change specification inventory changed");
+    } else {
+      need(same(activeSources, inventory(`openspec/changes/${CHANGE}/specs`)), "Active specification inventory changed");
+    }
     // First-slice support has no reviewed archive matrix. Never omit an old
     // duty or infer dependency-only scope: any archive requires reconciliation.
     const archive = join(root, "openspec/changes/archive");
@@ -185,9 +211,8 @@ export function auditContentSlice(context) {
       need(archiveEntries.every((entry) => entry.name === ".gitkeep" && entry.isFile() && statSync(join(archive, entry.name)).size === 0), "Archived obligations exist without a complete reviewed union; scoped audit refuses to omit them");
       need(existsSync(join(root, "openspec/changes", CHANGE)), "Selected active change is missing");
     } else {
-      need(archivedName && archiveEntries.some((entry) => entry.isDirectory() && entry.name === archivedName), "Selected archived change is missing");
       const archivedDirs = archiveEntries.filter((candidate) => candidate.isDirectory()).map((entry) => entry.name);
-      need(archivedDirs.every((name) => name === archivedName), "Incremental scope has an archived change without a reviewed PD-16 applicability union; refusing to omit its obligations");
+      need(same([...reviewedArchiveNames].sort(), archivedDirs.sort()), "Incremental scope has an archived change without a reviewed PD-16 applicability union; refusing to omit its obligations");
     }
 
     pairs = matrix.pairs;
@@ -195,8 +220,9 @@ export function auditContentSlice(context) {
     const declared = [...contracts].flatMap(([id, c]) => [...c.methods].map((method) => `${id}|${method}`)).sort();
     need(same(declared, pairs.map(pairKey).sort()), "Discovered acceptance declarations differ from the reviewed pairs");
 
+    const scenarioSources = [...new Set([...activeSources, ...(incremental ? reviewedArchives.flatMap((archive) => archive.specs.map((spec) => spec.activePath)) : [])])].sort();
     const scenarios = new Map();
-    for (const source of Object.keys(matrix.inputs).filter((p) => p.startsWith(`openspec/changes/${CHANGE}/specs/`))) {
+    for (const source of scenarioSources) {
       const sourceText = text(source);
       for (const requirement of sourceText.matchAll(/^### Requirement: (.+)\n([\s\S]*?)(?=^### Requirement: |$(?![\s\S]))/gm)) {
         const covers = requirement[2].match(/^Covers: (.+)$/m)?.[1].split(",").map((id) => id.trim());
@@ -207,10 +233,11 @@ export function auditContentSlice(context) {
         }
       }
     }
-    need(scenarios.size === 106 && matrix.scenarios.length === scenarios.size, "Incomplete current scenario inventory");
+    const reviewedScenarioRows = incremental ? matrix.scenarios : matrix.scenarios.filter((scenario) => activeSources.includes(scenario.source));
+    need(reviewedScenarioRows.length === scenarios.size, "Incomplete reviewed scenario inventory");
     const seenScenarios = new Set();
     const seenParts = new Set();
-    for (const scenario of matrix.scenarios) {
+    for (const scenario of reviewedScenarioRows) {
       const key = `${scenario.source}::${scenario.requirement}::${scenario.scenario}`;
       const actual = scenarios.get(key);
       need(actual && !seenScenarios.has(key) && actual.digest === scenario.sourceSha256 && same(actual.covers, scenario.covers), `Scenario binding is unknown, duplicate or stale: ${key}`);
@@ -220,10 +247,11 @@ export function auditContentSlice(context) {
         need(part.key === `${key}::${index + 1}` && !seenParts.has(part.key) && part.method === "local-verifiable", `Invalid scenario-part binding: ${key}`);
         need(part.proposedDue === "Future" || (Number.isInteger(part.proposedDue) && part.proposedDue >= 1 && part.proposedDue <= 8), `Unknown due owner: ${part.key}`);
         seenParts.add(part.key);
-        parts.push({ ...part, dueCurrent: part.proposedDue === 1 });
+        parts.push({ ...part, dueCurrent: currentPartKeys.includes(part.key) });
       }
     }
-    need(parts.length === 120 && parts.filter((p) => p.dueCurrent).length === 90, "Reviewed current scenario scope changed or is empty");
+    need(parts.filter((p) => p.dueCurrent).length === currentPartKeys.length, "Reviewed current scenario scope changed or is empty");
+    need(parts.filter((p) => p.dueCurrent).every((part) => currentPartKeys.includes(part.key)), "A current scenario part is outside the reviewed union");
     need(matrix.execution?.exitCode === 0 && matrix.execution.failed === 0 && matrix.execution.passed === 455, "Recorded assertion execution did not pass", "NOT-EARNED");
     timestamp(matrix.execution.startedAt, "current assertion run");
     fresh(matrix.execution.persistentEvidence);
@@ -244,12 +272,14 @@ export function auditContentSlice(context) {
       if (part.status === "MANUAL_EXECUTION_EVIDENCE_BOUND") checkManual(part);
       checked += 1;
     }
-    const duePairs = pairs.filter((p) => p.category === "slice1_required");
-    need(duePairs.length === 16 && duePairs.every((p) => p.method === "local-verifiable"), "Current method scope differs from the reviewed data methods");
+    const duePairs = pairs.filter((p) => incremental ? /_required$/.test(p.category) : p.category === "slice1_required");
+    need(duePairs.length === (incremental ? matrix.summary.currentRequiredPairs : 16) && duePairs.every((p) => Array.isArray(p.scenarioKeys) && p.scenarioKeys.length > 0), "Current method scope differs from the reviewed method union");
     for (const pair of pairs) {
       need(pair.phase === contracts.get(pair.id)?.phase, `Phase binding changed: ${pair.id}`);
-      for (const key of pair.scenarioKeys ?? []) need(seenParts.has(key), `Method references an unknown scenario part: ${pair.id}`);
-      const due = pair.category === "slice1_required";
+      const due = incremental ? /_required$/.test(pair.category) : pair.category === "slice1_required";
+      if (incremental || due) {
+        for (const key of pair.scenarioKeys ?? []) need(seenParts.has(key), `Method references an unknown scenario part: ${pair.id}`);
+      }
       if (due) {
         need((pair.scenarioKeys ?? []).some((key) => parts.some((p) => p.key === key && p.dueCurrent)), `Current method lacks scenario proof: ${pair.id}`);
         need(resolveMechanism(tokens[pair.method]).mechanism, `Current method has no executable mechanism: ${pair.id}`);

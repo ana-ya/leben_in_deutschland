@@ -156,6 +156,18 @@ test('an unmapped archive from any dependency branch fails closed', () => fixtur
   f.put('openspec/changes/archive/2026-12-01-add-unmapped/tasks.md', '# Historical fixture archive\n');
   blocked(f.invoke());
 }));
+test('incremental scope verifies both reviewed archived slices', () => fixture(f => {
+  for (const [path, bytes] of snapshot) {
+    if (path.startsWith('openspec/changes/archive/2026-12-03-add-content-foundation/') ||
+        path.startsWith('openspec/changes/archive/2026-12-03-add-app-shell/')) {
+      f.put(path, bytes);
+    }
+  }
+  f.put('test-results/.last-run.json', readFileSync(join(ROOT, 'test-results/.last-run.json')));
+  const r = f.invoke([...scopedArgs, '--incremental']);
+  assert.equal(r.status, 0, r.output);
+  assert.match(r.output, /95 current scenario part\(s\); 30 later part\(s\)/);
+}));
 test('fresh failed later E2E evidence vetoes a not-due label and successful sibling HTML', () => fixture(f => {
   f.put('test-results/.last-run.json', '{"status":"failed"}\n');
   f.put('playwright-report/index.html', '<html>Successful-looking sibling</html>');

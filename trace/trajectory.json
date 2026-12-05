@@ -3,9 +3,18 @@
   "result": "PASS",
   "slices": [
     {
+      "slice": "2026-12-03-add-app-shell",
+      "reviewEvidence": "clean",
+      "trailerCommits": 19,
+      "libDomains": [
+        "app-shell"
+      ],
+      "processComplete": true
+    },
+    {
       "slice": "2026-12-03-add-content-foundation",
       "reviewEvidence": "clean",
-      "trailerCommits": 57,
+      "trailerCommits": 58,
       "libDomains": [
         "content"
       ],

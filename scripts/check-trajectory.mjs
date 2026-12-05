@@ -127,7 +127,12 @@ for (const slice of slices) {
   let trailerCommits = 0;
   let libDomains = [];
   if (isRepo) {
-    const { ok, out } = git(["log", "--all", `--grep=Slice: ${trailerName}`, "--name-only", "--pretty=format:commit %H"]);
+    // PD-18: audit the current checkout's reachable history only.  `--all`
+    // includes unrelated local/remote refs (for example an old slice branch)
+    // that are absent from a PR checkout, so the generated trailer count can
+    // differ without any source change.  HEAD still includes every relevant
+    // source, test, specification and archived-slice commit in this checkout.
+    const { ok, out } = git(["log", "HEAD", `--grep=Slice: ${trailerName}`, "--name-only", "--pretty=format:commit %H"]);
     if (ok) {
       const files = new Set();
       for (const commit of trajectoryCommits(out)) {

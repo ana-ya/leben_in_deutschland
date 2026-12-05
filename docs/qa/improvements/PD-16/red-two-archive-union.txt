@@ -1,0 +1,10 @@
+PD-16 RED evidence — 2026-12-05 (Europe/Berlin)
+
+Executed before the union implementation:
+
+  node --test tests/pd16-acceptance.test.mjs tests/pd16-ci-incremental.test.mjs
+  → 38 passed, 4 failed.
+
+The new two-archive regression failed closed because the reviewed matrix had no
+archive union and the checker only accepted one archived directory. Existing
+source-identity failures were retained; no retrospective RED was manufactured.

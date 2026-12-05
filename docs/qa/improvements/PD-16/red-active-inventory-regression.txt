@@ -1,0 +1,11 @@
+PD-16 RED evidence — active inventory regression — 2026-12-05
+
+Executed before the corrective patch:
+
+  node --test tests/pd16-acceptance.test.mjs tests/pd16-source-binding.test.mjs tests/pd16-ci-incremental.test.mjs tests/performance-baseline.test.mjs
+  → 48 passed, 1 failed.
+
+The existing control `an extra active spec cannot escape applicability
+reconciliation` unexpectedly passed. The union branch had removed the
+non-incremental active-spec inventory comparison. This is a genuine strictness
+regression; no test was weakened.

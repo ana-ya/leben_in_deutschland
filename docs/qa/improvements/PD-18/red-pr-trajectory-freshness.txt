@@ -1,0 +1,17 @@
+PD-18 RED evidence — 2026-12-05
+
+The actual PR verification run 47453085940 failed at:
+
+  node scripts/check-trajectory.mjs --check-fresh
+
+The exact PR merge checkout was reproduced with only the merge ref reachable.
+The committed report recorded 59 content-foundation trailer commits, while the
+PR checkout calculated 58 because an unrelated local-only
+slice/1-content-foundation ref was absent. The generated diff changed only the
+content-foundation trailer count from 59 to 58. This is a trajectory freshness
+false failure, not a product or release-evidence failure.
+
+The regression test `tests/pd18-trajectory.test.mjs` was executed before the
+implementation and fails against the old `git log --all` behavior. It requires
+freshness to ignore an unreachable historical trailer ref while still auditing
+the current HEAD ancestry.

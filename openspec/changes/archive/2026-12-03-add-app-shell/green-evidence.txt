@@ -1,0 +1,51 @@
+Slice 2 GREEN evidence — 2026-12-03 (Europe/Berlin)
+
+Focused implementation checks:
+
+  npm run lint
+  npm run typecheck
+  npx vitest run --project unit lib/app-shell/messages.test.ts lib/app-shell/locale.test.ts lib/app-shell/content-state.test.ts
+  → lint/typecheck passed (two pre-existing warnings outside the slice); 3 files / 6 tests passed.
+
+Authorized production/build checks:
+
+  CONTENT_DIR=content/fixture npm run build
+  → default Next.js 16.4.6 Turbopack build exited 0; only existing dynamic-loader/font warnings.
+  npm run check:audit
+  → npm audit --omit=dev --audit-level=high: found 0 vulnerabilities.
+
+Fixture acceptance:
+
+  CONTENT_DIR=content/fixture npm run test:e2e
+  → 8 tests passed (Chromium + WebKit), including responsive nav width 256px, language URL stability,
+    same-origin/no-cookie behavior and security headers.
+  SETUP_PORT=3105 npx playwright test --config playwright.setup.config.ts
+  → 2 S0 setup tests passed (Chromium + WebKit) against a production build with missing content.
+  BASE_URL=<authorized fixture server> npm run check:a11y
+  → 0 serious/critical axe violations in light and dark emulation.
+
+Vision:
+
+  npm run vision:capture
+  → four synthetic-fixture screenshots (Chromium/WebKit × 375/1440) captured.
+  Independent review: `docs/qa/vision-report.json` (fresh checker) records met/readable verdicts for
+  NFR-16, NFR-20 and NFR-30. Current implementation digest is
+  `f2dadc783d3cb3af5db3dbe9c5309516c3a644ee2cc608152ba257b04f0680fe`; fixture digest is
+  `fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666`.
+  `node scripts/check-vision.mjs --json` reports no failures and marks the evidence not-due until slice 2 is archived.
+
+Repository battery:
+
+  `npm run test:run` → 395 passed, 1 skipped; `npm run test:integration` → 66 passed.
+  `npm run test:coverage` → 399 passed, 1 skipped; coverage ratchet remains above the locked floors
+  (lines 94.96%, statements 93.35% within the 0.1-point tolerance of 93.38%, functions 91.18%, branches 86.39%).
+  `node scripts/check-eval-ratchet.mjs`, `node scripts/check-factory-integrity.mjs`, token check, strict OpenSpec,
+  vision wiring regression and PD-5 trajectory regression all pass.
+
+The client interaction coverage uses the test-only `happy-dom` dev dependency; no coverage waiver or floor change was made.
+
+Regression discovery and repair:
+
+  The first independent review rejected raw, unstyled production screenshots. Explicit Tailwind source scopes for
+  `app/` and `lib/` were added in `app/globals.css`; the responsive-width assertion and fresh screenshots then passed.
+  The initial RED run predates this review fix; no retrospective RED is claimed (see `red-evidence.txt`).
