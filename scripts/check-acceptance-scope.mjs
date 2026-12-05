@@ -9,7 +9,7 @@ import { pathToFileURL } from "node:url";
 
 const CHANGE = "add-content-foundation";
 const MATRIX = "docs/qa/improvements/PD-16/validated-bindings.json";
-const MATRIX_SHA256 = "77e94e5086a594f8c814da41f6837be3f982fe85ef0ed0cd9d61bae69c14e8dc";
+const MATRIX_SHA256 = "c98f57230050aeb29e395f66c67be6329208b0403ac4435a1f1de7735cd126f8";
 const EXECUTION_TREE_SHA256 = "790c9cca59a31ed0b1d217a47ae5e026b39d6e7d2613ea1f01799f267e407a8f";
 const PERSISTENT_EVIDENCE_SHA256 = "69254d0a52ed52bd22f62fe807c055afd1cd8d797a6ebb9df0d4d3f9874e59c1";
 const EXECUTION_ROOTS = ["lib/content", "scripts/content", "content/schema", "content/fixture", ".githooks", ".gitignore", "scripts/hooks-pre-commit.mjs"];

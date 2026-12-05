@@ -1,0 +1,19 @@
+PD-16 GREEN evidence — 2026-12-05
+
+The minimum workflow repair moves the existing incremental acceptance command
+after Playwright installation, `E2E tests`, and `S0 setup E2E tests`. No checker,
+threshold, scenario binding, later-slice obligation, or release command was
+changed. The workflow now supplies the real `test-results/.last-run.json`
+required by the reviewed current-slice E2E bindings on a clean runner.
+
+  node --test tests/pd16-ci-incremental.test.mjs
+  4 pass, 0 fail
+
+  node scripts/check-acceptance-methods.mjs --mode=artifact \
+    --change add-content-foundation --incremental
+  95 current scenario parts; 30 later parts; 215 declared method pairs
+  Result: PASS
+
+The workflow source hash and the retained PD-16 execution evidence hash were
+updated together; the applicability matrix remains sealed and the global and
+release acceptance paths remain strict.

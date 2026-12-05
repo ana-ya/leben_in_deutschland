@@ -10,7 +10,7 @@
   },
   "sourceHashes": {
     "README.md": "6274fc4dffeddb3fbab4af30561b9d7027aa723f13de0fb8d4b716d727cb16ce",
-    ".github/workflows/ci.yml": "290a844eb696dbbac6ca45bc1c33750c60278881edc06ee2275e6b4e317324ec",
+    ".github/workflows/ci.yml": "3b5b7a661000e509b5d2d57411fd164bb4b9c797973de801b7199ee2cdfdb199",
     "package.json": "98f48451a067a6e1c447fbbe97843f041b0043412b926c40a452f7125a1f4383",
     "package-lock.json": "b61a901f03b3a6d706464958122951484f6ce974238d765835acdf6f7350375b",
     "vitest.config.mts": "9fa9b1d452af35d69838bcf2019546c5a91bfaecfc09f55d78d00d7ab9e60b8c",
