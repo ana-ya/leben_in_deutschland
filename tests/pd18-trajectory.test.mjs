@@ -47,7 +47,7 @@ test("trajectory freshness ignores an unreachable historical trailer ref", () =>
       encoding: "utf8",
     });
     assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
-    assert.match(readFileSync(join(dir, "docs/qa/trajectory-report.md"), "utf8"), /Trailer commits \| 1/);
+    assert.match(readFileSync(join(dir, "docs/qa/trajectory-report.md"), "utf8"), /\| clean \| 1 \| yes \|/);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

@@ -5,7 +5,7 @@
     {
       "slice": "2026-12-03-add-app-shell",
       "reviewEvidence": "clean",
-      "trailerCommits": 13,
+      "trailerCommits": 14,
       "libDomains": [
         "app-shell"
       ],
@@ -14,7 +14,7 @@
     {
       "slice": "2026-12-03-add-content-foundation",
       "reviewEvidence": "clean",
-      "trailerCommits": 59,
+      "trailerCommits": 58,
       "libDomains": [
         "content"
       ],

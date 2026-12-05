@@ -1,0 +1,23 @@
+PD-18 GREEN evidence — 2026-12-05
+
+Minimal repair: `scripts/check-trajectory.mjs` now audits `git log HEAD` for
+each archived slice instead of `git log --all`. This excludes unreachable
+local/remote refs from the generated count while retaining every commit
+reachable from the checked-out PR or release history. The exact generated-file
+allowlist from PD-5 remains unchanged; source, test, specification, and mixed
+commits remain trajectory events and still invalidate freshness.
+
+Regression evidence:
+
+  node --test tests/pd18-trajectory.test.mjs
+  1 pass, 0 fail
+
+The test creates an unreachable historical `Slice:` ref, generates the report,
+removes that ref, and requires `--check-fresh` to remain green. Local
+verification also passes:
+
+  node scripts/check-trajectory.mjs --check-fresh
+  node scripts/check-trajectory.mjs --release
+
+The report was regenerated after the implementation; global/release checks are
+otherwise unchanged.
