@@ -3,7 +3,7 @@
   "mode": "artifact",
   "selectedChange": "add-content-foundation",
   "result": "FAIL",
-  "matrixSha256": "179cb2dedf80a206e701747d59641d2df43905a92b737d5d006b786073ca46fc",
+  "matrixSha256": "f97aac2dd9ce421b4cf96df66968911222a54334b1670c1c3fca887810a8c534",
   "contracts": {
     "FR-1": [
       {
@@ -1679,19 +1679,19 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
-        "status": "not-earned",
-        "scope": "current-archived-slice-parts",
-        "dueSlice": 2,
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "dueSlice": 5,
         "laterObligationsRetained": true
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
-        "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
-        "status": "not-earned",
-        "scope": "current-archived-slice-parts",
-        "dueSlice": 2,
+        "artifact": null,
+        "status": "not-due",
+        "scope": "later_slices",
+        "dueSlice": 5,
         "laterObligationsRetained": true
       }
     ],
@@ -2961,8 +2961,6 @@
     "laterParts": 23
   },
   "problems": [
-    "Due obligation NFR-7 e2e (approved dueSlice 2) lacks scenario proof; not earned until it is measured or an approved amendment moves it",
-    "Due obligation NFR-7 local-verifiable (approved dueSlice 2) lacks scenario proof; not earned until it is measured or an approved amendment moves it",
     "Supplied vision-verify evidence fails: live check:vision NOT-EARNED: [missing-evidence] NFR-20 for slice 2: no valid, met vision verdict (slice archived; evidence is due)",
     "Supplied vision-verify evidence fails: live check:vision: [missing-evidence] NFR-20 for slice 2: no valid, met vision verdict",
     "Due obligation NFR-26 eval (approved dueSlice 2) lacks scenario proof; not earned until it is measured or an approved amendment moves it",
@@ -2973,14 +2971,6 @@
     "Supplied live vision evidence is stale or unearned"
   ],
   "findings": [
-    {
-      "verdict": "NOT-EARNED",
-      "message": "Due obligation NFR-7 e2e (approved dueSlice 2) lacks scenario proof; not earned until it is measured or an approved amendment moves it"
-    },
-    {
-      "verdict": "NOT-EARNED",
-      "message": "Due obligation NFR-7 local-verifiable (approved dueSlice 2) lacks scenario proof; not earned until it is measured or an approved amendment moves it"
-    },
     {
       "verdict": "FAIL",
       "message": "Supplied vision-verify evidence fails: live check:vision NOT-EARNED: [missing-evidence] NFR-20 for slice 2: no valid, met vision verdict (slice archived; evidence is due)"

@@ -175,12 +175,11 @@ const PASSED_RUN = '{\n  "status": "passed",\n  "failedTests": []\n}\n';
 // union now owes every part and pair whose approved due slice is an archived
 // slice. That adds the 7 inherited proposedDue-2 parts (95 -> 102 current,
 // 30 -> 23 later) and the dueSlice-2 pairs the old union reported not-due.
-// NFR-7 (schedule decision pending: docs/qa/phase-4/nfr7-schedule-amendment-proposal.md)
-// and NFR-26, NFR-27, NFR-31 (cross-cutting slice-2 NFRs in the approved
-// plan, no scenario-bound evidence) are NOT-EARNED. COR-8 also identifies
+// NFR-7 is due in slice 5. NFR-26, NFR-27 and NFR-31 lack scenario-bound
+// evidence in slice 2. COR-8 also identifies
 // two missing vision verdicts. Assert this exact scope without inventing
 // passing vision evidence in the fixture.
-const UNEARNED_SLICE2 = /^Due obligation (NFR-(?:7|26|27|31)) (e2e|eval|local-verifiable) \(approved dueSlice 2\) lacks scenario proof/;
+const UNEARNED_SLICE2 = /^Due obligation (NFR-(?:26|27|31)) (eval|local-verifiable) \(approved dueSlice 2\) lacks scenario proof/;
 const MISSING_VISION = /^Supplied vision-verify evidence fails: live check:vision(?::| NOT-EARNED:) \[missing-evidence\] (NFR-(?:20|30)) for slice 2: no valid, met vision verdict(?: \(slice archived; evidence is due\))?$/;
 test('incremental scope verifies both reviewed archived slices and fails only on the unearned dueSlice-2 obligations', () => fixture(f => {
   restoreReviewedArchives(f);
@@ -194,7 +193,7 @@ test('incremental scope verifies both reviewed archived slices and fails only on
   const pairs = m.problems.map(p => p.match(UNEARNED_SLICE2)).filter(Boolean);
   assert.deepEqual(pairs.map(([, id, method]) => `${id}|${method}`).sort(), [
     'NFR-26|eval', 'NFR-26|local-verifiable', 'NFR-27|local-verifiable',
-    'NFR-31|local-verifiable', 'NFR-7|e2e', 'NFR-7|local-verifiable',
+    'NFR-31|local-verifiable',
   ], r.output);
   const vision = m.problems.map(p => p.match(MISSING_VISION)).filter(Boolean);
   assert.deepEqual([...new Set(vision.map(([, id]) => id))].sort(), ['NFR-20', 'NFR-30'], r.output);

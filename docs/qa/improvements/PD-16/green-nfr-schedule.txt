@@ -1,0 +1,13 @@
+2026-12-08. Owner-approved schedule amendment.
+
+node --test tests/pd16-pr4-review.test.mjs tests/pd16-acceptance.test.mjs tests/pd16-ci-incremental.test.mjs tests/pd16-source-binding.test.mjs
+83 pass, 0 fail, 0 skip. Both NFR-7 methods remain visible and due in slice 5.
+The control confirms missing NFR-7 measurement blocks a slice that owes it.
+NFR-20 and NFR-30 continue to require slice-2 vision evidence.
+
+npx --no-install openspec validate --all --strict
+9 passed, 0 failed.
+
+node scripts/check-acceptance-methods.mjs --mode=artifact --change add-content-foundation --incremental
+Exit 1. 102 current parts, 23 later parts and 215 method pairs. Remaining
+evidence obligations are NFR-20, NFR-26, NFR-27, NFR-30 and NFR-31.

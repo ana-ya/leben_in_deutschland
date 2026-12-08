@@ -17,7 +17,7 @@ import { pathToFileURL } from "node:url";
 
 const CHANGE = "add-content-foundation";
 const MATRIX = "docs/qa/improvements/PD-16/validated-bindings.json";
-const MATRIX_SHA256 = "179cb2dedf80a206e701747d59641d2df43905a92b737d5d006b786073ca46fc";
+const MATRIX_SHA256 = "f97aac2dd9ce421b4cf96df66968911222a54334b1670c1c3fca887810a8c534";
 const EXECUTION_TREE_SHA256 = "31c298fea2ec6a135824ebaa337d8639398f7ec7980b3d0f2ec1d6702901e8e9";
 const PERSISTENT_EVIDENCE_SHA256 = "290eb19f4d6609b18e8ac7c5a2b9b5e5424118342e1ea57fad82a179dd91e17a";
 const EXECUTION_PASSED = 537;

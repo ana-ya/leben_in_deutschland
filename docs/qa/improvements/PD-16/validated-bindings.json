@@ -5,7 +5,7 @@
     "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md": "74c1ab3249f5dbbd7b5badde39fcd232dec5e98e0bf1d630f043d9bd252c1930",
     "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md": "75155055ddeef238f47d6cea168f30e54eeeb95d0b68347ad3e162454ae85955",
     "docs/requirements.md": "85b26c7d36eb5e2626787de08e2c72510b2ad1283660ed0ae1ad449621533e80",
-    "docs/mvp-capability-plan.md": "08381357611fe2fbaca4f7a62e0c871c2c8d3627648e1f83377f02c469fffcf8",
+    "docs/mvp-capability-plan.md": "eacbe96e54d1e3848d56e66045ff667d83276f318c877122cf82c337baa1f221",
     "openspec/changes/add-content-foundation/design.md": "9732f0ff52ace52872cd96ebb401311ce69da73a91cf4b3a5585c9d5adc6319a",
     "docs/qa/phase-4/slice-1-g4-evidence-classification.json": "2944e0b6f27f47ff505fd0d824fa84798426a3a4d23b1476d6fbf0d869f2abd3",
     "openspec/changes/add-app-shell/specs/app-shell/spec.md": "0e68e8c5d152af3f44fe87d89beb9e19c2ac998987fb6ef73d3cbab335e7d06b",
@@ -3339,41 +3339,39 @@
       "id": "NFR-7",
       "method": "e2e",
       "phase": "MVP",
-      "dueSlice": 2,
-      "category": "slice2_required",
+      "dueSlice": 5,
+      "category": "later_slices",
       "rawStatus": "missing-artifact",
       "artifact": null,
-      "reason": "Approved capability plan ownership",
+      "reason": "Owner-approved schedule amendment, 2026-12-08",
       "proposalScope": "NOT_DUE_LATER_MVP",
-      "scopeStatus": "DUE_CURRENT_NOT_EARNED",
+      "scopeStatus": "VALIDATED_NOT_DUE_LATER_MVP",
       "scenarioBinding": "Full later-spec scenario binding remains required before reuse for that selected slice",
       "origin": [
         "canonical-requirement",
         "approved-capability-plan",
         "diagnostic-raw-status-preserved"
       ],
-      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX",
-      "currentObligation": "Approved plan: slice 2 owns the NFR-7 baseline. No practice interaction exists to measure; NOT-EARNED until measured or an owner-approved amendment moves it (docs/qa/phase-4/nfr7-schedule-amendment-proposal.md, pending)."
+      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX"
     },
     {
       "id": "NFR-7",
       "method": "local-verifiable",
       "phase": "MVP",
-      "dueSlice": 2,
-      "category": "slice2_required",
+      "dueSlice": 5,
+      "category": "later_slices",
       "rawStatus": "missing-artifact",
       "artifact": null,
-      "reason": "Approved capability plan ownership",
+      "reason": "Owner-approved schedule amendment, 2026-12-08",
       "proposalScope": "NOT_DUE_LATER_MVP",
-      "scopeStatus": "DUE_CURRENT_NOT_EARNED",
+      "scopeStatus": "VALIDATED_NOT_DUE_LATER_MVP",
       "scenarioBinding": "Full later-spec scenario binding remains required before reuse for that selected slice",
       "origin": [
         "canonical-requirement",
         "approved-capability-plan",
         "diagnostic-raw-status-preserved"
       ],
-      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX",
-      "currentObligation": "Approved plan: slice 2 owns the NFR-7 baseline. No practice interaction exists to measure; NOT-EARNED until measured or an owner-approved amendment moves it (docs/qa/phase-4/nfr7-schedule-amendment-proposal.md, pending)."
+      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX"
     },
     {
       "id": "NFR-8",
@@ -10057,9 +10055,9 @@
     "pairs": 215,
     "pairCategories": {
       "slice1_required": 16,
-      "later_slices": 106,
+      "later_slices": 108,
       "future_milestone": 58,
-      "slice2_required": 35
+      "slice2_required": 33
     },
     "activeScenarios": 111,
     "parts": 125,
@@ -10079,11 +10077,9 @@
     },
     "currentExecutionGaps": 0,
     "remainingSourceConflicts": 0,
-    "currentRequiredPairs": 51,
+    "currentRequiredPairs": 49,
     "currentParts": 102,
     "currentNotEarnedPairs": [
-      "NFR-7|e2e",
-      "NFR-7|local-verifiable",
       "NFR-26|eval",
       "NFR-26|local-verifiable",
       "NFR-27|local-verifiable",
