@@ -5,9 +5,10 @@
     {
       "slice": "2026-12-03-add-app-shell",
       "reviewEvidence": "clean",
-      "trailerCommits": 27,
+      "trailerCommits": 28,
       "libDomains": [
-        "app-shell"
+        "app-shell",
+        "content"
       ],
       "processComplete": true
     },
@@ -21,7 +22,20 @@
       "processComplete": true
     }
   ],
-  "overlaps": [],
+  "overlaps": [
+    {
+      "domain": "content",
+      "slices": [
+        "2026-12-03-add-app-shell",
+        "2026-12-03-add-content-foundation"
+      ]
+    }
+  ],
   "failures": [],
-  "warnings": []
+  "warnings": [
+    {
+      "check": "in-scope",
+      "msg": "lib/content/ modified by 2 slices (2026-12-03-add-app-shell, 2026-12-03-add-content-foundation) — review for scope drift"
+    }
+  ]
 }
