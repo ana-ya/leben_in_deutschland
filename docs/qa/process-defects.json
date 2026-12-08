@@ -647,7 +647,8 @@
       "proposalReview2026-12-02": {
         "evidence": "docs/qa/phase-4/slice-1-g4-fix-proposal-review.md",
         "finding": "This annotation supersedes older 13-case readiness evidence only: current unchanged-checker regression is 17 tests/10 intended RED/7 controls; proposal consistency6/6 only. Bindings preserve215 pairs/16 current pairs/106 scenarios/120 parts; all executions unresolved. FR85 proposes README+ingest1/switch2/realS1 outcome4 requiring explicit owner amendment. No finished checker implementation or current-due success; framework applicability gap and agent misuse distinguished, status unchanged."
-      }
+      },
+      "resolution": "Landed 2026-12-03..05 on branch slice/2-app-shell (PR #4) in the commits carrying `Refs: PD-16` (first 540918c, last b6f93b9): explicit opt-in incremental artifact mode (`--change add-content-foundation --incremental`) over a reviewed two-archive union (slice 1 + slice 2), fail-closed on any further archive without a reviewed union, source/report drift fails closed, CI step ordered after E2E; default/global/release audit unchanged. Evidence: docs/qa/improvements/PD-16/green-two-archive-union.txt, green-ci-evidence-order.txt, green-incremental-ci-scope.txt, independent-review-union.md; owner binding checkpoint (FR-85) in docs/qa/phase-4/pd16-binding-validation.md section 'Owner-approval checkpoint: FR-85'; integrity resealed (31 locked files); PR CI verify run on b6f93b9 passed. Stays \"proposed\" until the next retro confirms the metric (schema: resolved = landed AND metric moved)."
     },
     {
       "id": "PD-17",
@@ -691,7 +692,9 @@
       "id": "PD-18",
       "class": "stale-evidence",
       "severity": "P2",
-      "relatedDefects": ["PD-5"],
+      "relatedDefects": [
+        "PD-5"
+      ],
       "evidence": [
         {
           "pointer": "https://github.com/ana-ya/leben_in_deutschland/actions/runs/47076409483/job/144148696373",
@@ -724,7 +727,8 @@
       "ownerDisposition": {
         "decision": "accepted temporary limitation and non-waiver; deferred framework improvement related to PD-5; not a product defect and not a current slice-2 blocker",
         "evidence": "docs/qa/phase-4/pd5-postmerge-trajectory-freshness-review.md"
-      }
+      },
+      "resolution": "Landed 2026-12-05 on branch slice/2-app-shell (PR #4) in the commits carrying `Refs: PD-18` (55b27c8 RED regression, f7b71a8 fix, fceb984 reseal, d26e7c9 evidence): trajectory freshness is scoped to HEAD ancestry, so unrelated refs no longer make PR reports stale while reachable source/test/spec changes still invalidate them; strict stale/absent evidence failure is unchanged. Evidence: docs/qa/improvements/PD-18/red-pr-trajectory-freshness.txt, green-pr-trajectory-freshness.txt, independent-review.md. Owner approval: the repo records owner acceptance of the limitation (docs/qa/phase-4/pd5-postmerge-trajectory-freshness-review.md) but no explicit owner approval of applying this repair; to be confirmed by the owner at the PR #4 merge review. The post-merge metric (0 post-merge freshness failures) can only move after a merge to main. Stays \"proposed\" until the next retro confirms it."
     }
   ]
 }
