@@ -156,17 +156,33 @@ test('an unmapped archive from any dependency branch fails closed', () => fixtur
   f.put('openspec/changes/archive/2026-12-01-add-unmapped/tasks.md', '# Historical fixture archive\n');
   blocked(f.invoke());
 }));
-test('incremental scope verifies both reviewed archived slices', () => fixture(f => {
+// Regression: PR #4 review 4846092992 — this test used to copy the gitignored
+// local test-results/.last-run.json from the working tree, so it threw on a
+// clean checkout. Deliberate change: the browser report data is now supplied
+// explicitly inside the temporary fixture (main and setup suites), with a
+// failing-report control below. Expectations are otherwise unchanged.
+const restoreReviewedArchives = f => {
   for (const [path, bytes] of snapshot) {
     if (path.startsWith('openspec/changes/archive/2026-12-03-add-content-foundation/') ||
         path.startsWith('openspec/changes/archive/2026-12-03-add-app-shell/')) {
       f.put(path, bytes);
     }
   }
-  f.put('test-results/.last-run.json', readFileSync(join(ROOT, 'test-results/.last-run.json')));
+};
+const PASSED_RUN = '{\n  "status": "passed",\n  "failedTests": []\n}\n';
+test('incremental scope verifies both reviewed archived slices', () => fixture(f => {
+  restoreReviewedArchives(f);
+  f.put('test-results/.last-run.json', PASSED_RUN);
+  f.put('test-results-setup/.last-run.json', PASSED_RUN);
   const r = f.invoke([...scopedArgs, '--incremental']);
   assert.equal(r.status, 0, r.output);
   assert.match(r.output, /95 current scenario part\(s\); 30 later part\(s\)/);
+}));
+test('CONTROL incremental scope rejects explicit failing browser report data (4846092992)', () => fixture(f => {
+  restoreReviewedArchives(f);
+  f.put('test-results/.last-run.json', '{"status":"failed","failedTests":["fixture-failure"]}\n');
+  f.put('test-results-setup/.last-run.json', PASSED_RUN);
+  blocked(f.invoke([...scopedArgs, '--incremental']));
 }));
 test('fresh failed later E2E evidence vetoes a not-due label and successful sibling HTML', () => fixture(f => {
   f.put('test-results/.last-run.json', '{"status":"failed"}\n');
