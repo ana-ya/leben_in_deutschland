@@ -50,12 +50,18 @@ export function Shell({ initialLocale = DEFAULT_LOCALE }: { initialLocale?: Loca
   );
 
   const nav = (compact = false) => (
-    <nav aria-label={messages.navigation.label} data-testid={compact ? "tab-bar" : "side-nav"} className={compact ? "app-tab-bar fixed inset-x-0 bottom-0 z-20 h-16 grid-cols-4 border-t border-ink-300 bg-surface-card" : "app-side-nav min-h-screen w-64 shrink-0 flex-col border-e border-ink-300 bg-surface-card p-5"}>
+    <nav aria-label={messages.navigation.label} data-testid={compact ? "tab-bar" : "side-nav"} className={compact ? "app-tab-bar fixed inset-x-0 bottom-0 z-20 min-h-16 grid-cols-4 border-t border-ink-300 bg-surface-card" : "app-side-nav min-h-screen w-64 shrink-0 flex-col border-e border-ink-300 bg-surface-card p-5"}>
       {!compact && <Link href="/" className="mb-8 flex min-h-control-lg items-center gap-3 rounded-md px-3 font-display text-heading-3 text-ink-900 focus-visible:outline-3 focus-visible:outline-signal-500"><span className="grid size-10 place-items-center rounded-md bg-ink-900 text-white" aria-hidden="true">L</span>{messages.productName}</Link>}
       <div className={compact ? "contents" : "grid gap-2"}>
         {destinations.map((destination) => {
           const label = messages.navigation[destination.key];
-          return <Link key={destination.id} href="/" aria-current={active === destination.id ? "page" : undefined} onClick={(event) => { event.preventDefault(); setActive(destination.id); setNavigations((n) => n + 1); }} className={`group flex min-h-control-lg items-center justify-center gap-2 rounded-md px-3 text-label font-semibold text-label-wrap transition-colors focus-visible:outline-3 focus-visible:outline-signal-500 ${compact ? "flex-col gap-0 text-caption" : "justify-start text-body"} ${active === destination.id ? "bg-ink-900 text-white" : "text-text-secondary hover:bg-ink-100 hover:text-text-primary"}`}><Icon name={destination.icon} /><span>{label}</span></Link>;
+          // TabBar cells (Klar 1.2): 4 equal cells, centred 13/16 label that wraps (hyphenated by the
+          // app language) instead of overflowing or truncating. min-w-0 lets the cell and the label
+          // shrink below the longest word; the 2 px block padding keeps two label lines inside 64 px.
+          const cellClass = compact
+            ? "min-w-0 flex-col gap-0 px-0.5 py-0.5"
+            : "min-h-control-lg justify-start gap-2 px-3 text-label font-semibold text-label-wrap text-body";
+          return <Link key={destination.id} href="/" aria-current={active === destination.id ? "page" : undefined} onClick={(event) => { event.preventDefault(); setActive(destination.id); setNavigations((n) => n + 1); }} className={`group flex items-center justify-center rounded-md transition-colors focus-visible:outline-3 focus-visible:outline-signal-500 ${cellClass} ${active === destination.id ? "bg-ink-900 text-white" : "text-text-secondary hover:bg-ink-100 hover:text-text-primary"}`}><Icon name={destination.icon} />{compact ? <span lang={locale} className="block w-full min-w-0 text-center text-overline tracking-normal hyphens-auto wrap-break-word [hyphenate-limit-chars:8_4_4]">{label}</span> : <span>{label}</span>}</Link>;
         })}
       </div>
       {!compact && languageButton("border border-ink-400 bg-surface-card text-text-primary hover:bg-surface-page mt-auto w-full", <span className="flex items-center justify-center gap-2"><Icon name="language" />{locale.toUpperCase()}</span>)}

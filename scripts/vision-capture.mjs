@@ -8,7 +8,8 @@
 // CONTENT_DIR=content/fixture; with BASE_URL it captures that server only if the marker is present.
 // On any provenance failure it exits non-zero BEFORE writing a screenshot or the manifest.
 import { spawn, spawnSync } from "node:child_process";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createServer } from "node:net";
 import { join, resolve } from "node:path";
 import { chromium, webkit } from "playwright";
@@ -18,8 +19,18 @@ const FIXTURE_DIR = "content/fixture";
 const MARKER = { name: "lid-dataset", value: "synthetic-fixture" };
 const outDir = process.env.VISION_OUT_DIR ?? "docs/qa/vision";
 const manifestPath = join(ROOT, "docs/qa/vision-capture-manifest.json");
-const widths = [375, 1440];
 const browsers = ["chromium", "webkit"];
+// Slice 2 capture set, per engine. 320 px (NFR-20 reflow floor) and a Russian frame (NFR-16/NFR-30:
+// all three app languages, Cyrillic label lengths) give the TabBar-wrap fix visual evidence.
+// The locale is set through the app's stored-locale key before the first navigation and verified
+// via <html lang> on the very page that is screenshotted.
+const LOCALE_STORAGE_KEY = "lid.app-language"; // lib/app-shell/locale.ts
+const frames = [
+  { width: 320, height: 640, locale: "de", suffix: "320" },
+  { width: 375, height: 760, locale: "de", suffix: "375" },
+  { width: 375, height: 760, locale: "ru", suffix: "375-ru" },
+  { width: 1440, height: 900, locale: "de", suffix: "1440" },
+];
 
 function freePort() {
   return new Promise((done, reject) => {
@@ -67,6 +78,23 @@ async function startFixtureServer() {
   return { baseURL, stop: () => child.kill("SIGTERM") };
 }
 
+/** Opens the app at a frame's viewport with the frame's locale stored (provenance is checked by the caller). */
+async function openFrame(browser, frame) {
+  const page = await browser.newPage({ viewport: { width: frame.width, height: frame.height } });
+  await page.addInitScript(([key, value]) => {
+    try { window.localStorage.setItem(key, value); } catch { /* storage is optional */ }
+  }, [LOCALE_STORAGE_KEY, frame.locale]);
+  await page.goto(baseURL, { waitUntil: "networkidle" });
+  return page;
+}
+
+/** Waits until <html lang> reflects the frame's locale and fonts are ready; throws otherwise. */
+async function settleLocale(page, frame, browserName) {
+  await page.waitForFunction((lang) => document.documentElement.lang === lang, frame.locale, { timeout: 10_000 })
+    .catch(() => { throw new Error(`the fixture app did not switch to locale "${frame.locale}" (${browserName} ${frame.width} px).`); });
+  await page.evaluate(() => document.fonts.ready.then(() => undefined));
+}
+
 /** Reads the dataset provenance marker of the page currently loaded. */
 const provenanceOf = (page) =>
   page.evaluate((name) => ({
@@ -87,9 +115,9 @@ try {
   for (const browserName of browsers) {
     const browser = await (browserName === "webkit" ? webkit : chromium).launch({ headless: true });
     try {
-      for (const width of widths) {
-        const page = await browser.newPage({ viewport: { width, height: width < 500 ? 760 : 900 } });
-        await page.goto(baseURL, { waitUntil: "networkidle" });
+      for (const frame of frames) {
+        const { width } = frame;
+        const page = await openFrame(browser, frame);
         const provenance = await provenanceOf(page);
         if (provenance.marker !== MARKER.value) {
           throw new Error(
@@ -99,9 +127,10 @@ try {
           );
         }
         if (!provenance.hasNavigation) throw new Error(`${baseURL} serves the fixture marker but not the main shell (${browserName} ${width} px).`);
-        const id = `slice-2-shell-${browserName}-${width}`;
+        await settleLocale(page, frame, browserName);
+        const id = `slice-2-shell-${browserName}-${frame.suffix}`;
         const screenshot = join(outDir, `${id}.png`).replaceAll("\\", "/");
-        shots.push({ browserName, width, id, screenshot });
+        shots.push({ browserName, frame, id, screenshot });
         await page.close();
       }
     } finally {
@@ -115,12 +144,21 @@ try {
     const browser = await (browserName === "webkit" ? webkit : chromium).launch({ headless: true });
     try {
       for (const shot of shots.filter((s) => s.browserName === browserName)) {
-        const page = await browser.newPage({ viewport: { width: shot.width, height: shot.width < 500 ? 760 : 900 } });
-        await page.goto(baseURL, { waitUntil: "networkidle" });
+        const { frame } = shot;
+        const page = await openFrame(browser, frame);
         const provenance = await provenanceOf(page);
-        if (provenance.marker !== MARKER.value || !provenance.hasNavigation) throw new Error(`dataset provenance changed during the capture (${browserName} ${shot.width} px).`);
+        if (provenance.marker !== MARKER.value || !provenance.hasNavigation) throw new Error(`dataset provenance changed during the capture (${browserName} ${frame.width} px).`);
+        await settleLocale(page, frame, browserName);
         await page.screenshot({ path: shot.screenshot, fullPage: true });
-        captures.push({ id: shot.id, browser: browserName, width: shot.width, screenshot: shot.screenshot });
+        captures.push({
+          id: shot.id,
+          browser: browserName,
+          width: frame.width,
+          viewport: `${frame.width}x${frame.height}`,
+          locale: frame.locale,
+          screenshot: shot.screenshot,
+          screenshotSha256: createHash("sha256").update(readFileSync(shot.screenshot)).digest("hex"),
+        });
         await page.close();
       }
     } finally {
