@@ -21,6 +21,10 @@ const PAGES: Record<string, string> = {
   "s0-no-dataset": '<!doctype html><html lang="de"><body><main><h1>Inhalte fehlen</h1><button>Neu laden</button></main></body></html>',
   // A shell-looking page that carries no dataset provenance (e.g. a server on generated/local content).
   "shell-unknown-dataset": '<!doctype html><html lang="de"><body><nav aria-label="Hauptnavigation"><a href="/">Start</a></nav><main><h1>Start</h1></main></body></html>',
+  // PR #4 r1 follow-up (4846656129): a server that carries the fixture marker is still not proof that it
+  // serves the COMMITTED fixture (a modified fixture with kind "fixture" also loads). Only the
+  // script-managed server is trusted, so an external BASE_URL is refused even with the marker.
+  "marked-external-server": '<!doctype html><html lang="de"><head><meta name="lid-dataset" content="synthetic-fixture"></head><body><nav aria-label="Hauptnavigation"><a href="/">Start</a></nav><main><h1 id="page-title">Start</h1></main></body></html>',
 };
 
 function serve(html: string): Promise<{ server: Server; url: string }> {
@@ -78,6 +82,12 @@ describe("vision:capture refuses to label a non-fixture server as synthetic-fixt
       // The committed manifest is untouched: no fresh "synthetic-fixture" label over a non-fixture server.
       expect(manifestBefore === null ? manifestAfter === null : manifestAfter?.equals(manifestBefore) === true).toBe(true);
       expect(`${run.stdout}${run.stderr}`).toMatch(/fixture|provenance|dataset/i);
+      // The marked external server must be refused for being external (untrusted provenance),
+      // not incidentally by a later step such as the locale switch.
+      if (kind === "marked-external-server") {
+        expect(`${run.stdout}${run.stderr}`).toMatch(/BASE_URL/);
+        expect(`${run.stdout}${run.stderr}`).toMatch(/script-managed|own fixture server/i);
+      }
     } finally {
       await new Promise((done) => server.close(done));
     }
