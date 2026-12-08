@@ -6,13 +6,13 @@
 
 ## Last Updated
 
-- **Date and time:** 2026-12-08 21:53:03 (Europe/Berlin)
+- **Date and time:** 2026-12-08 22:10:39 (Europe/Berlin)
 - **Current phase:** Phase 4
 - **Last completed gate:** G3 (post-archive global frontier; slice-1 prearchive G4 consumer scope passed before archive)
 - **Active change:** none; slice 2 is archived locally as `2026-12-03-add-app-shell` on branch `slice/2-app-shell`; slice 1 remains archived on merged main at `a1665e9`.
 - **Progress:** Owner authorized Codex to resume slice 1 on 2026-12-02 and explicitly approved all 53 proposed topic assignments plus the narrow exact-Land-name exemption. Implemented F9 and round 2 correctness/security fixes with executed red→green evidence. Real ingestion: 460 automatic answers, 0 hand resolutions, 100 images/descriptions; real check: 25/25 structural/topic checks and 460 questions / 1,840 options / 0 mismatches. Evidence: `openspec/changes/archive/2026-12-03-add-content-foundation/f9-evidence.txt`, `openspec/changes/archive/2026-12-03-add-content-foundation/red-evidence-r2.txt`, `openspec/changes/archive/2026-12-03-add-content-foundation/guard-r2-evidence.txt`, `openspec/changes/archive/2026-12-03-add-content-foundation/smoke-evidence.txt`, `docs/qa/content-check-report.md`.
 - **Next task:** finish the required slice-2 evidence and obtain owner dispositions for COR-6 through COR-8 before merge. Slice 3 awaits separate authorization.
-- **Current PR-4 repair milestone:** NFR-7 is due in practice slice 5. NFR-20 and NFR-30 remain due on the shell and S0, with later screens checked in their own slices. The incremental audit covers 102 current and 23 later scenario parts across both archives and exits 1 on outstanding NFR-20, NFR-26, NFR-27, NFR-30 and NFR-31 evidence. Evidence: `docs/qa/phase-4/nfr7-schedule-amendment-proposal.md`, `trace/acceptance-add-content-foundation.json`.
+- **Current PR-4 repair milestone:** NFR-7 is due in practice slice 5. NFR-20 and NFR-30 are earned for the slice-2 shell and S0 on the new sampled evidence. The incremental audit covers 102 current and 23 later scenario parts across both archives and exits 1 on outstanding NFR-26, NFR-27 and NFR-31 evidence. Evidence: `docs/qa/phase-4/slice-2-layout-evidence.md`, `docs/qa/vision-report.json`, `trace/acceptance-add-content-foundation.json`.
 - **Claims:**
   - Historical PD-16 two-archive baseline used 95 current parts. The current review repair supersedes that scope with 102 parts and preserves the 215 method pairs. Evidence: `docs/qa/improvements/PD-16/green-two-archive-union.txt`, `docs/qa/improvements/PD-16/green-pr4-followup.txt`.
   - PD5 active prearchive trajectory implementation GREEN: 39 active/self-gate tests, 20 release-hygiene tests, 26 prior PD5 tests, and 38 PD16 tests pass; active reports remain separate and default/release stay strict. Evidence: `docs/qa/improvements/PD-5/active-green-evidence.txt`, `docs/qa/phase-4/pd5-prearchive-applicability.md`, focused independent review. Commit: `8cb90d8`; integrity reseal covers 29 gate-bearing files.

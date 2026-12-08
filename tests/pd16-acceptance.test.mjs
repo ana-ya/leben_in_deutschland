@@ -176,9 +176,8 @@ const PASSED_RUN = '{\n  "status": "passed",\n  "failedTests": []\n}\n';
 // slice. That adds the 7 inherited proposedDue-2 parts (95 -> 102 current,
 // 30 -> 23 later) and the dueSlice-2 pairs the old union reported not-due.
 // NFR-7 is due in slice 5. NFR-26, NFR-27 and NFR-31 lack scenario-bound
-// evidence in slice 2. COR-8 also identifies
-// two missing vision verdicts. Assert this exact scope without inventing
-// passing vision evidence in the fixture.
+// evidence in slice 2. The reviewed vision report supplies the NFR-20 and
+// NFR-30 evidence. The following control removes it to reproduce COR-8.
 const UNEARNED_SLICE2 = /^Due obligation (NFR-(?:26|27|31)) (eval|local-verifiable) \(approved dueSlice 2\) lacks scenario proof/;
 const MISSING_VISION = /^Supplied vision-verify evidence fails: live check:vision(?::| NOT-EARNED:) \[missing-evidence\] (NFR-(?:20|30)) for slice 2: no valid, met vision verdict(?: \(slice archived; evidence is due\))?$/;
 test('incremental scope verifies both reviewed archived slices and fails only on the unearned dueSlice-2 obligations', () => fixture(f => {
@@ -189,18 +188,35 @@ test('incremental scope verifies both reviewed archived slices and fails only on
   assert.notEqual(r.status, 0, r.output);
   assert.match(r.output, /102 current scenario part\(s\); 23 later part\(s\)/);
   const m = r.json();
-  assert.equal(m.result, 'FAIL', r.output);
+  assert.equal(m.result, 'NOT-EARNED', r.output);
   const pairs = m.problems.map(p => p.match(UNEARNED_SLICE2)).filter(Boolean);
   assert.deepEqual(pairs.map(([, id, method]) => `${id}|${method}`).sort(), [
     'NFR-26|eval', 'NFR-26|local-verifiable', 'NFR-27|local-verifiable',
     'NFR-31|local-verifiable',
   ], r.output);
-  const vision = m.problems.map(p => p.match(MISSING_VISION)).filter(Boolean);
-  assert.deepEqual([...new Set(vision.map(([, id]) => id))].sort(), ['NFR-20', 'NFR-30'], r.output);
-  assert.deepEqual(m.problems.filter(p => !UNEARNED_SLICE2.test(p) && !MISSING_VISION.test(p) &&
-    p !== 'Supplied live vision evidence is stale or unearned'), [], r.output);
+  assert.deepEqual(m.problems.filter(p => !UNEARNED_SLICE2.test(p)), [], r.output);
   assert.equal(m.scenarioParts.length, 125);
   assert.equal(m.scenarioParts.filter(p => p.dueCurrent && p.status === 'not-earned').length, 0, r.output);
+}));
+test('CONTROL incremental scope blocks when the due NFR-20 and NFR-30 visual evidence is missing', () => fixture(f => {
+  restoreReviewedArchives(f);
+  f.put('test-results/.last-run.json', PASSED_RUN);
+  f.put('test-results-setup/.last-run.json', PASSED_RUN);
+  const path = 'docs/qa/vision-report.json';
+  const report = JSON.parse(f.read(path));
+  const priorLength = report.entries.length;
+  report.entries = report.entries.filter(entry => {
+    if (entry.slice !== 2 || !entry.requirements.some(id => id === 'NFR-20' || id === 'NFR-30')) return true;
+    f.remove(entry.screenshot);
+    return false;
+  });
+  assert.ok(report.entries.length < priorLength, 'tamper must remove actual reviewed evidence');
+  f.put(path, JSON.stringify(report));
+  const r = f.invoke([...scopedArgs, '--incremental']);
+  blocked(r);
+  const problems = r.json().problems;
+  const vision = problems.map(p => p.match(MISSING_VISION)).filter(Boolean);
+  assert.deepEqual([...new Set(vision.map(([, id]) => id))].sort(), ['NFR-20', 'NFR-30'], r.output);
 }));
 test('CONTROL incremental scope rejects explicit failing browser report data (4846092992)', () => fixture(f => {
   restoreReviewedArchives(f);

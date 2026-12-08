@@ -201,6 +201,470 @@
     "judge": "vision-judge",
     "screenshotSha256": "555ea3e5d3fee80f2f5bcf0c42d09dc27c7a66d32c06cb8b9334446f6ff08954"
    }
+  },
+  {
+   "id": "slice-2-layout-shell-chromium-pseudo-1440",
+   "slice": 2,
+   "screen": "S2 shell",
+   "requirements": [
+    "NFR-30"
+   ],
+   "screenshot": "docs/qa/vision/slice-2-layout-shell-chromium-pseudo-1440.png",
+   "screenshotSha256": "68d961a8de5a9c5a3e3683efae7dddd716344e1a079779495baf8920bf0c79ef",
+   "sources": [
+    "app",
+    "lib"
+   ],
+   "implementationDigest": "1581808dbe31a045bf7e3b20e6685fd158efe53565183ea3979531576ec4abc7",
+   "dataset": "synthetic-fixture",
+   "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
+   "dataState": "fixture-present",
+   "viewport": "1440x900",
+   "browser": "chromium",
+   "locale": "de",
+   "condition": "pseudo-locale (+40%)",
+   "verdict": {
+    "met": true,
+    "readable": true,
+    "judge": "shell_layout_vision_judge",
+    "screenshotSha256": "68d961a8de5a9c5a3e3683efae7dddd716344e1a079779495baf8920bf0c79ef",
+    "notes": "Expanded branding, content and navigation labels wrap within the layout."
+   }
+  },
+  {
+   "id": "slice-2-layout-shell-chromium-pseudo-320",
+   "slice": 2,
+   "screen": "S2 shell",
+   "requirements": [
+    "NFR-30"
+   ],
+   "screenshot": "docs/qa/vision/slice-2-layout-shell-chromium-pseudo-320.png",
+   "screenshotSha256": "a6a97f9b799f18e9a8e5f75caaa90b351df5a3d8bc2ae8da916c4494a08eaed8",
+   "sources": [
+    "app",
+    "lib"
+   ],
+   "implementationDigest": "1581808dbe31a045bf7e3b20e6685fd158efe53565183ea3979531576ec4abc7",
+   "dataset": "synthetic-fixture",
+   "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
+   "dataState": "fixture-present",
+   "viewport": "320x640",
+   "browser": "chromium",
+   "locale": "de",
+   "condition": "pseudo-locale (+40%)",
+   "verdict": {
+    "met": true,
+    "readable": true,
+    "judge": "shell_layout_vision_judge",
+    "screenshotSha256": "a6a97f9b799f18e9a8e5f75caaa90b351df5a3d8bc2ae8da916c4494a08eaed8",
+    "notes": "Expanded branding, content and navigation labels wrap within the layout."
+   }
+  },
+  {
+   "id": "slice-2-layout-shell-chromium-ru-spacing320",
+   "slice": 2,
+   "screen": "S2 shell",
+   "requirements": [
+    "NFR-20"
+   ],
+   "screenshot": "docs/qa/vision/slice-2-layout-shell-chromium-ru-spacing320.png",
+   "screenshotSha256": "54a39d255797527698e981706123edbe5627685e92540b49c58e8d6308e31246",
+   "sources": [
+    "app",
+    "lib"
+   ],
+   "implementationDigest": "1581808dbe31a045bf7e3b20e6685fd158efe53565183ea3979531576ec4abc7",
+   "dataset": "synthetic-fixture",
+   "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
+   "dataState": "fixture-present",
+   "viewport": "320x640",
+   "browser": "chromium",
+   "locale": "ru",
+   "condition": "WCAG text-spacing overrides",
+   "verdict": {
+    "met": true,
+    "readable": true,
+    "judge": "shell_layout_vision_judge",
+    "screenshotSha256": "54a39d255797527698e981706123edbe5627685e92540b49c58e8d6308e31246",
+    "notes": "Russian heading, content and the four navigation labels are legible, with no clipping."
+   }
+  },
+  {
+   "id": "slice-2-layout-shell-chromium-ru-zoom200",
+   "slice": 2,
+   "screen": "S2 shell",
+   "requirements": [
+    "NFR-20"
+   ],
+   "screenshot": "docs/qa/vision/slice-2-layout-shell-chromium-ru-zoom200.png",
+   "screenshotSha256": "5774f1dca9eb011c6766eca572e408662f633add890833c3633cc1261149c79b",
+   "sources": [
+    "app",
+    "lib"
+   ],
+   "implementationDigest": "1581808dbe31a045bf7e3b20e6685fd158efe53565183ea3979531576ec4abc7",
+   "dataset": "synthetic-fixture",
+   "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
+   "dataState": "fixture-present",
+   "viewport": "640x400",
+   "browser": "chromium",
+   "locale": "ru",
+   "condition": "200% zoom layout model (DPR 2)",
+   "verdict": {
+    "met": true,
+    "readable": true,
+    "judge": "shell_layout_vision_judge",
+    "screenshotSha256": "5774f1dca9eb011c6766eca572e408662f633add890833c3633cc1261149c79b",
+    "notes": "Russian heading, content and the four navigation labels are legible, with no clipping."
+   }
+  },
+  {
+   "id": "slice-2-layout-shell-webkit-pseudo-1440",
+   "slice": 2,
+   "screen": "S2 shell",
+   "requirements": [
+    "NFR-30"
+   ],
+   "screenshot": "docs/qa/vision/slice-2-layout-shell-webkit-pseudo-1440.png",
+   "screenshotSha256": "ef516c9744fb7d159f8e2042cf58e35199e2ba6f6b004ce1d3a2517aa127a7e8",
+   "sources": [
+    "app",
+    "lib"
+   ],
+   "implementationDigest": "1581808dbe31a045bf7e3b20e6685fd158efe53565183ea3979531576ec4abc7",
+   "dataset": "synthetic-fixture",
+   "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
+   "dataState": "fixture-present",
+   "viewport": "1440x900",
+   "browser": "webkit",
+   "locale": "de",
+   "condition": "pseudo-locale (+40%)",
+   "verdict": {
+    "met": true,
+    "readable": true,
+    "judge": "shell_layout_vision_judge",
+    "screenshotSha256": "ef516c9744fb7d159f8e2042cf58e35199e2ba6f6b004ce1d3a2517aa127a7e8",
+    "notes": "Expanded branding, content and navigation labels wrap within the layout."
+   }
+  },
+  {
+   "id": "slice-2-layout-shell-webkit-pseudo-320",
+   "slice": 2,
+   "screen": "S2 shell",
+   "requirements": [
+    "NFR-30"
+   ],
+   "screenshot": "docs/qa/vision/slice-2-layout-shell-webkit-pseudo-320.png",
+   "screenshotSha256": "8e07a4f98ebddb113679d79a29cefeaf368e2cf54d5bd8ee48927fdd54b3e7f3",
+   "sources": [
+    "app",
+    "lib"
+   ],
+   "implementationDigest": "1581808dbe31a045bf7e3b20e6685fd158efe53565183ea3979531576ec4abc7",
+   "dataset": "synthetic-fixture",
+   "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
+   "dataState": "fixture-present",
+   "viewport": "320x640",
+   "browser": "webkit",
+   "locale": "de",
+   "condition": "pseudo-locale (+40%)",
+   "verdict": {
+    "met": true,
+    "readable": true,
+    "judge": "shell_layout_vision_judge",
+    "screenshotSha256": "8e07a4f98ebddb113679d79a29cefeaf368e2cf54d5bd8ee48927fdd54b3e7f3",
+    "notes": "Expanded branding, content and navigation labels wrap within the layout."
+   }
+  },
+  {
+   "id": "slice-2-layout-shell-webkit-ru-spacing320",
+   "slice": 2,
+   "screen": "S2 shell",
+   "requirements": [
+    "NFR-20"
+   ],
+   "screenshot": "docs/qa/vision/slice-2-layout-shell-webkit-ru-spacing320.png",
+   "screenshotSha256": "7a44d5bc03f87ffe61647aa41cee1a2fc2db241b234cbf7469fe694e003e503e",
+   "sources": [
+    "app",
+    "lib"
+   ],
+   "implementationDigest": "1581808dbe31a045bf7e3b20e6685fd158efe53565183ea3979531576ec4abc7",
+   "dataset": "synthetic-fixture",
+   "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
+   "dataState": "fixture-present",
+   "viewport": "320x640",
+   "browser": "webkit",
+   "locale": "ru",
+   "condition": "WCAG text-spacing overrides",
+   "verdict": {
+    "met": true,
+    "readable": true,
+    "judge": "shell_layout_vision_judge",
+    "screenshotSha256": "7a44d5bc03f87ffe61647aa41cee1a2fc2db241b234cbf7469fe694e003e503e",
+    "notes": "Russian heading, content and the four navigation labels are legible, with no clipping."
+   }
+  },
+  {
+   "id": "slice-2-layout-shell-webkit-ru-zoom200",
+   "slice": 2,
+   "screen": "S2 shell",
+   "requirements": [
+    "NFR-20"
+   ],
+   "screenshot": "docs/qa/vision/slice-2-layout-shell-webkit-ru-zoom200.png",
+   "screenshotSha256": "670f0268d747a778d79fb02fc5c75627405bec90b84867d2dc0c904c28524e39",
+   "sources": [
+    "app",
+    "lib"
+   ],
+   "implementationDigest": "1581808dbe31a045bf7e3b20e6685fd158efe53565183ea3979531576ec4abc7",
+   "dataset": "synthetic-fixture",
+   "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
+   "dataState": "fixture-present",
+   "viewport": "640x400",
+   "browser": "webkit",
+   "locale": "ru",
+   "condition": "200% zoom layout model (DPR 2)",
+   "verdict": {
+    "met": true,
+    "readable": true,
+    "judge": "shell_layout_vision_judge",
+    "screenshotSha256": "670f0268d747a778d79fb02fc5c75627405bec90b84867d2dc0c904c28524e39",
+    "notes": "Russian heading, content and the four navigation labels are legible, with no clipping."
+   }
+  },
+  {
+   "id": "slice-2-layout-setup-chromium-pseudo-1440",
+   "slice": 2,
+   "screen": "S0 Setup",
+   "requirements": [
+    "NFR-30"
+   ],
+   "screenshot": "docs/qa/vision/slice-2-layout-setup-chromium-pseudo-1440.png",
+   "screenshotSha256": "1cbee63937e651c190f885620ae4fc4eef7a4defb2d5cacb7d5f368271743454",
+   "sources": [
+    "app",
+    "lib"
+   ],
+   "implementationDigest": "1581808dbe31a045bf7e3b20e6685fd158efe53565183ea3979531576ec4abc7",
+   "dataset": "synthetic-fixture",
+   "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
+   "dataState": "content-absent",
+   "viewport": "1440x900",
+   "browser": "chromium",
+   "locale": "de",
+   "condition": "pseudo-locale (+40%)",
+   "verdict": {
+    "met": true,
+    "readable": true,
+    "judge": "setup_layout_vision_judge",
+    "screenshotSha256": "1cbee63937e651c190f885620ae4fc4eef7a4defb2d5cacb7d5f368271743454",
+    "notes": "Expanded brand and instructions wrap, with the three steps and reload control legible."
+   }
+  },
+  {
+   "id": "slice-2-layout-setup-chromium-pseudo-320",
+   "slice": 2,
+   "screen": "S0 Setup",
+   "requirements": [
+    "NFR-30"
+   ],
+   "screenshot": "docs/qa/vision/slice-2-layout-setup-chromium-pseudo-320.png",
+   "screenshotSha256": "b77e573fd8248d4bf7d7ceda3c0426585d2746df4a76867a81b92d773433f292",
+   "sources": [
+    "app",
+    "lib"
+   ],
+   "implementationDigest": "1581808dbe31a045bf7e3b20e6685fd158efe53565183ea3979531576ec4abc7",
+   "dataset": "synthetic-fixture",
+   "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
+   "dataState": "content-absent",
+   "viewport": "320x640",
+   "browser": "chromium",
+   "locale": "de",
+   "condition": "pseudo-locale (+40%)",
+   "verdict": {
+    "met": true,
+    "readable": true,
+    "judge": "setup_layout_vision_judge",
+    "screenshotSha256": "b77e573fd8248d4bf7d7ceda3c0426585d2746df4a76867a81b92d773433f292",
+    "notes": "Expanded brand and instructions wrap, with the three steps and reload control legible."
+   }
+  },
+  {
+   "id": "slice-2-layout-setup-chromium-ru-spacing320",
+   "slice": 2,
+   "screen": "S0 Setup",
+   "requirements": [
+    "NFR-20"
+   ],
+   "screenshot": "docs/qa/vision/slice-2-layout-setup-chromium-ru-spacing320.png",
+   "screenshotSha256": "a97dc8c2a46dc2199653ac8cb4e81be574a7310f80975311b5413c86cb170960",
+   "sources": [
+    "app",
+    "lib"
+   ],
+   "implementationDigest": "1581808dbe31a045bf7e3b20e6685fd158efe53565183ea3979531576ec4abc7",
+   "dataset": "synthetic-fixture",
+   "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
+   "dataState": "content-absent",
+   "viewport": "320x640",
+   "browser": "chromium",
+   "locale": "ru",
+   "condition": "WCAG text-spacing overrides",
+   "verdict": {
+    "met": true,
+    "readable": true,
+    "judge": "setup_layout_vision_judge",
+    "screenshotSha256": "a97dc8c2a46dc2199653ac8cb4e81be574a7310f80975311b5413c86cb170960",
+    "notes": "Cyrillic heading and all three instructions remain legible, with a complete reload control."
+   }
+  },
+  {
+   "id": "slice-2-layout-setup-chromium-ru-zoom200",
+   "slice": 2,
+   "screen": "S0 Setup",
+   "requirements": [
+    "NFR-20"
+   ],
+   "screenshot": "docs/qa/vision/slice-2-layout-setup-chromium-ru-zoom200.png",
+   "screenshotSha256": "7c384627676639006b4d26a22b7ed926511f68da4303d864fbf1151c6e32c265",
+   "sources": [
+    "app",
+    "lib"
+   ],
+   "implementationDigest": "1581808dbe31a045bf7e3b20e6685fd158efe53565183ea3979531576ec4abc7",
+   "dataset": "synthetic-fixture",
+   "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
+   "dataState": "content-absent",
+   "viewport": "640x400",
+   "browser": "chromium",
+   "locale": "ru",
+   "condition": "200% zoom layout model (DPR 2)",
+   "verdict": {
+    "met": true,
+    "readable": true,
+    "judge": "setup_layout_vision_judge",
+    "screenshotSha256": "7c384627676639006b4d26a22b7ed926511f68da4303d864fbf1151c6e32c265",
+    "notes": "Cyrillic heading and all three instructions remain legible, with a complete reload control."
+   }
+  },
+  {
+   "id": "slice-2-layout-setup-webkit-pseudo-1440",
+   "slice": 2,
+   "screen": "S0 Setup",
+   "requirements": [
+    "NFR-30"
+   ],
+   "screenshot": "docs/qa/vision/slice-2-layout-setup-webkit-pseudo-1440.png",
+   "screenshotSha256": "f7f9cbea80a6f6721968e02e041900c31272d7f3a02cc313e40f9cd874983f0c",
+   "sources": [
+    "app",
+    "lib"
+   ],
+   "implementationDigest": "1581808dbe31a045bf7e3b20e6685fd158efe53565183ea3979531576ec4abc7",
+   "dataset": "synthetic-fixture",
+   "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
+   "dataState": "content-absent",
+   "viewport": "1440x900",
+   "browser": "webkit",
+   "locale": "de",
+   "condition": "pseudo-locale (+40%)",
+   "verdict": {
+    "met": true,
+    "readable": true,
+    "judge": "setup_layout_vision_judge",
+    "screenshotSha256": "f7f9cbea80a6f6721968e02e041900c31272d7f3a02cc313e40f9cd874983f0c",
+    "notes": "Expanded brand and instructions wrap, with the three steps and reload control legible."
+   }
+  },
+  {
+   "id": "slice-2-layout-setup-webkit-pseudo-320",
+   "slice": 2,
+   "screen": "S0 Setup",
+   "requirements": [
+    "NFR-30"
+   ],
+   "screenshot": "docs/qa/vision/slice-2-layout-setup-webkit-pseudo-320.png",
+   "screenshotSha256": "dba6a712cb0c7e4fe3ab91562b54782e6d3527e8beaf32d593f2a05c75a51565",
+   "sources": [
+    "app",
+    "lib"
+   ],
+   "implementationDigest": "1581808dbe31a045bf7e3b20e6685fd158efe53565183ea3979531576ec4abc7",
+   "dataset": "synthetic-fixture",
+   "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
+   "dataState": "content-absent",
+   "viewport": "320x640",
+   "browser": "webkit",
+   "locale": "de",
+   "condition": "pseudo-locale (+40%)",
+   "verdict": {
+    "met": true,
+    "readable": true,
+    "judge": "setup_layout_vision_judge",
+    "screenshotSha256": "dba6a712cb0c7e4fe3ab91562b54782e6d3527e8beaf32d593f2a05c75a51565",
+    "notes": "Expanded brand and instructions wrap, with the three steps and reload control legible."
+   }
+  },
+  {
+   "id": "slice-2-layout-setup-webkit-ru-spacing320",
+   "slice": 2,
+   "screen": "S0 Setup",
+   "requirements": [
+    "NFR-20"
+   ],
+   "screenshot": "docs/qa/vision/slice-2-layout-setup-webkit-ru-spacing320.png",
+   "screenshotSha256": "802da6a470055a86e2b3922ea88273da25e1f4ae476c674fe2b28d47dca03449",
+   "sources": [
+    "app",
+    "lib"
+   ],
+   "implementationDigest": "1581808dbe31a045bf7e3b20e6685fd158efe53565183ea3979531576ec4abc7",
+   "dataset": "synthetic-fixture",
+   "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
+   "dataState": "content-absent",
+   "viewport": "320x640",
+   "browser": "webkit",
+   "locale": "ru",
+   "condition": "WCAG text-spacing overrides",
+   "verdict": {
+    "met": true,
+    "readable": true,
+    "judge": "setup_layout_vision_judge",
+    "screenshotSha256": "802da6a470055a86e2b3922ea88273da25e1f4ae476c674fe2b28d47dca03449",
+    "notes": "Cyrillic heading and all three instructions remain legible, with a complete reload control."
+   }
+  },
+  {
+   "id": "slice-2-layout-setup-webkit-ru-zoom200",
+   "slice": 2,
+   "screen": "S0 Setup",
+   "requirements": [
+    "NFR-20"
+   ],
+   "screenshot": "docs/qa/vision/slice-2-layout-setup-webkit-ru-zoom200.png",
+   "screenshotSha256": "759f07d182d94c4138a8c789c4962c9ba29d42e54ef940e9168e175891488ef5",
+   "sources": [
+    "app",
+    "lib"
+   ],
+   "implementationDigest": "1581808dbe31a045bf7e3b20e6685fd158efe53565183ea3979531576ec4abc7",
+   "dataset": "synthetic-fixture",
+   "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
+   "dataState": "content-absent",
+   "viewport": "640x400",
+   "browser": "webkit",
+   "locale": "ru",
+   "condition": "200% zoom layout model (DPR 2)",
+   "verdict": {
+    "met": true,
+    "readable": true,
+    "judge": "setup_layout_vision_judge",
+    "screenshotSha256": "759f07d182d94c4138a8c789c4962c9ba29d42e54ef940e9168e175891488ef5",
+    "notes": "Cyrillic heading and all three instructions remain legible, with a complete reload control."
+   }
   }
  ]
 }

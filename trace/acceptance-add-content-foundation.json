@@ -2,7 +2,7 @@
   "generatedBy": "scripts/check-acceptance-methods.mjs",
   "mode": "artifact",
   "selectedChange": "add-content-foundation",
-  "result": "FAIL",
+  "result": "NOT-EARNED",
   "matrixSha256": "f97aac2dd9ce421b4cf96df66968911222a54334b1670c1c3fca887810a8c534",
   "contracts": {
     "FR-1": [
@@ -1833,7 +1833,7 @@
         "method": "vision-verify",
         "mechanism": "npm:check:vision",
         "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
-        "status": "not-earned",
+        "status": "unconfirmed",
         "scope": "current-archived-slice-parts",
         "dueSlice": 2,
         "laterObligationsRetained": true
@@ -1942,7 +1942,7 @@
         "method": "vision-verify",
         "mechanism": "npm:check:vision",
         "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
-        "status": "not-earned",
+        "status": "unconfirmed",
         "scope": "current-archived-slice-parts",
         "dueSlice": 2,
         "laterObligationsRetained": true
@@ -2108,7 +2108,7 @@
         "method": "vision-verify",
         "mechanism": "npm:check:vision",
         "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
-        "status": "not-earned",
+        "status": "unconfirmed",
         "scope": "current-archived-slice-parts",
         "dueSlice": 2,
         "laterObligationsRetained": true
@@ -2961,24 +2961,12 @@
     "laterParts": 23
   },
   "problems": [
-    "Supplied vision-verify evidence fails: live check:vision NOT-EARNED: [missing-evidence] NFR-20 for slice 2: no valid, met vision verdict (slice archived; evidence is due)",
-    "Supplied vision-verify evidence fails: live check:vision: [missing-evidence] NFR-20 for slice 2: no valid, met vision verdict",
     "Due obligation NFR-26 eval (approved dueSlice 2) lacks scenario proof; not earned until it is measured or an approved amendment moves it",
     "Due obligation NFR-26 local-verifiable (approved dueSlice 2) lacks scenario proof; not earned until it is measured or an approved amendment moves it",
     "Due obligation NFR-27 local-verifiable (approved dueSlice 2) lacks scenario proof; not earned until it is measured or an approved amendment moves it",
-    "Supplied vision-verify evidence fails: live check:vision: [missing-evidence] NFR-30 for slice 2: no valid, met vision verdict",
-    "Due obligation NFR-31 local-verifiable (approved dueSlice 2) lacks scenario proof; not earned until it is measured or an approved amendment moves it",
-    "Supplied live vision evidence is stale or unearned"
+    "Due obligation NFR-31 local-verifiable (approved dueSlice 2) lacks scenario proof; not earned until it is measured or an approved amendment moves it"
   ],
   "findings": [
-    {
-      "verdict": "FAIL",
-      "message": "Supplied vision-verify evidence fails: live check:vision NOT-EARNED: [missing-evidence] NFR-20 for slice 2: no valid, met vision verdict (slice archived; evidence is due)"
-    },
-    {
-      "verdict": "FAIL",
-      "message": "Supplied vision-verify evidence fails: live check:vision: [missing-evidence] NFR-20 for slice 2: no valid, met vision verdict"
-    },
     {
       "verdict": "NOT-EARNED",
       "message": "Due obligation NFR-26 eval (approved dueSlice 2) lacks scenario proof; not earned until it is measured or an approved amendment moves it"
@@ -2992,16 +2980,8 @@
       "message": "Due obligation NFR-27 local-verifiable (approved dueSlice 2) lacks scenario proof; not earned until it is measured or an approved amendment moves it"
     },
     {
-      "verdict": "FAIL",
-      "message": "Supplied vision-verify evidence fails: live check:vision: [missing-evidence] NFR-30 for slice 2: no valid, met vision verdict"
-    },
-    {
       "verdict": "NOT-EARNED",
       "message": "Due obligation NFR-31 local-verifiable (approved dueSlice 2) lacks scenario proof; not earned until it is measured or an approved amendment moves it"
-    },
-    {
-      "verdict": "NOT-EARNED",
-      "message": "Supplied live vision evidence is stale or unearned"
     }
   ],
   "limits": [
