@@ -1,6 +1,6 @@
 {
-  "createdAt": "2026-12-05T00:26:40.512Z",
-  "gitHead": "c3aa4bff90f74edb0212fcdf27a997142829cd3e",
+  "createdAt": "2026-12-08T20:43:32.863Z",
+  "gitHead": "1dfb02d7fa669435b7836a999aa2332bc33e0d92",
   "files": {
     ".claude/workflows/eval-suite.js": "f93c99d868b812cfa7412927f52b62d1042525396a9d0265f16cfe435b9c6098",
     ".claude/workflows/review-gate.js": "7295d8e94ba347213120b9d190b9ebbb88dee373173cfc7daba2114b726ca76b",
@@ -10,7 +10,7 @@
     ".claude/workflows/vision-verify.js": "84c893a066088a158d308a3a21cf7cd3b44fdefb4f503ef9bd85507b7364fc69",
     ".githooks/commit-msg": "c6427b364dbc15da31235e4c0f9a8ac74639b7f0512cadce95f301637387fb5c",
     ".githooks/pre-commit": "c64e18049003ddd126e8ac2c61c1ce759923977748f5f044ee34fc1c3212eaea",
-    ".github/workflows/ci.yml": "3b5b7a661000e509b5d2d57411fd164bb4b9c797973de801b7199ee2cdfdb199",
+    ".github/workflows/ci.yml": "2b33b318f12cb40a28ff50749cee1895896b5dc2c309f8289cc9a758612b278d",
     ".github/workflows/vision.yml": "d18b4368a3bb2cb5ee4b47649231f165e54b58986a2b46549e55d8c013560142",
     "quality/coverage-baseline.json": "6d783e451df6eb5c14686017e8a7ea2f69d92597dd94f86c572673ab70e3f29a",
     "quality/eval-baseline.json": "5184adf1ba8d867d80d78dc4ff57b880d364e251a78f9d2cae83c9e9e2a22e5a",
@@ -18,7 +18,7 @@
     "quality/telemetry.config.json": "98276dbbd18f9d694f3378aed7ecc042439d99c8e292bb3caeed7a833005835b",
     "scripts/check-a11y.mjs": "25930dd0eefb2b70c4ca9b2733e89b712def89120f1b41ff2a215cc52a480f51",
     "scripts/check-acceptance-methods.mjs": "4484bace7c65c24edcc481c1cdb603e4b2e6720c864796c821cc0ab07f050d77",
-    "scripts/check-acceptance-scope.mjs": "4db21f51d1df163b725d02e281a8d0b2ca38564da1805179368d8d83f819121d",
+    "scripts/check-acceptance-scope.mjs": "172b9b5c6aefa3656151bb55c3e593913ceee8d4026e7625d34b99e1f1cda414",
     "scripts/check-active-trajectory.mjs": "9fcdf446504727cc6ad03247740d385a0a4139a2eed45a31ddcedd41f0e2e663",
     "scripts/check-coverage-ratchet.mjs": "59c72ea1d727bc5f14009f29c5bf488c81fcf63275596d67ba78c1170633f46e",
     "scripts/check-eval-ratchet.mjs": "0a996c69ee12d6cb14aebe240bbca1f3460f362430bc7fe71276fb4c87c4d4c8",
