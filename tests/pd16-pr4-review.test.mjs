@@ -157,15 +157,18 @@ test('RED 4846092708 (data): every due Playwright assertion is bound to an execu
   const violations = browserViolations(sealed);
   assert.deepEqual(violations, [], `browser assertions bound to a non-browser command:\n${JSON.stringify(violations, null, 2)}`);
 });
-test('RED 4846092708 (checker): a Playwright assertion bound to a Vitest-only command is rejected', t => {
-  const violations = browserViolations(sealed);
-  if (!violations.length) { t.skip('sealed matrix has no violating binding to exercise; data invariant above holds'); return; }
-  fixture(f => {
-    const r = f.invoke();
-    notPass(r);
-    assert.ok(r.cites(/e2e\/[\w.-]+\.spec\.ts|browser|playwright/i), `rejection must name the unexecutable browser binding:\n${r.output}`);
-  });
-});
+test('4846092708 (checker): a Playwright assertion bound to a Vitest-only command is rejected', () => fixture(f => {
+  const matrix = JSON.parse(f.read(MATRIX));
+  const binding = allPartsOf(matrix)
+    .filter(p => matrix.sourceResolution.currentPartKeys.includes(p.key))
+    .flatMap(p => p.executionEvidence ?? []).find(e => e.file.startsWith('e2e/'));
+  assert.ok(binding, 'fixture needs a due browser assertion');
+  binding.execution = 'execution.command';
+  f.put(MATRIX, JSON.stringify(matrix));
+  const r = f.invoke();
+  notPass(r);
+  assert.ok(r.cites(/Browser assertion .* is bound to a command that cannot run Playwright:/), r.output);
+}));
 
 // ---------- 4846092720: inherited parts due with an archived slice ----------
 test('RED 4846092720: inherited parts whose proposedDue is an archived slice are selected, never not-due', () => fixture(f => {
@@ -220,23 +223,40 @@ test('RED 4846092747 (data): every manual evidence transcript declares the same 
 test('RED 4846092747 (data): recorded source hashes are the bytes at the declared executed HEAD (no hash-only rebind)', () => {
   assert.deepEqual(rebound(), [], 'record binds results to bytes its declared HEAD did not contain');
 });
-test('RED 4846092747 (checker): transcripts that disagree on the executed HEAD are rejected', t => {
-  const full = declaredHeads().map(h => h.head);
-  if (full.every(h => full[0].startsWith(h) || h.startsWith(full[0]))) { t.skip('sealed transcripts agree; data invariant above holds'); return; }
-  fixture(f => {
+test('4846092747 (checker): transcripts that disagree on the executed HEAD are rejected', () => fixture(f => {
+  const transcript = manualFiles.find(path => path.endsWith('.md'));
+  f.put(transcript, f.read(transcript) + '\nHEAD ' + '0'.repeat(40) + '\n');
+  const r = f.invoke();
+  notPass(r);
+  assert.ok(r.cites(/Manual execution transcripts disagree on the executed HEAD:/), r.output);
+}));
+test('4846092747 (checker): source hashes not present at the declared HEAD are rejected', () => fixture(f => {
+  const record = JSON.parse(f.read(recordPath));
+  assert.ok(record.sourceHashes['README.md']);
+  record.sourceHashes['README.md'] = '0'.repeat(64);
+  f.put(recordPath, JSON.stringify(record));
+  const r = f.invoke();
+  notPass(r);
+  assert.ok(r.cites(/README\.md.*declared executed HEAD.*hash-only rebind/), r.output);
+}, { gitObjects: true }));
+
+for (const path of ['lib/app-shell/content-state.ts', 'app/page.tsx']) {
+  test(`PD-16 seal rejects unexecuted changes to ${path}`, () => fixture(f => {
+    f.put(path, f.read(path) + '\n// changed after recorded execution\n');
     const r = f.invoke();
-    notPass(r);
-    assert.ok(r.cites(/pd16-current-evidence|HEAD|execution source/i), r.output);
+    assert.ok(r.cites(/source tree differs from the reviewed execution/), r.output);
+  }));
+}
+
+test('FR-86 binds a browser assertion for each inherited incomplete-content rejection', () => {
+  const parts = allParts.filter(p => p.part === 'S0 incomplete rendering (FR-86)');
+  assert.equal(parts.length, 5);
+  const names = parts.map(part => {
+    const browser = part.executionEvidence?.find(e => e.file === 'e2e/page-recovery.setup.spec.ts' && e.testName.startsWith('FR-86 incomplete:'));
+    assert.equal(browser?.execution, 'executions.e2eSetup', part.key);
+    return browser.testName;
   });
-});
-test('RED 4846092747 (checker, git history available): source hashes not present at the declared HEAD are rejected', t => {
-  const bad = rebound();
-  if (!bad.length) { t.skip('sealed record matches its declared HEAD; data invariant above holds'); return; }
-  fixture(f => {
-    const r = f.invoke();
-    notPass(r);
-    assert.ok(bad.some(b => r.cites(new RegExp(b.path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')))) || r.cites(/HEAD|execution source/i), r.output);
-  }, { gitObjects: true });
+  assert.equal(new Set(names).size, parts.length);
 });
 test('RED 4846092747 (checker): a hash-only rebind of changed product bytes without re-execution is rejected', () => fixture(f => {
   assert.ok(sealedTree && EXECUTION_ROOTS, 'rebind simulation needs the sealed execution-tree constant; update this simulation deliberately if the seal moved');

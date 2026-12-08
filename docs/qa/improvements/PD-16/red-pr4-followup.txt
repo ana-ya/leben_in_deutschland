@@ -1,0 +1,12 @@
+2026-12-08. Checker at 2eb9196, before the follow-up.
+
+node --test tests/pd16-pr4-review.test.mjs
+33 tests: 30 pass, 3 fail, 0 skipped. The three formerly skipped tamper
+rejections now execute and pass. The new execution-root controls for
+lib/app-shell/content-state.ts and app/page.tsx and the FR-86 incomplete-content
+browser-binding control fail.
+
+node --test tests/pd16-acceptance.test.mjs tests/pd16-ci-incremental.test.mjs
+44 tests: 42 pass, 2 fail. The old expectations require NOT-EARNED and omit
+missing NFR-20/NFR-30 vision evidence (COR-8). Their method regex also excludes
+the digit in e2e. The corrected test must assert the real missing evidence.
