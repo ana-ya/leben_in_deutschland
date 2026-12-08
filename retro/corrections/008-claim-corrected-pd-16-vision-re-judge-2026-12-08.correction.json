@@ -1,0 +1,16 @@
+{
+  "id": "COR-8",
+  "ts": "2026-12-08T20:25:23.162Z",
+  "utterance": "Claim corrected (PD-16 vision re-judge, 2026-12-08): the slice 2 320 px shell frames were bound as met evidence for NFR-20 and NFR-30, but a fresh vision-judge found they show only the 320 px no-clip part for German; 200% zoom, WCAG text spacing, exam content, Russian at 320 px and +40% Russian strings are not evidenced. Binding narrowed to NFR-16; NFR-20/NFR-30 vision evidence is NOT-EARNED.",
+  "contradictedClaim": "docs/qa/phase-4/pr4-review-r1/vision-rejudge.md:16",
+  "mappedReqIds": [
+    "NFR-20",
+    "NFR-30"
+  ],
+  "gateThatShouldHaveCaught": "G6",
+  "failureMode": "wrong-claim",
+  "failureModeSource": "explicit",
+  "source": "human",
+  "autoKey": null,
+  "disposition": null
+}

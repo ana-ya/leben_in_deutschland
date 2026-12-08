@@ -7,9 +7,7 @@
    "slice": 2,
    "screen": "S2 shell",
    "requirements": [
-    "NFR-16",
-    "NFR-20",
-    "NFR-30"
+    "NFR-16"
    ],
    "screenshot": "docs/qa/vision/slice-2-shell-chromium-320.png",
    "screenshotSha256": "51bc751d97463fdccaec9d153d6e1fa5a97ead76c2c4e9757260def4cefb505f",
@@ -17,7 +15,7 @@
     "app",
     "lib"
    ],
-   "implementationDigest": "3fe42f0d85bfe64b86f29b56a06ccb029738fe0cf3f0baf4cfafcbc544852996",
+   "implementationDigest": "1581808dbe31a045bf7e3b20e6685fd158efe53565183ea3979531576ec4abc7",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "viewport": "320x640",
@@ -42,7 +40,7 @@
     "app",
     "lib"
    ],
-   "implementationDigest": "3fe42f0d85bfe64b86f29b56a06ccb029738fe0cf3f0baf4cfafcbc544852996",
+   "implementationDigest": "1581808dbe31a045bf7e3b20e6685fd158efe53565183ea3979531576ec4abc7",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "viewport": "375x760",
@@ -67,7 +65,7 @@
     "app",
     "lib"
    ],
-   "implementationDigest": "3fe42f0d85bfe64b86f29b56a06ccb029738fe0cf3f0baf4cfafcbc544852996",
+   "implementationDigest": "1581808dbe31a045bf7e3b20e6685fd158efe53565183ea3979531576ec4abc7",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "viewport": "375x760",
@@ -92,7 +90,7 @@
     "app",
     "lib"
    ],
-   "implementationDigest": "3fe42f0d85bfe64b86f29b56a06ccb029738fe0cf3f0baf4cfafcbc544852996",
+   "implementationDigest": "1581808dbe31a045bf7e3b20e6685fd158efe53565183ea3979531576ec4abc7",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "viewport": "1440x900",
@@ -109,9 +107,7 @@
    "slice": 2,
    "screen": "S2 shell",
    "requirements": [
-    "NFR-16",
-    "NFR-20",
-    "NFR-30"
+    "NFR-16"
    ],
    "screenshot": "docs/qa/vision/slice-2-shell-webkit-320.png",
    "screenshotSha256": "e8332a929334c215c720b40567f0da258485d2547649bd06b44ca2255cbc7f77",
@@ -119,7 +115,7 @@
     "app",
     "lib"
    ],
-   "implementationDigest": "3fe42f0d85bfe64b86f29b56a06ccb029738fe0cf3f0baf4cfafcbc544852996",
+   "implementationDigest": "1581808dbe31a045bf7e3b20e6685fd158efe53565183ea3979531576ec4abc7",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "viewport": "320x640",
@@ -144,7 +140,7 @@
     "app",
     "lib"
    ],
-   "implementationDigest": "3fe42f0d85bfe64b86f29b56a06ccb029738fe0cf3f0baf4cfafcbc544852996",
+   "implementationDigest": "1581808dbe31a045bf7e3b20e6685fd158efe53565183ea3979531576ec4abc7",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "viewport": "375x760",
@@ -169,7 +165,7 @@
     "app",
     "lib"
    ],
-   "implementationDigest": "3fe42f0d85bfe64b86f29b56a06ccb029738fe0cf3f0baf4cfafcbc544852996",
+   "implementationDigest": "1581808dbe31a045bf7e3b20e6685fd158efe53565183ea3979531576ec4abc7",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "viewport": "375x760",
@@ -194,7 +190,7 @@
     "app",
     "lib"
    ],
-   "implementationDigest": "3fe42f0d85bfe64b86f29b56a06ccb029738fe0cf3f0baf4cfafcbc544852996",
+   "implementationDigest": "1581808dbe31a045bf7e3b20e6685fd158efe53565183ea3979531576ec4abc7",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "viewport": "1440x900",

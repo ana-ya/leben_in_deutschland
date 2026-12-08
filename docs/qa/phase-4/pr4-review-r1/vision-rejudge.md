@@ -31,3 +31,27 @@ re-judged the same 8 byte-identical frames: PASS for all 8, no blocking defect. 
 and NFR-30; the 375 (de and ru) and 1440 frames evidence NFR-16 only (the judge rated their NFR-30 evidence weak,
 because no label needed to wrap). The judge noted that "no horizontal scroll" is inferred from symmetric gutters;
 `e2e/tabbar-labels.spec.ts` measures scrollWidth directly.
+
+## Re-judge after the PD-16 `package.json` change (2026-12-08)
+
+Wiring `test:gates` changed `package.json`, which is part of the implementation digest. A third fresh `vision-judge`
+looked at the same 8 byte-identical frames (hashes unchanged) and judged more strictly than the two judges before it:
+
+- All 8 frames are settled and readable, with no clipping, overlap or overflow, and NFR-16 is met at each sampled
+  width (320, 375 and 1440 px; German, plus Russian at 375 px).
+- **NFR-20 is not earned from these frames.** They show only the 320 px no-clip part, for German. They do not show
+  200% zoom, WCAG text-spacing overrides, exam content or Russian at 320 px.
+- **NFR-30 is not earned from these frames.** The Russian labels in the frames are shorter than the German ones, so
+  the +40% Russian case is never shown.
+
+Binding at digest `1581808dbe31a045bf7e3b20e6685fd158efe53565183ea3979531576ec4abc7`: all 8 frames evidence NFR-16
+only. The earlier NFR-20 and NFR-30 bindings above are superseded and filed as correction COR-8. `check:vision` now
+reports NOT-EARNED for NFR-20 and NFR-30 in slice 2, until the owner decides on scheduling (see the NFR-7 amendment
+proposal).
+
+Judge findings for the owner, not fixed:
+
+- The mobile "DE"/"RU" control does not look tappable.
+- Cyrillic headings fall back to a different font weight in Chromium than in WebKit.
+- The bottom-nav labels sit 6–10 px from the viewport edges.
+- The desktop language-button icon reads as a tray, not a globe.
