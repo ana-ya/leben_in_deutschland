@@ -23,7 +23,7 @@
 //   * every rejection is listed in trace/acceptance-<change>.json `problems`
 //     with the offending identifier (path, requirement id, method or report),
 //     and independent rejections do not mask one another — the expected
-//     current NFR-7 failure must not hide a tamper;
+//     current missing evidence must not hide a tamper;
 //   * the scoped output keeps the full obligation map (all scenario parts and
 //     all method pairs) visible even when the result is not PASS.
 import { test } from 'node:test';
@@ -347,15 +347,28 @@ test('RED 4846092966: a pair whose approved dueSlice is an archived slice is nev
   const leaked = r.pairs.filter(p => owed.some(o => o.id === p.id && o.method === p.method) && p.status === 'not-due');
   assert.deepEqual(leaked.map(p => `${p.id}|${p.method}`), [], 'approved current obligations reported as later work');
 }));
-test('RED 4846092966: unevidenced NFR-7 (dueSlice 2) is a current failure for the slice-2 audit', t => {
-  const nfr7 = sealed.pairs.filter(p => p.id === 'NFR-7' && archivedSlices.has(p.dueSlice));
-  if (!nfr7.length) { t.skip('NFR-7 schedule amended away from an archived slice; general invariant above applies'); return; }
-  fixture(f => {
-    const r = f.invoke();
-    notPass(r);
-    assert.ok(r.cites(/NFR-7/), `NFR-7 must surface as the current failure:\n${r.output}`);
-  });
-});
+test('NFR-7 is due in practice slice 5, while shell reflow and localization remain due', () => fixture(f => {
+  const r = f.invoke();
+  const nfr7 = r.pairs.filter(p => p.id === 'NFR-7');
+  assert.deepEqual(nfr7.map(p => p.method).sort(), ['e2e', 'local-verifiable']);
+  assert.ok(nfr7.every(p => p.dueSlice === 5 && p.status === 'not-due' && p.laterObligationsRetained), r.output);
+  assert.ok(!r.cites(/Due obligation NFR-7\b/), r.output);
+  for (const id of ['NFR-20', 'NFR-30']) {
+    const vision = r.pairs.find(p => p.id === id && p.method === 'vision-verify');
+    assert.equal(vision?.dueSlice, 2, r.output);
+    assert.equal(vision?.status, 'not-earned', r.output);
+    assert.ok(r.problems.some(p => p.includes(`[missing-evidence] ${id} for slice 2`)), r.output);
+  }
+}));
+test('CONTROL 4846092966: a missing practice measurement fails whenever NFR-7 becomes due', () => fixture(f => {
+  const matrix = JSON.parse(f.read(MATRIX));
+  for (const pair of matrix.pairs.filter(p => p.id === 'NFR-7')) pair.dueSlice = 2;
+  f.put(MATRIX, JSON.stringify(matrix));
+  const r = f.invoke();
+  notPass(r);
+  assert.ok(r.cites(/^Due obligation NFR-7 e2e \(approved dueSlice 2\) lacks scenario proof/), r.output);
+  assert.ok(r.cites(/^Due obligation NFR-7 local-verifiable \(approved dueSlice 2\) lacks scenario proof/), r.output);
+}));
 test('CONTROL 4846092966: pairs owned by later slices or Future stay not-due', () => fixture(f => {
   const r = f.invoke();
   const later = r.pairs.filter(p => sealed.pairs.some(s => s.id === p.id && s.method === p.method && !archivedSlices.has(s.dueSlice)));

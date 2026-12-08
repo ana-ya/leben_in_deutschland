@@ -1,0 +1,8 @@
+Executed before applying the owner-approved schedule amendment, 2026-12-08.
+
+node --test --test-name-pattern='NFR-7|missing practice measurement' tests/pd16-pr4-review.test.mjs
+
+1 pass, 1 fail, 0 skipped. The new schedule regression failed because both
+NFR-7 methods were still due in slice 2. The control reported missing
+measurement when both methods were due. NFR-20 and NFR-30 vision evidence
+also remained missing in slice 2.
