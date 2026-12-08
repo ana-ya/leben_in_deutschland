@@ -3,7 +3,7 @@
   "mode": "artifact",
   "selectedChange": "add-content-foundation",
   "result": "FAIL",
-  "matrixSha256": "4543ca7c478ff743f3d9b19ff1044cb5250144d0765d5423e93877f1d71d7b9e",
+  "matrixSha256": "179cb2dedf80a206e701747d59641d2df43905a92b737d5d006b786073ca46fc",
   "contracts": {
     "FR-1": [
       {
@@ -2963,10 +2963,12 @@
   "problems": [
     "Due obligation NFR-7 e2e (approved dueSlice 2) lacks scenario proof; not earned until it is measured or an approved amendment moves it",
     "Due obligation NFR-7 local-verifiable (approved dueSlice 2) lacks scenario proof; not earned until it is measured or an approved amendment moves it",
-    "Supplied vision-verify evidence fails: live check:vision: [stale-implementation] entry slice-2-shell-chromium-320: product code (app, src, lib, components, messages, public, design/klar/klar-theme.css, package.json, package-lock.json, next.config.ts, next.config.mjs, next.config.js, postcss.config.mjs, postcss.config.js, tailwind.config.ts, tailwind.config.js, tsconfig.json) changed since the verdict — re-capture and re-judge",
+    "Supplied vision-verify evidence fails: live check:vision NOT-EARNED: [missing-evidence] NFR-20 for slice 2: no valid, met vision verdict (slice archived; evidence is due)",
+    "Supplied vision-verify evidence fails: live check:vision: [missing-evidence] NFR-20 for slice 2: no valid, met vision verdict",
     "Due obligation NFR-26 eval (approved dueSlice 2) lacks scenario proof; not earned until it is measured or an approved amendment moves it",
     "Due obligation NFR-26 local-verifiable (approved dueSlice 2) lacks scenario proof; not earned until it is measured or an approved amendment moves it",
     "Due obligation NFR-27 local-verifiable (approved dueSlice 2) lacks scenario proof; not earned until it is measured or an approved amendment moves it",
+    "Supplied vision-verify evidence fails: live check:vision: [missing-evidence] NFR-30 for slice 2: no valid, met vision verdict",
     "Due obligation NFR-31 local-verifiable (approved dueSlice 2) lacks scenario proof; not earned until it is measured or an approved amendment moves it",
     "Supplied live vision evidence is stale or unearned"
   ],
@@ -2981,7 +2983,11 @@
     },
     {
       "verdict": "FAIL",
-      "message": "Supplied vision-verify evidence fails: live check:vision: [stale-implementation] entry slice-2-shell-chromium-320: product code (app, src, lib, components, messages, public, design/klar/klar-theme.css, package.json, package-lock.json, next.config.ts, next.config.mjs, next.config.js, postcss.config.mjs, postcss.config.js, tailwind.config.ts, tailwind.config.js, tsconfig.json) changed since the verdict — re-capture and re-judge"
+      "message": "Supplied vision-verify evidence fails: live check:vision NOT-EARNED: [missing-evidence] NFR-20 for slice 2: no valid, met vision verdict (slice archived; evidence is due)"
+    },
+    {
+      "verdict": "FAIL",
+      "message": "Supplied vision-verify evidence fails: live check:vision: [missing-evidence] NFR-20 for slice 2: no valid, met vision verdict"
     },
     {
       "verdict": "NOT-EARNED",
@@ -2994,6 +3000,10 @@
     {
       "verdict": "NOT-EARNED",
       "message": "Due obligation NFR-27 local-verifiable (approved dueSlice 2) lacks scenario proof; not earned until it is measured or an approved amendment moves it"
+    },
+    {
+      "verdict": "FAIL",
+      "message": "Supplied vision-verify evidence fails: live check:vision: [missing-evidence] NFR-30 for slice 2: no valid, met vision verdict"
     },
     {
       "verdict": "NOT-EARNED",

@@ -17,11 +17,11 @@ import { pathToFileURL } from "node:url";
 
 const CHANGE = "add-content-foundation";
 const MATRIX = "docs/qa/improvements/PD-16/validated-bindings.json";
-const MATRIX_SHA256 = "4543ca7c478ff743f3d9b19ff1044cb5250144d0765d5423e93877f1d71d7b9e";
-const EXECUTION_TREE_SHA256 = "6b478bbe67493255cf8777b24ffe07947f8ab6dd11b31e6dc3d15099a0eca3f7";
-const PERSISTENT_EVIDENCE_SHA256 = "48d072a428fe1e0e823816165f47c9f785f106aa226d1a4e088243b4eb218f0a";
+const MATRIX_SHA256 = "179cb2dedf80a206e701747d59641d2df43905a92b737d5d006b786073ca46fc";
+const EXECUTION_TREE_SHA256 = "31c298fea2ec6a135824ebaa337d8639398f7ec7980b3d0f2ec1d6702901e8e9";
+const PERSISTENT_EVIDENCE_SHA256 = "290eb19f4d6609b18e8ac7c5a2b9b5e5424118342e1ea57fad82a179dd91e17a";
 const EXECUTION_PASSED = 537;
-const EXECUTION_ROOTS = ["lib/content", "scripts/content", "content/schema", "content/fixture", ".githooks", ".gitignore", "scripts/hooks-pre-commit.mjs"];
+const EXECUTION_ROOTS = ["lib/content", "scripts/content", "content/schema", "content/fixture", ".githooks", ".gitignore", "scripts/hooks-pre-commit.mjs", "lib/app-shell", "app/page.tsx"];
 // Playwright suites as the two configs define them: playwright.setup.config.ts
 // runs only /setup\.spec\.ts/ into test-results-setup/; playwright.config.ts
 // ignores exactly those files and writes test-results/.
