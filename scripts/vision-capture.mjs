@@ -4,8 +4,9 @@
 // Provenance (FR-88, NFR-20, A-35): captures are labelled "synthetic-fixture" only after the SERVED
 // app has proven that it runs on the committed synthetic fixture. The app emits
 // <meta name="lid-dataset" content="synthetic-fixture"> only when its loaded dataset manifest has
-// kind "fixture" (app/page.tsx). Without BASE_URL the script builds and starts its own server with
-// CONTENT_DIR=content/fixture; with BASE_URL it captures that server only if the marker is present.
+// kind "fixture" (app/page.tsx). The script always builds and starts its own server with
+// CONTENT_DIR=content/fixture and checks the marker on every page; an external BASE_URL is refused,
+// because a marker alone cannot prove that a foreign server serves the committed fixture.
 // On any provenance failure it exits non-zero BEFORE writing a screenshot or the manifest.
 import { spawn, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -103,9 +104,19 @@ const provenanceOf = (page) =>
     heading: document.querySelector("h1")?.textContent ?? null,
   }), MARKER.name);
 
-const external = process.env.BASE_URL;
-const server = external ? null : await startFixtureServer();
-const baseURL = external ?? server.baseURL;
+// Only the script-managed server is trusted: it is started here with CONTENT_DIR on the committed
+// fixture. An external server cannot prove that it serves the committed fixture, even if it carries
+// the marker (a modified fixture with kind "fixture" also loads), so BASE_URL is refused outright.
+if (process.env.BASE_URL) {
+  console.error(
+    `vision:capture refused: BASE_URL (${process.env.BASE_URL}) is set, but captures are only taken from this script's own ` +
+    `fixture server (script-managed, CONTENT_DIR=${FIXTURE_DIR}). Unset BASE_URL and run again.\n` +
+    "No screenshot and no manifest were written; the committed manifest is untouched.",
+  );
+  process.exit(1);
+}
+const server = await startFixtureServer();
+const baseURL = server.baseURL;
 
 let exitCode = 0;
 const captures = [];
@@ -123,7 +134,7 @@ try {
           throw new Error(
             `${baseURL} does not prove synthetic-fixture dataset provenance (${browserName} ${width} px): ` +
             `meta[name="${MARKER.name}"] is ${provenance.marker === null ? "absent" : `"${provenance.marker}"`}, ` +
-            `h1 is ${JSON.stringify(provenance.heading)}. Serve the app with CONTENT_DIR=${FIXTURE_DIR} (or omit BASE_URL to let this script start one).`,
+            `h1 is ${JSON.stringify(provenance.heading)}. Serve the app with CONTENT_DIR=${FIXTURE_DIR}.`,
           );
         }
         if (!provenance.hasNavigation) throw new Error(`${baseURL} serves the fixture marker but not the main shell (${browserName} ${width} px).`);
