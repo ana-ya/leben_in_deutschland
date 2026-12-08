@@ -1,29 +1,140 @@
 // Fixture-only capture helper for PD-6. It records screenshots and a manifest;
 // a fresh vision reviewer must turn the manifest into vision-report.json.
+//
+// Provenance (FR-88, NFR-20, A-35): captures are labelled "synthetic-fixture" only after the SERVED
+// app has proven that it runs on the committed synthetic fixture. The app emits
+// <meta name="lid-dataset" content="synthetic-fixture"> only when its loaded dataset manifest has
+// kind "fixture" (app/page.tsx). Without BASE_URL the script builds and starts its own server with
+// CONTENT_DIR=content/fixture; with BASE_URL it captures that server only if the marker is present.
+// On any provenance failure it exits non-zero BEFORE writing a screenshot or the manifest.
+import { spawn, spawnSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { createServer } from "node:net";
+import { join, resolve } from "node:path";
 import { chromium, webkit } from "playwright";
 
-const baseURL = process.env.BASE_URL ?? "http://localhost:3000";
+const ROOT = resolve(import.meta.dirname, "..");
+const FIXTURE_DIR = "content/fixture";
+const MARKER = { name: "lid-dataset", value: "synthetic-fixture" };
 const outDir = process.env.VISION_OUT_DIR ?? "docs/qa/vision";
+const manifestPath = join(ROOT, "docs/qa/vision-capture-manifest.json");
 const widths = [375, 1440];
 const browsers = ["chromium", "webkit"];
-mkdirSync(outDir, { recursive: true });
 
-const captures = [];
-for (const browserName of browsers) {
-  const browser = await (browserName === "webkit" ? webkit : chromium).launch({ headless: true });
-  for (const width of widths) {
-    const page = await browser.newPage({ viewport: { width, height: width < 500 ? 760 : 900 } });
-    await page.goto(baseURL, { waitUntil: "networkidle" });
-    const id = `slice-2-shell-${browserName}-${width}`;
-    const screenshot = join(outDir, `${id}.png`).replaceAll("\\", "/");
-    await page.screenshot({ path: screenshot, fullPage: true });
-    captures.push({ id, browser: browserName, width, screenshot });
-    await page.close();
-  }
-  await browser.close();
+function freePort() {
+  return new Promise((done, reject) => {
+    const server = createServer();
+    server.once("error", reject);
+    server.listen(0, "127.0.0.1", () => {
+      const { port } = server.address();
+      server.close(() => done(port));
+    });
+  });
 }
-writeFileSync("docs/qa/vision-capture-manifest.json", `${JSON.stringify({ version: 1, dataset: "synthetic-fixture", captures }, null, 2)}\n`);
-console.log(`Captured ${captures.length} fixture screenshots into ${outDir}.`);
-console.log("Next: a fresh vision reviewer must inspect these files and create bound vision-report.json verdicts.");
+
+async function waitForServer(url, child, timeoutMs = 90_000) {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    if (child.exitCode !== null) throw new Error(`next start exited early with code ${child.exitCode}`);
+    try {
+      const res = await fetch(url);
+      if (res.status < 500) return;
+    } catch { /* not up yet */ }
+    await new Promise((r) => setTimeout(r, 250));
+  }
+  throw new Error(`server at ${url} did not start within ${timeoutMs} ms`);
+}
+
+/** Starts a production server of a fresh fixture build; returns { baseURL, stop }. */
+async function startFixtureServer() {
+  const env = { ...process.env, CONTENT_DIR: FIXTURE_DIR };
+  console.log(`Building the app (CONTENT_DIR=${FIXTURE_DIR}) ...`);
+  const build = spawnSync("npm", ["run", "build"], { cwd: ROOT, env, stdio: "inherit" });
+  if (build.status !== 0) {
+    console.error(`vision:capture: the fixture build failed (exit ${build.status}).`);
+    process.exit(1);
+  }
+  const port = await freePort();
+  const child = spawn(join(ROOT, "node_modules/.bin/next"), ["start", "--port", String(port)], { cwd: ROOT, env, stdio: "ignore" });
+  const baseURL = `http://localhost:${port}`;
+  try {
+    await waitForServer(baseURL, child);
+  } catch (error) {
+    child.kill("SIGTERM");
+    console.error(`vision:capture: ${error.message}`);
+    process.exit(1);
+  }
+  return { baseURL, stop: () => child.kill("SIGTERM") };
+}
+
+/** Reads the dataset provenance marker of the page currently loaded. */
+const provenanceOf = (page) =>
+  page.evaluate((name) => ({
+    marker: document.querySelector(`meta[name="${name}"]`)?.getAttribute("content") ?? null,
+    hasNavigation: !!document.querySelector("nav"),
+    heading: document.querySelector("h1")?.textContent ?? null,
+  }), MARKER.name);
+
+const external = process.env.BASE_URL;
+const server = external ? null : await startFixtureServer();
+const baseURL = external ?? server.baseURL;
+
+let exitCode = 0;
+const captures = [];
+const shots = [];
+try {
+  // 1) Verify provenance in every engine and width BEFORE anything is written.
+  for (const browserName of browsers) {
+    const browser = await (browserName === "webkit" ? webkit : chromium).launch({ headless: true });
+    try {
+      for (const width of widths) {
+        const page = await browser.newPage({ viewport: { width, height: width < 500 ? 760 : 900 } });
+        await page.goto(baseURL, { waitUntil: "networkidle" });
+        const provenance = await provenanceOf(page);
+        if (provenance.marker !== MARKER.value) {
+          throw new Error(
+            `${baseURL} does not prove synthetic-fixture dataset provenance (${browserName} ${width} px): ` +
+            `meta[name="${MARKER.name}"] is ${provenance.marker === null ? "absent" : `"${provenance.marker}"`}, ` +
+            `h1 is ${JSON.stringify(provenance.heading)}. Serve the app with CONTENT_DIR=${FIXTURE_DIR} (or omit BASE_URL to let this script start one).`,
+          );
+        }
+        if (!provenance.hasNavigation) throw new Error(`${baseURL} serves the fixture marker but not the main shell (${browserName} ${width} px).`);
+        const id = `slice-2-shell-${browserName}-${width}`;
+        const screenshot = join(outDir, `${id}.png`).replaceAll("\\", "/");
+        shots.push({ browserName, width, id, screenshot });
+        await page.close();
+      }
+    } finally {
+      await browser.close();
+    }
+  }
+
+  // 2) Capture, re-checking the marker on the very page that is screenshotted.
+  mkdirSync(outDir, { recursive: true });
+  for (const browserName of browsers) {
+    const browser = await (browserName === "webkit" ? webkit : chromium).launch({ headless: true });
+    try {
+      for (const shot of shots.filter((s) => s.browserName === browserName)) {
+        const page = await browser.newPage({ viewport: { width: shot.width, height: shot.width < 500 ? 760 : 900 } });
+        await page.goto(baseURL, { waitUntil: "networkidle" });
+        const provenance = await provenanceOf(page);
+        if (provenance.marker !== MARKER.value || !provenance.hasNavigation) throw new Error(`dataset provenance changed during the capture (${browserName} ${shot.width} px).`);
+        await page.screenshot({ path: shot.screenshot, fullPage: true });
+        captures.push({ id: shot.id, browser: browserName, width: shot.width, screenshot: shot.screenshot });
+        await page.close();
+      }
+    } finally {
+      await browser.close();
+    }
+  }
+  writeFileSync(manifestPath, `${JSON.stringify({ version: 1, dataset: "synthetic-fixture", captures }, null, 2)}\n`);
+  console.log(`Captured ${captures.length} fixture screenshots into ${outDir} (dataset provenance: synthetic-fixture, verified on the served app).`);
+  console.log("Next: a fresh vision reviewer must inspect these files and create bound vision-report.json verdicts.");
+} catch (error) {
+  console.error(`vision:capture refused: ${error instanceof Error ? error.message : String(error)}`);
+  console.error(captures.length ? "Some screenshots may have been rewritten; the manifest was NOT written." : "No screenshot and no manifest were written; the committed manifest is untouched.");
+  exitCode = 1;
+} finally {
+  server?.stop();
+}
+process.exit(exitCode);

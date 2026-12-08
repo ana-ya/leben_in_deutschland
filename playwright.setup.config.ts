@@ -9,7 +9,10 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
-  reporter: process.env.CI ? [["list"], ["html", { open: "never" }]] : "list",
+  // Own evidence folders: the main E2E run (playwright.config.ts) keeps test-results/ (incl.
+  // .last-run.json) and playwright-report/; this S0 run must never overwrite them.
+  outputDir: "test-results-setup",
+  reporter: process.env.CI ? [["list"], ["html", { open: "never", outputFolder: "playwright-report-setup" }]] : "list",
   use: { baseURL: BASE_URL, trace: "on-first-retry" },
   projects: [
     { name: "chromium", use: { ...devices["Desktop Chrome"] } },

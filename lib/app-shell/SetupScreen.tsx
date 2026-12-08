@@ -1,16 +1,25 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { Button } from "./Button.tsx";
 import { Icon } from "./Icon.tsx";
 import { DEFAULT_LOCALE, LOCALE_STORAGE_KEY, readStoredLocale } from "./locale.ts";
 import { getMessages, type Locale } from "./messages.ts";
 
+function subscribeToStorage(onChange: () => void) {
+  window.addEventListener("storage", onChange);
+  return () => window.removeEventListener("storage", onChange);
+}
+function readStorage(): string | null {
+  try { return window.localStorage.getItem(LOCALE_STORAGE_KEY); } catch { return null; }
+}
+
 export function SetupScreen() {
-  const [locale] = useState<Locale>(() => {
-    if (typeof window === "undefined") return DEFAULT_LOCALE;
-    try { return readStoredLocale(window.localStorage.getItem(LOCALE_STORAGE_KEY)); } catch { return DEFAULT_LOCALE; }
-  });
+  // The server cannot see the learner's storage: the server HTML and the FIRST (hydration) client
+  // render both use the server snapshot, i.e. the default locale (no hydration mismatch); React then
+  // re-renders with the stored locale right after hydration.
+  const stored = useSyncExternalStore(subscribeToStorage, readStorage, () => null);
+  const locale: Locale = stored === null ? DEFAULT_LOCALE : readStoredLocale(stored);
   useEffect(() => { document.documentElement.lang = locale; }, [locale]);
   const messages = getMessages(locale);
   return (
@@ -22,7 +31,7 @@ export function SetupScreen() {
         </div>
         <section className="rounded-xl border border-ink-300 bg-surface-card p-6 shadow-card sm:p-8" aria-labelledby="setup-title">
           <div className="flex gap-4">
-            <span className="grid size-12 shrink-0 place-items-center rounded-full bg-signal-100 text-signal-800" aria-label={messages.setup.warning}><Icon name="alert" /></span>
+            <span className="grid size-12 shrink-0 place-items-center rounded-full bg-signal-100 text-signal-800" role="img" aria-label={messages.setup.warning}><Icon name="alert" /></span>
             <div>
               <h1 id="setup-title" className="font-display text-heading-1">{messages.setup.title}</h1>
               <p className="mt-3 max-w-prose text-body-lg text-text-secondary">{messages.setup.body}</p>
@@ -31,7 +40,7 @@ export function SetupScreen() {
           <ol className="mt-7 grid gap-3" aria-label={messages.setup.title}>
             {messages.setup.steps.map((step, index) => <li key={step} className="flex items-start gap-3 text-body"><span className="grid size-8 shrink-0 place-items-center rounded-full bg-ink-100 font-semibold text-ink-900">{index + 1}</span><span className="pt-1">{step}</span></li>)}
           </ol>
-          <Button className="mt-8" onClick={() => window.location.reload()}>{messages.setup.reload}</Button>
+          <Button size="lg" className="mt-8" onClick={() => window.location.reload()}>{messages.setup.reload}</Button>
         </section>
       </div>
     </main>
