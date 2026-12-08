@@ -1,0 +1,126 @@
+PR #4 (slice 2, add-app-shell) — CodeRabbit review r1 — executed RED evidence (test-first)
+==========================================================================================
+Date:    2026-12-08 ~20:10 Europe/Berlin (CET)
+Branch:  slice/2-app-shell, HEAD before this commit 18e9b83
+Machine: macOS (darwin), Node 24, npm 11; Playwright projects chromium + webkit
+Data:    synthetic only (content/fixture, stub HTML pages); no generated/local content used.
+Implementation files were NOT changed. No existing test was edited. No integrity-locked file touched.
+
+Commands and counts
+-------------------
+1) npx vitest run --project unit
+   -> Test Files 4 failed | 33 passed (37); Tests 21 failed | 404 passed | 1 skipped (426)
+   All 21 failures are in the new files below; every pre-existing unit test still passes.
+2) npx vitest run --project integration tests/vision-capture-provenance.int.test.ts
+   -> Tests 2 failed (2)
+   (the test restores docs/qa/vision-capture-manifest.json byte-for-byte after each case; verified with cmp)
+3) npx playwright test e2e/app-shell-focus.spec.ts e2e/klar-button.spec.ts   (main config, fixture build)
+   -> 32 failed, 4 passed (36)   [skip-link test re-run after the WebKit adjustment: 2 failed (2), same reason]
+4) npx playwright test --config playwright.setup.config.ts                   (S0 build, missing content)
+   -> 6 failed, 2 passed (8)     [the 2 passes are the pre-existing e2e/setup.spec.ts]
+5) npx tsc --noEmit -p .  -> exit 0 (not-yet-existing props reached through typed casts)
+6) npx eslint <8 new files> -> exit 0
+7) node scripts/check-traceability.mjs -> 0 failures (regenerated trace/trace.json + docs/qa/traceability-report.md)
+
+New test files (sha256)
+-----------------------
+d5413aa30f39b3a442dc6c0c53de62e00d3d2a0ad8eeaf81399f2eea117ecd8e  lib/app-shell/Button.test.tsx
+7b1f25d222f5e624d9cc25931983338687b9ca2fb0985a57ba2eb7f7d4a4ffb6  lib/app-shell/Shell.focus.test.tsx
+69d85c254298eedb3345e1ab54bcbd56d8848f0334ab8d43f97d89afd99c0674  lib/app-shell/SetupScreen.hydration.test.tsx
+96a21f1ec95336dedbcfecb92186932f1d52bd53b1eea98ad0cbadb8c29ce122  tests/playwright-setup-config.test.ts
+b9b71d9d1be1d9a25f81a2077650dd99535b36ef52134c6cdcb6c46aa83852ab  tests/vision-capture-provenance.int.test.ts
+557a7a4a3899f2a30bc04c70a51986588331f371e36a2d27436c2c6ef2f6d78f  e2e/app-shell-focus.spec.ts
+7dc3fba5e3be8508c71f47eb005505c5440cbabaec8d5a5a2908c3d9d3bde100  e2e/klar-button.spec.ts
+1b5a9fdb7b8d449efde8e448154dd604ffa35efdacaac7e28f0124315a71e6e8  e2e/page-recovery.setup.spec.ts
+
+Per finding: validity + red tests + failure reason
+--------------------------------------------------
+4846092665 app/page.tsx — VALID.
+  next.config.ts has cacheComponents: true; Home only does synchronous fs I/O, which Next 16 prerenders at
+  build time (node_modules/next/dist/docs/01-app/01-getting-started/08-caching.md "Predictable values";
+  fix per docs: connection()). Violates content-ingestion spec "Reload after running the ingestion" (FR-86).
+  Test: e2e/page-recovery.setup.spec.ts "after content is added to a built app, Neu laden shows S1/S2"
+  (starts its own `next start` of the S0 build on an isolated, initially absent CONTENT_DIR, copies the
+  synthetic fixture in, clicks "Neu laden").
+  RED (chromium, webkit): h1 still "Inhalte fehlen" after reload (static prerendered S0 served).
+
+4846092770 lib/app-shell/Button.tsx — VALID (docs/design-system.md port rule; KP-3 and KP-7 are slice-2 checks,
+  docs/mvp-capability-plan.md slice 2). Contract source: design/klar/reference/Button.tsx.txt (typed port:
+  iconLeft/iconRight are ReactNode) + index.d.ts.txt/bundle.js.txt for href.
+  Unit lib/app-shell/Button.test.tsx (10 tests, 8 RED):
+    size md/lg       -> class min-h-control-md missing (only min-h-control-lg exists)
+    fullWidth        -> no w-full
+    disabled         -> aria-disabled null (native disabled used instead)
+    loading          -> aria-busy null, no spinner ("loading" leaks as DOM attribute)
+    iconLeft/Right   -> icons not rendered
+    KP-3 x3          -> renders BUTTON, not A (no link mode; disabled/loading href not dropped)
+    GUARDS (pass now, must stay green): ref forwarding; enabled click + type=button.
+  E2E e2e/klar-button.spec.ts (8 RED = 4 tests x 2 engines), real production CSS:
+    KP-7 reduced motion + KP-7 control -> "loading Button renders an aria-hidden spinner" false
+    KP-3 disabled / loading link        -> tagName BUTTON, expected A (middle-click/no-href check not reached)
+
+4846092785 LanguageDialog dismissal focus — VALID (Klar Dialog contract: Escape, backdrop and close button
+  call onClose and focus returns to the opener; spec app-shell "Dialog focus returns to the opener").
+  Unit lib/app-shell/Shell.focus.test.tsx: close button + backdrop from both openers RED
+    (activeElement is <body> after dismissal).
+  E2E e2e/app-shell-focus.spec.ts: close button + backdrop, phone + desktop, both engines RED
+    (opener "inactive").
+
+4846092805 LanguageDialog focus trap — VALID (spec app-shell lines 460-464; KP-1).
+  E2E "KP-1: Tab and Shift+Tab never leave the open dialog" RED in chromium + webkit: "Tab #1 left the dialog".
+  (Unit trap test deliberately not written: happy-dom has no layout/visibility, and KP-1's
+  "visible, sequentially tabbable" rule needs a real engine.)
+
+4846092822 LanguageDialog arrow keys commit — VALID (spec app-shell "Keyboard in the dialog (derived)",
+  lines 138-144: arrows move checked state + focus while UI stays German and dialog stays open; Enter
+  commits; Escape discards).
+  E2E "arrow keys move the draft ... Enter commits" and "Escape after arrow keys discards" RED in both
+  engines: dialog not found after the first ArrowDown (the radio change committed "English" and closed it).
+
+4846092839 SetupScreen hydration — VALID (reproduced).
+  Unit lib/app-shell/SetupScreen.hydration.test.tsx (en, ru) RED: onRecoverableError receives
+    "Hydration failed because the server rendered text didn't match the client" (aria-label/h1 de vs en/ru).
+  E2E e2e/page-recovery.setup.spec.ts "S0 with stored locale en|ru hydrates without a mismatch" RED in both
+    engines: console "Minified React error #418" (hydration text mismatch); heading/lang assertions pass.
+
+4846092860 Shell destination focus — VALID (spec app-shell "Focus moves to the heading after navigation").
+  Unit: h1 has no tabindex=-1 / not focused after activating "Fortschritt" -> RED.
+  E2E phone (tab-bar) + desktop (side-nav), both engines: h1 "inactive" after Enter on the link -> RED.
+  GUARD (passes now): first load keeps focus on <body> (spec "Focus is not moved on first load").
+
+4846092876 Shell skip link — VALID (spec app-shell "Skip link").
+  Unit: skip link target is <main id="main">, not the h1 -> RED.
+  E2E: after activating the skip link the h1 is not focused -> RED (both engines).
+  Note: WebKit does not put links in the Tab order by default (engine preference), so on webkit the test
+  focuses the skip link directly and asserts the activation; chromium asserts the full Tab path.
+
+4846092894 Shell shared opener ref — VALID (reproduced: both buttons share one ref, which ends up on the
+  top-bar button, so the side-nav opener loses focus).
+  Unit: side-nav Escape + pointer selection RED (focus lands on the top-bar button); top-bar Escape/selection
+  pass now (GUARDS for the fix).
+  E2E desktop side-nav Escape + pointer selection RED in both engines; phone top-bar Escape + selection pass
+  now (4 of the 4 e2e passes; GUARDS).
+  Nitpick (existing e2e/app-shell.spec.ts language test lacks dialog-hidden/focus assertions): not edited,
+  it does not contradict the spec; the new "pointer selection ... returns focus to the opener" e2e covers it
+  at both breakpoints in both engines.
+
+4846092925 playwright.setup.config.ts — VALID (both configs use the default outputDir test-results/ and
+  html folder playwright-report/).
+  Unit tests/playwright-setup-config.test.ts (3 RED): setup outputDir === main outputDir (CI and local);
+  setup html report folder === main html report folder.
+  Gap: adding the setup report to the CI artifact upload touches .github/workflows/ci.yml, which is
+  integrity-locked (factory-lock.json) -> needs the improvement procedure; not tested here.
+
+4846092978 scripts/vision-capture.mjs — VALID (the script labels "synthetic-fixture" without any check).
+  Integration tests/vision-capture-provenance.int.test.ts (2 RED): against local stub servers (S0 page; a
+  shell-looking page without provenance) the script exits 0 and rewrites the manifest.
+  Contract pinned: given an external BASE_URL whose provenance is not the synthetic fixture, the script exits
+  non-zero, names the reason (fixture/provenance/dataset) and leaves the committed manifest untouched.
+  Gap: the positive path (a genuinely fixture-backed server is accepted) depends on the provenance mechanism
+  the implementer chooses; it must be exercised by the real `npm run vision:capture` run at GREEN.
+
+Not assessed in this round (not in the brief): 4846092691, 4846092708, 4846092720, 4846092747, 4846092758,
+4846092909, 4846092941, 4846092953, 4846092966, 4846092992.
+
+Side effect of running the setup-config e2e locally: it overwrote test-results/ and the local .last-run.json
+(exactly finding 4846092925); these directories are gitignored and not evidence for this commit.

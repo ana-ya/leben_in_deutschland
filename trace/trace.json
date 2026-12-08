@@ -329,6 +329,9 @@
       ],
       "planned": true,
       "tests": [
+        "lib/app-shell/Button.test.tsx",
+        "lib/app-shell/SetupScreen.hydration.test.tsx",
+        "lib/app-shell/Shell.focus.test.tsx",
         "lib/app-shell/locale.test.ts",
         "lib/app-shell/messages.test.ts",
         "lib/app-shell/render.test.tsx"
@@ -832,8 +835,10 @@
       ],
       "planned": true,
       "tests": [
+        "lib/app-shell/SetupScreen.hydration.test.tsx",
         "lib/app-shell/content-state.test.ts",
-        "lib/app-shell/render.test.tsx"
+        "lib/app-shell/render.test.tsx",
+        "tests/playwright-setup-config.test.ts"
       ],
       "recordings": []
     },
@@ -867,7 +872,8 @@
       "tests": [
         "lib/content/fixture.test.ts",
         "lib/content/local-dataset.test.ts",
-        "lib/content/schema.test.ts"
+        "lib/content/schema.test.ts",
+        "tests/vision-capture-provenance.int.test.ts"
       ],
       "recordings": []
     },
