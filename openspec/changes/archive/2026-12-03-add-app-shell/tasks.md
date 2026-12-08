@@ -26,3 +26,7 @@
 - [x] 3.3 Complete an independent review and record RED/GREEN evidence, then update the change review findings.
 - [x] 3.4 Archive slice 2 only after running the full applicable G4 battery, updating `docs/current-state.md`, and
   confirming slice-2 gates plus real smoke/build evidence pass.
+  - **Open (PR #4 review, 2026-12-08):** NFR-7, a slice-2 obligation in the approved plan, is NOT-EARNED
+    (`docs/qa/phase-4/slice-2-performance-evidence.md`). The slice-2 gates are not complete until the owner decides
+    the proposed schedule amendment (`docs/qa/phase-4/nfr7-schedule-amendment-proposal.md`) and it is applied, or
+    NFR-7 is measured. The archive above stays as executed; this item is not a waiver.
