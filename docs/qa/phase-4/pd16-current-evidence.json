@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "kind": "LOCAL_REPRODUCTION_NOT_REMOTE_CI_OR_FULL_FR85",
-  "generatedAt": "2026-12-02T18:06:17+01:00",
-  "head": "540918cbc0c8b8f9f59f6d078c920486a7a614a6",
+  "generatedAt": "2026-12-08T21:13:31+01:00",
+  "head": "cbda7f914f3985272610492d2cbdc0a48d5633f9",
   "host": {
     "node": "v24.10.0",
     "npm": "11.21.3",
@@ -10,8 +10,8 @@
   },
   "sourceHashes": {
     "README.md": "6274fc4dffeddb3fbab4af30561b9d7027aa723f13de0fb8d4b716d727cb16ce",
-    ".github/workflows/ci.yml": "3b5b7a661000e509b5d2d57411fd164bb4b9c797973de801b7199ee2cdfdb199",
-    "package.json": "98f48451a067a6e1c447fbbe97843f041b0043412b926c40a452f7125a1f4383",
+    ".github/workflows/ci.yml": "2b33b318f12cb40a28ff50749cee1895896b5dc2c309f8289cc9a758612b278d",
+    "package.json": "97f6689c94500ba6d2b5a8c50084f69fb5485b82421ae8a120440c6150418d99",
     "package-lock.json": "b61a901f03b3a6d706464958122951484f6ce974238d765835acdf6f7350375b",
     "vitest.config.mts": "9fa9b1d452af35d69838bcf2019546c5a91bfaecfc09f55d78d00d7ab9e60b8c",
     "scripts/run-tests.mjs": "05e513b6c55f6962b6b5ab4a70da9b3d8cc13594f61380985d20bd601ac39855",
@@ -38,7 +38,7 @@
         "sha256": "dc464e525cc907a164e19318c6ac1983c4309605e865c7ed8d020b7a8de8a468"
       }
     ],
-    "dependencyInstall": "npm install with npm_config_offline=true and private logs dir; all install lifecycle scripts retained; not npm ci or symlinked node_modules.",
+    "dependencyInstall": "npm install with npm_config_offline=true and a private logs dir; the prepare lifecycle ran (hooks installed); npm 11 allowScripts left the optional fsevents install script unapproved (warning recorded); not npm ci, no symlinked node_modules.",
     "orderedCommands": [
       {
         "name": "readme-install",
@@ -88,7 +88,7 @@
     "environment": {
       "CONTENT_DIR": "content/fixture",
       "CONTENT_LOCAL": "unset",
-      "npm_config_offline": "true"
+      "npm_config_offline": "true (install only)"
     },
     "sourcesAbsentBeforeAndAfter": true,
     "generatedAbsentBeforeAndAfter": true,
@@ -131,28 +131,111 @@
         "noLocalBefore": true
       }
     ],
-    "unitFilesPassed": 28,
+    "unitFilesPassed": 38,
     "unitFilesSkipped": 1,
-    "unitTestsPassed": 385,
+    "unitTestsPassed": 470,
     "unitTestsSkipped": 5,
-    "skipExplanation": "Four generated-dataset assertions explicitly local-only and inactive placeholder; none count as acceptance evidence.",
+    "skipExplanation": "lib/content/local-dataset.test.ts is inactive without content/generated (local only): its generated-dataset assertions and the inactive placeholder are skipped; none count as acceptance evidence.",
     "coverage": {
-      "statements": 93.38,
-      "branches": 86.33,
-      "functions": 91.18,
-      "lines": 94.89
+      "statements": 94.4,
+      "branches": 88.34,
+      "functions": 96.04,
+      "lines": 96.17
     },
     "structuralTopicChecks": 25,
     "wordForWord": "not applicable to fixture",
-    "lintWarnings": 1,
-    "workflowLimitation": "ci.yml has no CONTENT_DIR assignment. Both explicit fixture-env and as-authored unset-env lint/test:coverage reproduced locally and passed source-free. No remote GitHub Ubuntu/Node22 execution or runtime fixture wiring claim. Build/e2e fixture wiring belongs to slice2 CF07; untouched."
+    "lintWarnings": 2,
+    "lintWarningDetail": "0 errors; 2 existing unused-variable warnings (docs/qa/improvements/PD-15/run-regression.mjs, tests/pd16-source-binding.test.mjs).",
+    "workflowLimitation": "Local execution of the current CI command bodies in a clean source-free checkout, not a GitHub Actions run (no Ubuntu/Node 22 runner)."
+  },
+  "fixtureBattery": {
+    "meaning": "Same clean source-free checkout and HEAD, CONTENT_DIR and CONTENT_LOCAL unset as in ci.yml; executes the retained battery commands. Build and E2E fixture wiring (CF-07) come from playwright.config.ts / playwright.setup.config.ts webServer commands, not from the shell environment.",
+    "environment": {
+      "CONTENT_DIR": "unset",
+      "CONTENT_LOCAL": "unset"
+    },
+    "sourcesGeneratedLocalAbsentBeforeAndAfter": true,
+    "checks": [
+      {
+        "name": "battery-unit",
+        "args": [
+          "npm",
+          "run",
+          "test:run"
+        ],
+        "exit": 0,
+        "testFilesPassed": 38,
+        "testFilesSkipped": 1,
+        "testsPassed": 470,
+        "testsSkipped": 5
+      },
+      {
+        "name": "battery-integration",
+        "args": [
+          "npm",
+          "run",
+          "test:integration"
+        ],
+        "exit": 0,
+        "testFilesPassed": 8,
+        "testsPassed": 69
+      },
+      {
+        "name": "battery-e2e",
+        "args": [
+          "npm",
+          "run",
+          "test:e2e"
+        ],
+        "exit": 0,
+        "projects": [
+          "chromium",
+          "webkit"
+        ],
+        "testsPassed": 68,
+        "testsFailed": 0,
+        "lastRun": {
+          "status": "passed",
+          "failedTests": []
+        }
+      },
+      {
+        "name": "battery-e2e-setup",
+        "args": [
+          "npm",
+          "run",
+          "test:e2e:setup"
+        ],
+        "exit": 0,
+        "projects": [
+          "chromium",
+          "webkit"
+        ],
+        "testsPassed": 8,
+        "testsFailed": 0,
+        "lastRun": {
+          "status": "passed",
+          "failedTests": []
+        }
+      },
+      {
+        "name": "battery-build",
+        "args": [
+          "npm",
+          "run",
+          "build"
+        ],
+        "exit": 0,
+        "note": "Compiled successfully; 3 Turbopack warnings (font override values, 2x dynamic filesystem tracing in lib/content/loader.ts); the .next cache left by the preceding Playwright webServer builds was reused."
+      }
+    ]
   },
   "limitations": [
     "Local dependency cache used offline; npm install output is not a fresh online security audit.",
-    "No complete FR85 realS1 result: npm run dev/opening S1 not executed; source scheduling conflict remains pending.",
+    "No complete FR85 realS1 result: npm run dev/opening S1 not executed; the real-S1 endpoint stays the slice-4 part.",
     "No RED manufactured for already implemented behavior.",
-    "No push, archive, merge or slice2 work.",
-    "The workflow identity was refreshed after the approved PD-16 incremental consumer repair; this remains local reproduction evidence, not a remote CI claim."
+    "No push, archive or merge.",
+    "Local reproduction evidence of the CI command bodies, not a remote CI claim. The browser reports bound by the PD-16 audit are produced by the run under audit (CI or local), not by this transcript."
   ],
   "ciAsAuthoredLocalReproduction": {
     "environment": {
@@ -185,16 +268,20 @@
         "sourcesGeneratedLocalAbsent": true
       }
     ],
-    "passedTests": 385,
+    "passedTests": 470,
     "skippedTests": 5,
-    "filesPassed": 28,
+    "filesPassed": 38,
     "filesSkipped": 1,
     "sourcesGeneratedLocalAbsentBeforeAndAfter": true,
     "meaning": "Same current workflow command bodies and relevant content env locally; not a remote GitHub runner or entire CI pass."
   },
   "cleanup": {
     "privateCheckoutsAndDataRemoved": true,
-    "verifiedAt": "2026-12-02T18:07:36+01:00"
+    "verifiedAt": "2026-12-08T21:16:19+01:00"
   },
-  "refreshedAt": "2026-12-05T00:00:00+01:00"
+  "supersedes": {
+    "generatedAt": "2026-12-02T18:06:17+01:00",
+    "head": "540918cbc0c8b8f9f59f6d078c920486a7a614a6",
+    "reason": "PR #4 review 4846092747: that record's transcripts named HEAD 4187580 while the JSON named 540918c, and its source hashes were refreshed without re-execution. This record replaces it with a re-execution at one declared HEAD."
+  }
 }

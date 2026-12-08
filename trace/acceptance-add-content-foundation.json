@@ -2,16 +2,17 @@
   "generatedBy": "scripts/check-acceptance-methods.mjs",
   "mode": "artifact",
   "selectedChange": "add-content-foundation",
-  "result": "PASS",
-  "matrixSha256": "c98f57230050aeb29e395f66c67be6329208b0403ac4435a1f1de7735cd126f8",
+  "result": "FAIL",
+  "matrixSha256": "4543ca7c478ff743f3d9b19ff1044cb5250144d0765d5423e93877f1d71d7b9e",
   "contracts": {
     "FR-1": [
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
-        "status": "artifact-ok",
-        "scope": "current-data-parts-only",
+        "status": "unconfirmed",
+        "scope": "current-archived-slice-parts",
+        "dueSlice": 1,
         "laterObligationsRetained": true
       }
     ],
@@ -20,8 +21,9 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
-        "status": "artifact-ok",
-        "scope": "current-data-parts-only",
+        "status": "unconfirmed",
+        "scope": "current-archived-slice-parts",
+        "dueSlice": 1,
         "laterObligationsRetained": true
       }
     ],
@@ -30,8 +32,9 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
-        "status": "artifact-ok",
-        "scope": "current-data-parts-only",
+        "status": "unconfirmed",
+        "scope": "current-archived-slice-parts",
+        "dueSlice": 1,
         "laterObligationsRetained": true
       }
     ],
@@ -42,14 +45,16 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 5,
         "laterObligationsRetained": true
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
-        "status": "artifact-ok",
-        "scope": "current-data-parts-only",
+        "status": "unconfirmed",
+        "scope": "current-archived-slice-parts",
+        "dueSlice": 1,
         "laterObligationsRetained": true
       },
       {
@@ -58,6 +63,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 5,
         "laterObligationsRetained": true
       }
     ],
@@ -68,6 +74,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       },
       {
@@ -76,6 +83,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       }
     ],
@@ -86,6 +94,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 8,
         "laterObligationsRetained": true
       },
       {
@@ -94,6 +103,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 8,
         "laterObligationsRetained": true
       }
     ],
@@ -102,8 +112,9 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
-        "status": "artifact-ok",
-        "scope": "current-data-parts-only",
+        "status": "unconfirmed",
+        "scope": "current-archived-slice-parts",
+        "dueSlice": 1,
         "laterObligationsRetained": true
       }
     ],
@@ -112,8 +123,9 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
-        "status": "artifact-ok",
-        "scope": "current-data-parts-only",
+        "status": "unconfirmed",
+        "scope": "current-archived-slice-parts",
+        "dueSlice": 1,
         "laterObligationsRetained": true
       }
     ],
@@ -122,8 +134,9 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
-        "status": "artifact-ok",
-        "scope": "current-data-parts-only",
+        "status": "unconfirmed",
+        "scope": "current-archived-slice-parts",
+        "dueSlice": 1,
         "laterObligationsRetained": true
       }
     ],
@@ -134,6 +147,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 5,
         "laterObligationsRetained": true
       },
       {
@@ -142,6 +156,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 5,
         "laterObligationsRetained": true
       }
     ],
@@ -152,6 +167,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 4,
         "laterObligationsRetained": true
       },
       {
@@ -160,6 +176,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 4,
         "laterObligationsRetained": true
       }
     ],
@@ -170,6 +187,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       },
       {
@@ -178,6 +196,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       }
     ],
@@ -188,6 +207,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 4,
         "laterObligationsRetained": true
       },
       {
@@ -196,6 +216,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 4,
         "laterObligationsRetained": true
       }
     ],
@@ -206,6 +227,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       },
       {
@@ -214,6 +236,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       }
     ],
@@ -222,16 +245,18 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
-        "status": "artifact-ok",
-        "scope": "current-data-parts-only",
+        "status": "unconfirmed",
+        "scope": "current-archived-slice-parts",
+        "dueSlice": 2,
         "laterObligationsRetained": true
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
-        "status": "artifact-ok",
-        "scope": "current-data-parts-only",
+        "status": "unconfirmed",
+        "scope": "current-archived-slice-parts",
+        "dueSlice": 2,
         "laterObligationsRetained": true
       }
     ],
@@ -242,6 +267,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       }
     ],
@@ -252,6 +278,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 5,
         "laterObligationsRetained": true
       },
       {
@@ -260,6 +287,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 5,
         "laterObligationsRetained": true
       },
       {
@@ -268,6 +296,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 5,
         "laterObligationsRetained": true
       }
     ],
@@ -278,6 +307,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 5,
         "laterObligationsRetained": true
       },
       {
@@ -286,6 +316,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 5,
         "laterObligationsRetained": true
       }
     ],
@@ -296,6 +327,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 5,
         "laterObligationsRetained": true
       },
       {
@@ -304,6 +336,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 5,
         "laterObligationsRetained": true
       },
       {
@@ -312,6 +345,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 5,
         "laterObligationsRetained": true
       }
     ],
@@ -322,6 +356,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 5,
         "laterObligationsRetained": true
       },
       {
@@ -330,6 +365,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 5,
         "laterObligationsRetained": true
       },
       {
@@ -338,6 +374,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 5,
         "laterObligationsRetained": true
       }
     ],
@@ -348,6 +385,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 5,
         "laterObligationsRetained": true
       },
       {
@@ -356,6 +394,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 5,
         "laterObligationsRetained": true
       }
     ],
@@ -366,6 +405,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 5,
         "laterObligationsRetained": true
       },
       {
@@ -374,6 +414,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 5,
         "laterObligationsRetained": true
       }
     ],
@@ -384,6 +425,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 5,
         "laterObligationsRetained": true
       },
       {
@@ -392,6 +434,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 5,
         "laterObligationsRetained": true
       }
     ],
@@ -402,6 +445,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 5,
         "laterObligationsRetained": true
       }
     ],
@@ -412,6 +456,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 6,
         "laterObligationsRetained": true
       },
       {
@@ -420,6 +465,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 6,
         "laterObligationsRetained": true
       }
     ],
@@ -430,6 +476,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 6,
         "laterObligationsRetained": true
       }
     ],
@@ -440,6 +487,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 6,
         "laterObligationsRetained": true
       },
       {
@@ -448,6 +496,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 6,
         "laterObligationsRetained": true
       }
     ],
@@ -458,6 +507,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 6,
         "laterObligationsRetained": true
       },
       {
@@ -466,6 +516,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 6,
         "laterObligationsRetained": true
       }
     ],
@@ -476,6 +527,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 6,
         "laterObligationsRetained": true
       },
       {
@@ -484,6 +536,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 6,
         "laterObligationsRetained": true
       }
     ],
@@ -494,6 +547,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 6,
         "laterObligationsRetained": true
       },
       {
@@ -502,6 +556,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 6,
         "laterObligationsRetained": true
       }
     ],
@@ -512,6 +567,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 6,
         "laterObligationsRetained": true
       }
     ],
@@ -522,6 +578,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 6,
         "laterObligationsRetained": true
       }
     ],
@@ -532,6 +589,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 6,
         "laterObligationsRetained": true
       },
       {
@@ -540,6 +598,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 6,
         "laterObligationsRetained": true
       }
     ],
@@ -550,6 +609,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 6,
         "laterObligationsRetained": true
       }
     ],
@@ -560,6 +620,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 6,
         "laterObligationsRetained": true
       },
       {
@@ -568,6 +629,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 6,
         "laterObligationsRetained": true
       }
     ],
@@ -578,6 +640,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 6,
         "laterObligationsRetained": true
       }
     ],
@@ -588,6 +651,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 6,
         "laterObligationsRetained": true
       },
       {
@@ -596,6 +660,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 6,
         "laterObligationsRetained": true
       }
     ],
@@ -606,6 +671,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 6,
         "laterObligationsRetained": true
       },
       {
@@ -614,6 +680,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 6,
         "laterObligationsRetained": true
       }
     ],
@@ -624,6 +691,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 7,
         "laterObligationsRetained": true
       },
       {
@@ -632,6 +700,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 7,
         "laterObligationsRetained": true
       }
     ],
@@ -642,6 +711,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 7,
         "laterObligationsRetained": true
       },
       {
@@ -650,6 +720,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 7,
         "laterObligationsRetained": true
       }
     ],
@@ -660,6 +731,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 7,
         "laterObligationsRetained": true
       },
       {
@@ -668,6 +740,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 7,
         "laterObligationsRetained": true
       }
     ],
@@ -678,6 +751,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 7,
         "laterObligationsRetained": true
       },
       {
@@ -686,6 +760,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 7,
         "laterObligationsRetained": true
       }
     ],
@@ -696,6 +771,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 7,
         "laterObligationsRetained": true
       },
       {
@@ -704,6 +780,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 7,
         "laterObligationsRetained": true
       }
     ],
@@ -714,6 +791,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 7,
         "laterObligationsRetained": true
       },
       {
@@ -722,6 +800,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 7,
         "laterObligationsRetained": true
       }
     ],
@@ -732,6 +811,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       },
       {
@@ -740,6 +820,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       },
       {
@@ -748,6 +829,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       }
     ],
@@ -758,6 +840,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 7,
         "laterObligationsRetained": true
       },
       {
@@ -766,6 +849,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 7,
         "laterObligationsRetained": true
       }
     ],
@@ -776,6 +860,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 7,
         "laterObligationsRetained": true
       },
       {
@@ -784,6 +869,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 7,
         "laterObligationsRetained": true
       }
     ],
@@ -794,6 +880,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       },
       {
@@ -802,6 +889,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       }
     ],
@@ -812,6 +900,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 7,
         "laterObligationsRetained": true
       },
       {
@@ -820,6 +909,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 7,
         "laterObligationsRetained": true
       }
     ],
@@ -830,6 +920,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 7,
         "laterObligationsRetained": true
       },
       {
@@ -838,6 +929,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 7,
         "laterObligationsRetained": true
       }
     ],
@@ -848,6 +940,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 7,
         "laterObligationsRetained": true
       },
       {
@@ -856,6 +949,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 7,
         "laterObligationsRetained": true
       }
     ],
@@ -866,6 +960,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 7,
         "laterObligationsRetained": true
       },
       {
@@ -874,6 +969,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 7,
         "laterObligationsRetained": true
       }
     ],
@@ -884,6 +980,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       }
     ],
@@ -894,6 +991,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       }
     ],
@@ -904,6 +1002,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 3,
         "laterObligationsRetained": true
       }
     ],
@@ -914,6 +1013,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 3,
         "laterObligationsRetained": true
       }
     ],
@@ -924,6 +1024,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 3,
         "laterObligationsRetained": true
       },
       {
@@ -932,6 +1033,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 3,
         "laterObligationsRetained": true
       }
     ],
@@ -942,6 +1044,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 3,
         "laterObligationsRetained": true
       },
       {
@@ -950,6 +1053,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 3,
         "laterObligationsRetained": true
       }
     ],
@@ -960,6 +1064,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 3,
         "laterObligationsRetained": true
       },
       {
@@ -968,6 +1073,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 3,
         "laterObligationsRetained": true
       }
     ],
@@ -978,6 +1084,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       },
       {
@@ -986,6 +1093,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       }
     ],
@@ -996,6 +1104,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       },
       {
@@ -1004,6 +1113,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       }
     ],
@@ -1014,6 +1124,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 3,
         "laterObligationsRetained": true
       },
       {
@@ -1022,6 +1133,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 3,
         "laterObligationsRetained": true
       }
     ],
@@ -1032,6 +1144,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 4,
         "laterObligationsRetained": true
       },
       {
@@ -1040,6 +1153,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 4,
         "laterObligationsRetained": true
       }
     ],
@@ -1050,6 +1164,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 4,
         "laterObligationsRetained": true
       },
       {
@@ -1058,6 +1173,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 4,
         "laterObligationsRetained": true
       }
     ],
@@ -1068,6 +1184,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 3,
         "laterObligationsRetained": true
       },
       {
@@ -1076,6 +1193,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 3,
         "laterObligationsRetained": true
       }
     ],
@@ -1086,6 +1204,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       }
     ],
@@ -1096,6 +1215,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       },
       {
@@ -1104,6 +1224,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       }
     ],
@@ -1114,6 +1235,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       },
       {
@@ -1122,6 +1244,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       }
     ],
@@ -1132,6 +1255,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 8,
         "laterObligationsRetained": true
       },
       {
@@ -1140,6 +1264,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 8,
         "laterObligationsRetained": true
       }
     ],
@@ -1150,6 +1275,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 8,
         "laterObligationsRetained": true
       }
     ],
@@ -1160,6 +1286,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       },
       {
@@ -1168,6 +1295,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       }
     ],
@@ -1178,6 +1306,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       },
       {
@@ -1186,6 +1315,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       }
     ],
@@ -1196,6 +1326,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       }
     ],
@@ -1206,6 +1337,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       },
       {
@@ -1214,6 +1346,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       }
     ],
@@ -1224,6 +1357,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       },
       {
@@ -1232,6 +1366,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       }
     ],
@@ -1242,6 +1377,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       },
       {
@@ -1250,6 +1386,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       }
     ],
@@ -1260,6 +1397,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       }
     ],
@@ -1270,6 +1408,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       },
       {
@@ -1278,6 +1417,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       }
     ],
@@ -1288,6 +1428,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       }
     ],
@@ -1298,6 +1439,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       }
     ],
@@ -1308,6 +1450,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       }
     ],
@@ -1318,6 +1461,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       }
     ],
@@ -1328,6 +1472,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       },
       {
@@ -1336,6 +1481,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       }
     ],
@@ -1344,8 +1490,9 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
-        "status": "artifact-ok",
-        "scope": "current-data-parts-only",
+        "status": "unconfirmed",
+        "scope": "current-archived-slice-parts",
+        "dueSlice": 1,
         "laterObligationsRetained": true
       }
     ],
@@ -1354,8 +1501,9 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
-        "status": "artifact-ok",
-        "scope": "current-data-parts-only",
+        "status": "unconfirmed",
+        "scope": "current-archived-slice-parts",
+        "dueSlice": 1,
         "laterObligationsRetained": true
       }
     ],
@@ -1364,8 +1512,9 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
-        "status": "artifact-ok",
-        "scope": "current-data-parts-only",
+        "status": "unconfirmed",
+        "scope": "current-archived-slice-parts",
+        "dueSlice": 1,
         "laterObligationsRetained": true
       }
     ],
@@ -1374,16 +1523,18 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
-        "status": "artifact-ok",
-        "scope": "current-data-parts-only",
+        "status": "unconfirmed",
+        "scope": "current-archived-slice-parts",
+        "dueSlice": 2,
         "laterObligationsRetained": true
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
-        "status": "artifact-ok",
-        "scope": "current-data-parts-only",
+        "status": "unconfirmed",
+        "scope": "current-archived-slice-parts",
+        "dueSlice": 2,
         "laterObligationsRetained": true
       }
     ],
@@ -1392,8 +1543,9 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
-        "status": "artifact-ok",
-        "scope": "current-data-parts-only",
+        "status": "unconfirmed",
+        "scope": "current-archived-slice-parts",
+        "dueSlice": 1,
         "laterObligationsRetained": true
       }
     ],
@@ -1402,8 +1554,9 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
-        "status": "artifact-ok",
-        "scope": "current-data-parts-only",
+        "status": "unconfirmed",
+        "scope": "current-archived-slice-parts",
+        "dueSlice": 1,
         "laterObligationsRetained": true
       }
     ],
@@ -1412,8 +1565,9 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
-        "status": "artifact-ok",
-        "scope": "current-data-parts-only",
+        "status": "unconfirmed",
+        "scope": "current-archived-slice-parts",
+        "dueSlice": 1,
         "laterObligationsRetained": true
       }
     ],
@@ -1424,6 +1578,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 4,
         "laterObligationsRetained": true
       },
       {
@@ -1432,6 +1587,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 4,
         "laterObligationsRetained": true
       }
     ],
@@ -1442,6 +1598,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 3,
         "laterObligationsRetained": true
       },
       {
@@ -1450,6 +1607,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 3,
         "laterObligationsRetained": true
       }
     ],
@@ -1458,16 +1616,18 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
-        "status": "artifact-ok",
-        "scope": "current-data-parts-only",
+        "status": "unconfirmed",
+        "scope": "current-archived-slice-parts",
+        "dueSlice": 2,
         "laterObligationsRetained": true
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
-        "status": "artifact-ok",
-        "scope": "current-data-parts-only",
+        "status": "unconfirmed",
+        "scope": "current-archived-slice-parts",
+        "dueSlice": 2,
         "laterObligationsRetained": true
       }
     ],
@@ -1476,8 +1636,9 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
-        "status": "artifact-ok",
-        "scope": "current-data-parts-only",
+        "status": "unconfirmed",
+        "scope": "current-archived-slice-parts",
+        "dueSlice": 2,
         "laterObligationsRetained": true
       }
     ],
@@ -1486,8 +1647,9 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
-        "status": "artifact-ok",
-        "scope": "current-data-parts-only",
+        "status": "unconfirmed",
+        "scope": "current-archived-slice-parts",
+        "dueSlice": 2,
         "laterObligationsRetained": true
       }
     ],
@@ -1498,6 +1660,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       }
     ],
@@ -1508,6 +1671,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       }
     ],
@@ -1515,17 +1679,19 @@
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
-        "artifact": null,
-        "status": "not-due",
-        "scope": "later_slices",
+        "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
+        "status": "not-earned",
+        "scope": "current-archived-slice-parts",
+        "dueSlice": 2,
         "laterObligationsRetained": true
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
-        "artifact": null,
-        "status": "not-due",
-        "scope": "later_slices",
+        "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
+        "status": "not-earned",
+        "scope": "current-archived-slice-parts",
+        "dueSlice": 2,
         "laterObligationsRetained": true
       }
     ],
@@ -1536,6 +1702,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       },
       {
@@ -1544,6 +1711,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       }
     ],
@@ -1554,6 +1722,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       },
       {
@@ -1562,6 +1731,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       }
     ],
@@ -1570,8 +1740,9 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
-        "status": "artifact-ok",
-        "scope": "current-data-parts-only",
+        "status": "unconfirmed",
+        "scope": "current-archived-slice-parts",
+        "dueSlice": 2,
         "laterObligationsRetained": true
       }
     ],
@@ -1582,6 +1753,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       }
     ],
@@ -1592,6 +1764,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       }
     ],
@@ -1602,6 +1775,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       }
     ],
@@ -1612,6 +1786,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       },
       {
@@ -1620,6 +1795,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       }
     ],
@@ -1628,16 +1804,18 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
-        "status": "artifact-ok",
-        "scope": "current-data-parts-only",
+        "status": "unconfirmed",
+        "scope": "current-archived-slice-parts",
+        "dueSlice": 2,
         "laterObligationsRetained": true
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
-        "status": "artifact-ok",
-        "scope": "current-data-parts-only",
+        "status": "unconfirmed",
+        "scope": "current-archived-slice-parts",
+        "dueSlice": 2,
         "laterObligationsRetained": true
       }
     ],
@@ -1646,16 +1824,18 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
-        "status": "artifact-ok",
-        "scope": "current-data-parts-only",
+        "status": "unconfirmed",
+        "scope": "current-archived-slice-parts",
+        "dueSlice": 2,
         "laterObligationsRetained": true
       },
       {
         "method": "vision-verify",
         "mechanism": "npm:check:vision",
         "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
-        "status": "artifact-ok",
-        "scope": "current-data-parts-only",
+        "status": "not-earned",
+        "scope": "current-archived-slice-parts",
+        "dueSlice": 2,
         "laterObligationsRetained": true
       }
     ],
@@ -1664,16 +1844,18 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
-        "status": "artifact-ok",
-        "scope": "current-data-parts-only",
+        "status": "unconfirmed",
+        "scope": "current-archived-slice-parts",
+        "dueSlice": 2,
         "laterObligationsRetained": true
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
-        "status": "artifact-ok",
-        "scope": "current-data-parts-only",
+        "status": "unconfirmed",
+        "scope": "current-archived-slice-parts",
+        "dueSlice": 2,
         "laterObligationsRetained": true
       }
     ],
@@ -1684,6 +1866,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       },
       {
@@ -1692,6 +1875,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       }
     ],
@@ -1700,16 +1884,18 @@
         "method": "a11y",
         "mechanism": "npm:check:a11y",
         "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
-        "status": "artifact-ok",
-        "scope": "current-data-parts-only",
+        "status": "unconfirmed",
+        "scope": "current-archived-slice-parts",
+        "dueSlice": 2,
         "laterObligationsRetained": true
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
-        "status": "artifact-ok",
-        "scope": "current-data-parts-only",
+        "status": "unconfirmed",
+        "scope": "current-archived-slice-parts",
+        "dueSlice": 2,
         "laterObligationsRetained": true
       }
     ],
@@ -1718,24 +1904,27 @@
         "method": "a11y",
         "mechanism": "npm:check:a11y",
         "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
-        "status": "artifact-ok",
-        "scope": "current-data-parts-only",
+        "status": "unconfirmed",
+        "scope": "current-archived-slice-parts",
+        "dueSlice": 2,
         "laterObligationsRetained": true
       },
       {
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
-        "status": "artifact-ok",
-        "scope": "current-data-parts-only",
+        "status": "unconfirmed",
+        "scope": "current-archived-slice-parts",
+        "dueSlice": 2,
         "laterObligationsRetained": true
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
-        "status": "artifact-ok",
-        "scope": "current-data-parts-only",
+        "status": "unconfirmed",
+        "scope": "current-archived-slice-parts",
+        "dueSlice": 2,
         "laterObligationsRetained": true
       }
     ],
@@ -1744,16 +1933,18 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
-        "status": "artifact-ok",
-        "scope": "current-data-parts-only",
+        "status": "unconfirmed",
+        "scope": "current-archived-slice-parts",
+        "dueSlice": 2,
         "laterObligationsRetained": true
       },
       {
         "method": "vision-verify",
         "mechanism": "npm:check:vision",
         "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
-        "status": "artifact-ok",
-        "scope": "current-data-parts-only",
+        "status": "not-earned",
+        "scope": "current-archived-slice-parts",
+        "dueSlice": 2,
         "laterObligationsRetained": true
       }
     ],
@@ -1764,6 +1955,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 5,
         "laterObligationsRetained": true
       }
     ],
@@ -1772,16 +1964,18 @@
         "method": "a11y",
         "mechanism": "npm:check:a11y",
         "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
-        "status": "artifact-ok",
-        "scope": "current-data-parts-only",
+        "status": "unconfirmed",
+        "scope": "current-archived-slice-parts",
+        "dueSlice": 2,
         "laterObligationsRetained": true
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
-        "status": "artifact-ok",
-        "scope": "current-data-parts-only",
+        "status": "unconfirmed",
+        "scope": "current-archived-slice-parts",
+        "dueSlice": 2,
         "laterObligationsRetained": true
       }
     ],
@@ -1792,6 +1986,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       }
     ],
@@ -1802,6 +1997,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 5,
         "laterObligationsRetained": true
       },
       {
@@ -1810,6 +2006,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 5,
         "laterObligationsRetained": true
       }
     ],
@@ -1818,8 +2015,9 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
-        "status": "artifact-ok",
-        "scope": "current-data-parts-only",
+        "status": "unconfirmed",
+        "scope": "current-archived-slice-parts",
+        "dueSlice": 2,
         "laterObligationsRetained": true
       }
     ],
@@ -1830,6 +2028,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 5,
         "laterObligationsRetained": true
       },
       {
@@ -1838,6 +2037,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 5,
         "laterObligationsRetained": true
       }
     ],
@@ -1845,17 +2045,19 @@
       {
         "method": "eval",
         "mechanism": "file:scripts/check-eval-ratchet.mjs",
-        "artifact": null,
-        "status": "not-due",
-        "scope": "later_slices",
+        "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
+        "status": "not-earned",
+        "scope": "current-archived-slice-parts",
+        "dueSlice": 2,
         "laterObligationsRetained": true
       },
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
-        "artifact": null,
-        "status": "not-due",
-        "scope": "later_slices",
+        "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
+        "status": "not-earned",
+        "scope": "current-archived-slice-parts",
+        "dueSlice": 2,
         "laterObligationsRetained": true
       }
     ],
@@ -1863,9 +2065,10 @@
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
-        "artifact": null,
-        "status": "not-due",
-        "scope": "later_slices",
+        "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
+        "status": "not-earned",
+        "scope": "current-archived-slice-parts",
+        "dueSlice": 2,
         "laterObligationsRetained": true
       }
     ],
@@ -1874,8 +2077,9 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
-        "status": "artifact-ok",
-        "scope": "current-data-parts-only",
+        "status": "unconfirmed",
+        "scope": "current-archived-slice-parts",
+        "dueSlice": 2,
         "laterObligationsRetained": true
       }
     ],
@@ -1884,8 +2088,9 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
-        "status": "artifact-ok",
-        "scope": "current-data-parts-only",
+        "status": "unconfirmed",
+        "scope": "current-archived-slice-parts",
+        "dueSlice": 2,
         "laterObligationsRetained": true
       }
     ],
@@ -1894,16 +2099,18 @@
         "method": "e2e",
         "mechanism": "npm:test:e2e",
         "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
-        "status": "artifact-ok",
-        "scope": "current-data-parts-only",
+        "status": "unconfirmed",
+        "scope": "current-archived-slice-parts",
+        "dueSlice": 2,
         "laterObligationsRetained": true
       },
       {
         "method": "vision-verify",
         "mechanism": "npm:check:vision",
         "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
-        "status": "artifact-ok",
-        "scope": "current-data-parts-only",
+        "status": "not-earned",
+        "scope": "current-archived-slice-parts",
+        "dueSlice": 2,
         "laterObligationsRetained": true
       }
     ],
@@ -1911,9 +2118,10 @@
       {
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
-        "artifact": null,
-        "status": "not-due",
-        "scope": "later_slices",
+        "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
+        "status": "not-earned",
+        "scope": "current-archived-slice-parts",
+        "dueSlice": 2,
         "laterObligationsRetained": true
       }
     ],
@@ -1922,8 +2130,9 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
-        "status": "artifact-ok",
-        "scope": "current-data-parts-only",
+        "status": "unconfirmed",
+        "scope": "current-archived-slice-parts",
+        "dueSlice": 1,
         "laterObligationsRetained": true
       }
     ],
@@ -1934,6 +2143,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "future_milestone",
+        "dueSlice": null,
         "laterObligationsRetained": true
       }
     ],
@@ -1942,8 +2152,9 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
-        "status": "artifact-ok",
-        "scope": "current-data-parts-only",
+        "status": "unconfirmed",
+        "scope": "current-archived-slice-parts",
+        "dueSlice": 1,
         "laterObligationsRetained": true
       }
     ],
@@ -1954,6 +2165,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 8,
         "laterObligationsRetained": true
       }
     ],
@@ -1964,6 +2176,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 3,
         "laterObligationsRetained": true
       }
     ],
@@ -1974,6 +2187,7 @@
         "artifact": null,
         "status": "not-due",
         "scope": "later_slices",
+        "dueSlice": 3,
         "laterObligationsRetained": true
       }
     ],
@@ -1982,8 +2196,9 @@
         "method": "local-verifiable",
         "mechanism": "npm:test:run",
         "artifact": "docs/qa/improvements/PD-16/validated-bindings.json",
-        "status": "artifact-ok",
-        "scope": "current-data-parts-only",
+        "status": "unconfirmed",
+        "scope": "current-archived-slice-parts",
+        "dueSlice": 1,
         "laterObligationsRetained": true
       }
     ]
@@ -1993,13 +2208,13 @@
       "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::General question set::Fixture contains 300 general questions::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::General question set::Generated dataset contains 300 general questions::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::General question set::Catalogue number rendering is owned by practice-session::1",
@@ -2011,7 +2226,7 @@
       "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::General question set::Content is read from the dataset, not from source code::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::General question set::Content is read from the dataset, not from source code::2",
@@ -2029,25 +2244,25 @@
       "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::General question set::A general question with the wrong option count is rejected (derived)::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::General question set::A general question with the wrong option count is rejected (derived)::2",
       "dueSlice": 2,
-      "dueCurrent": false,
-      "status": "not-due"
+      "dueCurrent": true,
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Bundesland question set::Fixture contains 16 times 10 Bundesland questions::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Bundesland question set::Bundesland catalogue numbers are per Land::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Bundesland question set::Bundesland catalogue numbers are per Land::2",
@@ -2065,37 +2280,37 @@
       "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Bundesland question set::A Bundesland with a missing question is rejected (derived)::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Bundesland question set::A Bundesland with a missing question is rejected (derived)::2",
       "dueSlice": 2,
-      "dueCurrent": false,
-      "status": "not-due"
+      "dueCurrent": true,
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Exactly one correct answer per question::Every question has one correct option::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Exactly one correct answer per question::Missing or ambiguous answer-key entry is rejected (derived)::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Exactly one correct answer per question::Missing or ambiguous answer-key entry is rejected (derived)::2",
       "dueSlice": 2,
-      "dueCurrent": false,
-      "status": "not-due"
+      "dueCurrent": true,
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Exactly one correct answer per question::Key provenance and use are specified elsewhere::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Exactly one correct answer per question::Key provenance and use are specified elsewhere::2",
@@ -2113,13 +2328,13 @@
       "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Image questions with text alternatives::Dataset has image questions with descriptions::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Image questions with text alternatives::Picture options use the same answer key::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Image questions with text alternatives::Image shown with visible description on the practice screen::1",
@@ -2173,31 +2388,31 @@
       "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Image questions with text alternatives::Image question with missing description is rejected (derived)::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Image questions with text alternatives::Image question with missing description is rejected (derived)::2",
       "dueSlice": 2,
-      "dueCurrent": false,
-      "status": "not-due"
+      "dueCurrent": true,
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Image questions with text alternatives::Picture-option question with a missing option image is rejected (derived)::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Image questions with text alternatives::Picture-option question with a missing option image is rejected (derived)::2",
       "dueSlice": 2,
-      "dueCurrent": false,
-      "status": "not-due"
+      "dueCurrent": true,
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Image questions with text alternatives::Image file name outside the naming rule is rejected without a file probe (derived)::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Image questions with text alternatives::Image attribution is specified elsewhere::1",
@@ -2209,43 +2424,43 @@
       "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Topic assignment of general questions::Classification is a documented local step::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Topic assignment of general questions::Every general question maps to exactly one topic::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Topic assignment of general questions::Mapping file contains IDs only::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Topic assignment of general questions::Unmapped general question fails the check::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Topic assignment of general questions::Unknown topic key fails the check::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Topic assignment of general questions::Duplicate mapping ID fails the check::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Topic assignment of general questions::Mapping ID not in the dataset fails the check::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Topic assignment of general questions::Grouping note on the topics screen::1",
@@ -2257,13 +2472,13 @@
       "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Bundesland topic::Bundesland questions carry the Bundesland topic::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Bundesland topic::Bundesland question given a general topic fails the check::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Bundesland topic::Bundesland question badge shows the German name::1",
@@ -2287,37 +2502,37 @@
       "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Topic review file by ID only::All flagged assignments are in the review file::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Topic review file by ID only::Review file contains no content text::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Topic review file by ID only::Undecided entry blocks the content done claim::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Topic review file by ID only::Overriding decision is reflected in the mapping::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Topic review file by ID only::Nothing flagged yields an empty review file::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Local ingestion command generates the dataset::Successful ingestion writes a complete dataset (local only; CI uses the synthetic fixture, FR-88)::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Local ingestion command generates the dataset::App reads the generated dataset (local only; CI uses the synthetic fixture, FR-88)::1",
@@ -2329,91 +2544,91 @@
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Local ingestion command generates the dataset::A stray catalogue line stops the ingestion instead of being merged::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Source files are verified before generation::Catalogue PDF is missing::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Source files are verified before generation::Answer PDF hash differs::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Source files are verified before generation::Catalogue version is not \"Stand 07.05.2025\"::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Hand resolutions for unmatched answers::All unmatched entries are resolved by hand (local only; CI uses the synthetic fixture, FR-88)::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Hand resolutions for unmatched answers::Unresolved entries stop the ingestion::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Hand resolutions for unmatched answers::Hand-resolution file is missing on a new machine::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Hand resolutions for unmatched answers::No hand-resolution file is needed when everything resolves automatically::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Hand resolutions for unmatched answers::Image without a text alternative stops the ingestion::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Hand resolutions for unmatched answers::Hand description fills a missing text alternative::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Hand resolutions for unmatched answers::Hand description for an image the catalogue already describes is an error::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Hand resolutions for unmatched answers::Hand-resolution file is git-ignored::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::README documents the content setup::README contains every setup item::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::README documents the content setup::README setup steps reach a working app (manual, local only)::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::README documents the content setup::README setup steps reach a working app (manual, local only)::2",
       "dueSlice": 2,
-      "dueCurrent": false,
-      "status": "not-due"
+      "dueCurrent": true,
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::README documents the content setup::README setup steps reach a working app (manual, local only)::3",
@@ -2425,235 +2640,235 @@
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::Staged source PDF blocks the commit::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::Staged generated content blocks the commit::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::Force-added hand-resolution file blocks the commit::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::Protected paths match regardless of letter case::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::Renamed source PDF is blocked by its hash, also in CI::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::Copied generated image is blocked by its hash (local only; CI uses the synthetic fixture, FR-88)::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::Catalogue text copied outside the content folders blocks the commit (local only; CI uses the synthetic fixture, FR-88)::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::Short catalogue string copied whole blocks the commit (local only; CI uses the synthetic fixture, FR-88)::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::Strings below the 20-character floor and partial runs are not flagged (local only; CI uses the synthetic fixture, FR-88)::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::Answer-key dump blocks the commit (local only; CI uses the synthetic fixture, FR-88)::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::A few ID–answer pairs are not an answer-key leak (local only; CI uses the synthetic fixture, FR-88)::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::Absent dataset is a visible skip::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::Corrupt or unreadable dataset fails closed (local only)::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::Files the text scan skips are reported::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::Tracked content fails the CI repository check::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::CI check enforces path rules only::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::Installing dependencies activates the hook::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::Ignore rules cover source, output and local folders::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Committed synthetic fixture for CI and tests::Fixture has the full dataset structure::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Committed synthetic fixture for CI and tests::Fixture mirrors the real image question IDs::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Committed synthetic fixture for CI and tests::Fixture text matches the synthetic pattern::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Committed synthetic fixture for CI and tests::Fixture images are project-owned synthetic files (local only; CI uses the synthetic fixture, FR-88)::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Committed synthetic fixture for CI and tests::Fixture shares no text with the generated dataset (local only; CI uses the synthetic fixture, FR-88)::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Committed synthetic fixture for CI and tests::CI runs without source PDFs::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Committed synthetic fixture for CI and tests::CI runs without source PDFs::2",
       "dueSlice": 2,
-      "dueCurrent": false,
-      "status": "not-due"
+      "dueCurrent": true,
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Automated dataset check::Local check passes on a complete dataset (local only; CI uses the synthetic fixture, FR-88)::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Automated dataset check::Check fails on a broken picture-option question::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Automated dataset check::Check fails on a broken dataset::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Automated dataset check::Report contains no content text (local only; CI uses the synthetic fixture, FR-88)::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Automated dataset check::Missing dataset is a failure, not a pass (derived)::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Automated dataset check::Check output prints only labels that match the ID schema::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Automated dataset check::CI runs the structural checks on the fixture::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Word-for-word comparison with the catalogue PDF::Texts match the catalogue (local only; CI uses the synthetic fixture, FR-88)::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Word-for-word comparison with the catalogue PDF::A mismatch is reported by ID and position only (local only; CI uses the synthetic fixture, FR-88)::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Word-for-word comparison with the catalogue PDF::Line-break hyphenation does not cause a mismatch (unit test on synthetic text)::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Word-for-word comparison with the catalogue PDF::A short option matches only as a whole token (unit test on synthetic text)::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Word-for-word comparison with the catalogue PDF::Catalogue PDF unavailable (derived)::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Word-for-word comparison with the catalogue PDF::Comparison is not part of CI::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Content is data separate from UI code::Switching datasets needs no code change::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Content is data separate from UI code::Switching datasets needs no code change::2",
@@ -2665,89 +2880,132 @@
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Content is data separate from UI code::Only the loader reads the data directory::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Content is data separate from UI code::Components hold no catalogue content (local only; CI uses the synthetic fixture, FR-88)::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Content is data separate from UI code::Only project-owned data is tracked::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Deterministic automatic answer matching::Marked text equals one option after normalisation::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Deterministic automatic answer matching::Marked text equal to two options stays unmatched::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Deterministic automatic answer matching::Numeric-answer rule selects the option the marked text ends in::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Deterministic automatic answer matching::Numeric-answer rule rejects ambiguous or non-numeric cases::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Deterministic automatic answer matching::Answer section with a missing, duplicate or unknown entry stops the ingestion::1",
       "dueSlice": 1,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Fixture opens in the shell::1",
       "dueSlice": 2,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Responsive navigation switches at the desktop breakpoint::1",
       "dueSlice": 2,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Language switch preserves the route::1",
       "dueSlice": 2,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-app-shell/specs/content-ingestion/spec.md::Slice 2 switches safely between complete and incomplete content::Missing content shows setup instructions::1",
       "dueSlice": 2,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     },
     {
       "key": "openspec/changes/add-app-shell/specs/content-ingestion/spec.md::Slice 2 switches safely between complete and incomplete content::Valid fixture shows the shell::1",
       "dueSlice": 2,
       "dueCurrent": true,
-      "status": "artifact-ok"
+      "status": "unconfirmed"
     }
   ],
   "summary": {
-    "currentParts": 95,
-    "checkedCurrentParts": 95,
-    "laterParts": 30
+    "currentParts": 102,
+    "checkedCurrentParts": 102,
+    "laterParts": 23
   },
-  "problems": [],
+  "problems": [
+    "Due obligation NFR-7 e2e (approved dueSlice 2) lacks scenario proof; not earned until it is measured or an approved amendment moves it",
+    "Due obligation NFR-7 local-verifiable (approved dueSlice 2) lacks scenario proof; not earned until it is measured or an approved amendment moves it",
+    "Supplied vision-verify evidence fails: live check:vision: [stale-implementation] entry slice-2-shell-chromium-320: product code (app, src, lib, components, messages, public, design/klar/klar-theme.css, package.json, package-lock.json, next.config.ts, next.config.mjs, next.config.js, postcss.config.mjs, postcss.config.js, tailwind.config.ts, tailwind.config.js, tsconfig.json) changed since the verdict — re-capture and re-judge",
+    "Due obligation NFR-26 eval (approved dueSlice 2) lacks scenario proof; not earned until it is measured or an approved amendment moves it",
+    "Due obligation NFR-26 local-verifiable (approved dueSlice 2) lacks scenario proof; not earned until it is measured or an approved amendment moves it",
+    "Due obligation NFR-27 local-verifiable (approved dueSlice 2) lacks scenario proof; not earned until it is measured or an approved amendment moves it",
+    "Due obligation NFR-31 local-verifiable (approved dueSlice 2) lacks scenario proof; not earned until it is measured or an approved amendment moves it",
+    "Supplied live vision evidence is stale or unearned"
+  ],
+  "findings": [
+    {
+      "verdict": "NOT-EARNED",
+      "message": "Due obligation NFR-7 e2e (approved dueSlice 2) lacks scenario proof; not earned until it is measured or an approved amendment moves it"
+    },
+    {
+      "verdict": "NOT-EARNED",
+      "message": "Due obligation NFR-7 local-verifiable (approved dueSlice 2) lacks scenario proof; not earned until it is measured or an approved amendment moves it"
+    },
+    {
+      "verdict": "FAIL",
+      "message": "Supplied vision-verify evidence fails: live check:vision: [stale-implementation] entry slice-2-shell-chromium-320: product code (app, src, lib, components, messages, public, design/klar/klar-theme.css, package.json, package-lock.json, next.config.ts, next.config.mjs, next.config.js, postcss.config.mjs, postcss.config.js, tailwind.config.ts, tailwind.config.js, tsconfig.json) changed since the verdict — re-capture and re-judge"
+    },
+    {
+      "verdict": "NOT-EARNED",
+      "message": "Due obligation NFR-26 eval (approved dueSlice 2) lacks scenario proof; not earned until it is measured or an approved amendment moves it"
+    },
+    {
+      "verdict": "NOT-EARNED",
+      "message": "Due obligation NFR-26 local-verifiable (approved dueSlice 2) lacks scenario proof; not earned until it is measured or an approved amendment moves it"
+    },
+    {
+      "verdict": "NOT-EARNED",
+      "message": "Due obligation NFR-27 local-verifiable (approved dueSlice 2) lacks scenario proof; not earned until it is measured or an approved amendment moves it"
+    },
+    {
+      "verdict": "NOT-EARNED",
+      "message": "Due obligation NFR-31 local-verifiable (approved dueSlice 2) lacks scenario proof; not earned until it is measured or an approved amendment moves it"
+    },
+    {
+      "verdict": "NOT-EARNED",
+      "message": "Supplied live vision evidence is stale or unearned"
+    }
+  ],
   "limits": [
-    "Current data parts only; later obligations remain required.",
+    "Current archived-slice parts only; later obligations remain required.",
     "Global/default/existence/release evidence and consumers are unchanged.",
     "No archive, merge or full-MVP approval."
   ]

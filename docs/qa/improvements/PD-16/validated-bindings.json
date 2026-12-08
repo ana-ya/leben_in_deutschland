@@ -3340,38 +3340,40 @@
       "method": "e2e",
       "phase": "MVP",
       "dueSlice": 2,
-      "category": "later_slices",
+      "category": "slice2_required",
       "rawStatus": "missing-artifact",
       "artifact": null,
       "reason": "Approved capability plan ownership",
       "proposalScope": "NOT_DUE_LATER_MVP",
-      "scopeStatus": "VALIDATED_NOT_DUE_LATER_MVP",
+      "scopeStatus": "DUE_CURRENT_NOT_EARNED",
       "scenarioBinding": "Full later-spec scenario binding remains required before reuse for that selected slice",
       "origin": [
         "canonical-requirement",
         "approved-capability-plan",
         "diagnostic-raw-status-preserved"
       ],
-      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX"
+      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX",
+      "currentObligation": "Approved plan: slice 2 owns the NFR-7 baseline. No practice interaction exists to measure; NOT-EARNED until measured or an owner-approved amendment moves it (docs/qa/phase-4/nfr7-schedule-amendment-proposal.md, pending)."
     },
     {
       "id": "NFR-7",
       "method": "local-verifiable",
       "phase": "MVP",
       "dueSlice": 2,
-      "category": "later_slices",
+      "category": "slice2_required",
       "rawStatus": "missing-artifact",
       "artifact": null,
       "reason": "Approved capability plan ownership",
       "proposalScope": "NOT_DUE_LATER_MVP",
-      "scopeStatus": "VALIDATED_NOT_DUE_LATER_MVP",
+      "scopeStatus": "DUE_CURRENT_NOT_EARNED",
       "scenarioBinding": "Full later-spec scenario binding remains required before reuse for that selected slice",
       "origin": [
         "canonical-requirement",
         "approved-capability-plan",
         "diagnostic-raw-status-preserved"
       ],
-      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX"
+      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX",
+      "currentObligation": "Approved plan: slice 2 owns the NFR-7 baseline. No practice interaction exists to measure; NOT-EARNED until measured or an owner-approved amendment moves it (docs/qa/phase-4/nfr7-schedule-amendment-proposal.md, pending)."
     },
     {
       "id": "NFR-8",
@@ -4109,57 +4111,60 @@
       "method": "eval",
       "phase": "MVP",
       "dueSlice": 2,
-      "category": "later_slices",
+      "category": "slice2_required",
       "rawStatus": "artifact-ok",
       "artifact": "evals/results/latest.json",
       "reason": "Approved capability plan ownership",
       "proposalScope": "NOT_DUE_LATER_MVP",
-      "scopeStatus": "VALIDATED_NOT_DUE_LATER_MVP",
+      "scopeStatus": "DUE_CURRENT_NOT_EARNED",
       "scenarioBinding": "Full later-spec scenario binding remains required before reuse for that selected slice",
       "origin": [
         "canonical-requirement",
         "approved-capability-plan",
         "diagnostic-raw-status-preserved"
       ],
-      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX"
+      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX",
+      "currentObligation": "Approved plan: cross-cutting slice-2 baseline (Klar voice). No scenario-bound evidence; NOT-EARNED."
     },
     {
       "id": "NFR-26",
       "method": "local-verifiable",
       "phase": "MVP",
       "dueSlice": 2,
-      "category": "later_slices",
+      "category": "slice2_required",
       "rawStatus": "missing-artifact",
       "artifact": null,
       "reason": "Approved capability plan ownership",
       "proposalScope": "NOT_DUE_LATER_MVP",
-      "scopeStatus": "VALIDATED_NOT_DUE_LATER_MVP",
+      "scopeStatus": "DUE_CURRENT_NOT_EARNED",
       "scenarioBinding": "Full later-spec scenario binding remains required before reuse for that selected slice",
       "origin": [
         "canonical-requirement",
         "approved-capability-plan",
         "diagnostic-raw-status-preserved"
       ],
-      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX"
+      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX",
+      "currentObligation": "Approved plan: cross-cutting slice-2 baseline (Klar voice). No scenario-bound evidence; NOT-EARNED."
     },
     {
       "id": "NFR-27",
       "method": "local-verifiable",
       "phase": "MVP",
       "dueSlice": 2,
-      "category": "later_slices",
+      "category": "slice2_required",
       "rawStatus": "missing-artifact",
       "artifact": null,
       "reason": "Approved capability plan ownership",
       "proposalScope": "NOT_DUE_LATER_MVP",
-      "scopeStatus": "VALIDATED_NOT_DUE_LATER_MVP",
+      "scopeStatus": "DUE_CURRENT_NOT_EARNED",
       "scenarioBinding": "Full later-spec scenario binding remains required before reuse for that selected slice",
       "origin": [
         "canonical-requirement",
         "approved-capability-plan",
         "diagnostic-raw-status-preserved"
       ],
-      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX"
+      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX",
+      "currentObligation": "Approved plan: cross-cutting slice-2 baseline (official names). No scenario-bound evidence; NOT-EARNED."
     },
     {
       "id": "NFR-28",
@@ -4262,19 +4267,20 @@
       "method": "local-verifiable",
       "phase": "MVP",
       "dueSlice": 2,
-      "category": "later_slices",
+      "category": "slice2_required",
       "rawStatus": "missing-artifact",
       "artifact": null,
       "reason": "Approved capability plan ownership",
       "proposalScope": "NOT_DUE_LATER_MVP",
-      "scopeStatus": "VALIDATED_NOT_DUE_LATER_MVP",
+      "scopeStatus": "DUE_CURRENT_NOT_EARNED",
       "scenarioBinding": "Full later-spec scenario binding remains required before reuse for that selected slice",
       "origin": [
         "canonical-requirement",
         "approved-capability-plan",
         "diagnostic-raw-status-preserved"
       ],
-      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX"
+      "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX",
+      "currentObligation": "Approved plan: cross-cutting slice-2 baseline (logical properties). No scenario-bound evidence; NOT-EARNED."
     },
     {
       "id": "NFR-32",
@@ -4666,16 +4672,36 @@
           "part": "S0 incomplete rendering (FR-86)",
           "method": "local-verifiable",
           "proposedDue": 2,
-          "status": "PROPOSED_BINDING_ONLY",
-          "evidenceBinding": "Not due for slice 1; retained executable evidence obligation for owning slice.",
+          "status": "ASSERTION_EVIDENCE_BOUND",
+          "evidenceBinding": "Inherited slice-1 part due with archived slice 2. Composition of executed assertions: the scenario's part 1 (slice 1) proves the loader returns 'incomplete' for this rejection; screenForContent maps every non-ok result, including 'incomplete', to S0 (app/page.tsx renders SetupScreen for kind 'setup'); the S0 screen renders. Unit-level rendering, not a per-rejection browser run.",
           "origin": [
             "ACTIVE_MODIFIED_BASELINE",
             "ACTIVE_DERIVED_NEGATIVE_CASE",
-            "EXPLICIT_SPLIT_DATA_VS_RENDERING"
+            "EXPLICIT_SPLIT_DATA_VS_RENDERING",
+            "INHERITED_DUE_ARCHIVED_SLICE_2"
           ],
-          "scopeStatus": "NOT_DUE_LATER_MVP",
-          "bindingValidation": "VALIDATED_AGAINST_PLAN_AND_ACTIVE_DELTA",
-          "executionEvidence": []
+          "scopeStatus": "DUE_CURRENT_INHERITED_ARCHIVED_SLICE_2",
+          "bindingValidation": "BOUND_PR4_REVIEW_AWAITING_INDEPENDENT_REVIEW",
+          "executionEvidence": [
+            {
+              "file": "lib/app-shell/content-state.test.ts",
+              "fileSha256": "261db95de2adf658896168c10e31a9cd67dbb8454e5a293e8ac23cbbb0c09674",
+              "testName": "content state boundary shows setup for missing and incomplete datasets",
+              "observedResult": "passed",
+              "assertionLocator": "shows setup for missing and incomplete datasets",
+              "execution": "execution.command",
+              "report": "docs/qa/phase-4/pd16-pr4-execution.md"
+            },
+            {
+              "file": "lib/app-shell/render.test.tsx",
+              "fileSha256": "eb785dd3fbf9f4174e51c7d4d1d08db33cd7db7e4bd6bda21266ee4020c13118",
+              "testName": "app-shell render contracts renders the localized setup and shell boundaries",
+              "observedResult": "passed",
+              "assertionLocator": "renders the localized setup and shell boundaries",
+              "execution": "execution.command",
+              "report": "docs/qa/phase-4/pd16-pr4-execution.md"
+            }
+          ]
         }
       ]
     },
@@ -4859,16 +4885,36 @@
           "part": "S0 incomplete rendering (FR-86)",
           "method": "local-verifiable",
           "proposedDue": 2,
-          "status": "PROPOSED_BINDING_ONLY",
-          "evidenceBinding": "Not due for slice 1; retained executable evidence obligation for owning slice.",
+          "status": "ASSERTION_EVIDENCE_BOUND",
+          "evidenceBinding": "Inherited slice-1 part due with archived slice 2. Composition of executed assertions: the scenario's part 1 (slice 1) proves the loader returns 'incomplete' for this rejection; screenForContent maps every non-ok result, including 'incomplete', to S0 (app/page.tsx renders SetupScreen for kind 'setup'); the S0 screen renders. Unit-level rendering, not a per-rejection browser run.",
           "origin": [
             "ACTIVE_MODIFIED_BASELINE",
             "ACTIVE_DERIVED_NEGATIVE_CASE",
-            "EXPLICIT_SPLIT_DATA_VS_RENDERING"
+            "EXPLICIT_SPLIT_DATA_VS_RENDERING",
+            "INHERITED_DUE_ARCHIVED_SLICE_2"
           ],
-          "scopeStatus": "NOT_DUE_LATER_MVP",
-          "bindingValidation": "VALIDATED_AGAINST_PLAN_AND_ACTIVE_DELTA",
-          "executionEvidence": []
+          "scopeStatus": "DUE_CURRENT_INHERITED_ARCHIVED_SLICE_2",
+          "bindingValidation": "BOUND_PR4_REVIEW_AWAITING_INDEPENDENT_REVIEW",
+          "executionEvidence": [
+            {
+              "file": "lib/app-shell/content-state.test.ts",
+              "fileSha256": "261db95de2adf658896168c10e31a9cd67dbb8454e5a293e8ac23cbbb0c09674",
+              "testName": "content state boundary shows setup for missing and incomplete datasets",
+              "observedResult": "passed",
+              "assertionLocator": "shows setup for missing and incomplete datasets",
+              "execution": "execution.command",
+              "report": "docs/qa/phase-4/pd16-pr4-execution.md"
+            },
+            {
+              "file": "lib/app-shell/render.test.tsx",
+              "fileSha256": "eb785dd3fbf9f4174e51c7d4d1d08db33cd7db7e4bd6bda21266ee4020c13118",
+              "testName": "app-shell render contracts renders the localized setup and shell boundaries",
+              "observedResult": "passed",
+              "assertionLocator": "renders the localized setup and shell boundaries",
+              "execution": "execution.command",
+              "report": "docs/qa/phase-4/pd16-pr4-execution.md"
+            }
+          ]
         }
       ]
     },
@@ -4989,16 +5035,36 @@
           "part": "S0 incomplete rendering (FR-86)",
           "method": "local-verifiable",
           "proposedDue": 2,
-          "status": "PROPOSED_BINDING_ONLY",
-          "evidenceBinding": "Not due for slice 1; retained executable evidence obligation for owning slice.",
+          "status": "ASSERTION_EVIDENCE_BOUND",
+          "evidenceBinding": "Inherited slice-1 part due with archived slice 2. Composition of executed assertions: the scenario's part 1 (slice 1) proves the loader returns 'incomplete' for this rejection; screenForContent maps every non-ok result, including 'incomplete', to S0 (app/page.tsx renders SetupScreen for kind 'setup'); the S0 screen renders. Unit-level rendering, not a per-rejection browser run.",
           "origin": [
             "ACTIVE_MODIFIED_BASELINE",
             "ACTIVE_DERIVED_NEGATIVE_CASE",
-            "EXPLICIT_SPLIT_DATA_VS_RENDERING"
+            "EXPLICIT_SPLIT_DATA_VS_RENDERING",
+            "INHERITED_DUE_ARCHIVED_SLICE_2"
           ],
-          "scopeStatus": "NOT_DUE_LATER_MVP",
-          "bindingValidation": "VALIDATED_AGAINST_PLAN_AND_ACTIVE_DELTA",
-          "executionEvidence": []
+          "scopeStatus": "DUE_CURRENT_INHERITED_ARCHIVED_SLICE_2",
+          "bindingValidation": "BOUND_PR4_REVIEW_AWAITING_INDEPENDENT_REVIEW",
+          "executionEvidence": [
+            {
+              "file": "lib/app-shell/content-state.test.ts",
+              "fileSha256": "261db95de2adf658896168c10e31a9cd67dbb8454e5a293e8ac23cbbb0c09674",
+              "testName": "content state boundary shows setup for missing and incomplete datasets",
+              "observedResult": "passed",
+              "assertionLocator": "shows setup for missing and incomplete datasets",
+              "execution": "execution.command",
+              "report": "docs/qa/phase-4/pd16-pr4-execution.md"
+            },
+            {
+              "file": "lib/app-shell/render.test.tsx",
+              "fileSha256": "eb785dd3fbf9f4174e51c7d4d1d08db33cd7db7e4bd6bda21266ee4020c13118",
+              "testName": "app-shell render contracts renders the localized setup and shell boundaries",
+              "observedResult": "passed",
+              "assertionLocator": "renders the localized setup and shell boundaries",
+              "execution": "execution.command",
+              "report": "docs/qa/phase-4/pd16-pr4-execution.md"
+            }
+          ]
         }
       ]
     },
@@ -5469,16 +5535,36 @@
           "part": "S0 incomplete rendering (FR-86)",
           "method": "local-verifiable",
           "proposedDue": 2,
-          "status": "PROPOSED_BINDING_ONLY",
-          "evidenceBinding": "Not due for slice 1; retained executable evidence obligation for owning slice.",
+          "status": "ASSERTION_EVIDENCE_BOUND",
+          "evidenceBinding": "Inherited slice-1 part due with archived slice 2. Composition of executed assertions: the scenario's part 1 (slice 1) proves the loader returns 'incomplete' for this rejection; screenForContent maps every non-ok result, including 'incomplete', to S0 (app/page.tsx renders SetupScreen for kind 'setup'); the S0 screen renders. Unit-level rendering, not a per-rejection browser run.",
           "origin": [
             "ACTIVE_MODIFIED_BASELINE",
             "ACTIVE_DERIVED_NEGATIVE_CASE",
-            "EXPLICIT_SPLIT_DATA_VS_RENDERING"
+            "EXPLICIT_SPLIT_DATA_VS_RENDERING",
+            "INHERITED_DUE_ARCHIVED_SLICE_2"
           ],
-          "scopeStatus": "NOT_DUE_LATER_MVP",
-          "bindingValidation": "VALIDATED_AGAINST_PLAN_AND_ACTIVE_DELTA",
-          "executionEvidence": []
+          "scopeStatus": "DUE_CURRENT_INHERITED_ARCHIVED_SLICE_2",
+          "bindingValidation": "BOUND_PR4_REVIEW_AWAITING_INDEPENDENT_REVIEW",
+          "executionEvidence": [
+            {
+              "file": "lib/app-shell/content-state.test.ts",
+              "fileSha256": "261db95de2adf658896168c10e31a9cd67dbb8454e5a293e8ac23cbbb0c09674",
+              "testName": "content state boundary shows setup for missing and incomplete datasets",
+              "observedResult": "passed",
+              "assertionLocator": "shows setup for missing and incomplete datasets",
+              "execution": "execution.command",
+              "report": "docs/qa/phase-4/pd16-pr4-execution.md"
+            },
+            {
+              "file": "lib/app-shell/render.test.tsx",
+              "fileSha256": "eb785dd3fbf9f4174e51c7d4d1d08db33cd7db7e4bd6bda21266ee4020c13118",
+              "testName": "app-shell render contracts renders the localized setup and shell boundaries",
+              "observedResult": "passed",
+              "assertionLocator": "renders the localized setup and shell boundaries",
+              "execution": "execution.command",
+              "report": "docs/qa/phase-4/pd16-pr4-execution.md"
+            }
+          ]
         }
       ]
     },
@@ -5523,16 +5609,36 @@
           "part": "S0 incomplete rendering (FR-86)",
           "method": "local-verifiable",
           "proposedDue": 2,
-          "status": "PROPOSED_BINDING_ONLY",
-          "evidenceBinding": "Not due for slice 1; retained executable evidence obligation for owning slice.",
+          "status": "ASSERTION_EVIDENCE_BOUND",
+          "evidenceBinding": "Inherited slice-1 part due with archived slice 2. Composition of executed assertions: the scenario's part 1 (slice 1) proves the loader returns 'incomplete' for this rejection; screenForContent maps every non-ok result, including 'incomplete', to S0 (app/page.tsx renders SetupScreen for kind 'setup'); the S0 screen renders. Unit-level rendering, not a per-rejection browser run.",
           "origin": [
             "ACTIVE_MODIFIED_BASELINE",
             "ACTIVE_DERIVED_NEGATIVE_CASE",
-            "EXPLICIT_SPLIT_DATA_VS_RENDERING"
+            "EXPLICIT_SPLIT_DATA_VS_RENDERING",
+            "INHERITED_DUE_ARCHIVED_SLICE_2"
           ],
-          "scopeStatus": "NOT_DUE_LATER_MVP",
-          "bindingValidation": "VALIDATED_AGAINST_PLAN_AND_ACTIVE_DELTA",
-          "executionEvidence": []
+          "scopeStatus": "DUE_CURRENT_INHERITED_ARCHIVED_SLICE_2",
+          "bindingValidation": "BOUND_PR4_REVIEW_AWAITING_INDEPENDENT_REVIEW",
+          "executionEvidence": [
+            {
+              "file": "lib/app-shell/content-state.test.ts",
+              "fileSha256": "261db95de2adf658896168c10e31a9cd67dbb8454e5a293e8ac23cbbb0c09674",
+              "testName": "content state boundary shows setup for missing and incomplete datasets",
+              "observedResult": "passed",
+              "assertionLocator": "shows setup for missing and incomplete datasets",
+              "execution": "execution.command",
+              "report": "docs/qa/phase-4/pd16-pr4-execution.md"
+            },
+            {
+              "file": "lib/app-shell/render.test.tsx",
+              "fileSha256": "eb785dd3fbf9f4174e51c7d4d1d08db33cd7db7e4bd6bda21266ee4020c13118",
+              "testName": "app-shell render contracts renders the localized setup and shell boundaries",
+              "observedResult": "passed",
+              "assertionLocator": "renders the localized setup and shell boundaries",
+              "execution": "execution.command",
+              "report": "docs/qa/phase-4/pd16-pr4-execution.md"
+            }
+          ]
         }
       ]
     },
@@ -7072,15 +7178,15 @@
           "manualEvidence": [
             {
               "path": "docs/qa/phase-4/pd16-current-evidence.md",
-              "sha256": "664e9f6e2538abd703edf651c39efff8b62eb9a1c73f007ddd339021cff154bb"
+              "sha256": "867576883fd73960d96fa4bbcb0181fd1e55181665f299f384c1d367475f88d9"
             },
             {
               "path": "docs/qa/phase-4/pd16-current-evidence.json",
-              "sha256": "2eedc054bffe6ece31cc3248ca70a7741f415bee00ffad8f0120acd059947820"
+              "sha256": "d7cfacc57d392107e16488c9797ee9209a64e38a354e7b01865a18b41ce41836"
             },
             {
               "path": "docs/qa/phase-4/pd16-current-evidence.txt",
-              "sha256": "7beb19e10ac601fe95aa3a7daf2e8a3038df008f7e77bcae6dcc71d1886368c2"
+              "sha256": "e11beecf559f153fd5396185bfd2aded4f27a93a2ba84c186bc66ab613f52c83"
             }
           ]
         },
@@ -7089,16 +7195,45 @@
           "part": "S0 complete/incomplete switch; does not satisfy full S1 heading",
           "method": "local-verifiable",
           "proposedDue": 2,
-          "status": "PROPOSED_BINDING_ONLY",
-          "evidenceBinding": "Not due for slice 1; retained executable evidence obligation for owning slice.",
+          "status": "ASSERTION_EVIDENCE_BOUND",
+          "evidenceBinding": "Inherited slice-1 part due with archived slice 2: executed browser switch in both directions (absent content shows S0; content added after the build shows S1/S2 on reload; the valid fixture shows the shell). The real-S1 endpoint stays the separate slice-4 part.",
           "origin": [
             "ACTIVE_MODIFIED_BASELINE",
             "ACTIVE_NORMATIVE_SCENARIO",
-            "EXPLICIT_SPLIT_DATA_VS_RENDERING"
+            "EXPLICIT_SPLIT_DATA_VS_RENDERING",
+            "INHERITED_DUE_ARCHIVED_SLICE_2"
           ],
-          "scopeStatus": "NOT_DUE_LATER_MVP",
-          "bindingValidation": "VALIDATED_AGAINST_PLAN_AND_ACTIVE_DELTA",
-          "executionEvidence": []
+          "scopeStatus": "DUE_CURRENT_INHERITED_ARCHIVED_SLICE_2",
+          "bindingValidation": "BOUND_PR4_REVIEW_AWAITING_INDEPENDENT_REVIEW",
+          "executionEvidence": [
+            {
+              "file": "e2e/setup.spec.ts",
+              "fileSha256": "9e91596a73e5b000bda76141cb3f1d5ba3a1aa4b1834c2b28212960d6b6fe57d",
+              "testName": "shows the safe setup screen when generated content is missing",
+              "observedResult": "passed",
+              "assertionLocator": "shows the safe setup screen when generated content is missing",
+              "execution": "executions.e2eSetup",
+              "report": "test-results-setup/.last-run.json"
+            },
+            {
+              "file": "e2e/page-recovery.setup.spec.ts",
+              "fileSha256": "1b5a9fdb7b8d449efde8e448154dd604ffa35efdacaac7e28f0124315a71e6e8",
+              "testName": "4846092665: after content is added to a built app, Neu laden shows S1/S2 instead of S0",
+              "observedResult": "passed",
+              "assertionLocator": "4846092665: after content is added to a built app, Neu laden shows S1/S2 instead of S0",
+              "execution": "executions.e2eSetup",
+              "report": "test-results-setup/.last-run.json"
+            },
+            {
+              "file": "e2e/app-shell.spec.ts",
+              "fileSha256": "e3478bbfa56a98f26cb2dbbb1d0757a6855e14c9181be199ba1cd6a15a1d7398",
+              "testName": "renders the four destinations and responsive navigation",
+              "observedResult": "passed",
+              "assertionLocator": "renders the four destinations and responsive navigation",
+              "execution": "executions.e2e",
+              "report": "test-results/.last-run.json"
+            }
+          ]
         },
         {
           "key": "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::README documents the content setup::README setup steps reach a working app (manual, local only)::3",
@@ -8135,15 +8270,15 @@
           "manualEvidence": [
             {
               "path": "docs/qa/phase-4/pd16-current-evidence.md",
-              "sha256": "664e9f6e2538abd703edf651c39efff8b62eb9a1c73f007ddd339021cff154bb"
+              "sha256": "867576883fd73960d96fa4bbcb0181fd1e55181665f299f384c1d367475f88d9"
             },
             {
               "path": "docs/qa/phase-4/pd16-current-evidence.json",
-              "sha256": "2eedc054bffe6ece31cc3248ca70a7741f415bee00ffad8f0120acd059947820"
+              "sha256": "d7cfacc57d392107e16488c9797ee9209a64e38a354e7b01865a18b41ce41836"
             },
             {
               "path": "docs/qa/phase-4/pd16-current-evidence.txt",
-              "sha256": "7beb19e10ac601fe95aa3a7daf2e8a3038df008f7e77bcae6dcc71d1886368c2"
+              "sha256": "e11beecf559f153fd5396185bfd2aded4f27a93a2ba84c186bc66ab613f52c83"
             }
           ]
         },
@@ -8152,17 +8287,28 @@
           "part": "build and e2e CONTENT_DIR fixture wiring (CF-07)",
           "method": "local-verifiable",
           "proposedDue": 2,
-          "status": "PROPOSED_BINDING_ONLY",
-          "evidenceBinding": "Not due for slice 1; retained executable evidence obligation for owning slice.",
+          "status": "ASSERTION_EVIDENCE_BOUND",
+          "evidenceBinding": "Inherited slice-1 part due with archived slice 2 (CF-07): the main Playwright suite builds and serves the app through playwright.config.ts webServer with CONTENT_DIR=content/fixture and its shell assertions pass; re-executed source-free (no PDFs, no content/generated, no content/local) in a clean checkout, see docs/qa/phase-4/pd16-current-evidence.json fixtureBattery.",
           "origin": [
             "ACTIVE_MODIFIED_BASELINE",
             "ACTIVE_NORMATIVE_SCENARIO",
             "EXPLICIT_SPLIT_DATA_VS_RENDERING",
-            "OWNER_APPROVED_CF07_DEFERRAL_S1_16"
+            "OWNER_APPROVED_CF07_DEFERRAL_S1_16",
+            "INHERITED_DUE_ARCHIVED_SLICE_2"
           ],
-          "scopeStatus": "NOT_DUE_LATER_MVP",
-          "bindingValidation": "VALIDATED_AGAINST_PLAN_AND_ACTIVE_DELTA",
-          "executionEvidence": []
+          "scopeStatus": "DUE_CURRENT_INHERITED_ARCHIVED_SLICE_2",
+          "bindingValidation": "BOUND_PR4_REVIEW_AWAITING_INDEPENDENT_REVIEW",
+          "executionEvidence": [
+            {
+              "file": "e2e/app-shell.spec.ts",
+              "fileSha256": "e3478bbfa56a98f26cb2dbbb1d0757a6855e14c9181be199ba1cd6a15a1d7398",
+              "testName": "renders the four destinations and responsive navigation",
+              "observedResult": "passed",
+              "assertionLocator": "renders the four destinations and responsive navigation",
+              "execution": "executions.e2e",
+              "report": "test-results/.last-run.json"
+            }
+          ]
         }
       ]
     },
@@ -9520,7 +9666,7 @@
           "method": "local-verifiable",
           "proposedDue": 2,
           "status": "ASSERTION_EVIDENCE_BOUND",
-          "evidenceBinding": "Exact executed slice-2 browser assertion mapped to the archived delta scenario.",
+          "evidenceBinding": "Exact executed slice-2 browser assertion mapped to the archived delta scenario; bound to the Playwright suite that runs it and to that suite's report.",
           "origin": [
             "ARCHIVED_SLICE_2_DELTA",
             "EXECUTED_BROWSER_EVIDENCE"
@@ -9534,7 +9680,7 @@
               "testName": "renders the four destinations and responsive navigation",
               "observedResult": "passed",
               "assertionLocator": "renders the four destinations and responsive navigation",
-              "execution": "execution.command",
+              "execution": "executions.e2e",
               "report": "test-results/.last-run.json"
             }
           ]
@@ -9554,7 +9700,7 @@
           "method": "local-verifiable",
           "proposedDue": 2,
           "status": "ASSERTION_EVIDENCE_BOUND",
-          "evidenceBinding": "Exact executed slice-2 browser assertion mapped to the archived delta scenario.",
+          "evidenceBinding": "Exact executed slice-2 browser assertion mapped to the archived delta scenario; bound to the Playwright suite that runs it and to that suite's report.",
           "origin": [
             "ARCHIVED_SLICE_2_DELTA",
             "EXECUTED_BROWSER_EVIDENCE"
@@ -9568,7 +9714,7 @@
               "testName": "renders the four destinations and responsive navigation",
               "observedResult": "passed",
               "assertionLocator": "renders the four destinations and responsive navigation",
-              "execution": "execution.command",
+              "execution": "executions.e2e",
               "report": "test-results/.last-run.json"
             }
           ]
@@ -9588,7 +9734,7 @@
           "method": "local-verifiable",
           "proposedDue": 2,
           "status": "ASSERTION_EVIDENCE_BOUND",
-          "evidenceBinding": "Exact executed slice-2 browser assertion mapped to the archived delta scenario.",
+          "evidenceBinding": "Exact executed slice-2 browser assertion mapped to the archived delta scenario; bound to the Playwright suite that runs it and to that suite's report.",
           "origin": [
             "ARCHIVED_SLICE_2_DELTA",
             "EXECUTED_BROWSER_EVIDENCE"
@@ -9602,7 +9748,7 @@
               "testName": "switches language without changing the URL or translating exam content",
               "observedResult": "passed",
               "assertionLocator": "switches language without changing the URL or translating exam content",
-              "execution": "execution.command",
+              "execution": "executions.e2e",
               "report": "test-results/.last-run.json"
             }
           ]
@@ -9622,7 +9768,7 @@
           "method": "local-verifiable",
           "proposedDue": 2,
           "status": "ASSERTION_EVIDENCE_BOUND",
-          "evidenceBinding": "Exact executed slice-2 browser assertion mapped to the archived delta scenario.",
+          "evidenceBinding": "Exact executed slice-2 browser assertion mapped to the archived delta scenario; bound to the Playwright suite that runs it and to that suite's report.",
           "origin": [
             "ARCHIVED_SLICE_2_DELTA",
             "EXECUTED_BROWSER_EVIDENCE"
@@ -9636,8 +9782,8 @@
               "testName": "shows the safe setup screen when generated content is missing",
               "observedResult": "passed",
               "assertionLocator": "shows the safe setup screen when generated content is missing",
-              "execution": "execution.command",
-              "report": "test-results/.last-run.json"
+              "execution": "executions.e2eSetup",
+              "report": "test-results-setup/.last-run.json"
             }
           ]
         }
@@ -9656,7 +9802,7 @@
           "method": "local-verifiable",
           "proposedDue": 2,
           "status": "ASSERTION_EVIDENCE_BOUND",
-          "evidenceBinding": "Exact executed slice-2 browser assertion mapped to the archived delta scenario.",
+          "evidenceBinding": "Exact executed slice-2 browser assertion mapped to the archived delta scenario; bound to the Playwright suite that runs it and to that suite's report.",
           "origin": [
             "ARCHIVED_SLICE_2_DELTA",
             "EXECUTED_BROWSER_EVIDENCE"
@@ -9670,7 +9816,7 @@
               "testName": "renders the four destinations and responsive navigation",
               "observedResult": "passed",
               "assertionLocator": "renders the four destinations and responsive navigation",
-              "execution": "execution.command",
+              "execution": "executions.e2e",
               "report": "test-results/.last-run.json"
             }
           ]
@@ -9736,16 +9882,21 @@
       "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::General question set::Generated dataset contains 300 general questions::1",
       "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::General question set::Content is read from the dataset, not from source code::1",
       "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::General question set::A general question with the wrong option count is rejected (derived)::1",
+      "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::General question set::A general question with the wrong option count is rejected (derived)::2",
       "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Bundesland question set::Fixture contains 16 times 10 Bundesland questions::1",
       "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Bundesland question set::Bundesland catalogue numbers are per Land::1",
       "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Bundesland question set::A Bundesland with a missing question is rejected (derived)::1",
+      "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Bundesland question set::A Bundesland with a missing question is rejected (derived)::2",
       "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Exactly one correct answer per question::Every question has one correct option::1",
       "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Exactly one correct answer per question::Missing or ambiguous answer-key entry is rejected (derived)::1",
+      "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Exactly one correct answer per question::Missing or ambiguous answer-key entry is rejected (derived)::2",
       "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Exactly one correct answer per question::Key provenance and use are specified elsewhere::1",
       "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Image questions with text alternatives::Dataset has image questions with descriptions::1",
       "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Image questions with text alternatives::Picture options use the same answer key::1",
       "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Image questions with text alternatives::Image question with missing description is rejected (derived)::1",
+      "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Image questions with text alternatives::Image question with missing description is rejected (derived)::2",
       "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Image questions with text alternatives::Picture-option question with a missing option image is rejected (derived)::1",
+      "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Image questions with text alternatives::Picture-option question with a missing option image is rejected (derived)::2",
       "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Image questions with text alternatives::Image file name outside the naming rule is rejected without a file probe (derived)::1",
       "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Topic assignment of general questions::Classification is a documented local step::1",
       "openspec/changes/add-content-foundation/specs/question-catalogue/spec.md::Topic assignment of general questions::Every general question maps to exactly one topic::1",
@@ -9776,6 +9927,7 @@
       "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Hand resolutions for unmatched answers::Hand-resolution file is git-ignored::1",
       "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::README documents the content setup::README contains every setup item::1",
       "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::README documents the content setup::README setup steps reach a working app (manual, local only)::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::README documents the content setup::README setup steps reach a working app (manual, local only)::2",
       "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::Staged source PDF blocks the commit::1",
       "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::Staged generated content blocks the commit::1",
       "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Commit guard against third-party content::Force-added hand-resolution file blocks the commit::1",
@@ -9800,6 +9952,7 @@
       "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Committed synthetic fixture for CI and tests::Fixture images are project-owned synthetic files (local only; CI uses the synthetic fixture, FR-88)::1",
       "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Committed synthetic fixture for CI and tests::Fixture shares no text with the generated dataset (local only; CI uses the synthetic fixture, FR-88)::1",
       "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Committed synthetic fixture for CI and tests::CI runs without source PDFs::1",
+      "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Committed synthetic fixture for CI and tests::CI runs without source PDFs::2",
       "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Automated dataset check::Local check passes on a complete dataset (local only; CI uses the synthetic fixture, FR-88)::1",
       "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Automated dataset check::Check fails on a broken picture-option question::1",
       "openspec/changes/add-content-foundation/specs/content-ingestion/spec.md::Automated dataset check::Check fails on a broken dataset::1",
@@ -9830,24 +9983,33 @@
     ]
   },
   "execution": {
-    "command": "CONTENT_LOCAL=1 npx vitest run lib/content tests/content --reporter=json --outputFile=/tmp/pd16-binding-vitest.json",
-    "startedAt": "2026-12-02T16:59:36.481000+00:00",
+    "command": "CONTENT_LOCAL=1 npx vitest run lib/content tests/content lib/app-shell --reporter=json --outputFile=node_modules/.cache/pd16-rerun-vitest.json",
+    "head": "cbda7f914f3985272610492d2cbdc0a48d5633f9",
+    "startedAt": "2026-12-08T20:13:42.295Z",
     "exitCode": 0,
-    "passed": 455,
+    "passed": 537,
     "failed": 0,
     "pending": 1,
-    "rawReportSha256": "6ab1b99326332aa9c5c9ec086d19d274177f6c6ae5f9052ec51fe8a0ebf8ade5",
-    "persistentEvidence": "docs/qa/phase-4/pd16-binding-validation.md",
+    "rawReportSha256": "1e042d9e4841712bd99155ed4b55c73777186daf256429d058937ada25e3da4e",
+    "persistentEvidence": "docs/qa/phase-4/pd16-pr4-execution.md",
     "priorCommittedRun": "docs/qa/phase-4/slice-1-milestone-validation.txt",
-    "note": "Exact assertion results below are extracted from fresh Vitest JSON. The one inactive-placeholder skip is not acceptance evidence."
+    "supersedes": {
+      "command": "CONTENT_LOCAL=1 npx vitest run lib/content tests/content --reporter=json --outputFile=/tmp/pd16-binding-vitest.json",
+      "startedAt": "2026-12-02T16:59:36.481000+00:00",
+      "passed": 455,
+      "persistentEvidence": "docs/qa/phase-4/pd16-binding-validation.md",
+      "reason": "Execution roots changed after that run (.gitignore in 1574a5a, lib/content/ingest/messages.test.ts in e1b4ddc); its result is not evidence for the current bytes."
+    },
+    "note": "Exact assertion results are extracted from the fresh Vitest JSON of this re-execution. The inactive-placeholder skip is not acceptance evidence."
   },
   "blockingIssues": [],
   "summary": {
     "pairs": 215,
     "pairCategories": {
       "slice1_required": 16,
-      "later_slices": 141,
-      "future_milestone": 58
+      "later_slices": 106,
+      "future_milestone": 58,
+      "slice2_required": 35
     },
     "activeScenarios": 111,
     "parts": 125,
@@ -9862,12 +10024,21 @@
       "Future": 1
     },
     "duePartStatuses": {
-      "ASSERTION_EVIDENCE_BOUND": 93,
+      "ASSERTION_EVIDENCE_BOUND": 100,
       "MANUAL_EXECUTION_EVIDENCE_BOUND": 2
     },
     "currentExecutionGaps": 0,
     "remainingSourceConflicts": 0,
-    "currentRequiredPairs": 45
+    "currentRequiredPairs": 51,
+    "currentParts": 102,
+    "currentNotEarnedPairs": [
+      "NFR-7|e2e",
+      "NFR-7|local-verifiable",
+      "NFR-26|eval",
+      "NFR-26|local-verifiable",
+      "NFR-27|local-verifiable",
+      "NFR-31|local-verifiable"
+    ]
   },
   "validationAssertions": {
     "215PairsExactlyEqualLiveTrace": true,
@@ -9890,15 +10061,15 @@
       "evidence": [
         {
           "path": "docs/qa/phase-4/pd16-current-evidence.md",
-          "sha256": "664e9f6e2538abd703edf651c39efff8b62eb9a1c73f007ddd339021cff154bb"
+          "sha256": "867576883fd73960d96fa4bbcb0181fd1e55181665f299f384c1d367475f88d9"
         },
         {
           "path": "docs/qa/phase-4/pd16-current-evidence.json",
-          "sha256": "2eedc054bffe6ece31cc3248ca70a7741f415bee00ffad8f0120acd059947820"
+          "sha256": "d7cfacc57d392107e16488c9797ee9209a64e38a354e7b01865a18b41ce41836"
         },
         {
           "path": "docs/qa/phase-4/pd16-current-evidence.txt",
-          "sha256": "7beb19e10ac601fe95aa3a7daf2e8a3038df008f7e77bcae6dcc71d1886368c2"
+          "sha256": "e11beecf559f153fd5396185bfd2aded4f27a93a2ba84c186bc66ab613f52c83"
         }
       ]
     },
@@ -9913,15 +10084,15 @@
       "evidence": [
         {
           "path": "docs/qa/phase-4/pd16-current-evidence.md",
-          "sha256": "664e9f6e2538abd703edf651c39efff8b62eb9a1c73f007ddd339021cff154bb"
+          "sha256": "867576883fd73960d96fa4bbcb0181fd1e55181665f299f384c1d367475f88d9"
         },
         {
           "path": "docs/qa/phase-4/pd16-current-evidence.json",
-          "sha256": "2eedc054bffe6ece31cc3248ca70a7741f415bee00ffad8f0120acd059947820"
+          "sha256": "d7cfacc57d392107e16488c9797ee9209a64e38a354e7b01865a18b41ce41836"
         },
         {
           "path": "docs/qa/phase-4/pd16-current-evidence.txt",
-          "sha256": "7beb19e10ac601fe95aa3a7daf2e8a3038df008f7e77bcae6dcc71d1886368c2"
+          "sha256": "e11beecf559f153fd5396185bfd2aded4f27a93a2ba84c186bc66ab613f52c83"
         }
       ]
     },
@@ -9942,6 +10113,15 @@
       "status": "REVIEWED_TWO_ARCHIVE_UNION",
       "reviewedAt": "2026-12-05T00:00:00+01:00",
       "note": "Slice 1 and slice 2 archive/spec mappings and five executed slice-2 delta scenarios are explicit; NFR-7 remains unearned because no practice flow exists."
+    },
+    {
+      "id": "PD16-PR4-REVIEW",
+      "kind": "review-findings",
+      "status": "BOUND_AWAITING_INDEPENDENT_REVIEW",
+      "reviewedAt": "2026-12-08T20:17:33.433Z",
+      "approval": "docs/qa/improvements/PD-16/owner-approval-pr4-review.md",
+      "note": "Browser assertions bound to named Playwright executions and their own suite reports; setup scenario binds test-results-setup/.last-run.json; 7 inherited proposedDue-2 parts selected and bound to re-executed assertions; dueSlice-2 pairs NFR-7, NFR-26, NFR-27, NFR-31 are current obligations and stay NOT-EARNED; assertion and manual evidence re-executed at the declared HEAD.",
+      "executedHead": "cbda7f914f3985272610492d2cbdc0a48d5633f9"
     }
   ],
   "sourceAmendmentHistory": [
@@ -9960,5 +10140,21 @@
     "scenarios[].sourceSha256": "SHA-256 of UTF-8 exact raw scenario section including heading, body and trailing newlines; section runs from its #### Scenario heading through immediately before next #### Scenario or end of its parsed requirement section. Same regex/parser as build-proposed-bindings.mjs; not whole source-file hash.",
     "executionEvidence[].fileSha256": "SHA-256 of exact whole test-file bytes.",
     "manualEvidence[].sha256": "SHA-256 of exact whole retained evidence-file bytes."
+  },
+  "executions": {
+    "e2e": {
+      "command": "npm run test:e2e",
+      "runner": "playwright",
+      "config": "playwright.config.ts",
+      "report": "test-results/.last-run.json",
+      "note": "Main Playwright suite (testIgnore setup specs) against the synthetic fixture build (webServer CONTENT_DIR=content/fixture). The report is produced by the run under audit and must be fresh and passed."
+    },
+    "e2eSetup": {
+      "command": "npm run test:e2e:setup",
+      "runner": "playwright",
+      "config": "playwright.setup.config.ts",
+      "report": "test-results-setup/.last-run.json",
+      "note": "S0 Playwright suite (testMatch setup specs) against a build with absent content; separate outputDir. The report is produced by the run under audit and must be fresh and passed."
+    }
   }
 }

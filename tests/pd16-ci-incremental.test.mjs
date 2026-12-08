@@ -28,7 +28,13 @@ test("PD-16 full acceptance remains a push-to-main release check", () => {
   assert.match(ci, /Final release acceptance[\s\S]*?github\.event_name\s*!=\s*'pull_request'/);
 });
 
-test("PD-16 archived slice consumer passes without making later evidence pass", () => {
+// Deliberate change (PR #4 review 4846092720 + 4846092966, owner approval
+// docs/qa/improvements/PD-16/owner-approval-pr4-review.md): the archived-slice
+// consumer now owes every dueSlice-2 obligation. NFR-7 (schedule decision
+// pending) and NFR-26/27/31 (no scenario-bound evidence) are NOT-EARNED, so the
+// consumer must fail on exactly those obligations. Reads this checkout's local
+// Playwright output, as before.
+test("PD-16 archived slice consumer fails only on the unearned dueSlice-2 obligations", () => {
   const result = spawnSync(process.execPath, [
     "scripts/check-acceptance-methods.mjs",
     "--mode=artifact",
@@ -36,7 +42,11 @@ test("PD-16 archived slice consumer passes without making later evidence pass", 
     "add-content-foundation",
     "--incremental",
   ], { cwd: root, encoding: "utf8" });
-  assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
-  assert.match(result.stdout, /95 current scenario part\(s\); 30 later part\(s\)/);
-  assert.match(result.stdout, /Result: PASS/);
+  const output = `${result.stdout}\n${result.stderr}`;
+  assert.notEqual(result.status, 0, output);
+  assert.match(result.stdout, /102 current scenario part\(s\); 23 later part\(s\)/);
+  assert.match(result.stdout, /Result: NOT-EARNED/);
+  const problems = result.stderr.split("\n").filter((line) => /^(?:FAIL|NOT-EARNED) \[slice-evidence\]/.test(line));
+  assert.ok(problems.some((line) => / Due obligation NFR-7 /.test(line)), output);
+  assert.deepEqual(problems.filter((line) => !/\] Due obligation (?:NFR-7|NFR-26|NFR-27|NFR-31) [a-z-]+ \(approved dueSlice 2\) lacks scenario proof/.test(line)), [], output);
 });

@@ -170,13 +170,29 @@ const restoreReviewedArchives = f => {
   }
 };
 const PASSED_RUN = '{\n  "status": "passed",\n  "failedTests": []\n}\n';
-test('incremental scope verifies both reviewed archived slices', () => fixture(f => {
+// Deliberate change (PR #4 review 4846092720 + 4846092966, owner approval
+// docs/qa/improvements/PD-16/owner-approval-pr4-review.md): the incremental
+// union now owes every part and pair whose approved due slice is an archived
+// slice. That adds the 7 inherited proposedDue-2 parts (95 -> 102 current,
+// 30 -> 23 later) and the dueSlice-2 pairs the old union reported not-due.
+// NFR-7 (schedule decision pending: docs/qa/phase-4/nfr7-schedule-amendment-proposal.md)
+// and NFR-26, NFR-27, NFR-31 (cross-cutting slice-2 NFRs in the approved
+// plan, no scenario-bound evidence) are NOT-EARNED, so this audit must now
+// FAIL on exactly those obligations — and on nothing else.
+const UNEARNED_SLICE2 = /^Due obligation (?:NFR-7|NFR-26|NFR-27|NFR-31) [a-z-]+ \(approved dueSlice 2\) lacks scenario proof/;
+test('incremental scope verifies both reviewed archived slices and fails only on the unearned dueSlice-2 obligations', () => fixture(f => {
   restoreReviewedArchives(f);
   f.put('test-results/.last-run.json', PASSED_RUN);
   f.put('test-results-setup/.last-run.json', PASSED_RUN);
   const r = f.invoke([...scopedArgs, '--incremental']);
-  assert.equal(r.status, 0, r.output);
-  assert.match(r.output, /95 current scenario part\(s\); 30 later part\(s\)/);
+  assert.notEqual(r.status, 0, r.output);
+  assert.match(r.output, /102 current scenario part\(s\); 23 later part\(s\)/);
+  const m = r.json();
+  assert.equal(m.result, 'NOT-EARNED', r.output);
+  assert.ok(m.problems.some(p => /^Due obligation NFR-7 /.test(p)), r.output);
+  assert.deepEqual(m.problems.filter(p => !UNEARNED_SLICE2.test(p)), [], r.output);
+  assert.equal(m.scenarioParts.length, 125);
+  assert.equal(m.scenarioParts.filter(p => p.dueCurrent && p.status === 'not-earned').length, 0, r.output);
 }));
 test('CONTROL incremental scope rejects explicit failing browser report data (4846092992)', () => fixture(f => {
   restoreReviewedArchives(f);
