@@ -146,4 +146,19 @@ export function verifySlice2Layout(screen: Screen) {
       });
     }
   }
+  if (screen === "setup") {
+    test("S0 Russian text reflows with a wider fallback heading font at 320 px", async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 640 });
+      await open(page, "setup", "ru");
+      await page.locator("#setup-title").evaluate(heading => {
+        heading.style.fontFamily = "monospace";
+        heading.style.fontSize = "38px";
+        // Simulate a platform without a Russian hyphenation dictionary.
+        heading.style.setProperty("hyphens", "none");
+        heading.style.setProperty("-webkit-hyphens", "none");
+      });
+      await page.evaluate(() => document.fonts.ready.then(() => undefined));
+      await exercise(page, "ru", true);
+    });
+  }
 }
