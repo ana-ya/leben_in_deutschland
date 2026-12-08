@@ -111,4 +111,5 @@ jobs:
             trace/trace.json
             coverage/coverage-summary.json
             playwright-report/
+            playwright-report-setup/
           if-no-files-found: ignore
