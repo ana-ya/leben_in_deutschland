@@ -1,0 +1,16 @@
+{
+  "id": "COR-6",
+  "ts": "2026-12-08T19:15:34.235Z",
+  "utterance": "Claim corrected (PR #4 review, CodeRabbit): slice 2 task 2.1 and the archive claim the Klar primitives were ported from the approved reference, but Button and the language Dialog were app-local versions (no size/loading/icon props, native disabled instead of aria-disabled, no focus trap, keyboard draft selection missing), contrary to docs/design-system.md port rules and KP-1/KP-3/KP-7. RED evidence: docs/qa/phase-4/pr4-review-r1/red-evidence.txt.",
+  "contradictedClaim": "openspec/changes/archive/2026-12-03-add-app-shell/tasks.md:11",
+  "mappedReqIds": [
+    "FR-14",
+    "NFR-19"
+  ],
+  "gateThatShouldHaveCaught": null,
+  "failureMode": "wrong-claim",
+  "failureModeSource": "explicit",
+  "source": "human",
+  "autoKey": null,
+  "disposition": null
+}
