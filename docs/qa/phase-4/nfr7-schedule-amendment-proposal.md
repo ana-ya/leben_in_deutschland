@@ -12,7 +12,8 @@ the NFR-20/NFR-30 split, and publishing the reviewed commits to PR #4.
   after "Antwort prüfen" and the move to the next question after "Weiter", each within 1 s.
 - Those interactions are delivered by slice 5 (`add-practice-session`, plan § 4.5). Slice 2 has no practice
   route, so the measurement cannot run there without building slice 5 scope.
-  `docs/qa/phase-4/slice-2-performance-evidence.md` records NFR-7 as NOT-EARNED, and no deferral exists.
+  `docs/qa/phase-4/slice-2-performance-evidence.md` recorded the missing measurement before the schedule
+  amendment.
 - Before the amendment, both NFR-7 method pairs had `dueSlice: 2` and the corrected
   incremental checker reported them as missing. Both pairs now follow the practice slice.
 
