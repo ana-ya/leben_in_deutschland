@@ -1,0 +1,17 @@
+{
+  "id": "COR-7",
+  "ts": "2026-12-08T19:29:47.977Z",
+  "utterance": "Claim corrected (PR #4 review r1, fresh vision-judge 2026-12-08): docs/qa/vision-report.json recorded met verdicts for NFR-16/NFR-20/NFR-30 on the slice 2 375 px shell screenshots, but the same byte-identical images show the TabBar label 'Einstellungen' clipped at the right edge (German, the shortest locale); the 1440 px frames cannot evidence NFR-20 (320 px / 200% zoom) or NFR-30 (long Russian strings).",
+  "contradictedClaim": "docs/qa/vision-report.json:6",
+  "mappedReqIds": [
+    "NFR-16",
+    "NFR-20",
+    "NFR-30"
+  ],
+  "gateThatShouldHaveCaught": "G4",
+  "failureMode": "check-too-weak",
+  "failureModeSource": "explicit",
+  "source": "human",
+  "autoKey": null,
+  "disposition": null
+}
