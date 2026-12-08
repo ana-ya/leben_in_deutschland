@@ -330,6 +330,12 @@
       "planned": true,
       "tests": [
         "lib/app-shell/Button.test.tsx",
+        "lib/app-shell/LanguageDialog.test.tsx",
+        "lib/app-shell/LanguageDialog.test.tsx",
+        "lib/app-shell/LanguageDialog.test.tsx",
+        "lib/app-shell/LanguageDialog.test.tsx",
+        "lib/app-shell/LanguageDialog.test.tsx",
+        "lib/app-shell/LanguageDialog.test.tsx",
         "lib/app-shell/SetupScreen.hydration.test.tsx",
         "lib/app-shell/Shell.focus.test.tsx",
         "lib/app-shell/locale.test.ts",
@@ -789,6 +795,8 @@
       "tests": [
         "lib/content/ingest/match.r1.test.ts",
         "lib/content/ingest/match.test.ts",
+        "lib/content/ingest/messages.test.ts",
+        "lib/content/ingest/messages.test.ts",
         "lib/content/ingest/parse-answers.r1.test.ts",
         "lib/content/ingest/parse-answers.test.ts",
         "lib/content/ingest/parse-catalogue.r1.test.ts",
@@ -805,6 +813,8 @@
       ],
       "planned": true,
       "tests": [
+        "lib/content/ingest/messages.test.ts",
+        "lib/content/ingest/messages.test.ts",
         "lib/content/ingest/sources.r1.test.ts",
         "lib/content/ingest/sources.test.ts",
         "tests/content/ingest.int.test.ts",
@@ -886,6 +896,8 @@
       "planned": true,
       "tests": [
         "lib/content/ingest/match.r1.test.ts",
+        "lib/content/ingest/messages.test.ts",
+        "lib/content/ingest/messages.test.ts",
         "lib/content/ingest/resolutions.r1.test.ts",
         "lib/content/ingest/resolutions.test.ts",
         "tests/content/guard.test.ts",
