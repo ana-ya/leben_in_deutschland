@@ -3,6 +3,7 @@ import { spawn, type ChildProcess } from "node:child_process";
 import { cpSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { findQuestion, readFixture, writeJson, type FixtureData } from "../tests/helpers/content-fixture.ts";
 
 // Runs under playwright.setup.config.ts (S0 build: CONTENT_DIR=__slice2_missing_content__).
 //
@@ -32,9 +33,8 @@ async function waitForServer(url: string, child: ChildProcess, timeoutMs = 60_00
   throw new Error(`server at ${url} did not start within ${timeoutMs} ms`);
 }
 
-test("4846092665: after content is added to a built app, Neu laden shows S1/S2 instead of S0", async ({ page }, testInfo) => {
-  test.setTimeout(120_000);
-  const port = 3200 + testInfo.parallelIndex + (testInfo.project.name === "webkit" ? 50 : 0);
+async function withContentServer(worker: number, run: (base: string, contentDir: string) => Promise<void>) {
+  const port = 3200 + worker;
   const base = `http://localhost:${port}`;
   const tmp = mkdtempSync(join(tmpdir(), "lid-s0-recovery-"));
   const contentDir = join(tmp, "content");
@@ -45,6 +45,16 @@ test("4846092665: after content is added to a built app, Neu laden shows S1/S2 i
   });
   try {
     await waitForServer(base, server);
+    await run(base, contentDir);
+  } finally {
+    server.kill("SIGTERM");
+    rmSync(tmp, { recursive: true, force: true });
+  }
+}
+
+test("4846092665: after content is added to a built app, Neu laden shows S1/S2 instead of S0", async ({ page }, testInfo) => {
+  test.setTimeout(120_000);
+  await withContentServer(testInfo.parallelIndex, async (base, contentDir) => {
     await page.goto(base);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Inhalte fehlen");
 
@@ -54,11 +64,36 @@ test("4846092665: after content is added to a built app, Neu laden shows S1/S2 i
     const h1 = page.getByRole("heading", { level: 1 });
     await expect(h1).not.toHaveText("Inhalte fehlen");
     await expect(h1).toHaveText(/^(Willkommen|Start)$/);
-  } finally {
-    server.kill("SIGTERM");
-    rmSync(tmp, { recursive: true, force: true });
-  }
+  });
 });
+
+const incompleteCases: [string, (fixture: FixtureData) => void][] = [
+  ["wrong option count", fixture => { findQuestion(fixture.questions, "G-007").options.pop(); }],
+  ["missing Bundesland question", fixture => { fixture.questions = fixture.questions.filter(q => q.id !== "HE-07"); }],
+  ["missing answer-key entry", fixture => { fixture.answers = fixture.answers.filter(a => a.id !== "G-012"); }],
+  ["missing image description", fixture => { findQuestion(fixture.questions, "G-055").image!.alt = ""; }],
+  ["missing picture-option image", fixture => { delete findQuestion(fixture.questions, "G-209").options[3].image; }],
+];
+
+for (const [label, mutate] of incompleteCases) {
+  test(`FR-86 incomplete: ${label} renders S0 without a server error`, async ({ page }, testInfo) => {
+    test.setTimeout(120_000);
+    await withContentServer(testInfo.parallelIndex, async (base, contentDir) => {
+      cpSync(join(ROOT, "content/fixture"), contentDir, { recursive: true });
+      await page.goto(base);
+      await expect(page.getByRole("navigation")).toBeVisible();
+      const fixture = readFixture(contentDir);
+      mutate(fixture);
+      writeJson(join(contentDir, "questions.json"), fixture.questions);
+      writeJson(join(contentDir, "answers.json"), fixture.answers);
+
+      const response = await page.reload();
+      expect(response?.status()).toBe(200);
+      await expect(page.getByRole("heading", { name: "Inhalte fehlen" })).toBeVisible();
+      await expect(page.getByRole("navigation")).toHaveCount(0);
+    });
+  });
+}
 
 for (const [stored, title] of [["en", "Content missing"], ["ru", "Нет содержимого"]] as const) {
   test(`4846092839: S0 with stored locale ${stored} hydrates without a mismatch`, async ({ page }) => {

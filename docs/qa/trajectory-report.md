@@ -10,7 +10,7 @@ Result: PASS, 1 warning(s)
 
 | Slice | Review evidence | Trailer commits | design+tasks | lib domains touched |
 |---|---|---|---|---|
-| 2026-12-03-add-app-shell | clean | 34 | yes | app-shell, content |
+| 2026-12-03-add-app-shell | clean | 35 | yes | app-shell, content |
 | 2026-12-03-add-content-foundation | clean | 58 | yes | content |
 
 ## Cross-slice module overlap
