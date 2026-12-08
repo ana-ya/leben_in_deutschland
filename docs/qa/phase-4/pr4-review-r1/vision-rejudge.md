@@ -22,3 +22,12 @@ the e2e pseudo-locale in `e2e/tabbar-labels.spec.ts` (TabBar only).
 
 Judge's minor finding (not fixed, design question for the owner): the mobile "DE" language control is plain
 grey text and does not look clickable; on desktop it is a bordered button.
+
+## Re-judge after 6cedbf4 (2026-12-08)
+
+Unit tests added under `lib/` (e1b4ddc) changed the implementation digest, so a second fresh `vision-judge`
+re-judged the same 8 byte-identical frames: PASS for all 8, no blocking defect. Binding at digest
+`3fe42f0d85bfe64b86f29b56a06ccb029738fe0cf3f0baf4cfafcbc544852996`: the 320 px frames evidence NFR-16, NFR-20
+and NFR-30; the 375 (de and ru) and 1440 frames evidence NFR-16 only (the judge rated their NFR-30 evidence weak,
+because no label needed to wrap). The judge noted that "no horizontal scroll" is inferred from symmetric gutters;
+`e2e/tabbar-labels.spec.ts` measures scrollWidth directly.
