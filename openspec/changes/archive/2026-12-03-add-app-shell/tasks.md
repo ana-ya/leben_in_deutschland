@@ -37,6 +37,6 @@
   baseline app-shell spec; commit executed RED evidence (`docs/qa/phase-4/pr4-nfr-26-27-31/red.txt`).
 - [x] 4.2 Fix the copy found by the number-word test and grade the copy-tone eval with fresh judges; raise the eval
   baseline with the new `copy-tone` dimension (`docs/qa/phase-4/pr4-nfr-26-27-31/green.txt`).
-- **Pending (not a task tick, COR-9):** 4.3 Bind the new scenario parts in the PD-16 matrix, re-execute and reseal
-  after an independent review (`docs/qa/phase-4/pr4-nfr-26-27-31/binding.md`). Becomes a checked task only when that
-  file exists.
+- [x] 4.3 Bind the new scenario parts in the PD-16 matrix, re-execute and reseal after an independent review
+  (`docs/qa/phase-4/pr4-nfr-26-27-31/binding.md`; incremental acceptance PASS, 108 current parts). The earlier premature
+  tick is correction COR-9.
