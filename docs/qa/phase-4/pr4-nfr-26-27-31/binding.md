@@ -47,3 +47,16 @@ current parts (131 in all) and a new control removes the NFR-31 binding and expe
 - F5 (nit): the `line` field is informational; the checker does not read it. Not changed.
 - F6 (nit): the CONTROL in `tests/pd16-acceptance.test.mjs` now removes both the NFR-31 and the NFR-26 eval bindings
   and expects both to block.
+
+## Second independent review (re-execution at ab1968b): approve-with-changes, dispositions
+
+- F1 seal prefixes and F2 restored ru judge notes: fixed. F4: the Linux GREEN run is recorded in `green-linux-labels.txt`.
+- F5 (nit): `evals/results/latest.json` still carries the soft-hyphen grading's note text next to the restored 87/88
+  scores. It is an execution root, so it is left for the next execution that touches the roots; scores and
+  `outputSha256` are correct.
+- F3 (minor), known limit: the orphan-letter e2e check now measures soft-hyphen fragments, not whole words, so a
+  fallback break inside a fragment shorter than 4 letters would go unseen. Follow-up, not fixed here.
+- F6 (minor), follow-up: TabBar link text contains U+00AD, so the DOM accessible name carries soft hyphens; Playwright
+  name matching strips them and cannot detect it. Major screen readers ignore them; a plain `aria-label` or an
+  accessibility-tree check is the proposed follow-up (changes `lib/app-shell`, so it needs a new execution).
+- F7 (nit): English split "Pro-gress" is British; the app's English variant is not yet decided.

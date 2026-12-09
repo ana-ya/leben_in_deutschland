@@ -48,7 +48,7 @@
         true,
         true
       ],
-      "notes": "All CRITICAL criteria met (polite вы, verb buttons, RU code first, no emoji). Small deductions: B1-edge setup terms, unnamed source folder, failure-style status text, bare heading. Soft hyphen invisible, not counted.",
+      "notes": "All CRITICAL criteria met (polite вы throughout, verb buttons, 'RU – Сменить язык приложения: русский'). Deductions: 'каталог BAMF' ambiguous (directory), 'папку источников' unnamed, error-style status text.",
       "suggestions": [
         "'каталог вопросов BAMF'",
         "Name the source folder",
@@ -59,7 +59,8 @@
           88,
           88
         ],
-        "reason": "soft hyphen added to the Russian settings label (Настрой­ки) for the NFR-20 layout fix; 2 fresh judges"
+        "reason": "soft hyphen added to the Russian settings label (Настрой­ки) for the NFR-20 layout fix; 2 fresh judges",
+        "notes": "All CRITICAL criteria met (polite вы, verb buttons, RU code first, no emoji). Small deductions: B1-edge setup terms, unnamed source folder, failure-style status text, bare heading. Soft hyphen invisible, not counted."
       },
       "restoredReason": "The Russian soft hyphen moved from the catalogue to render-time TabBar break hints (CI run 48276570234); the ru output is byte-identical (sha 641a11e4…) to the one these 2 judges graded."
     }
