@@ -725,8 +725,8 @@
       "status": "proposed",
       "correctionIds": [],
       "ownerDisposition": {
-        "decision": "accepted temporary limitation and non-waiver; deferred framework improvement related to PD-5; not a product defect and not a current slice-2 blocker",
-        "evidence": "docs/qa/phase-4/pd5-postmerge-trajectory-freshness-review.md"
+        "decision": "approved: owner approved the landed PD-18 repair at the PR #4 merge review (2026-12-09)",
+        "evidence": "docs/qa/improvements/PD-18/owner-approval.md"
       },
       "resolution": "Landed 2026-12-05 on branch slice/2-app-shell (PR #4) in the commits carrying `Refs: PD-18` (55b27c8 RED regression, f7b71a8 fix, fceb984 reseal, d26e7c9 evidence): trajectory freshness is scoped to HEAD ancestry, so unrelated refs no longer make PR reports stale while reachable source/test/spec changes still invalidate them; strict stale/absent evidence failure is unchanged. Evidence: docs/qa/improvements/PD-18/red-pr-trajectory-freshness.txt, green-pr-trajectory-freshness.txt, independent-review.md. Owner approval: the repo records owner acceptance of the limitation (docs/qa/phase-4/pd5-postmerge-trajectory-freshness-review.md) but no explicit owner approval of applying this repair; to be confirmed by the owner at the PR #4 merge review. The post-merge metric (0 post-merge freshness failures) can only move after a merge to main. Stays \"proposed\" until the next retro confirms it."
     }
