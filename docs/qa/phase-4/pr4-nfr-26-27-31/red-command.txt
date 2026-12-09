@@ -1,0 +1,9 @@
+# RED — typed command hyphenated (vision review 2026-12-09)
+HEAD 1339abcd45b17d0987ee2017394488030fbc8dd4 plus the uncommitted e2e/slice2-layout-evidence.ts check
+$ CI=1 npm run test:e2e:setup -- --retries=0 --workers=4 --reporter=line
+  20     +   "command is not in <code> with hyphens: none: Выполните npm run content:ingest.",
+  18     +   "command is not in <code> with hyphens: none: Run npm run content:ingest.",
+  18     +   "command is not in <code> with hyphens: none: Führe npm run content:ingest aus.",
+  14     +   "command is not in <code> with hyphens: none: Führe npm run content:ingest aus. mehr  ",
+   1   70 failed
+   1   18 passed (34.9s)
