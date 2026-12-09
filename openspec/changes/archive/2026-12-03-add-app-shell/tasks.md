@@ -30,3 +30,12 @@
     (`docs/qa/phase-4/slice-2-performance-evidence.md`). The slice-2 gates are not complete until the owner decides
     the proposed schedule amendment (`docs/qa/phase-4/nfr7-schedule-amendment-proposal.md`) and it is applied, or
     NFR-7 is measured. The archive above stays as executed; this item is not a waiver.
+
+## 4. PR #4: earn NFR-26, NFR-27 and NFR-31 (owner decision 2026-12-09)
+
+- [x] 4.1 Add the slice 2 requirements carrying NFR-26, NFR-27 (UI catalogues) and NFR-31 to this delta and the
+  baseline app-shell spec; commit executed RED evidence (`docs/qa/phase-4/pr4-nfr-26-27-31/red.txt`).
+- [x] 4.2 Fix the copy found by the number-word test and grade the copy-tone eval with fresh judges; raise the eval
+  baseline with the new `copy-tone` dimension (`docs/qa/phase-4/pr4-nfr-26-27-31/green.txt`).
+- [x] 4.3 Bind the new scenario parts in the PD-16 matrix, re-execute and reseal after an independent review
+  (`docs/qa/phase-4/pr4-nfr-26-27-31/binding.md`).

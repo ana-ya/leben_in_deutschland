@@ -1,8 +1,9 @@
 {
-  "generatedAt": "2026-12-02T00:27:07.428022+00:00",
+  "generatedAt": "2026-12-09T09:22:30.470Z",
   "threshold": 70,
   "dimensions": {
-    "error-clarity": 100.0
+    "error-clarity": 100,
+    "copy-tone": 85.33
   },
   "cases": [
     {
@@ -43,6 +44,51 @@
       "judges": 1,
       "disagreement": false,
       "notes": "All five rubric criteria are directly evidenced in the captured output, including the critical restriction against exposing question, option or answer text. The message lists the two unresolved IDs, supplies the exact resolution path and entry-format guidance, and explicitly states that no dataset was created or changed."
+    },
+    {
+      "id": "eval-copy-tone-de",
+      "dimension": "copy-tone",
+      "trace": [
+        "NFR-26"
+      ],
+      "capability": "app-shell",
+      "score": 84,
+      "pass": true,
+      "judges": 1,
+      "disagreement": false,
+      "notes": "Both CRITICAL criteria met (du throughout; no emoji or number words; 'beiden' is an idiomatic quantifier, borderline). Deductions: technical setup words ('Import', 'Quell-PDFs', 'Quellenordner', inconsistent compounds) and the language button accessible name 'DE – Sprache: Deutsch' has no verb.",
+      "outputSha256": "9f0dfba9c551f6344cde5d275b9199903b282ee51b83d571156a29ba65091678",
+      "evidence": "docs/qa/phase-4/pr4-nfr-26-27-31/eval/judges.json"
+    },
+    {
+      "id": "eval-copy-tone-en",
+      "dimension": "copy-tone",
+      "trace": [
+        "NFR-26"
+      ],
+      "capability": "app-shell",
+      "score": 86,
+      "pass": true,
+      "judges": 1,
+      "disagreement": false,
+      "notes": "All criteria met. Deductions: 'run the import' does not match 'content:ingest', 'the source folder' is unnamed, body download step not in the numbered steps.",
+      "outputSha256": "eb26f239bcc8a308c23a580783257731ff74be54dce9dc11e30f98c9af0bd189",
+      "evidence": "docs/qa/phase-4/pr4-nfr-26-27-31/eval/judges.json"
+    },
+    {
+      "id": "eval-copy-tone-ru",
+      "dimension": "copy-tone",
+      "trace": [
+        "NFR-26"
+      ],
+      "capability": "app-shell",
+      "score": 86,
+      "pass": true,
+      "judges": 1,
+      "disagreement": false,
+      "notes": "Both CRITICAL criteria met (polite вы imperatives throughout; no emoji or number words). Plain-language partial: 'каталог BAMF' can read as 'BAMF directory'; 'папку источников' unnamed; 'импорт' somewhat technical.",
+      "outputSha256": "73d752cba97bf996d4a0119ce80c7df4775e746148976e8d70cc984fc222b949",
+      "evidence": "docs/qa/phase-4/pr4-nfr-26-27-31/eval/judges.json"
     }
   ]
 }

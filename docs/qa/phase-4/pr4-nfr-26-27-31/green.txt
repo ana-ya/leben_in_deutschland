@@ -1,0 +1,20 @@
+# GREEN — NFR-26/27/31 slice 2 evidence
+Base HEAD ecbe1b85da6d1ed3a3ddc6e5abd3b920e750d1b6 plus this commit
+
+Copy fix: en setup.body 'Download the two source PDFs' -> 'Download both source PDFs' (matches de 'beiden', ru 'оба').
+
+Copy-tone eval (fresh eval-judge per case; verdicts docs/qa/phase-4/pr4-nfr-26-27-31/eval/judges.json):
+  eval-copy-tone-de score 84 pass true output 9f0dfba9c551f6344cde5d275b9199903b282ee51b83d571156a29ba65091678
+  eval-copy-tone-en score 86 pass true output eb26f239bcc8a308c23a580783257731ff74be54dce9dc11e30f98c9af0bd189
+  eval-copy-tone-ru score 86 pass true output 73d752cba97bf996d4a0119ce80c7df4775e746148976e8d70cc984fc222b949
+  dimension copy-tone 85.33
+
+$ node scripts/check-eval-ratchet.mjs
+Scope: 6 eval case(s)
+OK    copy-tone 85.33 (baseline 85.33)
+OK    error-clarity 100 (baseline 100)
+Result: PASS
+
+$ npx vitest run lib/app-shell
+ Test Files  12 passed (12)
+      Tests  78 passed (78)

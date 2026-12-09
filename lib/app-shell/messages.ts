@@ -30,7 +30,7 @@ const catalogue: Record<Locale, AppMessages> = {
     contentLanguage: "Learning language: German",
     navigation: { label: "Main navigation", start: "Start", topics: "Topics", progress: "Progress", settings: "Settings" },
     shell: { skip: "Skip to content", language: "App language", languageButton: "EN – App language: English", placeholder: "This area will be added in a later version." },
-    setup: { title: "Content missing", body: "The questions are not set up on this computer yet. Download the two source PDFs and run the import, as described in the README.", steps: ["Put the BAMF catalogue and the answer PDF in the source folder.", "Run npm run content:ingest.", "Reload the app."], reload: "Reload", warning: "The content could not be loaded." },
+    setup: { title: "Content missing", body: "The questions are not set up on this computer yet. Download both source PDFs and run the import, as described in the README.", steps: ["Put the BAMF catalogue and the answer PDF in the source folder.", "Run npm run content:ingest.", "Reload the app."], reload: "Reload", warning: "The content could not be loaded." },
     languageDialog: { title: "App language", note: "Exam questions always stay in German.", close: "Close" },
   },
   ru: {

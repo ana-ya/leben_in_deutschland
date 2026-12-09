@@ -1,0 +1,22 @@
+App language: Deutsch (de)
+[product name] Leben in Deutschland
+[eyebrow label] Lernsprache: Deutsch
+[navigation landmark label] Hauptnavigation
+[navigation item] Start
+[navigation item] Themen
+[navigation item] Fortschritt
+[navigation item] Einstellungen
+[skip link] Zum Inhalt springen
+[language button, accessible name] DE – Sprache: Deutsch
+[section label] Sprache der App
+[placeholder body text] Dieser Bereich wird in einer späteren Version ergänzt.
+[setup screen heading] Inhalte fehlen
+[setup screen body] Die Fragen sind auf diesem Computer noch nicht vorbereitet. Lade die beiden Quell-PDFs herunter und starte den Import wie in der README beschrieben.
+[setup step 1] Lege den BAMF-Katalog und die Antwort-PDF in den Quellenordner.
+[setup step 2] Führe npm run content:ingest aus.
+[setup step 3] Lade die App neu.
+[button] Neu laden
+[warning banner] Inhalte konnten nicht geladen werden.
+[dialog heading] Sprache der App
+[dialog note] Die Prüfungsfragen bleiben immer auf Deutsch.
+[button] Schließen

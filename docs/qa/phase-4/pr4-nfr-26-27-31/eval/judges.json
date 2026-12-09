@@ -1,0 +1,9 @@
+{
+  "judge": "eval-judge (fresh agent per case, maker != checker)",
+  "gradedAt": "2026-12-09",
+  "verdicts": [
+    {"id": "eval-copy-tone-de", "score": 84, "pass": true, "notes": "Both CRITICAL criteria met (du throughout; no emoji or number words; 'beiden' is an idiomatic quantifier, borderline). Deductions: technical setup words ('Import', 'Quell-PDFs', 'Quellenordner', inconsistent compounds) and the language button accessible name 'DE – Sprache: Deutsch' has no verb.", "suggestions": ["Language button name starting with a verb, e.g. 'Sprache ändern (DE – Deutsch)'", "Plainer wording than 'starte den Import'", "One compound for the source folder", "Add the download step to the numbered list"]},
+    {"id": "eval-copy-tone-en", "score": 86, "pass": true, "notes": "All criteria met. Deductions: 'run the import' does not match 'content:ingest', 'the source folder' is unnamed, body download step not in the numbered steps.", "suggestions": ["Name the folder in step 1", "One term for the import action", "Match body and steps", "Give the warning banner a next step"]},
+    {"id": "eval-copy-tone-ru", "score": 86, "pass": true, "notes": "Both CRITICAL criteria met (polite вы imperatives throughout; no emoji or number words). Plain-language partial: 'каталог BAMF' can read as 'BAMF directory'; 'папку источников' unnamed; 'импорт' somewhat technical.", "suggestions": ["'каталог вопросов BAMF (PDF)'", "Name the source folder", "Give the banner a next step"]}
+  ]
+}

@@ -1,0 +1,22 @@
+App language: English (en)
+[product name] Leben in Deutschland
+[eyebrow label] Learning language: German
+[navigation landmark label] Main navigation
+[navigation item] Start
+[navigation item] Topics
+[navigation item] Progress
+[navigation item] Settings
+[skip link] Skip to content
+[language button, accessible name] EN – App language: English
+[section label] App language
+[placeholder body text] This area will be added in a later version.
+[setup screen heading] Content missing
+[setup screen body] The questions are not set up on this computer yet. Download both source PDFs and run the import, as described in the README.
+[setup step 1] Put the BAMF catalogue and the answer PDF in the source folder.
+[setup step 2] Run npm run content:ingest.
+[setup step 3] Reload the app.
+[button] Reload
+[warning banner] The content could not be loaded.
+[dialog heading] App language
+[dialog note] Exam questions always stay in German.
+[button] Close
