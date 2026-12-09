@@ -1,0 +1,24 @@
+# RED — logo badge and Russian mid-word break (vision review 2026-12-09)
+HEAD 355cc674b287357420a20374eb111029ad49b5e6 plus the uncommitted e2e/slice2-layout-evidence.ts checks
+
+$ CI=1 npx --no-install playwright test e2e/shell-layout.spec.ts --retries=0 --workers=4 --reporter=line
+  12     +   "logo badge is not square: 29x40",
+  12     +   "logo badge is not square: 25x36",
+   6     +   "logo badge is not square: 32x36",
+   4     +   "word broken into a fragment under 3 letters: Настройки (8/1)",
+   4     +   "logo badge is not square: 22x40",
+   2     +   "logo badge is not square: 30x36",
+   2     +   "logo badge is not square: 24x36",
+   1   38 failed
+   1   30 passed (25.3s)
+
+$ CI=1 npm run test:e2e:setup -- --retries=0 --workers=4 --reporter=line
+  14     +   "logo badge is not square: 35x48",
+   6     +   "logo badge is not square: 44x48",
+   4     +   "word broken into a fragment under 3 letters: vorbereitet (9/2)",
+   2     +   "word broken into a fragment under 3 letters: beschrieben (9/2)",
+   2     +   "word broken into a fragment under 3 letters: Quellenordner (11/2)",
+   2     +   "logo badge is not square: 40x48",
+   2     +   "logo badge is not square: 33x48",
+   1   63 passed (28.9s)
+   1   25 failed

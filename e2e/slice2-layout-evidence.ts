@@ -86,6 +86,29 @@ async function exercise(page: Page, mode: Mode, spacing: boolean) {
         }
       }
     }
+    // Vision review 2026-12-09: a word broken across lines must not leave a fragment shorter than 3 letters
+    // ("Настройк / и"), and the "L" logo badge must stay square when the brand wraps.
+    for (const node of visible) {
+      for (const word of node.data.matchAll(/\p{L}{4,}/gu)) {
+        const lines: number[] = [];
+        let previousTop: number | null = null;
+        for (let index = word.index!; index < word.index! + word[0].length; index += 1) {
+          const range = document.createRange();
+          range.setStart(node, index);
+          range.setEnd(node, index + 1);
+          const top = range.getClientRects()[0]?.top;
+          if (top === undefined) continue;
+          if (previousTop === null || Math.abs(top - previousTop) > 2) lines.push(0);
+          lines[lines.length - 1] += 1;
+          previousTop = top;
+        }
+        if (lines.length > 1 && lines.some(count => count < 3)) problems.push(`word broken into a fragment under 3 letters: ${word[0]} (${lines.join("/")})`);
+      }
+    }
+    for (const badge of Array.from(document.querySelectorAll<HTMLElement>('span[aria-hidden="true"]')).filter(el => el.textContent === "L")) {
+      const box = badge.getBoundingClientRect();
+      if (box.width && Math.abs(box.width - box.height) > 1) problems.push(`logo badge is not square: ${Math.round(box.width)}x${Math.round(box.height)}`);
+    }
     return { visible: visible.length, stretched, problems };
   }, { pseudo: mode === "pseudo", spacing });
   expect(rendered.visible).toBeGreaterThan(5);
