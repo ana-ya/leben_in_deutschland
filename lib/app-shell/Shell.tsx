@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { Icon } from "./Icon.tsx";
+import { navLabelWithBreaks } from "./hyphenation.ts";
 import { LanguageDialog } from "./LanguageDialog.tsx";
 import { DEFAULT_LOCALE, getDir, LOCALE_STORAGE_KEY, readStoredLocale } from "./locale.ts";
 import { getMessages, type Locale } from "./messages.ts";
@@ -55,13 +56,13 @@ export function Shell({ initialLocale = DEFAULT_LOCALE }: { initialLocale?: Loca
       <div className={compact ? "contents" : "grid gap-2"}>
         {destinations.map((destination) => {
           const label = messages.navigation[destination.key];
-          // TabBar cells (Klar 1.2): 4 equal cells, centred 13/16 label that wraps (hyphenated by the
-          // app language) instead of overflowing or truncating. min-w-0 lets the cell and the label
+          // TabBar cells (Klar 1.2): 4 equal cells, centred 13/16 label that wraps (at the soft-hyphen syllable
+          // breaks of hyphenation.ts) instead of overflowing or truncating. min-w-0 lets the cell and the label
           // shrink below the longest word; the 2 px block padding keeps two label lines inside 64 px.
           const cellClass = compact
             ? "min-w-0 flex-col gap-0 px-0.5 py-0.5"
             : "min-h-control-lg justify-start gap-2 px-3 text-label font-semibold text-label-wrap text-body";
-          return <Link key={destination.id} href="/" aria-current={active === destination.id ? "page" : undefined} onClick={(event) => { event.preventDefault(); setActive(destination.id); setNavigations((n) => n + 1); }} className={`group flex items-center justify-center rounded-md transition-colors focus-visible:outline-3 focus-visible:outline-signal-500 ${cellClass} ${active === destination.id ? "bg-ink-900 text-white" : "text-text-secondary hover:bg-ink-100 hover:text-text-primary"}`}><Icon name={destination.icon} />{compact ? <span lang={locale} className="block w-full min-w-0 text-center text-overline tracking-normal hyphens-auto wrap-break-word [hyphenate-limit-chars:8_4_2]">{label}</span> : <span>{label}</span>}</Link>;
+          return <Link key={destination.id} href="/" aria-current={active === destination.id ? "page" : undefined} onClick={(event) => { event.preventDefault(); setActive(destination.id); setNavigations((n) => n + 1); }} className={`group flex items-center justify-center rounded-md transition-colors focus-visible:outline-3 focus-visible:outline-signal-500 ${cellClass} ${active === destination.id ? "bg-ink-900 text-white" : "text-text-secondary hover:bg-ink-100 hover:text-text-primary"}`}><Icon name={destination.icon} />{compact ? <span lang={locale} className="block w-full min-w-0 text-center text-overline tracking-normal hyphens-manual wrap-break-word">{navLabelWithBreaks(locale, label)}</span> : <span>{label}</span>}</Link>;
         })}
       </div>
       {!compact && languageButton("border border-ink-400 bg-surface-card text-text-primary hover:bg-surface-page mt-auto w-full", <span className="flex items-center justify-center gap-2"><Icon name="language" />{locale.toUpperCase()}</span>)}

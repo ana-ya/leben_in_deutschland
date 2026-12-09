@@ -97,7 +97,9 @@ async function exercise(page: Page, mode: Mode, spacing: boolean) {
           const range = document.createRange();
           range.setStart(node, index);
           range.setEnd(node, index + 1);
-          const top = range.getClientRects()[0]?.top;
+          // The last rect is the glyph itself: after a soft-hyphen break Chromium also reports the
+          // inserted hyphen on the previous line as the character's first rect.
+          const top = Array.from(range.getClientRects()).at(-1)?.top;
           if (top === undefined) continue;
           if (previousTop === null || Math.abs(top - previousTop) > 2) lines.push(0);
           lines[lines.length - 1] += 1;

@@ -41,7 +41,7 @@
     {
       "id": "eval-copy-tone-ru",
       "scores": [
-        88,
+        87,
         88
       ],
       "pass": [
@@ -54,11 +54,14 @@
         "Name the source folder",
         "Status text 'Содержимое ещё не подготовлено.'"
       ],
-      "previousScores": [
-        87,
-        88
-      ],
-      "regradedReason": "soft hyphen added to the Russian settings label (Настрой­ки) for the NFR-20 layout fix; 2 fresh judges"
+      "softHyphenGrade": {
+        "scores": [
+          88,
+          88
+        ],
+        "reason": "soft hyphen added to the Russian settings label (Настрой­ки) for the NFR-20 layout fix; 2 fresh judges"
+      },
+      "restoredReason": "The Russian soft hyphen moved from the catalogue to render-time TabBar break hints (CI run 48276570234); the ru output is byte-identical (sha 641a11e4…) to the one these 2 judges graded."
     }
   ]
 }

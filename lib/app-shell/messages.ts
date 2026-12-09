@@ -36,7 +36,7 @@ const catalogue: Record<Locale, AppMessages> = {
   ru: {
     productName: "Leben in Deutschland",
     contentLanguage: "Язык обучения: немецкий",
-    navigation: { label: "Главная навигация", start: "Главная", topics: "Темы", progress: "Прогресс", settings: "Настрой\u00ADки" },
+    navigation: { label: "Главная навигация", start: "Главная", topics: "Темы", progress: "Прогресс", settings: "Настройки" },
     shell: { skip: "Перейти к содержимому", languageButton: "RU – Сменить язык приложения: русский", placeholder: "Этот раздел появится в следующей версии." },
     setup: { title: "Нет содержимого", body: "Вопросы на этом компьютере ещё не подготовлены. Скачайте оба исходных PDF и запустите импорт, как описано в README.", steps: ["Положите каталог BAMF и PDF с ответами в папку источников.", "Выполните npm run content:ingest.", "Перезагрузите приложение."], reload: "Перезагрузить", warning: "Не удалось загрузить содержимое." },
     languageDialog: { title: "Язык приложения", note: "Вопросы экзамена всегда остаются на немецком.", close: "Закрыть" },
