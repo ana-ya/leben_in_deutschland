@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "generatedAt": "2026-12-03T10:52:42Z",
+  "command": "BASE_URL=<authorized fixture server> npm run check:a11y",
+  "dataset": "synthetic-fixture",
+  "routes": ["/"],
+  "colorSchemes": ["light", "dark"],
+  "seriousOrCriticalViolations": 0,
+  "note": "The command completed successfully against the authorized production fixture server; no serious or critical axe violations were reported."
+}

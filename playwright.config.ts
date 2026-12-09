@@ -10,12 +10,16 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   reporter: process.env.CI ? [["list"], ["html", { open: "never" }]] : "list",
+  testIgnore: /setup\.spec\.ts/,
   use: { baseURL: BASE_URL, trace: "on-first-retry" },
-  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
+  projects: [
+    { name: "chromium", use: { ...devices["Desktop Chrome"] } },
+    { name: "webkit", use: { ...devices["Desktop Safari"] } },
+  ],
   webServer: process.env.BASE_URL
     ? undefined
     : {
-        command: `npm run build && npm run start -- --port ${PORT}`,
+        command: `CONTENT_DIR=${process.env.CONTENT_DIR ?? "content/fixture"} npm run build && CONTENT_DIR=${process.env.CONTENT_DIR ?? "content/fixture"} npm run start -- --port ${PORT}`,
         url: BASE_URL,
         reuseExistingServer: !process.env.CI,
         timeout: 180_000,

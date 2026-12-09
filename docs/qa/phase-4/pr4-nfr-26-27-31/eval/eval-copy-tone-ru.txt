@@ -1,0 +1,24 @@
+App language: Русский (ru)
+[product name] Leben in Deutschland
+[eyebrow label] Язык обучения: немецкий
+[navigation landmark label] Главная навигация
+[navigation item] Главная
+[navigation item] Темы
+[navigation item] Прогресс
+[navigation item] Настройки
+[skip link] Перейти к содержимому
+[language button, accessible name] RU – Сменить язык приложения: русский
+[placeholder body text] Этот раздел появится в следующей версии.
+[setup screen heading] Нет содержимого
+[setup screen body] Вопросы на этом компьютере ещё не подготовлены. Скачайте оба исходных PDF и запустите импорт, как описано в README.
+[setup step 1] Положите каталог BAMF и PDF с ответами в папку источников.
+[setup step 2] Выполните npm run content:ingest.
+[setup step 3] Перезагрузите приложение.
+[button] Перезагрузить
+[status icon, accessible name] Не удалось загрузить содержимое.
+[dialog heading] Язык приложения
+[dialog note] Вопросы экзамена всегда остаются на немецком.
+[button] Закрыть
+[language option in the dialog] Deutsch
+[language option in the dialog] English
+[language option in the dialog] Русский

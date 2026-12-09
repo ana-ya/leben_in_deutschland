@@ -1,0 +1,116 @@
+# PD-16 — executed RED for the PR #4 review findings (step 1 of the native procedure)
+
+Owner approval: docs/qa/improvements/PD-16/owner-approval-pr4-review.md
+Date: 2026-12-08T21:01:14+01:00 (Europe/Berlin)
+Repository HEAD: c8444efd1bd53847edfb7bd3214881e7a8a50e1d (branch slice/2-app-shell, PR #4), with the uncommitted test changes listed below
+Host: macOS (darwin), Node v24.10.0
+Checker under test (UNCHANGED, matches factory-lock.json):
+  scripts/check-acceptance-scope.mjs   4db21f51d1df163b725d02e281a8d0b2ca38564da1805179368d8d83f819121d
+  scripts/check-acceptance-methods.mjs 4484bace7c65c24edcc481c1cdb603e4b2e6720c864796c821cc0ab07f050d77
+  docs/qa/improvements/PD-16/validated-bindings.json c98f57230050aeb29e395f66c67be6329208b0403ac4435a1f1de7735cd126f8
+
+Test files (sha256):
+  tests/pd16-pr4-review.test.mjs  0dcafb1580a070e635462c9b5e833745de12d416ded91a39af0bfe729f608409  (new)
+  tests/pd16-acceptance.test.mjs  ecfb41151960f1097b6d2f9b14ff1d09b660ac7fada714361e4ffbfcf848f03e  (hermetic edit; HEAD version 7f66a0211fe1f230e7b5af3c1033aa2327da805ee33a42355c9fe9dfdbaf9cbf)
+
+## Command 1: node --test --test-reporter=spec tests/pd16-pr4-review.test.mjs
+Exit 1. 30 tests: 12 pass, 18 fail, 0 skipped.
+The checker fixture runs are hermetic (temporary copy of tracked files, explicit report data). The fixture restores
+the execution roots from the newest commit matching the sealed EXECUTION_TREE_SHA256 (4187580, same bytes as fc9e5008)
+so tampers reach their target check. Only the fixture copy of docs/qa/vision-report.json implementationDigest is re-pointed
+at those restored bytes, to keep check:vision from masking later checks.
+CONTROL T-0 proves the fixture reaches the deep checks: no tree drift, all 125 parts and 215 pairs visible.
+
+Per test (pass/fail + reason):
+✔ CONTROL T-0: the reviewed-execution fixture reaches the deep checks (no tree-drift short-circuit)
+    -> control: untampered fixture result PASS, full obligation map emitted
+✔ CONTROL T-1: product bytes changed after the recorded execution stay NOT-EARNED (observed on PR CI at c8444ef)
+    -> control: an added lib/content file stays NOT-EARNED (source tree differs) — see observed CI failure below
+✖ RED 4846092708 (data): every due Playwright assertion is bound to an execution that runs Playwright
+    -> RED: 5 due parts bind e2e/app-shell.spec.ts / e2e/setup.spec.ts to execution.command = 'CONTENT_LOCAL=1 npx vitest run lib/content tests/content ...' (Vitest only)
+✖ RED 4846092708 (checker): a Playwright assertion bound to a Vitest-only command is rejected
+    -> RED: checker Result PASS over the Vitest-bound browser assertions
+✖ RED 4846092720: inherited parts whose proposedDue is an archived slice are selected, never not-due
+    -> RED: 7 inherited proposedDue=2 parts (FR-86 rendering x5, README S0 switch, CF-07 fixture build/E2E wiring) reported dueCurrent=false / not-due
+✖ RED 4846092720: a selected part without executed evidence cannot PASS
+    -> RED: those 7 parts have no executionEvidence, yet Result PASS
+✔ CONTROL 4846092720: parts owned by a later slice or Future remain visible not-due
+    -> control: later/Future parts stay not-due
+✖ RED 4846092747 (data): every manual evidence transcript declares the same executed HEAD
+    -> RED: pd16-current-evidence.json head 540918cb vs .md/.txt HEAD 4187580
+✖ RED 4846092747 (data): recorded source hashes are the bytes at the declared executed HEAD (no hash-only rebind)
+    -> RED: sourceHashes for .github/workflows/ci.yml do not match 540918cb:ci.yml (hash rebound to bytes that were not executed)
+✖ RED 4846092747 (checker): transcripts that disagree on the executed HEAD are rejected
+    -> RED: checker Result PASS despite the HEAD disagreement
+✖ RED 4846092747 (checker, git history available): source hashes not present at the declared HEAD are rejected
+    -> RED: checker Result PASS with git objects available; it never checks bytes at the declared HEAD
+✖ RED 4846092747 (checker): a hash-only rebind of changed product bytes without re-execution is rejected
+    -> RED: .gitignore (execution root) changed and committed after the recorded run, tree seal rebound in the fixture copy, no re-execution -> Result PASS
+✖ RED 4846092941: a spec added inside reviewed archive 2026-12-03-add-content-foundation fails closed
+    -> RED: added specs/unreviewed/spec.md inside the reviewed archive -> Result PASS (matrix-to-matrix comparison only)
+✖ RED 4846092941: a spec added inside reviewed archive 2026-12-03-add-app-shell fails closed
+    -> RED: added specs/unreviewed/spec.md inside the reviewed archive -> Result PASS (matrix-to-matrix comparison only)
+✔ CONTROL 4846092941: an unmapped archive directory still fails closed in incremental mode
+    -> control: unmapped archive dir still rejected (exact directory-set check)
+✔ CONTROL 4846092941: the untampered archive inventory raises no inventory problem
+    -> control: no inventory problem without tamper
+✖ RED 4846092953: a due a11y pair with a missing artifact is NOT artifact-ok
+    -> RED: a11y reports removed -> NFR-18/19/22 a11y recorded artifact-ok, Result PASS
+✔ CONTROL 4846092953: a supplied failing a11y report still vetoes
+    -> control: failing a11y report still rejected
+✔ CONTROL 4846092953: present passing a11y evidence raises no a11y problem; later a11y pairs stay not-due
+    -> control: no a11y problem; later a11y pairs not-due
+✔ CONTROL 4846092953: missing main E2E report data stays rejected
+    -> control: missing test-results/.last-run.json still NOT-EARNED
+✖ RED 4846092966: a pair whose approved dueSlice is an archived slice is never reported not-due
+    -> RED: NFR-7|e2e and NFR-7|local-verifiable (dueSlice 2) reported not-due
+✖ RED 4846092966: unevidenced NFR-7 (dueSlice 2) is a current failure for the slice-2 audit
+    -> RED: Result PASS; NFR-7 not cited as a current failure
+✔ CONTROL 4846092966: pairs owned by later slices or Future stay not-due
+    -> control: later/Future pairs stay not-due
+✔ RED 4846092992: PD-16 regression tests do not read gitignored local output from the working tree
+    -> PASS after the deliberate hermetic edit (was RED against the HEAD version of the file in the earlier run this session, before the edit: tests/pd16-acceptance.test.mjs reads test-results/.last-run.json)
+✔ CONTROL 4846092992: explicit fixture report data drives the verdict — a failing main report is rejected
+    -> control: explicit failing main report rejected
+✖ RED 4846653738 (data): the setup scenario binds test-results-setup/.last-run.json
+    -> RED: setup scenario report is test-results/.last-run.json, not test-results-setup/.last-run.json
+✖ RED 4846653738: a failing setup-suite report is rejected even when the main suite passed
+    -> RED: failing test-results-setup/.last-run.json ignored -> Result PASS
+✖ RED 4846653738: a missing setup-suite report is rejected
+    -> RED: absent test-results-setup/ ignored -> Result PASS
+✖ RED 4846653738: CI uploads the setup suite report
+    -> RED: ci.yml 'Upload QA evidence' has no playwright-report-setup/
+✔ CONTROL 4846653738: passing setup and main reports raise no setup-report problem
+    -> control: no setup-report problem when both reports pass
+
+## Command 2: node --test --test-reporter=spec tests/pd16-acceptance.test.mjs (after the hermetic edit)
+Exit 1. 40 tests: 37 pass, 3 fail. The 3 failures were present before this change and are not caused by the edit:
+'current slice evidence earns only 90 parts...', 'scoped evidence never overwrites...', and
+'incremental scope verifies both reviewed archived slices'. Reason: NOT-EARNED "Implementation, fixture or guard
+source tree differs from the reviewed execution". .gitignore changed in 1574a5a and lib/content/ingest/messages.test.ts
+was added in e1b4ddc, both after the recorded execution.
+New 'CONTROL incremental scope rejects explicit failing browser report data (4846092992)': pass.
+
+Clean-checkout proof for 4846092992: `git clone --shared` of c8444ef into the scratchpad, which has no test-results/:
+  HEAD test file   -> 'incremental scope ...' fails with ENOENT .../test-results/.last-run.json (the finding)
+  edited test file -> no ENOENT; fails only on the execution-tree drift above. tests/pd16-pr4-review.test.mjs in the
+                      clean clone gives the same 12 pass / 18 fail as in the working tree (hermetic).
+
+## Observed CI failure (reported by the coordinator, reproduced locally)
+PR CI at c8444ef: `node scripts/check-acceptance-methods.mjs --mode=artifact --change add-content-foundation --incremental`
+-> "NOT-EARNED [slice-evidence] Implementation, fixture or guard source tree differs from the reviewed execution".
+Local run at c8444ef: Result NOT-EARNED, same message. The review fixes changed the product bytes after the
+recorded execution (finding 4846092747 area). Intended behaviour, pinned by CONTROL T-1 and by
+RED 'a hash-only rebind of changed product bytes without re-execution is rejected': current bytes need a
+re-execution. Rebinding the seal or hashes without one must not pass.
+
+## Notes for step 2
+- The tests require every rejection to be listed in trace/acceptance-<change>.json `problems` with the offending
+  identifier, with no masking between independent rejections, and the full obligation map to stay visible when
+  the result is not PASS. This is stated in the test header.
+- package.json is pinned by pd16-current-evidence.json sourceHashes. Wiring these tests into `npm run test:gates`
+  edits package.json, which by itself breaks that pin. Tried: every fixture then failed "Reviewed identity changed:
+  package.json". The edit was reverted. Do the wiring together with the step-2 re-execution and reseal.
+- After the fix, NFR-7 makes the incremental audit FAIL until the owner decides the schedule. The existing positive
+  'incremental scope verifies both reviewed archived slices' (expects exit 0 and 95/30) must then be changed
+  deliberately.

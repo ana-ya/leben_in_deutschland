@@ -328,7 +328,20 @@
         "openspec/specs/question-catalogue/spec.md"
       ],
       "planned": true,
-      "tests": [],
+      "tests": [
+        "lib/app-shell/Button.test.tsx",
+        "lib/app-shell/LanguageDialog.test.tsx",
+        "lib/app-shell/LanguageDialog.test.tsx",
+        "lib/app-shell/LanguageDialog.test.tsx",
+        "lib/app-shell/LanguageDialog.test.tsx",
+        "lib/app-shell/LanguageDialog.test.tsx",
+        "lib/app-shell/LanguageDialog.test.tsx",
+        "lib/app-shell/SetupScreen.hydration.test.tsx",
+        "lib/app-shell/Shell.focus.test.tsx",
+        "lib/app-shell/locale.test.ts",
+        "lib/app-shell/messages.test.ts",
+        "lib/app-shell/render.test.tsx"
+      ],
       "recordings": []
     },
     {
@@ -714,7 +727,9 @@
         "openspec/specs/practice-session/spec.md"
       ],
       "planned": true,
-      "tests": [],
+      "tests": [
+        "lib/app-shell/locale.test.ts"
+      ],
       "recordings": []
     },
     {
@@ -780,6 +795,8 @@
       "tests": [
         "lib/content/ingest/match.r1.test.ts",
         "lib/content/ingest/match.test.ts",
+        "lib/content/ingest/messages.test.ts",
+        "lib/content/ingest/messages.test.ts",
         "lib/content/ingest/parse-answers.r1.test.ts",
         "lib/content/ingest/parse-answers.test.ts",
         "lib/content/ingest/parse-catalogue.r1.test.ts",
@@ -796,6 +813,8 @@
       ],
       "planned": true,
       "tests": [
+        "lib/content/ingest/messages.test.ts",
+        "lib/content/ingest/messages.test.ts",
         "lib/content/ingest/sources.r1.test.ts",
         "lib/content/ingest/sources.test.ts",
         "tests/content/ingest.int.test.ts",
@@ -811,6 +830,7 @@
       ],
       "planned": true,
       "tests": [
+        "lib/app-shell/content-state.test.ts",
         "tests/content/dependency-compat.test.ts",
         "tests/content/readme.r1.test.ts",
         "tests/content/readme.test.ts"
@@ -824,7 +844,12 @@
         "openspec/specs/question-catalogue/spec.md"
       ],
       "planned": true,
-      "tests": [],
+      "tests": [
+        "lib/app-shell/SetupScreen.hydration.test.tsx",
+        "lib/app-shell/content-state.test.ts",
+        "lib/app-shell/render.test.tsx",
+        "tests/playwright-setup-config.test.ts"
+      ],
       "recordings": []
     },
     {
@@ -857,7 +882,8 @@
       "tests": [
         "lib/content/fixture.test.ts",
         "lib/content/local-dataset.test.ts",
-        "lib/content/schema.test.ts"
+        "lib/content/schema.test.ts",
+        "tests/vision-capture-provenance.int.test.ts"
       ],
       "recordings": []
     },
@@ -870,6 +896,8 @@
       "planned": true,
       "tests": [
         "lib/content/ingest/match.r1.test.ts",
+        "lib/content/ingest/messages.test.ts",
+        "lib/content/ingest/messages.test.ts",
         "lib/content/ingest/resolutions.r1.test.ts",
         "lib/content/ingest/resolutions.test.ts",
         "tests/content/guard.test.ts",
@@ -896,10 +924,6 @@
     {
       "check": "test-trace",
       "msg": "FR-12 has no test annotated \"@trace FR-12\""
-    },
-    {
-      "check": "test-trace",
-      "msg": "FR-14 has no test annotated \"@trace FR-14\""
     },
     {
       "check": "test-trace",
@@ -1059,10 +1083,6 @@
     },
     {
       "check": "test-trace",
-      "msg": "FR-59 has no test annotated \"@trace FR-59\""
-    },
-    {
-      "check": "test-trace",
       "msg": "FR-60 has no test annotated \"@trace FR-60\""
     },
     {
@@ -1080,10 +1100,6 @@
     {
       "check": "test-trace",
       "msg": "FR-80 has no test annotated \"@trace FR-80\""
-    },
-    {
-      "check": "test-trace",
-      "msg": "FR-86 has no test annotated \"@trace FR-86\""
     },
     {
       "check": "recording-evidence",

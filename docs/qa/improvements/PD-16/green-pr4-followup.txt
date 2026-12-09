@@ -1,0 +1,26 @@
+2026-12-08. Focused validation of the PR #4 review follow-up.
+
+node --test tests/pd16-pr4-review.test.mjs tests/pd16-acceptance.test.mjs tests/pd16-ci-incremental.test.mjs tests/pd16-source-binding.test.mjs
+82 passed, 0 failed, 0 skipped. The three previously skipped rejection
+branches now execute with tampered fixtures. Source-drift controls cover
+the app-shell boundary and app/page.tsx. The clean-checkout scope fixture
+requires the exact currently missing obligations, including COR-8.
+
+npm run test:gates: exit 0.
+npm run typecheck: exit 0.
+npm run lint -- --quiet: exit 0.
+npx --no-install openspec validate --all --strict: 9 passed.
+node scripts/check-eval-ratchet.mjs: error-clarity floor 100 met.
+npm run test:e2e: 68 passed on Chromium and WebKit.
+npm run test:e2e:setup -- --reporter=list: 18 passed on Chromium and WebKit.
+Both browser suites used their configured production Turbopack build.
+Vitest execution identity and the five new FR-86 browser bindings:
+docs/qa/phase-4/pd16-pr4-followup-execution.md.
+
+node scripts/check-acceptance-methods.mjs --mode=artifact --change add-content-foundation --incremental
+Exit 1. 102 current parts, 23 later parts, 215 pairs. Remaining obligations:
+NFR-7, NFR-26, NFR-27, NFR-31 scenario proof and NFR-20/NFR-30 vision.
+
+npm run check:vision
+Exit 1. NFR-16 earned on the eight sampled synthetic frames; NFR-20 and
+NFR-30 are NOT-EARNED. See docs/qa/phase-4/pr4-review-r1/vision-rejudge.md.

@@ -1,12 +1,13 @@
 # PD-16 current evidence — retained counts-only command excerpts
-HEAD: 4187580c459a37804db1a472f84d03d6b1bb4511
-Captured: 2026-12-02T18:06:17+01:00
-Full temporary runner logs are not retained; excerpts omit timing/decorative output and paths.
+HEAD: ab1968bb5cce688c21e77c618e36dd65f7fe4c1d
+Captured: 2026-12-09T11:20:08+01:00 (re-execution after the TabBar syllable break hints in lib/app-shell; replaces the commit 792bf44 record)
+Full temporary runner logs are not retained; excerpts omit timing/decorative output and absolute paths.
+Both checkouts are fresh local clones checked out detached at the HEAD above.
 
 ## readme-install
 Exit: 0
-Native prepare: git core.hooksPath set to .githooks; 452 packages installed; package-lock.json unchanged.
-Offline cached install; no fresh advisory audit asserted.
+Native prepare: git core.hooksPath set to .githooks; 459 packages added; package-lock.json unchanged.
+Offline cached install; npm 11 allowScripts left the optional fsevents install script unapproved (warning); npm printed a deprecation warning for eslint@9.39.5; no fresh advisory audit asserted.
 
 ## readme-ingest
 Exit: 0
@@ -32,19 +33,28 @@ content:check on content/generated: 25 of 25 checks without problems.
 word-for-word: pass — 460 questions and 1840 options compared against the page text stream of bamf-gesamtfragenkatalog-2025-05-07.pdf, 0 mismatches
 Report: docs/qa/content-check-report.md
 
+## fixture-install
+Exit: 0
+Native prepare: git core.hooksPath set to .githooks; 459 packages added; package-lock.json unchanged.
+No source PDFs, content/generated or content/local before or after any fixture command.
+
 ## fixture-lint
 Exit: 0
-0 errors, 1 warning: docs/qa/improvements/PD-15/run-regression.mjs unused root variable (existing).
+CONTENT_DIR: content/fixture
+CONTENT_LOCAL: unset
+0 errors, 1 existing unused-variable warning: docs/qa/improvements/PD-15/run-regression.mjs (root).
 
 ## fixture-unit-coverage
 Exit: 0
-Scope: 29 test file(s) in layer 'unit'
- Test Files  28 passed | 1 skipped (29)
-      Tests  385 passed | 5 skipped (390)
-Statements   : 93.38% ( 1031/1104 )
-Branches     : 86.33% ( 651/754 )
-Functions    : 91.18% ( 207/227 )
-Lines        : 94.89% ( 799/842 )
+CONTENT_DIR: content/fixture
+CONTENT_LOCAL: unset
+Scope: 44 test file(s) in layer 'unit'
+ Test Files  43 passed | 1 skipped (44)
+      Tests  501 passed | 5 skipped (506)
+Statements   : 94.43% ( 1222/1294 )
+Branches     : 88.4% ( 785/888 )
+Functions    : 96.09% ( 271/282 )
+Lines        : 96.2% ( 963/1001 )
 
 ## fixture-content-check
 Exit: 0
@@ -61,17 +71,65 @@ Exit: 0
 CONTENT_DIR: unset
 CONTENT_LOCAL: unset
 No PDFs, generated data or local resolutions before and after.
-0 errors, 1 existing unused-root warning in PD15 proposal helper.
+0 errors, 1 existing unused-variable warning (same as fixture-lint).
 
 ## ci-as-authored-unit-coverage
 Exit: 0
 CONTENT_DIR: unset
 CONTENT_LOCAL: unset
 No PDFs, generated data or local resolutions before and after.
-Scope: 29 test file(s) in layer 'unit'
- Test Files  28 passed | 1 skipped (29)
-      Tests  385 passed | 5 skipped (390)
-Statements   : 93.38% ( 1031/1104 )
-Branches     : 86.33% ( 651/754 )
-Functions    : 91.18% ( 207/227 )
-Lines        : 94.89% ( 799/842 )
+Scope: 44 test file(s) in layer 'unit'
+ Test Files  43 passed | 1 skipped (44)
+      Tests  501 passed | 5 skipped (506)
+Statements   : 94.43% ( 1222/1294 )
+Branches     : 88.4% ( 785/888 )
+Functions    : 96.09% ( 271/282 )
+Lines        : 96.2% ( 963/1001 )
+
+## battery-unit
+Exit: 0
+CONTENT_DIR: unset
+CONTENT_LOCAL: unset
+Scope: 44 test file(s) in layer 'unit'
+ Test Files  43 passed | 1 skipped (44)
+      Tests  501 passed | 5 skipped (506)
+
+## battery-integration
+Exit: 0
+Scope: 8 test file(s) in layer 'integration'
+ Test Files  8 passed (8)
+      Tests  69 passed (69)
+
+## battery-e2e
+Exit: 0
+Scope: 6 test file(s) in layer 'e2e'
+Running 136 tests using 4 workers (chromium, webkit; 68 per project)
+  ✓ [chromium] › e2e/app-shell.spec.ts › app shell on the synthetic fixture › renders the four destinations and responsive navigation
+  ✓ [webkit] › e2e/app-shell.spec.ts › app shell on the synthetic fixture › renders the four destinations and responsive navigation
+  ✓ [chromium] › e2e/app-shell.spec.ts › app shell on the synthetic fixture › switches language without changing the URL or translating exam content
+  ✓ [webkit] › e2e/app-shell.spec.ts › app shell on the synthetic fixture › switches language without changing the URL or translating exam content
+  136 passed
+test-results/.last-run.json: {"status":"passed","failedTests":[]}
+
+## battery-e2e-setup
+Exit: 0
+Running 88 tests using 4 workers (chromium, webkit; 44 per project)
+  ✓ [chromium] › e2e/setup.spec.ts › shows the safe setup screen when generated content is missing
+  ✓ [webkit] › e2e/setup.spec.ts › shows the safe setup screen when generated content is missing
+  ✓ [chromium] › e2e/page-recovery.setup.spec.ts › 4846092665: after content is added to a built app, Neu laden shows S1/S2 instead of S0
+  ✓ [webkit] › e2e/page-recovery.setup.spec.ts › 4846092665: after content is added to a built app, Neu laden shows S1/S2 instead of S0
+  ✓ [chromium] › e2e/slice2-layout-evidence.ts › S0 Russian text reflows with a wider fallback heading font at 320 px
+  ✓ [webkit] › e2e/slice2-layout-evidence.ts › S0 Russian text reflows with a wider fallback heading font at 320 px
+  88 passed
+test-results-setup/.last-run.json: {"status":"passed","failedTests":[]}
+
+## battery-build
+Exit: 0
+▲ Next.js 16.4.6 (Turbopack)
+✓ Compiled successfully
+3 Turbopack warnings: font override values for Atkinson Hyperlegible Next; dynamic filesystem access tracing (2x, lib/content/loader.ts).
+The .next cache left by the preceding Playwright webServer builds was reused.
+
+## cleanup
+Both private checkouts, the copied PDFs and their generated datasets were deleted at 2026-12-09T11:22:44+01:00.
+Runner logs stayed in a private temporary directory outside the repository; they are not retained evidence.

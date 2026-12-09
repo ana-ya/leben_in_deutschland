@@ -1,0 +1,78 @@
+PR #4 (slice 2, add-app-shell) — CodeRabbit review r1 — executed GREEN evidence
+==============================================================================
+Date:    2026-12-08 ~20:35 Europe/Berlin (CET)
+Branch:  slice/2-app-shell, RED commit 11905f9 (+ docs fc9e500); this commit implements the fixes.
+Machine: macOS (darwin), Node 24, npm 11; Playwright projects chromium + webkit
+Data:    synthetic only (content/fixture, stub HTML pages). A local content/generated server was used ONLY
+         to prove the vision-capture refusal path (nothing from it is committed).
+Tests:   no test file was edited. sha256 of the 8 RED test files re-computed at GREEN and diffed against
+         red-evidence.txt: identical (FINGERPRINTS-MATCH).
+
+Commands, exit codes, counts (final tree)
+-----------------------------------------
+ 1) npm run lint                              -> exit 0 (0 errors; 2 pre-existing warnings in
+                                                 docs/qa/improvements/PD-15/run-regression.mjs, tests/pd16-source-binding.test.mjs)
+ 2) npx tsc --noEmit -p .                     -> exit 0
+ 3) npm run test:run                          -> exit 0; Test Files 37 passed (37); Tests 425 passed | 1 skipped (426)
+                                                 (RED was 21 failed / 404 passed)
+ 4) npm run test:integration                  -> exit 0; Test Files 8 passed (8); Tests 68 passed (68)
+                                                 (incl. tests/vision-capture-provenance.int.test.ts 2/2; RED was 2 failed)
+ 5) npm run test:gates                        -> exit 0 (node --test: pass 27, fail 0; script gates PASS)
+ 6) npm run build                             -> exit 0; route "/" is ◐ Partial Prerender (static shell + request-time content)
+ 7) CONTENT_DIR=content/fixture npm run build -> exit 0; same route table
+ 8) npm run test:e2e                          -> exit 0; 44 passed (chromium + webkit)
+                                                 (e2e/app-shell-focus.spec.ts + e2e/klar-button.spec.ts: RED was 32 failed / 4 passed)
+ 9) npm run test:e2e:setup                    -> exit 0; 8 passed (RED was 6 failed / 2 passed)
+                                                 writes test-results-setup/ ; test-results/.last-run.json of the main run stayed {"status":"passed"}
+10) npm run vision:capture                    -> exit 0; built its own fixture server (CONTENT_DIR=content/fixture),
+                                                 verified meta[name="lid-dataset"]="synthetic-fixture" on every page before
+                                                 capturing; 4 screenshots + manifest written.
+                                                 sha256 of docs/qa/vision/*.png and docs/qa/vision-capture-manifest.json
+                                                 before vs after: IDENTICAL (no visual change; no committed vision file changed).
+11) BASE_URL=<local next start, CONTENT_DIR=content/generated> node scripts/vision-capture.mjs
+                                              -> exit 1: "does not prove synthetic-fixture dataset provenance ... meta[name=\"lid-dataset\"]
+                                                 is absent, h1 is \"Start\"" ; screenshots + manifest IDENTICAL afterwards.
+12) node scripts/check-a11y.mjs, BASE_URL = fixture `next start`        -> exit 0; 1 route x 2 schemes, 0 serious/critical
+    node scripts/check-a11y.mjs, BASE_URL = S0 `next start` (no content) -> exit 0; 0 serious/critical
+                                                 (S0 had 1 pre-existing aria-prohibited-attr: aria-label on a role-less span; fixed with role="img")
+13) npm run check:vision                      -> exit 1, Result: NOT-EARNED — UNCHANGED from HEAD before this work
+                                                 (same 4x [stale-implementation] + 3x [missing-evidence] NFR-16/20/30 findings at fc9e500).
+                                                 Any product-code change stales the verdict binding by design; the screenshots are
+                                                 byte-identical, but re-binding requires a fresh vision-judge. NOT self-judged.
+14) npx openspec validate --all --strict      -> exit 0; 9 passed, 0 failed
+15) node scripts/check-factory-integrity.mjs  -> exit 0; 31 locked files, PASS (no locked file touched)
+
+Per finding: fix
+----------------
+4846092665 app/page.tsx: page awaits connection() (next/server) inside a <Suspense> boundary (cacheComponents
+  rule, node_modules/next/dist/docs/01-app/03-api-reference/04-functions/connection.md); the dataset is read per
+  request. Proven by e2e/page-recovery.setup.spec.ts (S0 -> content copied -> "Neu laden" -> Start).
+4846092770 lib/app-shell/Button.tsx: ported from design/klar/reference/Button.tsx.txt (+ href link mode from
+  bundle.js.txt): variant/size(md default, lg)/fullWidth/loading(aria-busy + aria-hidden spinner)/disabled
+  (aria-disabled, focusable, clicks ignored)/iconLeft/iconRight; forwardRef. KP-3: disabled/loading link has no
+  href and tabIndex 0. KP-7: spinner has motion-reduce:animate-none. App-local extra variant "quiet" kept for the
+  existing typed caller in lib/app-shell/render.test.tsx.
+4846092785/805/822 lib/app-shell/LanguageDialog.tsx: one dismissal path (close button, backdrop with
+  preventDefault on mousedown, Escape) that returns focus to the recorded opener; KP-1 trap over visible, enabled,
+  sequentially tabbable elements with one stop per radio group; keyboard draft (arrows move draft, Enter commits,
+  Escape discards), pointer/programmatic selection commits at once; initial focus on the checked option.
+4846092839 lib/app-shell/SetupScreen.tsx: locale via useSyncExternalStore with a null server snapshot, so server
+  HTML and the hydration render use "de"; the stored locale renders right after hydration.
+4846092860/876/894 lib/app-shell/Shell.tsx: h1#page-title tabIndex=-1, focused after each destination
+  activation (never on first load); skip link href="#page-title" focuses the h1; opener recorded per click
+  (event.currentTarget), no shared ref. Language buttons are native buttons with the unchanged classes
+  (the design prototype's a-langbtn is not a Klar Button) — pixel-identical screenshots.
+4846092925 playwright.setup.config.ts: outputDir "test-results-setup", CI html report "playwright-report-setup"
+  (both gitignored). CI artifact upload of the setup report still needs .github/workflows/ci.yml (integrity-locked)
+  -> open item via the improvement procedure.
+4846092978 scripts/vision-capture.mjs: provenance marker <meta name="lid-dataset" content="synthetic-fixture">,
+  emitted by app/page.tsx only when the loaded dataset manifest has kind "fixture"; without BASE_URL the script
+  builds and starts its own CONTENT_DIR=content/fixture server; any page without the marker (or without the shell)
+  -> exit 1 before any screenshot/manifest write.
+
+Open / not done here
+--------------------
+- check:vision stays NOT-EARNED (as before): a fresh vision-judge must re-judge/re-bind the 4 (byte-identical) captures.
+- ci.yml artifact upload for playwright-report-setup (locked file; improvement procedure).
+- Not assessed (not in brief): 4846092691, 4846092708, 4846092720, 4846092747, 4846092758, 4846092909,
+  4846092941, 4846092953, 4846092966, 4846092992.

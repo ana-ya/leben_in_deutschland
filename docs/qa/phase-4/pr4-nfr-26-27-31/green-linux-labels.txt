@@ -1,0 +1,7 @@
+# GREEN — TabBar syllable break hints (Linux CI)
+Fix: lib/app-shell/hyphenation.ts marks syllable breaks with soft hyphens at render time (hyphens: manual), so wrapping
+no longer depends on an OS hyphenation dictionary. The Russian catalogue string is plain "Настройки" again.
+Deliberate check fix: e2e/slice2-layout-evidence.ts reads the glyph rect (last), because Chromium also reports the
+inserted hyphen as the first rect of the character after a soft-hyphen break (measured, rendering was correct).
+Eval: ru output is byte-identical to the 2-judge grading 87/88 (sha 641a11e4…); that grade is restored.
+Local (macOS): lib/app-shell 94 passed, unit 505 passed, main e2e 136 passed, setup e2e 88 passed. Linux: GitHub verify run 48278832025 at ab1968b (ubuntu-latest) passed "E2E tests" and "S0 setup E2E tests", the step that was RED in run 48276570234; it failed only at the then-unsealed PD-16 acceptance step.

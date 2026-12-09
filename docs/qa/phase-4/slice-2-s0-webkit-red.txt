@@ -1,0 +1,15 @@
+2026-12-08. NFR-20 setup heading reflow regression.
+
+GitHub job 48162504558 / 147818500516 at 77e1970 failed npm run
+test:e2e:setup. On Ubuntu WebKit, both Russian 320 px text-spacing
+tests failed on all attempts. The page scrolled horizontally and the
+heading “Нет содержимого” exceeded the viewport. The 84 other setup
+tests passed, as did the main browser suite and dependency audit.
+
+CI=1 npm run test:e2e:setup -- e2e/s0-layout.setup.spec.ts --grep 'wider fallback' --retries=0 --workers=2 --reporter=list
+
+Local regression before the fix: both Chromium and WebKit fail with
+a wider heading font and hyphenation disabled, while all original
+text-spacing assertions remain active. This models font-width variation
+and an unavailable hyphenation dictionary. The GitHub run is the
+reproduction with the unmodified Russian heading.

@@ -1,0 +1,3 @@
+# GREEN — typed command never hyphenated
+Fix: SetupScreen renders "npm run …" commands as <code class="hyphens-none">.
+Setup e2e 88 passed, main e2e 136 passed, lib/app-shell 81 passed (HEAD 0c86379 plus this commit).

@@ -1,0 +1,22 @@
+{
+  "id": "COR-7",
+  "ts": "2026-12-08T19:29:47.977Z",
+  "utterance": "Claim corrected (PR #4 review r1, fresh vision-judge 2026-12-08): docs/qa/vision-report.json recorded met verdicts for NFR-16/NFR-20/NFR-30 on the slice 2 375 px shell screenshots, but the same byte-identical images show the TabBar label 'Einstellungen' clipped at the right edge (German, the shortest locale); the 1440 px frames cannot evidence NFR-20 (320 px / 200% zoom) or NFR-30 (long Russian strings).",
+  "contradictedClaim": "docs/qa/vision-report.json:6",
+  "mappedReqIds": [
+    "NFR-16",
+    "NFR-20",
+    "NFR-30"
+  ],
+  "gateThatShouldHaveCaught": "G4",
+  "failureMode": "check-too-weak",
+  "failureModeSource": "explicit",
+  "source": "human",
+  "autoKey": null,
+  "disposition": {
+    "status": "resolved",
+    "by": "ana-ya (project owner; decision given in chat 2026-12-09, recorded by the orchestrator)",
+    "ts": "2026-12-09T10:36:30Z",
+    "note": "Owner decision, verbatim: \"disposition COR-6 to COR-9 as accepted\". The schema has no \"accepted\" status; recorded as resolved because the correction was accepted as valid and fixed by evidence, not waived. The 375 px met verdicts hid a clipped 'Einstellungen' label. Fixed RED->GREEN (872a31f, bec5c93; docs/qa/phase-4/pr4-review-r1/red-evidence-tabbar.txt, green-evidence-tabbar.txt), later the Linux syllable break hints (7965d6e, 95bf5d2); vision verdicts re-judged 24/24 met at ab1968b (docs/qa/phase-4/pr4-review-r1/vision-rejudge.md, docs/qa/vision-report.json)."
+  }
+}

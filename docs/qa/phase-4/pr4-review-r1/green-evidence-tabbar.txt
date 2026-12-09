@@ -1,0 +1,80 @@
+PR #4 (slice 2, add-app-shell) — review r1 / COR-7 — executed GREEN evidence: TabBar labels
+==========================================================================================
+Date:    2026-12-08 ~21:00 Europe/Berlin (CET)
+Branch:  slice/2-app-shell, RED commit 872a31f (red-evidence-tabbar.txt); this commit implements the fix.
+Machine: macOS (darwin), Node 24, npm 11; Playwright projects chromium + webkit
+Data:    synthetic only (content/fixture; S0 = CONTENT_DIR=__slice2_missing_content__).
+Tests:   no test file was edited. sha256 of all 9 RED test files listed in red-evidence.txt and
+         red-evidence-tabbar.txt re-computed at GREEN with `shasum -a 256 -c`: 9/9 OK (FINGERPRINTS-MATCH),
+         incl. 9d4af103bf4c2c05d28115db34ebb9b3862863fcd41adb09d56b3dda8a6d70ab  e2e/tabbar-labels.spec.ts
+Covers:  NFR-16, NFR-20, NFR-30; Klar 1.2 TabBar ("labels wrap rather than truncate"; 64 px cells, equal width).
+
+Fix (lib/app-shell/Shell.tsx, TabBar only; SideNav classes unchanged)
+---------------------------------------------------------------------
+- Cell: min-w-0 (shrinks below the longest word), px-0.5 / py-0.5 (Klar reference inline padding 2 px),
+  flex-col, centred; the fixed min-h-control-lg + px-3 were removed from TabBar cells.
+- Label: <span lang={appLocale}> block w-full min-w-0 text-center, Klar label step text-overline
+  (13/16 px, 700) with tracking-normal, hyphens-auto + [hyphenate-limit-chars:8_4_4] (as the Klar
+  reference .k-tabbar a), wrap-break-word as the last resort. No ellipsis, no nowrap.
+- Bar: h-16 -> min-h-16 (border-box incl. the 1 px top border). The grid row stretches to 64 px; with
+  2 px block padding a 24 px icon + two 16 px label lines (60 px) fit inside 64 px, and the single-line
+  layout is visually centred exactly as the Klar reference (icon top at 11 px).
+
+Measured rendered TabBar height (getBoundingClientRect, both engines identical)
+------------------------------------------------------------------------------
+                 320x640        375x760        640x400        1023x768
+de               64 (Einstel-/lungen 2L)  64  64             64
+en               64             64             64             64
+ru               64             64             64             64
+pseudo +40% de   77 (label 4: 3 lines)   64 (2L)  64 (1L)     64
+=> Spec scenario "Phone and tablet shell" (64 px at 375 and 1023, real locales): holds.
+=> Pseudo-locale at 640 (200% zoom): fits in 64 px (all labels one line) — the STOP condition did not occur.
+=> Pseudo-locale at 320 only: "Einstellungen Äbc Ö" needs 3 lines in an 80 px cell; the bar grows to 77 px
+   rather than clipping (spec "Pseudo-locale" scenario: no overflow; no spec scenario requires 64 px there).
+   Main content keeps pb-24 (96 px) > 77 px. German hyphenation verified visually ("Einstel-lungen").
+
+Commands, exit codes, counts (final tree)
+-----------------------------------------
+ 1) npx playwright test e2e/tabbar-labels.spec.ts -> 24 passed (RED was 12 failed / 12 passed)
+ 2) npm run lint                              -> exit 0 (0 errors; 2 pre-existing warnings, not in touched files)
+ 3) npx tsc --noEmit -p .                     -> exit 0
+ 4) npm run test:run                          -> exit 0; Test Files 37 passed (37); Tests 425 passed | 1 skipped (426)
+ 5) npm run test:integration                  -> exit 0; Test Files 8 passed (8); Tests 68 passed (68)
+                                                 (incl. tests/vision-capture-provenance.int.test.ts)
+ 6) npm run test:gates                        -> exit 0
+ 7) npm run build                             -> exit 0
+ 8) npm run test:e2e                          -> exit 0; 68 passed (44 previous + 24 tabbar-labels; chromium + webkit)
+ 9) npm run test:e2e:setup                    -> exit 0; 8 passed; test-results/.last-run.json {"status":"passed"}
+10) npm run vision:capture                    -> exit 0; own fixture build + server; provenance marker verified on every
+                                                 page before and at capture; 8 screenshots + manifest written.
+                                                 1440 frames byte-identical to HEAD; 375 de frames changed (TabBar fix).
+11) node scripts/check-a11y.mjs, BASE_URL = fixture `next start`        -> exit 0; 1 route x 2 schemes, 0 serious/critical
+    node scripts/check-a11y.mjs, BASE_URL = S0 `next start` (no content) -> exit 0; 1 route x 2 schemes, 0 serious/critical
+    (check-a11y runs at its default desktop viewport; the TabBar itself is hidden there — sampled, not phone-width)
+12) npx openspec validate --all --strict      -> exit 0; 9 passed, 0 failed
+13) node scripts/check-factory-integrity.mjs  -> exit 0; 31 locked files, PASS
+14) node scripts/check-vision.mjs             -> exit 1, Result: FAIL — EXPECTED and NOT self-judged:
+                                                 4x [stale-implementation] (app/lib changed), 4x [screenshot-mismatch]
+                                                 (the two 375 de frames changed), 4x [a35-unreferenced] (new 320 / 375-ru
+                                                 frames have no report entry yet), 1x [consistency] (top-level met=true),
+                                                 3x [missing-evidence] NFR-16/20/30. A fresh vision-judge must judge the
+                                                 8 frames; docs/qa/vision-report.json was NOT edited.
+
+vision:capture set (scripts/vision-capture.mjs) — manifest docs/qa/vision-capture-manifest.json
+------------------------------------------------------------------------------------------------
+implementationDigest (node scripts/check-vision.mjs --digest app lib): f75db584916fff98ce9758fad70fa06141ca336d9a715bb769c041fa931dc2c4
+fixtureDigest (node scripts/check-vision.mjs --fixture-digest):        fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666
+dataset: synthetic-fixture
+51bc751d97463fdccaec9d153d6e1fa5a97ead76c2c4e9757260def4cefb505f  docs/qa/vision/slice-2-shell-chromium-320.png     320x640  de
+434d6f62a6bb530f82e74e7dc0f5dad0bb77800434281d6e1eb7eb71a5f41445  docs/qa/vision/slice-2-shell-chromium-375.png     375x760  de
+abcd53e84c29c4b5c3054bdfd5f700fc380621babe8a83f80353a5d69007eb78  docs/qa/vision/slice-2-shell-chromium-375-ru.png  375x760  ru
+76d357fd400499af60582f708f058cba5343c0178c496a6e7fd1cafee3bcb94d  docs/qa/vision/slice-2-shell-chromium-1440.png    1440x900 de
+e8332a929334c215c720b40567f0da258485d2547649bd06b44ca2255cbc7f77  docs/qa/vision/slice-2-shell-webkit-320.png       320x640  de
+4ff9297ee7c6c3b0d0ff5153f6fbf36413e47bf6ef7db3d02263b95ae9a7b94b  docs/qa/vision/slice-2-shell-webkit-375.png       375x760  de
+d198d09e323e4f047c8cdd49e87977136ca0e6b2841ea7db07f28fbb77e25bc8  docs/qa/vision/slice-2-shell-webkit-375-ru.png    375x760  ru
+555ea3e5d3fee80f2f5bcf0c42d09dc27c7a66d32c06cb8b9334446f6ff08954  docs/qa/vision/slice-2-shell-webkit-1440.png      1440x900 de
+
+Remaining (not done here, by design)
+------------------------------------
+- Fresh vision-judge verdicts for the 8 frames and re-binding of docs/qa/vision-report.json (check:vision stays
+  FAIL/NOT-EARNED until then). COR-7 stays open until dispositioned by the orchestrator/owner.

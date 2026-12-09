@@ -5,16 +5,17 @@ archived slice took: review evidence, `Slice:` trailers, and module scope.
 It does NOT verify test-first ordering or test integrity (not derivable from
 one-commit-per-slice history) — those are graded by the trajectory-eval workflow.
 
-Scope: 1 archived slice(s).
-Result: PASS
+Scope: 2 archived slice(s).
+Result: PASS, 1 warning(s)
 
 | Slice | Review evidence | Trailer commits | design+tasks | lib domains touched |
 |---|---|---|---|---|
-| 2026-12-03-add-content-foundation | clean | 57 | yes | content |
+| 2026-12-03-add-app-shell | clean | 67 | yes | app-shell, content |
+| 2026-12-03-add-content-foundation | clean | 58 | yes | content |
 
 ## Cross-slice module overlap
 
-None.
+- `lib/content/` touched by: 2026-12-03-add-app-shell, 2026-12-03-add-content-foundation
 
 ## Failures
 
@@ -22,4 +23,4 @@ None.
 
 ## Warnings
 
-None.
+- **in-scope**: lib/content/ modified by 2 slices (2026-12-03-add-app-shell, 2026-12-03-add-content-foundation) — review for scope drift

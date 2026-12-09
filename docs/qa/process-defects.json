@@ -58,7 +58,8 @@
     "2026-12-02 fresh on-demand process audit: owner explicitly extended allowed read scope to scripts/check-acceptance-methods.mjs, scripts/check-process-ratchet.mjs, scripts/ledger-report.mjs, trace ledger and capability plan; writes extended to docs/qa/phase-4 and docs/qa/improvements. Original 13 IDs/statuses preserved. Prior notes describe prior audits, not this extended read set. No product/checker/lock/CI/ledger changes by this auditor.",
     "Schema normalization only: PD-12/PD-13 metric.expectedMovement now copies each existing metric.target verbatim; original targets, IDs and statuses preserved. This repairs inherited missing required schema keys without claiming implementation or metric movement.",
     "2026-12-02 independent bounded proposal audit: added proposalReview2026-12-02 annotations for PD-5/15/16 only; all IDs/statuses and historical fields preserved. Exact candidates remain uninstalled; PD15 historical11 unresolved; PD16 execution bindings unresolved. Delayed commits/TDD Git ordering are agent execution deviations, not attributed to those framework defects. Evidence: docs/qa/phase-4/slice-1-g4-fix-proposal-review.md.",
-    "2026-12-03 PD-17 audit: owner accepted the temporary post-merge complete-MVP failure as a limitation, not a waiver. Incremental acceptance passes while global artifact mode remains red; the active main ruleset requires verify. No workflow or gate change was applied. Evidence: docs/qa/phase-4/pd17-merge-release-limitation-review.md."
+    "2026-12-03 PD-17 audit: owner accepted the temporary post-merge complete-MVP failure as a limitation, not a waiver. Incremental acceptance passes while global artifact mode remains red; the active main ruleset requires verify. No workflow or gate change was applied. Evidence: docs/qa/phase-4/pd17-merge-release-limitation-review.md.",
+    "2026-12-03 PD-18 audit: post-merge trajectory freshness correctly failed because docs/qa/trajectory-report.md was stale for merge commit a1665e97274d5874cd0c3f16a7b8b332585765dc (GitHub run 47076409483/job 144148696373), while PR incremental verify run 47076050291 passed. Deferred Project Factory improvement related to PD-5; owner-accepted temporary limitation and non-waiver, not a product defect or current slice-2 blocker. No workflow/checker/product change was applied. Evidence: docs/qa/phase-4/pd5-postmerge-trajectory-freshness-review.md."
   ],
   "defects": [
     {
@@ -646,7 +647,8 @@
       "proposalReview2026-12-02": {
         "evidence": "docs/qa/phase-4/slice-1-g4-fix-proposal-review.md",
         "finding": "This annotation supersedes older 13-case readiness evidence only: current unchanged-checker regression is 17 tests/10 intended RED/7 controls; proposal consistency6/6 only. Bindings preserve215 pairs/16 current pairs/106 scenarios/120 parts; all executions unresolved. FR85 proposes README+ingest1/switch2/realS1 outcome4 requiring explicit owner amendment. No finished checker implementation or current-due success; framework applicability gap and agent misuse distinguished, status unchanged."
-      }
+      },
+      "resolution": "Landed 2026-12-03..05 on branch slice/2-app-shell (PR #4) in the commits carrying `Refs: PD-16` (first 540918c, last b6f93b9): explicit opt-in incremental artifact mode (`--change add-content-foundation --incremental`) over a reviewed two-archive union (slice 1 + slice 2), fail-closed on any further archive without a reviewed union, source/report drift fails closed, CI step ordered after E2E; default/global/release audit unchanged. Evidence: docs/qa/improvements/PD-16/green-two-archive-union.txt, green-ci-evidence-order.txt, green-incremental-ci-scope.txt, independent-review-union.md; owner binding checkpoint (FR-85) in docs/qa/phase-4/pd16-binding-validation.md section 'Owner-approval checkpoint: FR-85'; integrity resealed (31 locked files); PR CI verify run on b6f93b9 passed. Stays \"proposed\" until the next retro confirms the metric (schema: resolved = landed AND metric moved)."
     },
     {
       "id": "PD-17",
@@ -685,6 +687,48 @@
         "decision": "accepted temporary limitation; not a waiver",
         "evidence": "docs/qa/phase-4/pd17-merge-release-limitation-review.md"
       }
+    },
+    {
+      "id": "PD-18",
+      "class": "stale-evidence",
+      "severity": "P2",
+      "relatedDefects": [
+        "PD-5"
+      ],
+      "evidence": [
+        {
+          "pointer": "https://github.com/ana-ya/leben_in_deutschland/actions/runs/47076409483/job/144148696373",
+          "quote": "node scripts/check-trajectory.mjs --check-fresh failed because docs/qa/trajectory-report.md was stale for merge commit a1665e97274d5874cd0c3f16a7b8b332585765dc",
+          "note": "The post-merge freshness check rejected stale committed evidence; this is a framework workflow/producer-consumer sequencing observation, not a product failure."
+        },
+        {
+          "pointer": "https://github.com/ana-ya/leben_in_deutschland/actions/runs/47076050291",
+          "quote": "PR incremental verify run 47076050291 passed",
+          "note": "The pre-merge incremental path passed, separating this post-merge freshness observation from slice-2 product behavior."
+        },
+        {
+          "pointer": "docs/qa/phase-4/pd5-postmerge-trajectory-freshness-review.md:7-31",
+          "quote": "This is a deferred Project Factory framework improvement related to PD-5's trajectory freshness contract.",
+          "note": "The independent review records the local handoff claim, scope classification, owner acceptance and no-change boundary."
+        }
+      ],
+      "metric": {
+        "name": "post-merge trajectory freshness readiness",
+        "current": "1 post-merge verify failure (run 47076409483/job 144148696373) due to stale docs/qa/trajectory-report.md for merge commit a1665e97274d5874cd0c3f16a7b8b332585765dc; PR incremental verify run 47076050291 passed",
+        "expectedMovement": "0 post-merge freshness failures after the Project Factory merge-path producer/consumer sequencing is improved; strict stale/absent evidence failure remains required"
+      },
+      "proposedFix": {
+        "targetFile": "Project Factory merge/release workflow integration (.github/workflows/ci.yml and the trajectory freshness producer/consumer contract)",
+        "sketch": "Ensure the merge/main verification path generates or consumes trajectory evidence for the exact merge SHA before running --check-fresh, while retaining strict failure for absent or stale artifacts. Keep the PR incremental path unchanged and never convert stale evidence into PASS.",
+        "proposalDir": "deferred — Project Factory framework improvement related to PD-5; no local implementation approved"
+      },
+      "status": "proposed",
+      "correctionIds": [],
+      "ownerDisposition": {
+        "decision": "approved: owner approved the landed PD-18 repair at the PR #4 merge review (2026-12-09)",
+        "evidence": "docs/qa/improvements/PD-18/owner-approval.md"
+      },
+      "resolution": "Landed 2026-12-05 on branch slice/2-app-shell (PR #4) in the commits carrying `Refs: PD-18` (55b27c8 RED regression, f7b71a8 fix, fceb984 reseal, d26e7c9 evidence): trajectory freshness is scoped to HEAD ancestry, so unrelated refs no longer make PR reports stale while reachable source/test/spec changes still invalidate them; strict stale/absent evidence failure is unchanged. Evidence: docs/qa/improvements/PD-18/red-pr-trajectory-freshness.txt, green-pr-trajectory-freshness.txt, independent-review.md. Owner approval: the repo records owner acceptance of the limitation (docs/qa/phase-4/pd5-postmerge-trajectory-freshness-review.md) but no explicit owner approval of applying this repair; to be confirmed by the owner at the PR #4 merge review. The post-merge metric (0 post-merge freshness failures) can only move after a merge to main. Stays \"proposed\" until the next retro confirms it."
     }
   ]
 }

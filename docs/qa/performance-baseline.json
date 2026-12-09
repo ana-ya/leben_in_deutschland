@@ -1,0 +1,20 @@
+{
+  "generatedBy": "authorized Turbopack build manifest measurement",
+  "buildCommand": "npm run build",
+  "buildTool": "Next.js 16.4.6 Turbopack",
+  "routes": {
+    "/": {
+      "firstLoadJavaScriptBytes": 469007,
+      "chunks": [
+        { "path": "static/chunks/310vm2bl3xxpt.js", "bytes": 5364 },
+        { "path": "static/chunks/3mwm0pfu8c8me.js", "bytes": 29913 },
+        { "path": "static/chunks/01t2i9pe5vz2-.js", "bytes": 229318 },
+        { "path": "static/chunks/2fuxlcqleg9x-.js", "bytes": 169875 },
+        { "path": "static/chunks/0wj0noag-9_fs.js", "bytes": 14262 },
+        { "path": "static/chunks/03-7mao5pca2o.js", "bytes": 20275 }
+      ]
+    }
+  },
+  "threshold": null,
+  "note": "Baseline records the authorized production build output; no size ratchet is enforced in the MVP."
+}

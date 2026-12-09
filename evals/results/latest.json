@@ -1,8 +1,9 @@
 {
-  "generatedAt": "2026-12-02T00:27:07.428022+00:00",
+  "generatedAt": "2026-12-09T10:10:39.247Z",
   "threshold": 70,
   "dimensions": {
-    "error-clarity": 100.0
+    "error-clarity": 100,
+    "copy-tone": 86.5
   },
   "cases": [
     {
@@ -43,6 +44,63 @@
       "judges": 1,
       "disagreement": false,
       "notes": "All five rubric criteria are directly evidenced in the captured output, including the critical restriction against exposing question, option or answer text. The message lists the two unresolved IDs, supplies the exact resolution path and entry-format guidance, and explicitly states that no dataset was created or changed."
+    },
+    {
+      "id": "eval-copy-tone-de",
+      "dimension": "copy-tone",
+      "trace": [
+        "NFR-26"
+      ],
+      "capability": "app-shell",
+      "score": 84.5,
+      "judgeScores": [
+        85,
+        84
+      ],
+      "pass": true,
+      "judges": 2,
+      "disagreement": false,
+      "notes": "All CRITICAL criteria met (du throughout, verb-first buttons, 'DE – Sprache ändern: Deutsch', no emoji). Deductions: technical setup body ('Quell-PDFs', 'Import', 'README'), unnamed 'Quellenordner', body overlaps the numbered steps.",
+      "outputSha256": "cbf6723ad4b61b72efdedc4486385f775a00e62543ac33e1a53d3d2f76a78717",
+      "evidence": "docs/qa/phase-4/pr4-nfr-26-27-31/eval/judges.json"
+    },
+    {
+      "id": "eval-copy-tone-en",
+      "dimension": "copy-tone",
+      "trace": [
+        "NFR-26"
+      ],
+      "capability": "app-shell",
+      "score": 87.5,
+      "judgeScores": [
+        87,
+        88
+      ],
+      "pass": true,
+      "judges": 2,
+      "disagreement": false,
+      "notes": "All criteria met including both CRITICAL ones ('EN – Change app language: English'). Deductions: 'run the import' slightly technical, status icon cause ('could not be loaded') differs from the heading/body, step 1 does not repeat the download.",
+      "outputSha256": "3dfebdfddd7e2d586f826ce5735b2387fccc827b8be4c7b86f05338fefbe1ecd",
+      "evidence": "docs/qa/phase-4/pr4-nfr-26-27-31/eval/judges.json"
+    },
+    {
+      "id": "eval-copy-tone-ru",
+      "dimension": "copy-tone",
+      "trace": [
+        "NFR-26"
+      ],
+      "capability": "app-shell",
+      "score": 87.5,
+      "judgeScores": [
+        87,
+        88
+      ],
+      "pass": true,
+      "judges": 2,
+      "disagreement": false,
+      "notes": "All CRITICAL criteria met (polite вы, verb buttons, RU code first, no emoji). Small deductions: B1-edge setup terms, unnamed source folder, failure-style status text, bare heading. Soft hyphen invisible, not counted.",
+      "outputSha256": "641a11e4bf492ab0f46c2c79bb8a7af59848366976b3c959a1d1257d5d12a26f",
+      "evidence": "docs/qa/phase-4/pr4-nfr-26-27-31/eval/judges.json"
     }
   ]
 }

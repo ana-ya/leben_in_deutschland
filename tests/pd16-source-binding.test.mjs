@@ -11,7 +11,6 @@ import { createHash } from 'node:crypto';
 const ROOT = process.cwd();
 const CHANGE = 'add-content-foundation';
 const MATRIX = 'docs/qa/improvements/PD-16/validated-bindings.json';
-const GLOBAL = 'trace/acceptance-contracts.json';
 const SCOPED = `trace/acceptance-${CHANGE}.json`;
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const tracked = spawnSync('git', ['ls-files', '-z'], { cwd: ROOT, encoding: 'utf8' });
@@ -83,7 +82,7 @@ test('changed synthetic fixture invalidates recorded fixture assertions', () => 
   blocked(f.invoke());
 }));
 test('changed assertion execution report is not the reviewed evidence', () => fixture(f => {
-  const path = 'docs/qa/phase-4/pd16-binding-validation.md';
+  const path = JSON.parse(f.read(MATRIX)).execution.persistentEvidence;
   f.put(path, f.read(path) + '\nUnreviewed execution report edit.\n');
   blocked(f.invoke());
 }));

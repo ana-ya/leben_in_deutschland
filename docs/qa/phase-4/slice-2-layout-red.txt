@@ -1,0 +1,10 @@
+Slice 2 visual acceptance baseline, 2026-12-08.
+
+GitHub vision job 48159149029 / 147806636369 ran check-vision.mjs
+at 0453121 and exited 1. NFR-16 passed. Both NFR-20 and NFR-30
+reported missing evidence for the archived slice.
+
+The local command node scripts/check-vision.mjs reproduced the same
+NOT-EARNED result before the evidence repair. The delivered shell had
+passed the original TabBar regression, which did not collect evidence
+for the shell and S0 under the approved layout conditions.

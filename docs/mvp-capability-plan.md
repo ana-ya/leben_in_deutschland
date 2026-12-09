@@ -39,10 +39,10 @@ Status: APPROVED by the owner on 2026-12-01 (Checkpoint 2). Phase 3.
 | # | Change name | Baseline specs touched | MVP FRs | NFRs travelled | Depends on | Parallel |
 |---|---|---|---|---|---|---|
 | 1 | `add-content-foundation` | content-ingestion, question-catalogue | FR-1, FR-2, FR-3, FR-4, FR-7, FR-8, FR-82, FR-83, FR-84, FR-85, FR-87, FR-88, FR-89 | NFR-32, NFR-34, NFR-37 | — | serialize (creates `content/`, `lib/content/`) |
-| 2 | `add-app-shell` | app-shell (+ content-ingestion S0) | FR-14, FR-86 | cross-cutting baseline: NFR-3, 4, 5, 7, 10, 15–20, 22, 24, 26–31 | 1 | serialize (shared shell, i18n, Klar base) |
+| 2 | `add-app-shell` | app-shell (+ content-ingestion S0) | FR-14, FR-86 | cross-cutting baseline: NFR-3, 4, 5, 10, 15–20, 22, 24, 26–31 | 1 | serialize (shared shell, i18n, Klar base) |
 | 3 | `add-learning-progress` | learning-progress | FR-52, FR-53, FR-54, FR-55, FR-56, FR-59, FR-62 | NFR-2, NFR-35, NFR-36 | 1, 2 | serialize (storage module everyone reads) |
 | 4 | `add-onboarding-and-settings` | onboarding-and-settings | FR-10, FR-12, FR-60, FR-61 | NFR-1 | 2, 3 | parallel-safe with 5 |
-| 5 | `add-practice-session` | practice-session (+ question-catalogue FR-9) | FR-9, FR-16, FR-17, FR-18, FR-19, FR-20, FR-21, FR-22, FR-23 | NFR-21, NFR-23 (learning), NFR-25 | 2, 3 | parallel-safe with 4 |
+| 5 | `add-practice-session` | practice-session (+ question-catalogue FR-9) | FR-9, FR-16, FR-17, FR-18, FR-19, FR-20, FR-21, FR-22, FR-23 | NFR-7, NFR-21, NFR-23 (learning), NFR-25 | 2, 3 | parallel-safe with 4 |
 | 6 | `add-practice-modes` | practice-modes | FR-24, FR-25, FR-26, FR-27, FR-28, FR-29, FR-30, FR-31, FR-32, FR-33, FR-34, FR-35, FR-36, FR-90 | — | 5 | parallel-safe with 7 |
 | 7 | `add-exam-simulation` | exam-simulation | FR-37, FR-38, FR-39, FR-40, FR-41, FR-42, FR-44, FR-45, FR-47, FR-48, FR-49, FR-81 | NFR-23 (exam) | 3, 5 | parallel-safe with 6 |
 | 8 | `add-information-and-legal` | information-and-legal | FR-6, FR-66, FR-80 | NFR-41 | 2 | parallel-safe after 2 |
@@ -53,7 +53,7 @@ Status: APPROVED by the owner on 2026-12-01 (Checkpoint 2). Phase 3.
 
 - **Privacy:** NFR-3 (no third-party requests or cookies).
 - **Security:** NFR-4 (security headers), NFR-5 (no high or critical vulnerability).
-- **Performance:** NFR-7 and NFR-10 (baselines).
+- **Performance:** NFR-10 starts with the shell in slice 2. NFR-7 starts with the practice interactions in slice 5.
 - **Compatibility:** NFR-15 (Chromium and WebKit), NFR-16 (320–1440 px), NFR-17 (touch, mouse and keyboard).
 - **Accessibility:** NFR-18 (axe 0 violations in de, en and ru), NFR-19 (keyboard, focus), NFR-20 (reflow), NFR-22
   (page language plus `lang="de"`), NFR-24 (reduced motion).
@@ -161,7 +161,8 @@ There is no pixel-fidelity requirement, so `check-visual-fidelity` is not used (
   - security headers (NFR-4) and `npm run check:audit` (NFR-5);
   - the cross-cutting test harness: axe in 3 languages and both engines, a reflow and text-spacing sweep at the six
     sampled widths, reduced motion, the pseudo-locale (+40 %), a static logical-properties and hover check, the
-    perf/bundle baselines (NFR-7, NFR-10), and the missing-key test (NFR-28).
+    first-load JavaScript baseline (NFR-10), and the missing-key test (NFR-28).
+  - NFR-20 and NFR-30 evidence for the shell and S0 delivered here, per the vision schedule below.
 - **KP checks:** **KP-1** (Dialog focus trap), **KP-3** (link Button without `href` while disabled or loading),
   **KP-7** (static spinner under reduced motion).
 - **Scope out:** screen content beyond placeholders for later slices.
@@ -225,7 +226,9 @@ There is no pixel-fidelity requirement, so `check-visual-fidelity` is not used (
   word, lock and "Weiter", leaving by "Üben beenden" and browser Back as decided by the owner), S5 generic content,
   German exam-content marking (FR-9), no timer, touch targets (NFR-25, sampled with near-floor escalation).
 - **KP checks:** inherits KP-4 (answer Feedback).
-- **Definition of done:** the keyboard model tests; a greyscale vision check (NFR-21); the NFR-25 sweep green.
+- **Definition of done:** the keyboard model tests; a greyscale vision check (NFR-21); the NFR-25 sweep green;
+  and both NFR-7 interactions measured on a production build in Chromium under 4× CPU throttling,
+  with feedback after "Antwort prüfen" and navigation after "Weiter" each within 1 second.
 - **Risks:** none.
 
 ### 4.6 `add-practice-modes`
@@ -314,9 +317,13 @@ must be listed here; an unlisted one fails the check.
 | NFR-21 | 5 | S4 states in greyscale |
 | NFR-25 | 5 | S4/S5 targets at the sampled viewports |
 | NFR-16 | 2, 3, 4, 5, 6, 7, 8 | each slice's screens at 320–1440 px |
-| NFR-20 | 2, 3, 4, 5, 6, 7, 8 | each slice's screens at 320 px / 200 % zoom / text spacing |
-| NFR-30 | 2, 3, 4, 5, 6, 7, 8 | each slice's screens in Russian (+ pseudo-locale), no truncation |
+| NFR-20 | 2, 3, 4, 5, 6, 7, 8 | slice 2 checks shell and S0 reflow at 320 px, 200 % zoom and with text-spacing overrides; later slices check their delivered screens, including practice question content in slice 5 and exam question and review content in slice 7 |
+| NFR-30 | 2, 3, 4, 5, 6, 7, 8 | slice 2 checks shell and S0 labels, including Russian and the +40 % pseudo-locale; later slices check the labels and layouts they deliver under the same conditions |
 <!-- vision-schedule:end -->
+
+Schedule amendment approved by the owner on 2026-12-08. NFR-7 starts in slice 5, and NFR-20
+and NFR-30 remain due on the screens each slice delivers. See
+`docs/qa/phase-4/nfr7-schedule-amendment-proposal.md`.
 
 ## 7. Sequencing
 

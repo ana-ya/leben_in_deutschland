@@ -1,0 +1,22 @@
+# GREEN 2 — review fixes for the NFR-26/27/31 slice 2 evidence
+Base HEAD 34389733a8ea706e7aab8ed2d20a06c1ff4c3b4a plus this commit
+
+Independent review: approve-with-changes (F1-F12). Fixed: number-word scan (German compounds, Russian inflections, time nouns),
+logical-property scan (arbitrary properties, @apply, vendor prefixes, style objects, js/jsx/mjs), whole-word denylist incl. BAMF
+and Bundesland exonyms, verb-first language button names, unused shell.language removed, coverage check for every UI string
+in the eval, 2 judges per case, slice-scoped requirement wording, premature task 4.3 tick undone (COR-9).
+
+  eval-copy-tone-de judges 85/84 mean 84.5 pass true output cbf6723ad4b61b72efdedc4486385f775a00e62543ac33e1a53d3d2f76a78717
+  eval-copy-tone-en judges 87/88 mean 87.5 pass true output 3dfebdfddd7e2d586f826ce5735b2387fccc827b8be4c7b86f05338fefbe1ecd
+  eval-copy-tone-ru judges 87/88 mean 87.5 pass true output 641a11e4bf492ab0f46c2c79bb8a7af59848366976b3c959a1d1257d5d12a26f
+  dimension copy-tone 86.5
+
+$ node scripts/check-eval-ratchet.mjs
+Scope: 6 eval case(s)
+INFO  copy-tone improved 85.33 -> 86.5 — run with --update to ratchet the baseline
+OK    error-clarity 100 (baseline 100)
+Result: PASS
+
+$ npx vitest run lib/app-shell
+ Test Files  12 passed (12)
+      Tests  81 passed (81)

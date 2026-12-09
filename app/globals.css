@@ -6,3 +6,22 @@
 /* design/ holds the design-system snapshot and non-compiled reference ports: keep
    their class names out of the generated CSS. */
 @source not "../design";
+/* Keep the scanner explicit for both the App Router entrypoints and the shared
+   shell modules. This is required by the Webpack and Turbopack production paths. */
+@source "../app";
+@source "../lib";
+
+/* Responsive shell primitives are kept explicit so the navigation contract
+   remains testable in both the Turbopack and Webpack validation paths. */
+.app-side-nav { display: none; }
+.app-tab-bar { display: grid; }
+.app-top-bar { display: flex; }
+
+/* Let the setup copy shrink beside its icon even without a hyphenation dictionary. */
+:has(> #setup-title) { min-inline-size: 0; }
+#setup-title { overflow-wrap: anywhere; }
+
+@media (min-width: 64rem) {
+  .app-side-nav { display: flex; }
+  .app-tab-bar, .app-top-bar { display: none; }
+}

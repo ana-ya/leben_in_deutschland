@@ -116,3 +116,10 @@ is part of the `qa:verify` battery and the G5/G7 gates.
 scenario: the eval *scores* it (the bar), the recording *shows* it (the proof a
 human watches). The acceptance flow is: eval green → record the representative
 case → both linked from the QA pack.
+
+## copy-tone baseline (NFR-26)
+
+`copy-tone` is graded by 2 fresh judges per case and each case scores their mean. The committed baseline
+(85.33, the first graded value) is deliberately left below the current 2-judge mean (86.5) as a floor with
+headroom for judge noise; the ratchet's own tolerance is 1.0. Raising it is a deliberate `--update`, never
+automatic. Evidence: `docs/qa/phase-4/pr4-nfr-26-27-31/eval/judges.json`.

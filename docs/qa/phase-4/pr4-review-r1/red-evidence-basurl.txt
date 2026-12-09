@@ -1,0 +1,13 @@
+# RED — vision-capture BASE_URL bypass (PR #4 r1 follow-up, comment 4846656129)
+Date: 2026-12-08 20:47 CET
+Command: npx vitest run --project integration tests/vision-capture-provenance.int.test.ts
+
+     × marked-external-server: exits non-zero and writes no synthetic-fixture manifest 12166ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 'vision:capture refused: the fixture a…' to match /BASE_URL/
+- Expected:
++ Received:
+      Tests  1 failed | 2 passed (3)
+
+Reason: the marked external server is refused only incidentally (locale switch), not for untrusted provenance.
+3a548c42827a92d1a68026b91c1d501dae3b0e037fdda5f84d6f551e73f690b9  tests/vision-capture-provenance.int.test.ts

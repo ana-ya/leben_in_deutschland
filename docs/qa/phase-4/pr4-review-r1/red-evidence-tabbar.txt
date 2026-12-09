@@ -1,0 +1,57 @@
+PR #4 (slice 2, add-app-shell) — review r1 / COR-7 — executed RED evidence (test-first): TabBar labels
+=====================================================================================================
+Date:    2026-12-08 20:31 Europe/Berlin (CET)
+Branch:  slice/2-app-shell, HEAD before this commit aeb3652
+Machine: macOS (darwin), Node 24, npm 11; Playwright projects chromium + webkit (main playwright.config.ts,
+         fixture build: CONTENT_DIR=content/fixture npm run build && npm run start)
+Data:    synthetic only (content/fixture). Implementation files were NOT changed. No existing test was edited.
+         No integrity-locked file touched.
+Trigger: COR-7 — fresh vision-judge: at 375 px the TabBar's 4th label "Einstellungen" is clipped at the right
+         viewport edge (docs/qa/vision/slice-2-shell-chromium-375.png).
+Covers:  NFR-16, NFR-20, NFR-30 (openspec/specs/app-shell/spec.md "Layout from 320 px to 1440 px",
+         "Pseudo-locale 40% longer than German", "Reflow, zoom and text spacing"); Klar 1.2 TabBar
+         ("labels wrap rather than truncate").
+
+New test file (sha256)
+----------------------
+9d4af103bf4c2c05d28115db34ebb9b3862863fcd41adb09d56b3dda8a6d70ab  e2e/tabbar-labels.spec.ts
+
+Sampling (declared; coverage = sampled, not continuum)
+------------------------------------------------------
+Viewports: 320x640, 375x760, 640x400 (= 1280x800 window at 200% zoom).
+Locales:   de, en, ru (set via the app's stored-locale key lid.app-language before load; waits for <html lang>),
+           plus a test-only pseudo-locale: German labels lengthened in the DOM by ceil(40%) of their character
+           count with extra words (the app has no built-in pseudo-locale). 4 locales x 3 viewports x 2 engines = 24.
+Assertions per case: document.scrollingElement.scrollWidth <= innerWidth; TabBar scrollWidth <= clientWidth;
+           each label's painted text (Range rect) inside the viewport and inside its own cell (all four edges);
+           cell scrollWidth <= clientWidth; no text-overflow: ellipsis; white-space not nowrap/pre;
+           neighbouring cells and labels do not overlap.
+
+Commands and counts
+-------------------
+1) npx playwright test e2e/tabbar-labels.spec.ts
+   -> 12 failed, 12 passed (24)   (run twice, identical failure set)
+2) npx eslint e2e/tabbar-labels.spec.ts -> exit 0
+3) npx tsc --noEmit -p .               -> exit 0
+
+Failures (first failing assertion per test; same in chromium and webkit)
+-----------------------------------------------------------------------
+de     @ 320x640   TabBar scrollWidth 330 > clientWidth 320
+de     @ 375x760   TabBar scrollWidth 378 > clientWidth 375      <- reproduces COR-7 ("Einstellungen" cut off)
+ru     @ 320x640   TabBar scrollWidth 323 > clientWidth 320
+pseudo @ 320x640   TabBar scrollWidth 330 > clientWidth 320
+pseudo @ 375x760   TabBar scrollWidth 378 > clientWidth 375
+pseudo @ 640x400   label 4 "Einstellungen Äbc Ö" ends below its cell (wraps, but the fixed h-16 TabBar
+                   clips the wrapped lines vertically)
+Reason: the label span is a flex item with min-width:auto = min-content; overflow-wrap:break-word does not
+reduce min-content, so the longest word ("Einstellungen", "Настройки") forces its grid cell wider than 1/4 of
+the viewport and the 4-column grid overflows the right edge. The nav is position:fixed, so the overflow is
+inside the TabBar (clipped) rather than as document scroll.
+
+Passing (12): en at all three widths; de and ru at 640 px; ru at 375 px (both engines). These are
+expected-green controls, not proof of the fix.
+
+Note for the implementer: the pseudo @ 640 case asserts the label stays inside its cell vertically. The spec
+also says the TabBar has "a rendered height of 64 px" (scenario "Phone and tablet shell", sampled with real
+locales); the Klar reference uses min-block-size: 64px per cell. If the fixed 64 px height and the +40% wrap
+genuinely conflict, resolve it deliberately in the spec, not by weakening this test.

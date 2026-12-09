@@ -3,16 +3,39 @@
   "result": "PASS",
   "slices": [
     {
+      "slice": "2026-12-03-add-app-shell",
+      "reviewEvidence": "clean",
+      "trailerCommits": 67,
+      "libDomains": [
+        "app-shell",
+        "content"
+      ],
+      "processComplete": true
+    },
+    {
       "slice": "2026-12-03-add-content-foundation",
       "reviewEvidence": "clean",
-      "trailerCommits": 57,
+      "trailerCommits": 58,
       "libDomains": [
         "content"
       ],
       "processComplete": true
     }
   ],
-  "overlaps": [],
+  "overlaps": [
+    {
+      "domain": "content",
+      "slices": [
+        "2026-12-03-add-app-shell",
+        "2026-12-03-add-content-foundation"
+      ]
+    }
+  ],
   "failures": [],
-  "warnings": []
+  "warnings": [
+    {
+      "check": "in-scope",
+      "msg": "lib/content/ modified by 2 slices (2026-12-03-add-app-shell, 2026-12-03-add-content-foundation) — review for scope drift"
+    }
+  ]
 }

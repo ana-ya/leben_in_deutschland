@@ -1,0 +1,13 @@
+# RED (CI, Linux) — nav labels broken mid-word
+GitHub verify run 48276570234 at 233a703 (ubuntu-latest), step 'E2E tests', check from e2e/slice2-layout-evidence.ts:
+   6     +   "word broken leaving a single letter: Прогресс (7/1)",
+   6     +   "word broken leaving a single letter: Настрой (6/1)",
+   6     +   "word broken leaving a single letter: Fortschritt (10/1)",
+   6     +   "word broken leaving a single letter: Einstellungen (12/1)",
+
+Cause: Linux Chromium and WebKit have no German/Russian hyphenation dictionary and render the labels wider than macOS,
+so the 80 px TabBar cells fall back to anywhere-breaks. macOS runs passed. Not reproducible locally (no Linux browser).
+
+Unit RED: lib/app-shell/hyphenation.test.ts against a stub that adds no hints: 9 failed | 4 passed (13).
+Every label longer than 5 letters (Themen, Fortschritt, Einstellungen, Topics, Progress, Settings, Главная, Прогресс,
+Настройки) fails 'needs a break hint'.

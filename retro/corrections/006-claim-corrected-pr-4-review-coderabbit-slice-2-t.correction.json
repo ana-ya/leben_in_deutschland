@@ -1,0 +1,21 @@
+{
+  "id": "COR-6",
+  "ts": "2026-12-08T19:15:34.235Z",
+  "utterance": "Claim corrected (PR #4 review, CodeRabbit): slice 2 task 2.1 and the archive claim the Klar primitives were ported from the approved reference, but Button and the language Dialog were app-local versions (no size/loading/icon props, native disabled instead of aria-disabled, no focus trap, keyboard draft selection missing), contrary to docs/design-system.md port rules and KP-1/KP-3/KP-7. RED evidence: docs/qa/phase-4/pr4-review-r1/red-evidence.txt.",
+  "contradictedClaim": "openspec/changes/archive/2026-12-03-add-app-shell/tasks.md:11",
+  "mappedReqIds": [
+    "FR-14",
+    "NFR-19"
+  ],
+  "gateThatShouldHaveCaught": null,
+  "failureMode": "wrong-claim",
+  "failureModeSource": "explicit",
+  "source": "human",
+  "autoKey": null,
+  "disposition": {
+    "status": "resolved",
+    "by": "ana-ya (project owner; decision given in chat 2026-12-09, recorded by the orchestrator)",
+    "ts": "2026-12-09T10:36:30Z",
+    "note": "Owner decision, verbatim: \"disposition COR-6 to COR-9 as accepted\". The schema has no \"accepted\" status; recorded as resolved because the correction was accepted as valid and fixed by evidence, not waived. The Klar port claim in tasks.md 2.1 was false (app-local Button and Dialog). Fixed RED->GREEN: docs/qa/phase-4/pr4-review-r1/red-evidence.txt, green-evidence.txt (commit 1574a5a), LanguageDialog unit tests (e1b4ddc); PR #4 CI verify and vision pass at d3b740b."
+  }
+}

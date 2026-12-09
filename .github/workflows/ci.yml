@@ -60,12 +60,6 @@ jobs:
         run: |
           node scripts/check-trajectory.mjs --check-fresh
           node scripts/check-trajectory.mjs ${{ ((github.base_ref || github.ref_name) == 'main' || (github.base_ref || github.ref_name) == 'master') && steps.release.outputs.flag || '' }}
-      # PD-16: pull requests verify the current/previously completed slice
-      # through the reviewed applicability matrix. This is intentionally
-      # separate from the complete-MVP release audit below.
-      - name: Incremental acceptance (PD-16)
-        if: github.event_name == 'pull_request'
-        run: node scripts/check-acceptance-methods.mjs --mode=artifact --change add-content-foundation --incremental
       # Final product release remains a complete-MVP artifact gate. It runs on
       # pushes to the protected release branches, never as a later-slice debt
       # exemption on an incremental PR.
@@ -89,9 +83,18 @@ jobs:
       - name: Integration tests (real-DB once a persistence slice lands)
         run: npm run test:integration
       - name: Install Playwright browsers
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install --with-deps chromium webkit
       - name: E2E tests
         run: npm run test:e2e
+      - name: S0 setup E2E tests
+        run: npm run test:e2e:setup
+      # PD-16: pull requests verify the current/previously completed slice
+      # through the reviewed applicability matrix after Playwright has
+      # produced the bound E2E result. This remains separate from the
+      # complete-MVP release audit below.
+      - name: Incremental acceptance (PD-16)
+        if: github.event_name == 'pull_request'
+        run: node scripts/check-acceptance-methods.mjs --mode=artifact --change add-content-foundation --incremental
 
       # --- production build ---
       - name: Build
@@ -108,4 +111,5 @@ jobs:
             trace/trace.json
             coverage/coverage-summary.json
             playwright-report/
+            playwright-report-setup/
           if-no-files-found: ignore

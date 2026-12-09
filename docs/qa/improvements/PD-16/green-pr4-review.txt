@@ -1,0 +1,125 @@
+# PD-16 — executed GREEN for the PR #4 review findings (step 2 of the native procedure)
+
+Owner approval: docs/qa/improvements/PD-16/owner-approval-pr4-review.md
+RED: docs/qa/improvements/PD-16/red-pr4-review.txt (commit 4da6ed4)
+Date: 2026-12-08T21:40+01:00 (Europe/Berlin)
+Repository: branch slice/2-app-shell (PR #4). Parent of the GREEN commit: cbda7f914f3985272610492d2cbdc0a48d5633f9
+  (ci.yml upload + test:gates wiring, committed first so the evidence re-execution ran against those bytes).
+Host: macOS (darwin), Node v24.10.0, npm 11.21.3
+Status: GREEN for the RED suite; independent review and the factory-lock reseal are still pending (see Blockers).
+
+## Files (sha256)
+  tests/pd16-pr4-review.test.mjs        0dcafb1580a070e635462c9b5e833745de12d416ded91a39af0bfe729f608409  (UNCHANGED from RED)
+  tests/pd16-acceptance.test.mjs        92d6fc068677bfe1ee6d97ef5d042511c76a95d70201a18e1b5eb90e5fc59b13  (one deliberate expectation change, below)
+  tests/pd16-ci-incremental.test.mjs    c878ff3313cfd4e64bbace4fb7288853c43ec54e335de573986d71823ea75ad7  (same deliberate expectation change)
+  scripts/check-acceptance-scope.mjs    d519b87e321eb333b27fe0c260dfd62d7ac5a0ff7ef158a77de9ebccbf679fcf  (locked; was 4db21f51...)
+  scripts/check-acceptance-methods.mjs  4484bace7c65c24edcc481c1cdb603e4b2e6720c864796c821cc0ab07f050d77  (UNCHANGED)
+  .github/workflows/ci.yml              2b33b318f12cb40a28ff50749cee1895896b5dc2c309f8289cc9a758612b278d  (locked; factory-lock.json records 3b5b7a66...)
+  package.json                          97f6689c94500ba6d2b5a8c50084f69fb5485b82421ae8a120440c6150418d99
+  docs/qa/improvements/PD-16/validated-bindings.json  4543ca7c478ff743f3d9b19ff1044cb5250144d0765d5423e93877f1d71d7b9e (was c98f5723...)
+  docs/qa/improvements/PD-16/rebind-pr4-review.mjs    84e2a8f15fe71092142dd9e885971a8eaf503a976d6afab897dba0a8f4badaba (new)
+  docs/qa/phase-4/pd16-pr4-execution.md               48d072a428fe1e0e823816165f47c9f785f106aa226d1a4e088243b4eb218f0a (new persistent Vitest execution report)
+
+## What changed (minimal, no gate weakened)
+Checker (scripts/check-acceptance-scope.mjs; check-acceptance-methods.mjs unchanged):
+  - Every rejection is collected into `problems` (plus `findings` with the verdict per problem) with the offending
+    path/id/method/report; independent checks run in their own attempt, so no rejection masks another. All 125
+    scenario parts and 215 pairs are emitted on every verdict. Verdict: FAIL if any FAIL, else NOT-EARNED, else PASS.
+  - 4846092708: an assertion under e2e/ must resolve to an execution whose command runs Playwright (direct or via
+    the npm script body), in the suite its config assigns it to, bound to that suite's report; unit assertions must
+    resolve to the Vitest execution. Execution references are limited to execution.command / executions.<name>.
+  - 4846653738: browser reports are checked per suite: missing -> NOT-EARNED naming the report, failed -> FAIL naming
+    the report (test-results/.last-run.json, test-results-setup/.last-run.json).
+  - 4846092720 + 4846092966: due scope = proposedDue / dueSlice of an archived slice (incremental) or slice 1 (first
+    slice). The reviewed currentPartKeys must equal that derived union. A due pair without scenario proof is
+    NOT-EARNED, naming the id and method. Category labels no longer decide due-ness.
+  - 4846092747: the three manual transcripts must agree on one HEAD; with Git history available, every recorded
+    source hash must be the bytes at the declared HEAD, and the current execution roots must equal that HEAD's
+    (also for the Vitest execution and its bound test files). Without Git history the check is reported as a NOTE
+    limit; the sealed hashes and tree seal still apply.
+  - 4846092941: in incremental mode each reviewed archive's specs/ filesystem inventory must equal its mapping.
+  - 4846092953: a due non-local pair needs checkArtifact status artifact-ok; anything else is NOT-EARNED.
+  - Seals moved to the re-executed evidence: MATRIX_SHA256, EXECUTION_TREE_SHA256 (6b478bbe...), PERSISTENT_EVIDENCE_SHA256,
+    EXECUTION_PASSED 455 -> 537 (re-run includes lib/app-shell for the inherited S0 parts).
+Data (validated-bindings.json via docs/qa/improvements/PD-16/rebind-pr4-review.mjs, which refuses unexecuted bindings):
+  - executions.e2e (npm run test:e2e, test-results/.last-run.json) and executions.e2eSetup (npm run test:e2e:setup,
+    test-results-setup/.last-run.json); the five shell scenarios bind them; the setup scenario binds the setup report.
+  - 7 inherited proposedDue-2 parts bound to re-executed assertions (status BOUND_PR4_REVIEW_AWAITING_INDEPENDENT_REVIEW):
+    5 x "S0 incomplete rendering (FR-86)" -> lib/app-shell content-state + SetupScreen render unit tests (composition with
+    each scenario's slice-1 rejection part; unit level, not a per-rejection browser run — flagged for the reviewer);
+    README S0 switch -> setup.spec + page-recovery.setup.spec + app-shell.spec; CF-07 -> app-shell.spec (main suite on the
+    fixture webServer), plus the source-free clean-checkout battery in pd16-current-evidence.json.
+  - currentPartKeys 95 -> 102; summary.currentRequiredPairs 45 -> 51. NFR-7 (e2e, local), NFR-26 (eval, local), NFR-27,
+    NFR-31: category later_slices -> slice2_required, scopeStatus DUE_CURRENT_NOT_EARNED. None marked passing.
+  - execution: re-executed Vitest run at cbda7f9 (537 passed, 0 failed, 1 pending); manual evidence trio rehashed.
+CI: .github/workflows/ci.yml uploads playwright-report-setup/ after playwright-report/ (step order unchanged).
+package.json: test:gates appends `node --test tests/pd16-pr4-review.test.mjs`.
+
+## Evidence re-execution (all at HEAD cbda7f914f3985272610492d2cbdc0a48d5633f9; transcripts in docs/qa/phase-4/)
+  Clean README checkout:  npm install 0 | content:ingest 0 (460 q, 460+0 answers, 100 images) | content:check 0 (25/25, 0 mismatches)
+  Clean fixture checkout (no PDFs/generated/local): npm install 0 | lint 0 (0 errors, 2 warnings) | test:coverage 0
+    (38 files passed/1 skipped, 470 passed/5 skipped; 94.4/88.34/96.04/96.17 %) | content:check 0 (25/25)
+  Same checkout, CONTENT_* unset: lint 0 | test:coverage 0 | test:run 0 (470/5) | test:integration 0 (8 files, 69) |
+    test:e2e 0 (68 passed) | test:e2e:setup 0 (8 passed) | build 0
+  Main checkout: CONTENT_LOCAL=1 npx vitest run lib/content tests/content lib/app-shell ... -> 0 (537 passed, 1 pending);
+    npm run test:e2e -> 0 (68 passed); npm run test:e2e:setup -> 0 (8 passed) (local reports for the audit)
+  Records: pd16-current-evidence.{json,md,txt} (head, 14 source hashes = bytes at that HEAD), pd16-pr4-execution.md.
+
+## Command results (after the change, working tree = staged GREEN commit content)
+1. node --test tests/pd16-pr4-review.test.mjs tests/pd16-acceptance.test.mjs
+   Exit 1. 70 tests: 64 pass, 3 fail, 3 skipped.
+   pd16-pr4-review.test.mjs: 30 tests, 27 pass, 0 fail, 3 skipped (the three checker tests that only run while the sealed
+     data violates an invariant: 4846092708 checker, 4846092747 transcript checker, 4846092747 git-history checker — their
+     data invariants now hold; the hash-only rebind test runs and passes).
+   pd16-acceptance.test.mjs: 40 tests, 37 pass, 3 fail:
+     'current slice evidence earns only 90 parts ...', 'scoped evidence never overwrites ...',
+     'incremental scope verifies both reviewed archived slices and fails only on the unearned dueSlice-2 obligations'.
+     Sole non-NFR cause in all three: live vision NOT-EARNED/FAIL "[stale-implementation] ... package.json ... changed since
+     the verdict" — the package.json test:gates wiring is inside check:vision's product tree. See Blockers.
+2. npm run test:gates -> exit 0 (all members incl. tests/pd16-pr4-review.test.mjs: 27 pass, 3 skipped).
+3. npm run lint -> exit 0 (0 errors, 2 existing warnings).  npx tsc --noEmit -> exit 0.
+4. npm run test:run -> exit 0 (39 files, 474 passed, 1 skipped).  npm run test:integration -> exit 0 (8 files, 69 passed).
+5. npx openspec validate --all --strict -> exit 0.
+6. node scripts/check-acceptance-methods.mjs --mode=artifact --change add-content-foundation --incremental -> exit 1, Result FAIL.
+   Scope: 102 current scenario part(s); 23 later part(s), 215 declared method pair(s). Problems:
+     NOT-EARNED Due obligation NFR-7 e2e (approved dueSlice 2) lacks scenario proof; ...
+     NOT-EARNED Due obligation NFR-7 local-verifiable (approved dueSlice 2) lacks scenario proof; ...
+     NOT-EARNED Due obligation NFR-26 eval (approved dueSlice 2) lacks scenario proof; ...
+     NOT-EARNED Due obligation NFR-26 local-verifiable (approved dueSlice 2) lacks scenario proof; ...
+     NOT-EARNED Due obligation NFR-27 local-verifiable (approved dueSlice 2) lacks scenario proof; ...
+     NOT-EARNED Due obligation NFR-31 local-verifiable (approved dueSlice 2) lacks scenario proof; ...
+     FAIL Supplied vision-verify evidence fails: live check:vision: [stale-implementation] ... package.json ... (blocker)
+     NOT-EARNED Supplied live vision evidence is stale or unearned (blocker, same cause)
+   No HEAD, hash, browser-report, inventory, a11y or binding problem (Git history available: declared-HEAD checks ran).
+   Control with the vision digest re-pointed in a disposable copy (simulating the pending vision rebind only): exactly the
+   six NFR-7/26/27/31 problems, Result NOT-EARNED; same copy with Git history and a committed .gitignore change plus a
+   rebound tree seal: additionally "Execution roots differ from the declared executed HEAD cbda7f914f39 ... re-run required".
+7. Other PD-16 suites: tests/pd16-ci-incremental.test.mjs 3 pass / 1 fail (vision blocker; expectation changed
+   deliberately, below). tests/pd16-source-binding.test.mjs 5 pass / 1 fail (CONTROL expects PASS; vision blocker only;
+   at 4da6ed4 it failed on tree drift). docs/qa/improvements/PD-16/regression.test.mjs 3/14 and proposal-consistency.test.mjs
+   4/2 — identical counts at 4da6ed4 (historical step-1 artifacts, pre-existing; not touched).
+8. npm run check:integrity -> exit 1 (expected until the reseal): FAIL scripts/check-acceptance-scope.mjs drift before the
+   Refs: PD-16 commit; WARN .github/workflows/ci.yml drift covered by Refs: PD-16 commit cbda7f9.
+
+## Deliberate expectation changes (documented, not weakened)
+  tests/pd16-acceptance.test.mjs 'incremental scope verifies both reviewed archived slices' -> now asserts exit != 0,
+  Result NOT-EARNED, 102/23 parts, NFR-7 cited, and that EVERY problem is a "Due obligation NFR-7|NFR-26|NFR-27|NFR-31 ...
+  (approved dueSlice 2) lacks scenario proof" line (nothing else), and no due part not-earned. Same change in
+  tests/pd16-ci-incremental.test.mjs ('archived slice consumer ...'). Reason: findings 4846092720/4846092966 make every
+  dueSlice-2 obligation current; the owner approval anticipated the NFR-7 failure.
+
+## Deviation from the expected outcome (flag for the orchestrator/owner)
+  The incremental audit fails on NFR-7 AND on NFR-26 (eval, local-verifiable), NFR-27 and NFR-31 (local-verifiable). The
+  approved plan's slice table lists NFR-3, 4, 5, 7, 10, 15-20, 22, 24, 26-31 for slice 2; the matrix records dueSlice 2 for
+  all four, with no scenario keys and category later_slices — the same leak as NFR-7. Under the RED invariant "a pair whose
+  approved dueSlice is an archived slice is never reported not-due" they are current obligations without evidence, so they
+  are NOT-EARNED. They are not marked passing; no evidence was invented.
+
+## Blockers / remaining
+  - Vision verdicts are stale: package.json (test:gates wiring, required by this step) is in check:vision's product tree.
+    Needs vision:capture + a fresh vision-judge rebind (maker != checker) before check:vision, the PD-16 audit and the three
+    pd16-acceptance tests can clear that cause.
+  - factory-lock.json NOT resealed (independent review first). Locked files changed: scripts/check-acceptance-scope.mjs,
+    .github/workflows/ci.yml. check:integrity fails until the reseal.
+  - Owner decisions: NFR-7 schedule (docs/qa/phase-4/nfr7-schedule-amendment-proposal.md); NFR-26/27/31 evidence or schedule.
+  - Independent review of the checker and of the 7 inherited-part bindings (especially the unit-level FR-86 composition).

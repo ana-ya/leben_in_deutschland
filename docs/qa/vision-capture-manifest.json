@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "dataset": "synthetic-fixture",
+  "captures": [
+    {
+      "id": "slice-2-shell-chromium-320",
+      "browser": "chromium",
+      "width": 320,
+      "viewport": "320x640",
+      "locale": "de",
+      "screenshot": "docs/qa/vision/slice-2-shell-chromium-320.png",
+      "screenshotSha256": "3d7b837382a32b943e342805bee53875697252eb80bf762415995bb4b783bba8"
+    },
+    {
+      "id": "slice-2-shell-chromium-375",
+      "browser": "chromium",
+      "width": 375,
+      "viewport": "375x760",
+      "locale": "de",
+      "screenshot": "docs/qa/vision/slice-2-shell-chromium-375.png",
+      "screenshotSha256": "434d6f62a6bb530f82e74e7dc0f5dad0bb77800434281d6e1eb7eb71a5f41445"
+    },
+    {
+      "id": "slice-2-shell-chromium-375-ru",
+      "browser": "chromium",
+      "width": 375,
+      "viewport": "375x760",
+      "locale": "ru",
+      "screenshot": "docs/qa/vision/slice-2-shell-chromium-375-ru.png",
+      "screenshotSha256": "abcd53e84c29c4b5c3054bdfd5f700fc380621babe8a83f80353a5d69007eb78"
+    },
+    {
+      "id": "slice-2-shell-chromium-1440",
+      "browser": "chromium",
+      "width": 1440,
+      "viewport": "1440x900",
+      "locale": "de",
+      "screenshot": "docs/qa/vision/slice-2-shell-chromium-1440.png",
+      "screenshotSha256": "0f4f339d40830e517680eda67f059eca9f760a884a7d07a549ac90fb3534cc82"
+    },
+    {
+      "id": "slice-2-shell-webkit-320",
+      "browser": "webkit",
+      "width": 320,
+      "viewport": "320x640",
+      "locale": "de",
+      "screenshot": "docs/qa/vision/slice-2-shell-webkit-320.png",
+      "screenshotSha256": "15b70b5bfb834eeaff7fa8eb35ff94faf2ce1695a1cfd48b73321e0c237bbb1a"
+    },
+    {
+      "id": "slice-2-shell-webkit-375",
+      "browser": "webkit",
+      "width": 375,
+      "viewport": "375x760",
+      "locale": "de",
+      "screenshot": "docs/qa/vision/slice-2-shell-webkit-375.png",
+      "screenshotSha256": "9e7906613496a232b082eedb3fbe763c1ede5eadb67149ab1b083ce5a145a259"
+    },
+    {
+      "id": "slice-2-shell-webkit-375-ru",
+      "browser": "webkit",
+      "width": 375,
+      "viewport": "375x760",
+      "locale": "ru",
+      "screenshot": "docs/qa/vision/slice-2-shell-webkit-375-ru.png",
+      "screenshotSha256": "d198d09e323e4f047c8cdd49e87977136ca0e6b2841ea7db07f28fbb77e25bc8"
+    },
+    {
+      "id": "slice-2-shell-webkit-1440",
+      "browser": "webkit",
+      "width": 1440,
+      "viewport": "1440x900",
+      "locale": "de",
+      "screenshot": "docs/qa/vision/slice-2-shell-webkit-1440.png",
+      "screenshotSha256": "8c088b8d4ee24f701c983ce0a36b4de4a2eee6feda1018763ee747b0b2eb2aeb"
+    }
+  ]
+}

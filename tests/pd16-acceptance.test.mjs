@@ -156,6 +156,89 @@ test('an unmapped archive from any dependency branch fails closed', () => fixtur
   f.put('openspec/changes/archive/2026-12-01-add-unmapped/tasks.md', '# Historical fixture archive\n');
   blocked(f.invoke());
 }));
+// Regression: PR #4 review 4846092992 — this test used to copy the gitignored
+// local test-results/.last-run.json from the working tree, so it threw on a
+// clean checkout. Deliberate change: the browser report data is now supplied
+// explicitly inside the temporary fixture (main and setup suites), with a
+// failing-report control below. Expectations are otherwise unchanged.
+const restoreReviewedArchives = f => {
+  for (const [path, bytes] of snapshot) {
+    if (path.startsWith('openspec/changes/archive/2026-12-03-add-content-foundation/') ||
+        path.startsWith('openspec/changes/archive/2026-12-03-add-app-shell/')) {
+      f.put(path, bytes);
+    }
+  }
+};
+const PASSED_RUN = '{\n  "status": "passed",\n  "failedTests": []\n}\n';
+// Deliberate change (PR #4 review 4846092720 + 4846092966, owner approval
+// docs/qa/improvements/PD-16/owner-approval-pr4-review.md): the incremental
+// union now owes every part and pair whose approved due slice is an archived
+// slice. That adds the 7 inherited proposedDue-2 parts (95 -> 102 current,
+// 30 -> 23 later) and the dueSlice-2 pairs the old union reported not-due.
+// NFR-7 is due in slice 5. The reviewed vision report supplies the NFR-20 and
+// NFR-30 evidence; the control below removes it to reproduce COR-8.
+// Deliberate change (owner decision 2026-12-09, docs/qa/improvements/PD-16/
+// owner-approval-nfr-26-27-31.md): NFR-26, NFR-27 and NFR-31 are earned in
+// slice 2 by six new scenario parts (102 -> 108 current, 125 -> 131 parts), so
+// the incremental scope now passes; the control after it removes one binding.
+const UNEARNED_SLICE2 = /^Due obligation (NFR-(?:26|27|31)) (eval|local-verifiable) \(approved dueSlice 2\) lacks scenario proof/;
+const MISSING_VISION = /^Supplied vision-verify evidence fails: live check:vision(?::| NOT-EARNED:) \[missing-evidence\] (NFR-(?:20|30)) for slice 2: no valid, met vision verdict(?: \(slice archived; evidence is due\))?$/;
+test('incremental scope verifies both reviewed archived slices and passes with every dueSlice-2 obligation bound', () => fixture(f => {
+  restoreReviewedArchives(f);
+  f.put('test-results/.last-run.json', PASSED_RUN);
+  f.put('test-results-setup/.last-run.json', PASSED_RUN);
+  const r = f.invoke([...scopedArgs, '--incremental']);
+  assert.match(r.output, /108 current scenario part\(s\); 23 later part\(s\)/);
+  const m = r.json();
+  assert.deepEqual(m.problems, [], r.output);
+  assert.equal(m.result, 'PASS', r.output);
+  assert.equal(r.status, 0, r.output);
+  assert.equal(m.scenarioParts.length, 131);
+  assert.equal(m.scenarioParts.filter(p => p.dueCurrent && p.status === 'not-earned').length, 0, r.output);
+}));
+test('CONTROL incremental scope blocks again when a dueSlice-2 NFR loses its scenario binding', () => fixture(f => {
+  restoreReviewedArchives(f);
+  f.put('test-results/.last-run.json', PASSED_RUN);
+  f.put('test-results-setup/.last-run.json', PASSED_RUN);
+  const path = 'docs/qa/improvements/PD-16/validated-bindings.json';
+  const matrix = JSON.parse(f.read(path));
+  for (const key of ['NFR-31|local-verifiable', 'NFR-26|eval']) {
+    const pair = matrix.pairs.find(p => `${p.id}|${p.method}` === key);
+    assert.ok(pair.scenarioKeys.length > 0, 'tamper must remove an actual binding');
+    pair.scenarioKeys = [];
+  }
+  f.put(path, JSON.stringify(matrix, null, 2) + '\n');
+  const r = f.invoke([...scopedArgs, '--incremental']);
+  blocked(r);
+  const pairs = r.json().problems.map(p => p.match(UNEARNED_SLICE2)).filter(Boolean);
+  assert.deepEqual(pairs.map(([, id, method]) => `${id}|${method}`).sort(), ['NFR-26|eval', 'NFR-31|local-verifiable'], r.output);
+}));
+test('CONTROL incremental scope blocks when the due NFR-20 and NFR-30 visual evidence is missing', () => fixture(f => {
+  restoreReviewedArchives(f);
+  f.put('test-results/.last-run.json', PASSED_RUN);
+  f.put('test-results-setup/.last-run.json', PASSED_RUN);
+  const path = 'docs/qa/vision-report.json';
+  const report = JSON.parse(f.read(path));
+  const priorLength = report.entries.length;
+  report.entries = report.entries.filter(entry => {
+    if (entry.slice !== 2 || !entry.requirements.some(id => id === 'NFR-20' || id === 'NFR-30')) return true;
+    f.remove(entry.screenshot);
+    return false;
+  });
+  assert.ok(report.entries.length < priorLength, 'tamper must remove actual reviewed evidence');
+  f.put(path, JSON.stringify(report));
+  const r = f.invoke([...scopedArgs, '--incremental']);
+  blocked(r);
+  const problems = r.json().problems;
+  const vision = problems.map(p => p.match(MISSING_VISION)).filter(Boolean);
+  assert.deepEqual([...new Set(vision.map(([, id]) => id))].sort(), ['NFR-20', 'NFR-30'], r.output);
+}));
+test('CONTROL incremental scope rejects explicit failing browser report data (4846092992)', () => fixture(f => {
+  restoreReviewedArchives(f);
+  f.put('test-results/.last-run.json', '{"status":"failed","failedTests":["fixture-failure"]}\n');
+  f.put('test-results-setup/.last-run.json', PASSED_RUN);
+  blocked(f.invoke([...scopedArgs, '--incremental']));
+}));
 test('fresh failed later E2E evidence vetoes a not-due label and successful sibling HTML', () => fixture(f => {
   f.put('test-results/.last-run.json', '{"status":"failed"}\n');
   f.put('playwright-report/index.html', '<html>Successful-looking sibling</html>');

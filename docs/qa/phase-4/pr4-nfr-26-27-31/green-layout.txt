@@ -1,0 +1,17 @@
+# GREEN — logo badge and Russian word break
+Base HEAD 2130d313f1693c4e2ddabfdd443dbe448b53cc0e plus this commit
+
+Fix: logo badges shrink-0 (Shell side nav and header, S0 setup); TabBar hyphenate-limit-chars 8_4_4 -> 8_4_2 (allows
+'Настрой-ки'); soft hyphen in the Russian settings label because Chromium has no Russian hyphenation dictionary.
+Deliberate check change: the RED rule 'no fragment under 3 letters' also rejected correct 2-letter hyphenation
+('vorbereit-et', 'Настрой-ки'); the committed rule rejects only a single orphaned letter (the anywhere-break defect).
+Deliberate unit change: lib/app-shell/locale.test.ts expects the soft-hyphenated Russian label.
+Copy-tone ru re-graded by 2 fresh judges: 88/88 (eval/judges.json).
+
+$ CI=1 npx --no-install playwright test --retries=0 --workers=4 --reporter=line
+  136 passed (21.2s)
+$ CI=1 npm run test:e2e:setup -- --retries=0 --workers=4 --reporter=line
+  88 passed (19.4s)
+$ npm run test:run
+ Test Files  43 passed (43)
+      Tests  492 passed | 1 skipped (493)

@@ -19,6 +19,8 @@ next-env.d.ts
 # Playwright temp output (reports under docs/qa/** stay committed)
 /test-results/
 /playwright-report/
+/test-results-setup/
+/playwright-report-setup/
 /blob-report/
 /playwright/.cache/
 
