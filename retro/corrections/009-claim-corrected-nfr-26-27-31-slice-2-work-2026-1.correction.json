@@ -1,0 +1,17 @@
+{
+  "id": "COR-9",
+  "ts": "2026-12-09T09:27:50.321Z",
+  "utterance": "Claim corrected (NFR-26/27/31 slice 2 work, 2026-12-09): task 4.3 of the archived add-app-shell tasks.md was ticked in 3438973 and cited docs/qa/phase-4/pr4-nfr-26-27-31/binding.md before the PD-16 rebind, re-execution, review and reseal had happened and before that file existed. Unticked until the evidence exists.",
+  "contradictedClaim": "openspec/changes/archive/2026-12-03-add-app-shell/tasks.md:40",
+  "mappedReqIds": [
+    "NFR-26",
+    "NFR-27",
+    "NFR-31"
+  ],
+  "gateThatShouldHaveCaught": "G4",
+  "failureMode": "wrong-claim",
+  "failureModeSource": "explicit",
+  "source": "human",
+  "autoKey": null,
+  "disposition": null
+}

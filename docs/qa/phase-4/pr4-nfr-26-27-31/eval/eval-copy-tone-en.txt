@@ -7,8 +7,7 @@ App language: English (en)
 [navigation item] Progress
 [navigation item] Settings
 [skip link] Skip to content
-[language button, accessible name] EN – App language: English
-[section label] App language
+[language button, accessible name] EN – Change app language: English
 [placeholder body text] This area will be added in a later version.
 [setup screen heading] Content missing
 [setup screen body] The questions are not set up on this computer yet. Download both source PDFs and run the import, as described in the README.
@@ -16,7 +15,10 @@ App language: English (en)
 [setup step 2] Run npm run content:ingest.
 [setup step 3] Reload the app.
 [button] Reload
-[warning banner] The content could not be loaded.
+[status icon, accessible name] The content could not be loaded.
 [dialog heading] App language
 [dialog note] Exam questions always stay in German.
 [button] Close
+[language option in the dialog] Deutsch
+[language option in the dialog] English
+[language option in the dialog] Русский

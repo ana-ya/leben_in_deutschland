@@ -21,7 +21,7 @@ The application SHALL provide the shared four-destination shell and app-language
 - **THEN** the UI language and `html[lang]` become English, focus returns to the language button, and the URL is unchanged
 
 ### Requirement: Slice 2 UI copy follows the Klar voice
-The slice 2 UI catalogues (German, English, Russian) SHALL follow the Klar voice: no emoji and digits for numbers, checked by an automated string test; tone (plain language at about A2 to B1, *du* in German, polite *вы* in Russian, sentence case, verb-first button labels) checked by a rubric eval.
+Slice-scoped instance of the app-shell requirement "Klar voice in UI copy". The slice 2 UI catalogues (German, English, Russian) SHALL follow the Klar voice: no emoji and digits for numbers, checked by an automated string test; tone (plain language at about A2 to B1, *du* in German, polite *вы* in Russian, sentence case, verb-first button labels) checked by a rubric eval.
 
 Covers: NFR-26
 
@@ -31,8 +31,8 @@ Covers: NFR-26
 - **THEN** it finds 0 matches
 
 #### Scenario: Digits, not number words
-- **GIVEN** all three UI catalogues and the test's committed list of spelled-out number words (German, English, Russian, 1 to 12)
-- **WHEN** the string test scans values for a listed number word before a count noun ("zwei Fragen", "two questions", "два вопроса")
+- **GIVEN** all three UI catalogues and the test's committed list of spelled-out number words (German, English, Russian, 1 to 12, with inflected forms; German "ein/eine" are excluded because they are also the article)
+- **WHEN** the string test scans values for a listed number word before a count noun, German compounds included ("zwei Fragen", "two questions", "два вопроса")
 - **THEN** it finds 0 matches
 
 #### Scenario: Rubric review of tone
@@ -41,7 +41,7 @@ Covers: NFR-26
 - **THEN** every case passes, the graded output matches the current copy, and the ratchet exits 0
 
 ### Requirement: Slice 2 UI catalogues keep official names
-The slice 2 UI catalogues SHALL keep the official terms BAMF, Bundestag, Bundesrat, Grundgesetz, "Leben in Deutschland", "Einbürgerungstest" and the 16 Bundesland names in their German form in every app language. The Bundesland list on the welcome screen (S1) is verified with onboarding (slice 4).
+Slice-scoped instance of the question-catalogue requirement "Official names are never translated". The slice 2 UI catalogues SHALL keep the official terms BAMF, Bundestag, Bundesrat, Grundgesetz, "Leben in Deutschland", "Einbürgerungstest" and the 16 Bundesland names in their German form in every app language. The Bundesland list on the welcome screen (S1) is verified with onboarding (slice 4).
 
 Covers: NFR-27
 
@@ -57,11 +57,11 @@ Covers: NFR-27
 - **THEN** none occurs
 
 ### Requirement: Slice 2 styles use logical properties
-The app's own styles and class names SHALL use CSS logical properties as Klar requires; a right-to-left layout SHALL NOT be required.
+Slice-scoped instance of the app-shell requirement "Logical properties without RTL". The app's own styles and class names SHALL use CSS logical properties as Klar requires; a right-to-left layout SHALL NOT be required.
 
 Covers: NFR-31
 
 #### Scenario: No physical inline-direction properties
-- **GIVEN** the app's own styles, class names and inline styles under `app/` and `lib/` (vendored Klar files and tests excluded)
+- **GIVEN** the app's own styles, class names (including arbitrary properties and `@apply`), style objects and inline styles under `app/` and `lib/` (vendored Klar files and tests excluded)
 - **WHEN** a static check scans them
 - **THEN** it finds none of the declarations `margin-left/right`, `padding-left/right`, `border-left/right`, `left`, `right`, `float: left/right`, `text-align: left/right`, `border-*-left/right-radius`, and none of the Tailwind utilities `ml-`, `mr-`, `pl-`, `pr-`, `left-`, `right-`, `border-l`, `border-r`, `rounded-l`, `rounded-r`, `rounded-tl/tr/bl/br`, `text-left`, `text-right`, `float-left`, `float-right`

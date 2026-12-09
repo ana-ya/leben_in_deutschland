@@ -7,7 +7,8 @@ describe("app-shell messages", () => {
     expect(LOCALES).toEqual(["de", "en", "ru"]);
     const flatten = (value: unknown, prefix = ""): string[] => Object.entries(value as Record<string, unknown>).flatMap(([key, child]) => child && typeof child === "object" ? flatten(child, `${prefix}${key}.`) : [`${prefix}${key}`]);
     const keys = flatten(getMessages("de")).sort();
-    expect(keys.length).toBeGreaterThan(20);
+    // Deliberate: the unused shell.language string was removed (PR #4 review of the NFR-26 work), leaving 20 keys.
+    expect(keys.length).toBeGreaterThanOrEqual(20);
     for (const locale of LOCALES) {
       expect(flatten(getMessages(locale)).sort()).toEqual(keys);
       expect(getMessages(locale).navigation).toEqual(

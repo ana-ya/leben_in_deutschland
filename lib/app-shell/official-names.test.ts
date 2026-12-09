@@ -16,6 +16,11 @@ const DENYLIST = [
   "Federal Parliament", "Federal Council", "Basic Law", "Life in Germany", "naturalisation test", "naturalization test",
   "Bavaria", "North Rhine-Westphalia", "Thuringia",
   "Бундестаг", "Бундесрат", "Основной закон", "Жизнь в Германии", "Бавария", "Северный Рейн-Вестфалия", "Тюрингия",
+  // Beyond the spec's minimum: BAMF and the remaining Bundesland exonyms/transliterations.
+  "Federal Office for Migration", "БАМФ", "Федеральное ведомство по делам миграции", "тест на натурализацию",
+  "Lower Saxony", "Hesse", "Saxony", "Rhineland-Palatinate", "Mecklenburg-Western Pomerania", "Baden-Wurttemberg",
+  "Баден-Вюртемберг", "Берлин", "Бранденбург", "Бремен", "Гамбург", "Гессен", "Мекленбург", "Нижняя Саксония",
+  "Рейнланд", "Саар", "Саксония", "Шлезвиг",
 ];
 
 function strings(value: unknown, prefix = ""): Map<string, string> {
@@ -38,10 +43,13 @@ function missingTerms(de: AppMessages, other: AppMessages): string[] {
   return misses;
 }
 
+// Whole-word, case-insensitive: "Hesse" must not match the German "Hessen".
+const wholeWord = (form: string) => new RegExp(`(?<!\\p{L})${form.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?!\\p{L})`, "iu");
+
 function translatedForms(catalogue: AppMessages): string[] {
   const hits: string[] = [];
   for (const [path, value] of strings(catalogue)) {
-    for (const form of DENYLIST) if (value.toLowerCase().includes(form.toLowerCase())) hits.push(`${path}: ${form}`);
+    for (const form of DENYLIST) if (wholeWord(form).test(value)) hits.push(`${path}: ${form}`);
   }
   return hits;
 }
@@ -73,5 +81,7 @@ describe("official names in the UI catalogues (NFR-27)", () => {
     expect(translatedForms({ ...en, productName: "Life in Germany" })).toEqual(["productName: Life in Germany"]);
     const ru = getMessages("ru");
     expect(translatedForms({ ...ru, shell: { ...ru.shell, placeholder: "Бавария" } })).toEqual(["shell.placeholder: Бавария"]);
+    expect(translatedForms({ ...en, shell: { ...en.shell, placeholder: "Questions for Hessen and Sachsen-Anhalt." } })).toEqual([]);
+    expect(translatedForms({ ...en, shell: { ...en.shell, placeholder: "Questions for Hesse." } })).toEqual(["shell.placeholder: Hesse"]);
   });
 });

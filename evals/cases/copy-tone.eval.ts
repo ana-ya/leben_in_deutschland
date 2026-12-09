@@ -29,16 +29,16 @@ function render(locale: Locale): string {
     `[navigation item] ${m.navigation.settings}`,
     `[skip link] ${m.shell.skip}`,
     `[language button, accessible name] ${m.shell.languageButton}`,
-    `[section label] ${m.shell.language}`,
     `[placeholder body text] ${m.shell.placeholder}`,
     `[setup screen heading] ${m.setup.title}`,
     `[setup screen body] ${m.setup.body}`,
     ...m.setup.steps.map((step, index) => `[setup step ${index + 1}] ${step}`),
     `[button] ${m.setup.reload}`,
-    `[warning banner] ${m.setup.warning}`,
+    `[status icon, accessible name] ${m.setup.warning}`,
     `[dialog heading] ${m.languageDialog.title}`,
     `[dialog note] ${m.languageDialog.note}`,
     `[button] ${m.languageDialog.close}`,
+    ...Object.values(languageNames).map((name) => `[language option in the dialog] ${name}`),
   ];
   return lines.join("\n");
 }
@@ -47,7 +47,7 @@ const COMMON = [
   "CRITICAL: no emoji and no spelled-out numbers where a digit is meant",
   "plain language at about CEFR A2 to B1: short sentences, common words, no jargon beyond the named commands and file names a setup step needs",
   "sentence case for headings, labels and buttons (only the first word and proper nouns capitalised; German nouns are capitalised by grammar)",
-  "button labels are short and start with a verb, or are a single verb (e.g. \"Neu laden\", \"Schließen\")",
+  "CRITICAL: button labels are short and start with a verb, or are a single verb (e.g. \"Neu laden\", \"Schließen\"); a button whose visible text is a language code keeps that code first in its accessible name (WCAG 2.5.3 label in name) and continues with a verb phrase",
   "the product name \"Leben in Deutschland\" and official names such as BAMF appear unchanged",
   "calm, neutral, blame-free tone; the setup text tells the learner the next step",
 ];

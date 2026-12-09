@@ -7,8 +7,7 @@ App language: Русский (ru)
 [navigation item] Прогресс
 [navigation item] Настройки
 [skip link] Перейти к содержимому
-[language button, accessible name] RU – Язык приложения: русский
-[section label] Язык приложения
+[language button, accessible name] RU – Сменить язык приложения: русский
 [placeholder body text] Этот раздел появится в следующей версии.
 [setup screen heading] Нет содержимого
 [setup screen body] Вопросы на этом компьютере ещё не подготовлены. Скачайте оба исходных PDF и запустите импорт, как описано в README.
@@ -16,7 +15,10 @@ App language: Русский (ru)
 [setup step 2] Выполните npm run content:ingest.
 [setup step 3] Перезагрузите приложение.
 [button] Перезагрузить
-[warning banner] Не удалось загрузить содержимое.
+[status icon, accessible name] Не удалось загрузить содержимое.
 [dialog heading] Язык приложения
 [dialog note] Вопросы экзамена всегда остаются на немецком.
 [button] Закрыть
+[language option in the dialog] Deutsch
+[language option in the dialog] English
+[language option in the dialog] Русский

@@ -7,8 +7,7 @@ App language: Deutsch (de)
 [navigation item] Fortschritt
 [navigation item] Einstellungen
 [skip link] Zum Inhalt springen
-[language button, accessible name] DE – Sprache: Deutsch
-[section label] Sprache der App
+[language button, accessible name] DE – Sprache ändern: Deutsch
 [placeholder body text] Dieser Bereich wird in einer späteren Version ergänzt.
 [setup screen heading] Inhalte fehlen
 [setup screen body] Die Fragen sind auf diesem Computer noch nicht vorbereitet. Lade die beiden Quell-PDFs herunter und starte den Import wie in der README beschrieben.
@@ -16,7 +15,10 @@ App language: Deutsch (de)
 [setup step 2] Führe npm run content:ingest aus.
 [setup step 3] Lade die App neu.
 [button] Neu laden
-[warning banner] Inhalte konnten nicht geladen werden.
+[status icon, accessible name] Inhalte konnten nicht geladen werden.
 [dialog heading] Sprache der App
 [dialog note] Die Prüfungsfragen bleiben immer auf Deutsch.
 [button] Schließen
+[language option in the dialog] Deutsch
+[language option in the dialog] English
+[language option in the dialog] Русский

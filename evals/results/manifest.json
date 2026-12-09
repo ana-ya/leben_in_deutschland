@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T09:22:30.470Z",
+  "generatedAt": "2026-12-09T09:30:33.928Z",
   "kind": "eval",
   "results": [
     {
@@ -27,21 +27,21 @@
       "id": "eval-copy-tone-de",
       "dimension": "copy-tone",
       "proof": "NFR-26",
-      "score": 84,
+      "score": 84.5,
       "pass": true
     },
     {
       "id": "eval-copy-tone-en",
       "dimension": "copy-tone",
       "proof": "NFR-26",
-      "score": 86,
+      "score": 87.5,
       "pass": true
     },
     {
       "id": "eval-copy-tone-ru",
       "dimension": "copy-tone",
       "proof": "NFR-26",
-      "score": 86,
+      "score": 87.5,
       "pass": true
     }
   ]

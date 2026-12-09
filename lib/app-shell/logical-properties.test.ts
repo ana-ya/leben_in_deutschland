@@ -14,37 +14,53 @@ function files(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
     const path = join(dir, name);
     if (statSync(path).isDirectory()) return files(path);
-    return /\.(tsx?|css)$/.test(name) && !/\.test\.tsx?$/.test(name) ? [path] : [];
+    return /\.(?:[cm]?[jt]sx?|css)$/.test(name) && !/\.test\.[cm]?[jt]sx?$/.test(name) ? [path] : [];
   });
 }
 
 const PHYSICAL_UTILITY =
   /^(?:(?:ml|mr|pl|pr|left|right)-\S+|(?:border-[lr]|rounded-[lr]|rounded-(?:tl|tr|bl|br))(?:-\S+)?|text-(?:left|right)|float-(?:left|right))$/;
 
-// Class tokens: strip variants (md:, hover:, [&>*]:), important (!) and negative (-) prefixes.
+const PHYSICAL_PROPERTY = /^(?:-[a-z]+-)?(?:(?:margin|padding)-(?:left|right)|border-(?:left|right)(?:-[a-z]+)?|border-(?:top|bottom)-(?:left|right)-radius|left|right)$/;
+
+// Class tokens: arbitrary properties ([margin-left:4px]) are checked by property
+// name first; otherwise strip variants (md:, hover:, [&>*]:), important (! or
+// trailing !) and negative (-) prefixes.
 function physicalUtilities(source: string): string[] {
-  return (source.match(/[^\s"'`{}(),;]+/g) ?? [])
-    .map((token) => token.split(":").at(-1)!.replace(/^!?-?/, ""))
-    .filter((token) => PHYSICAL_UTILITY.test(token));
+  const hits: string[] = [];
+  for (const token of source.match(/[^\s"'`{}(),;]+/g) ?? []) {
+    const arbitrary = [...token.matchAll(/\[([a-zA-Z-]+):([^\]]+)\]/g)].filter(([, property, value]) =>
+      PHYSICAL_PROPERTY.test(property.toLowerCase()) || (/^(?:float|text-align)$/i.test(property) && /^(?:left|right)\b/.test(value)));
+    if (arbitrary.length) { hits.push(...arbitrary.map(([match]) => match)); continue; }
+    const utility = token.split(":").at(-1)!.replace(/^!?-?/, "").replace(/!$/, "");
+    if (PHYSICAL_UTILITY.test(utility)) hits.push(utility);
+  }
+  return hits;
 }
 
 function physicalDeclarations(css: string): string[] {
   const withoutComments = css.replace(/\/\*[\s\S]*?\*\//g, "");
   const hits: string[] = [];
-  for (const match of withoutComments.matchAll(/(?:^|[\s;{])([a-z-]+)\s*:\s*([^;{}]+)/gm)) {
-    const [, property, value] = match;
-    if (/^(?:margin|padding)-(?:left|right)$|^border-(?:left|right)(?:-[a-z]+)?$|^border-(?:top|bottom)-(?:left|right)-radius$|^(?:left|right)$/.test(property)) hits.push(`${property}: ${value.trim()}`);
-    else if (/^(?:float|text-align)$/.test(property) && /^(?:left|right)\b/.test(value.trim())) hits.push(`${property}: ${value.trim()}`);
+  for (const match of withoutComments.matchAll(/(?:^|[\s;{])([a-zA-Z-]+)\s*:\s*([^;{}]+)/gm)) {
+    const property = match[1].toLowerCase();
+    const value = match[2].trim();
+    if (PHYSICAL_PROPERTY.test(property)) hits.push(`${property}: ${value}`);
+    else if (/^(?:float|text-align)$/.test(property) && /^(?:left|right)\b/i.test(value)) hits.push(`${property}: ${value}`);
   }
+  // @apply operands are Tailwind utilities.
+  for (const apply of withoutComments.matchAll(/@apply\s+([^;}]+)/g)) hits.push(...physicalUtilities(apply[1]).map((hit) => `@apply ${hit}`));
   return hits;
 }
 
-// Inline style objects in TSX: style={{ marginLeft: 4 }}.
+// Style objects anywhere in source (inline style={{...}} or a separate const):
+// physical camelCase keys. Bare left/right keys are only flagged inside
+// style={{...}}, because ordinary objects legitimately use them.
 function physicalInlineStyles(source: string): string[] {
   const hits: string[] = [];
+  for (const key of source.matchAll(/\b(marginLeft|marginRight|paddingLeft|paddingRight|borderLeft\w*|borderRight\w*|border(?:Top|Bottom)(?:Left|Right)Radius)\s*:/g)) hits.push(key[1]);
+  for (const value of source.matchAll(/\b(float|textAlign)\s*:\s*["'](left|right)["']/g)) hits.push(`${value[1]}: ${value[2]}`);
   for (const block of source.matchAll(/style=\{\{([\s\S]*?)\}\}/g)) {
-    for (const key of block[1].matchAll(/\b(marginLeft|marginRight|paddingLeft|paddingRight|borderLeft\w*|borderRight\w*|border(?:Top|Bottom)(?:Left|Right)Radius|left|right)\s*:/g)) hits.push(key[1]);
-    for (const value of block[1].matchAll(/\b(float|textAlign)\s*:\s*["'](left|right)["']/g)) hits.push(`${value[1]}: ${value[2]}`);
+    for (const key of block[1].matchAll(/(?:^|[\s,{])(left|right)\s*:/g)) hits.push(key[1]);
   }
   return hits;
 }
@@ -74,5 +90,15 @@ describe("logical properties without RTL (NFR-31)", () => {
       "margin-left: 4px", "text-align: right", "left: 0", "border-top-left-radius: 2px",
     ]);
     expect(physicalInlineStyles("<div style={{ marginLeft: 4, insetInlineStart: 0 }} />")).toEqual(["marginLeft"]);
+  });
+
+  it("the scan flags arbitrary properties, @apply, vendor prefixes and style objects", () => {
+    expect(physicalUtilities('className="[margin-left:4px] md:[padding-right:2px] [text-align:right] [margin-inline-start:4px] ml-2!"')).toEqual([
+      "[margin-left:4px]", "[padding-right:2px]", "[text-align:right]", "ml-2",
+    ]);
+    expect(physicalDeclarations("@layer components { .a { @apply pl-4 md:mr-2 ps-2; } .b { -webkit-margin-left: 1px; Margin-Left: 2px } }")).toEqual([
+      "-webkit-margin-left: 1px", "margin-left: 2px", "@apply pl-4", "@apply mr-2",
+    ]);
+    expect(physicalInlineStyles("const styles = { paddingRight: 2, textAlign: 'left' };\n<div style={{ left: 0 }} />")).toEqual(["paddingRight", "textAlign: left", "left"]);
   });
 });

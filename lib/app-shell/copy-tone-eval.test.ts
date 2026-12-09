@@ -27,6 +27,18 @@ describe("copy-tone eval (NFR-26 rubric review)", () => {
     expect(new Set(cases.map((c) => c.locale))).toEqual(new Set(["de", "en", "ru"]));
   });
 
+  it("Rubric review of tone: each case renders every UI string of its language", async () => {
+    const { cases } = (await import(CASES)) as { cases: ToneCase[] };
+    const { getMessages, languageNames } = await import("./messages.ts");
+    const leaves = (value: unknown): string[] =>
+      typeof value === "string" ? [value] : Array.isArray(value) ? value.flatMap(leaves) : value && typeof value === "object" ? Object.values(value).flatMap(leaves) : [];
+    for (const toneCase of cases) {
+      const output = await toneCase.produce();
+      const missing = [...leaves(getMessages(toneCase.locale as "de")), ...Object.values(languageNames)].filter((text) => !output.includes(text));
+      expect(missing, toneCase.id).toEqual([]);
+    }
+  });
+
   it("Rubric review of tone: every case is graded, passing, on the current copy", async () => {
     const { cases } = (await import(CASES)) as { cases: ToneCase[] };
     const summary = JSON.parse(readFileSync(RESULTS, "utf8")) as { threshold: number; dimensions: Record<string, number>; cases: Graded[] };
