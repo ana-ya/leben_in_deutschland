@@ -73,3 +73,11 @@ All 24 slice 2 frames (8 shell, 16 layout) were judged by fresh `vision-judge` a
 Polish the last judge listed (not requirement failures, not fixed): Chromium renders Cyrillic headings condensed
 (font fallback); the 2-letter tail "Настрой-/ки" sits close to "Прогресс" at 320 px; the full stop touches the command
 `content:ingest.`; the setup description column is narrow at 320 px.
+
+## Re-judge at ab1968b (TabBar syllable break hints)
+
+After the Linux CI fix (soft hyphens at render time, `lib/app-shell/hyphenation.ts`), all 24 frames were recaptured
+(8 shell frames via `npm run vision:capture`; 16 layout frames from the e2e runs, 2 changed bytes) and judged by a
+fresh vision-judge: 24/24 met and readable, no wrong-moment frames. Breaks seen fall on syllables (Einstellun-gen,
+Настрой-ки, содер-жимого); the command never gets an inserted hyphen. Cosmetic notes, not requirement failures:
+Chromium's condensed Cyrillic heading fallback; the narrow indented setup body column at 320 px.

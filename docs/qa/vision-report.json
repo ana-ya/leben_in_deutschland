@@ -1,670 +1,670 @@
 {
- "version": 1,
- "met": true,
- "entries": [
-  {
-   "id": "slice-2-shell-chromium-320",
-   "slice": 2,
-   "screen": "S2 shell",
-   "requirements": [
-    "NFR-16"
-   ],
-   "screenshot": "docs/qa/vision/slice-2-shell-chromium-320.png",
-   "screenshotSha256": "3d7b837382a32b943e342805bee53875697252eb80bf762415995bb4b783bba8",
-   "sources": [
-    "app",
-    "lib"
-   ],
-   "implementationDigest": "68e8e795feaff3f332ae0f108c02df292bc6947d7cf2a2d3aad43c281f4ea23e",
-   "dataset": "synthetic-fixture",
-   "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
-   "viewport": "320x640",
-   "locale": "de",
-   "verdict": {
-    "met": true,
-    "readable": true,
-    "judge": "vision-judge",
-    "screenshotSha256": "3d7b837382a32b943e342805bee53875697252eb80bf762415995bb4b783bba8"
-   }
-  },
-  {
-   "id": "slice-2-shell-chromium-375",
-   "slice": 2,
-   "screen": "S2 shell",
-   "requirements": [
-    "NFR-16"
-   ],
-   "screenshot": "docs/qa/vision/slice-2-shell-chromium-375.png",
-   "screenshotSha256": "434d6f62a6bb530f82e74e7dc0f5dad0bb77800434281d6e1eb7eb71a5f41445",
-   "sources": [
-    "app",
-    "lib"
-   ],
-   "implementationDigest": "68e8e795feaff3f332ae0f108c02df292bc6947d7cf2a2d3aad43c281f4ea23e",
-   "dataset": "synthetic-fixture",
-   "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
-   "viewport": "375x760",
-   "locale": "de",
-   "verdict": {
-    "met": true,
-    "readable": true,
-    "judge": "vision-judge",
-    "screenshotSha256": "434d6f62a6bb530f82e74e7dc0f5dad0bb77800434281d6e1eb7eb71a5f41445"
-   }
-  },
-  {
-   "id": "slice-2-shell-chromium-375-ru",
-   "slice": 2,
-   "screen": "S2 shell",
-   "requirements": [
-    "NFR-16"
-   ],
-   "screenshot": "docs/qa/vision/slice-2-shell-chromium-375-ru.png",
-   "screenshotSha256": "abcd53e84c29c4b5c3054bdfd5f700fc380621babe8a83f80353a5d69007eb78",
-   "sources": [
-    "app",
-    "lib"
-   ],
-   "implementationDigest": "68e8e795feaff3f332ae0f108c02df292bc6947d7cf2a2d3aad43c281f4ea23e",
-   "dataset": "synthetic-fixture",
-   "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
-   "viewport": "375x760",
-   "locale": "ru",
-   "verdict": {
-    "met": true,
-    "readable": true,
-    "judge": "vision-judge",
-    "screenshotSha256": "abcd53e84c29c4b5c3054bdfd5f700fc380621babe8a83f80353a5d69007eb78"
-   }
-  },
-  {
-   "id": "slice-2-shell-chromium-1440",
-   "slice": 2,
-   "screen": "S2 shell",
-   "requirements": [
-    "NFR-16"
-   ],
-   "screenshot": "docs/qa/vision/slice-2-shell-chromium-1440.png",
-   "screenshotSha256": "0f4f339d40830e517680eda67f059eca9f760a884a7d07a549ac90fb3534cc82",
-   "sources": [
-    "app",
-    "lib"
-   ],
-   "implementationDigest": "68e8e795feaff3f332ae0f108c02df292bc6947d7cf2a2d3aad43c281f4ea23e",
-   "dataset": "synthetic-fixture",
-   "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
-   "viewport": "1440x900",
-   "locale": "de",
-   "verdict": {
-    "met": true,
-    "readable": true,
-    "judge": "vision-judge",
-    "screenshotSha256": "0f4f339d40830e517680eda67f059eca9f760a884a7d07a549ac90fb3534cc82"
-   }
-  },
-  {
-   "id": "slice-2-shell-webkit-320",
-   "slice": 2,
-   "screen": "S2 shell",
-   "requirements": [
-    "NFR-16"
-   ],
-   "screenshot": "docs/qa/vision/slice-2-shell-webkit-320.png",
-   "screenshotSha256": "e4068d73eae7a7faf1b1427371a40384d48f5920f753b08a4f94619f398e7daf",
-   "sources": [
-    "app",
-    "lib"
-   ],
-   "implementationDigest": "68e8e795feaff3f332ae0f108c02df292bc6947d7cf2a2d3aad43c281f4ea23e",
-   "dataset": "synthetic-fixture",
-   "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
-   "viewport": "320x640",
-   "locale": "de",
-   "verdict": {
-    "met": true,
-    "readable": true,
-    "judge": "vision-judge",
-    "screenshotSha256": "e4068d73eae7a7faf1b1427371a40384d48f5920f753b08a4f94619f398e7daf"
-   }
-  },
-  {
-   "id": "slice-2-shell-webkit-375",
-   "slice": 2,
-   "screen": "S2 shell",
-   "requirements": [
-    "NFR-16"
-   ],
-   "screenshot": "docs/qa/vision/slice-2-shell-webkit-375.png",
-   "screenshotSha256": "4ff9297ee7c6c3b0d0ff5153f6fbf36413e47bf6ef7db3d02263b95ae9a7b94b",
-   "sources": [
-    "app",
-    "lib"
-   ],
-   "implementationDigest": "68e8e795feaff3f332ae0f108c02df292bc6947d7cf2a2d3aad43c281f4ea23e",
-   "dataset": "synthetic-fixture",
-   "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
-   "viewport": "375x760",
-   "locale": "de",
-   "verdict": {
-    "met": true,
-    "readable": true,
-    "judge": "vision-judge",
-    "screenshotSha256": "4ff9297ee7c6c3b0d0ff5153f6fbf36413e47bf6ef7db3d02263b95ae9a7b94b"
-   }
-  },
-  {
-   "id": "slice-2-shell-webkit-375-ru",
-   "slice": 2,
-   "screen": "S2 shell",
-   "requirements": [
-    "NFR-16"
-   ],
-   "screenshot": "docs/qa/vision/slice-2-shell-webkit-375-ru.png",
-   "screenshotSha256": "d198d09e323e4f047c8cdd49e87977136ca0e6b2841ea7db07f28fbb77e25bc8",
-   "sources": [
-    "app",
-    "lib"
-   ],
-   "implementationDigest": "68e8e795feaff3f332ae0f108c02df292bc6947d7cf2a2d3aad43c281f4ea23e",
-   "dataset": "synthetic-fixture",
-   "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
-   "viewport": "375x760",
-   "locale": "ru",
-   "verdict": {
-    "met": true,
-    "readable": true,
-    "judge": "vision-judge",
-    "screenshotSha256": "d198d09e323e4f047c8cdd49e87977136ca0e6b2841ea7db07f28fbb77e25bc8"
-   }
-  },
-  {
-   "id": "slice-2-shell-webkit-1440",
-   "slice": 2,
-   "screen": "S2 shell",
-   "requirements": [
-    "NFR-16"
-   ],
-   "screenshot": "docs/qa/vision/slice-2-shell-webkit-1440.png",
-   "screenshotSha256": "8c088b8d4ee24f701c983ce0a36b4de4a2eee6feda1018763ee747b0b2eb2aeb",
-   "sources": [
-    "app",
-    "lib"
-   ],
-   "implementationDigest": "68e8e795feaff3f332ae0f108c02df292bc6947d7cf2a2d3aad43c281f4ea23e",
-   "dataset": "synthetic-fixture",
-   "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
-   "viewport": "1440x900",
-   "locale": "de",
-   "verdict": {
-    "met": true,
-    "readable": true,
-    "judge": "vision-judge",
-    "screenshotSha256": "8c088b8d4ee24f701c983ce0a36b4de4a2eee6feda1018763ee747b0b2eb2aeb"
-   }
-  },
-  {
-   "id": "slice-2-layout-shell-chromium-pseudo-1440",
-   "slice": 2,
-   "screen": "S2 shell",
-   "requirements": [
-    "NFR-30"
-   ],
-   "screenshot": "docs/qa/vision/slice-2-layout-shell-chromium-pseudo-1440.png",
-   "screenshotSha256": "356252289fa7fe80a7d273c36d758cc0f80b2f45c684cb4943adc9232b2c2293",
-   "sources": [
-    "app",
-    "lib"
-   ],
-   "implementationDigest": "68e8e795feaff3f332ae0f108c02df292bc6947d7cf2a2d3aad43c281f4ea23e",
-   "dataset": "synthetic-fixture",
-   "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
-   "dataState": "fixture-present",
-   "viewport": "1440x900",
-   "browser": "chromium",
-   "locale": "de",
-   "condition": "pseudo-locale (+40%)",
-   "verdict": {
-    "met": true,
-    "readable": true,
-    "judge": "vision-judge",
-    "screenshotSha256": "356252289fa7fe80a7d273c36d758cc0f80b2f45c684cb4943adc9232b2c2293",
-    "notes": "Expanded branding, content and navigation labels wrap within the layout."
-   }
-  },
-  {
-   "id": "slice-2-layout-shell-chromium-pseudo-320",
-   "slice": 2,
-   "screen": "S2 shell",
-   "requirements": [
-    "NFR-30"
-   ],
-   "screenshot": "docs/qa/vision/slice-2-layout-shell-chromium-pseudo-320.png",
-   "screenshotSha256": "a938c714e64fb5b172c252728023f6122d0235fa9c05eae5a64a117e8f59df6b",
-   "sources": [
-    "app",
-    "lib"
-   ],
-   "implementationDigest": "68e8e795feaff3f332ae0f108c02df292bc6947d7cf2a2d3aad43c281f4ea23e",
-   "dataset": "synthetic-fixture",
-   "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
-   "dataState": "fixture-present",
-   "viewport": "320x640",
-   "browser": "chromium",
-   "locale": "de",
-   "condition": "pseudo-locale (+40%)",
-   "verdict": {
-    "met": true,
-    "readable": true,
-    "judge": "vision-judge",
-    "screenshotSha256": "a938c714e64fb5b172c252728023f6122d0235fa9c05eae5a64a117e8f59df6b",
-    "notes": "Expanded branding, content and navigation labels wrap within the layout."
-   }
-  },
-  {
-   "id": "slice-2-layout-shell-chromium-ru-spacing320",
-   "slice": 2,
-   "screen": "S2 shell",
-   "requirements": [
-    "NFR-20"
-   ],
-   "screenshot": "docs/qa/vision/slice-2-layout-shell-chromium-ru-spacing320.png",
-   "screenshotSha256": "d24c8b016ae47f039eeb849ea90cc98a9fc25e02505686e53aaed5a4d999019a",
-   "sources": [
-    "app",
-    "lib"
-   ],
-   "implementationDigest": "68e8e795feaff3f332ae0f108c02df292bc6947d7cf2a2d3aad43c281f4ea23e",
-   "dataset": "synthetic-fixture",
-   "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
-   "dataState": "fixture-present",
-   "viewport": "320x640",
-   "browser": "chromium",
-   "locale": "ru",
-   "condition": "WCAG text-spacing overrides",
-   "verdict": {
-    "met": true,
-    "readable": true,
-    "judge": "vision-judge",
-    "screenshotSha256": "d24c8b016ae47f039eeb849ea90cc98a9fc25e02505686e53aaed5a4d999019a",
-    "notes": "Russian heading, content and the four navigation labels are legible, with no clipping."
-   }
-  },
-  {
-   "id": "slice-2-layout-shell-chromium-ru-zoom200",
-   "slice": 2,
-   "screen": "S2 shell",
-   "requirements": [
-    "NFR-20"
-   ],
-   "screenshot": "docs/qa/vision/slice-2-layout-shell-chromium-ru-zoom200.png",
-   "screenshotSha256": "5774f1dca9eb011c6766eca572e408662f633add890833c3633cc1261149c79b",
-   "sources": [
-    "app",
-    "lib"
-   ],
-   "implementationDigest": "68e8e795feaff3f332ae0f108c02df292bc6947d7cf2a2d3aad43c281f4ea23e",
-   "dataset": "synthetic-fixture",
-   "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
-   "dataState": "fixture-present",
-   "viewport": "640x400",
-   "browser": "chromium",
-   "locale": "ru",
-   "condition": "200% zoom layout model (DPR 2)",
-   "verdict": {
-    "met": true,
-    "readable": true,
-    "judge": "vision-judge",
-    "screenshotSha256": "5774f1dca9eb011c6766eca572e408662f633add890833c3633cc1261149c79b",
-    "notes": "Russian heading, content and the four navigation labels are legible, with no clipping."
-   }
-  },
-  {
-   "id": "slice-2-layout-shell-webkit-pseudo-1440",
-   "slice": 2,
-   "screen": "S2 shell",
-   "requirements": [
-    "NFR-30"
-   ],
-   "screenshot": "docs/qa/vision/slice-2-layout-shell-webkit-pseudo-1440.png",
-   "screenshotSha256": "2be66f9c9e3445f2cb082277acc75c1889fdd48c930e649a207befab29a934e7",
-   "sources": [
-    "app",
-    "lib"
-   ],
-   "implementationDigest": "68e8e795feaff3f332ae0f108c02df292bc6947d7cf2a2d3aad43c281f4ea23e",
-   "dataset": "synthetic-fixture",
-   "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
-   "dataState": "fixture-present",
-   "viewport": "1440x900",
-   "browser": "webkit",
-   "locale": "de",
-   "condition": "pseudo-locale (+40%)",
-   "verdict": {
-    "met": true,
-    "readable": true,
-    "judge": "vision-judge",
-    "screenshotSha256": "2be66f9c9e3445f2cb082277acc75c1889fdd48c930e649a207befab29a934e7",
-    "notes": "Expanded branding, content and navigation labels wrap within the layout."
-   }
-  },
-  {
-   "id": "slice-2-layout-shell-webkit-pseudo-320",
-   "slice": 2,
-   "screen": "S2 shell",
-   "requirements": [
-    "NFR-30"
-   ],
-   "screenshot": "docs/qa/vision/slice-2-layout-shell-webkit-pseudo-320.png",
-   "screenshotSha256": "cc258f2449f47e9d03522f22dbdb5356c722d589eb53ee0a2277465fa844aa30",
-   "sources": [
-    "app",
-    "lib"
-   ],
-   "implementationDigest": "68e8e795feaff3f332ae0f108c02df292bc6947d7cf2a2d3aad43c281f4ea23e",
-   "dataset": "synthetic-fixture",
-   "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
-   "dataState": "fixture-present",
-   "viewport": "320x640",
-   "browser": "webkit",
-   "locale": "de",
-   "condition": "pseudo-locale (+40%)",
-   "verdict": {
-    "met": true,
-    "readable": true,
-    "judge": "vision-judge",
-    "screenshotSha256": "cc258f2449f47e9d03522f22dbdb5356c722d589eb53ee0a2277465fa844aa30",
-    "notes": "Expanded branding, content and navigation labels wrap within the layout."
-   }
-  },
-  {
-   "id": "slice-2-layout-shell-webkit-ru-spacing320",
-   "slice": 2,
-   "screen": "S2 shell",
-   "requirements": [
-    "NFR-20"
-   ],
-   "screenshot": "docs/qa/vision/slice-2-layout-shell-webkit-ru-spacing320.png",
-   "screenshotSha256": "a5fde35bc9fd14cd9b41324d17e5e63b820841cd3ac4561b10ea7cab0473b5b4",
-   "sources": [
-    "app",
-    "lib"
-   ],
-   "implementationDigest": "68e8e795feaff3f332ae0f108c02df292bc6947d7cf2a2d3aad43c281f4ea23e",
-   "dataset": "synthetic-fixture",
-   "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
-   "dataState": "fixture-present",
-   "viewport": "320x640",
-   "browser": "webkit",
-   "locale": "ru",
-   "condition": "WCAG text-spacing overrides",
-   "verdict": {
-    "met": true,
-    "readable": true,
-    "judge": "vision-judge",
-    "screenshotSha256": "a5fde35bc9fd14cd9b41324d17e5e63b820841cd3ac4561b10ea7cab0473b5b4",
-    "notes": "Russian heading, content and the four navigation labels are legible, with no clipping."
-   }
-  },
-  {
-   "id": "slice-2-layout-shell-webkit-ru-zoom200",
-   "slice": 2,
-   "screen": "S2 shell",
-   "requirements": [
-    "NFR-20"
-   ],
-   "screenshot": "docs/qa/vision/slice-2-layout-shell-webkit-ru-zoom200.png",
-   "screenshotSha256": "670f0268d747a778d79fb02fc5c75627405bec90b84867d2dc0c904c28524e39",
-   "sources": [
-    "app",
-    "lib"
-   ],
-   "implementationDigest": "68e8e795feaff3f332ae0f108c02df292bc6947d7cf2a2d3aad43c281f4ea23e",
-   "dataset": "synthetic-fixture",
-   "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
-   "dataState": "fixture-present",
-   "viewport": "640x400",
-   "browser": "webkit",
-   "locale": "ru",
-   "condition": "200% zoom layout model (DPR 2)",
-   "verdict": {
-    "met": true,
-    "readable": true,
-    "judge": "vision-judge",
-    "screenshotSha256": "670f0268d747a778d79fb02fc5c75627405bec90b84867d2dc0c904c28524e39",
-    "notes": "Russian heading, content and the four navigation labels are legible, with no clipping."
-   }
-  },
-  {
-   "id": "slice-2-layout-setup-chromium-pseudo-1440",
-   "slice": 2,
-   "screen": "S0 Setup",
-   "requirements": [
-    "NFR-30"
-   ],
-   "screenshot": "docs/qa/vision/slice-2-layout-setup-chromium-pseudo-1440.png",
-   "screenshotSha256": "f52ba0cc67a139c9defbf0e8d135580f1a87238e169c869729a83cc7dc2de077",
-   "sources": [
-    "app",
-    "lib"
-   ],
-   "implementationDigest": "68e8e795feaff3f332ae0f108c02df292bc6947d7cf2a2d3aad43c281f4ea23e",
-   "dataset": "synthetic-fixture",
-   "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
-   "dataState": "content-absent",
-   "viewport": "1440x900",
-   "browser": "chromium",
-   "locale": "de",
-   "condition": "pseudo-locale (+40%)",
-   "verdict": {
-    "met": true,
-    "readable": true,
-    "judge": "vision-judge",
-    "screenshotSha256": "f52ba0cc67a139c9defbf0e8d135580f1a87238e169c869729a83cc7dc2de077",
-    "notes": "Expanded brand and instructions wrap, with the three steps and reload control legible."
-   }
-  },
-  {
-   "id": "slice-2-layout-setup-chromium-pseudo-320",
-   "slice": 2,
-   "screen": "S0 Setup",
-   "requirements": [
-    "NFR-30"
-   ],
-   "screenshot": "docs/qa/vision/slice-2-layout-setup-chromium-pseudo-320.png",
-   "screenshotSha256": "2fb3bda845d0fae832bf69bb2ca19c4c89ecc44ba02818ca26635d40812068d1",
-   "sources": [
-    "app",
-    "lib"
-   ],
-   "implementationDigest": "68e8e795feaff3f332ae0f108c02df292bc6947d7cf2a2d3aad43c281f4ea23e",
-   "dataset": "synthetic-fixture",
-   "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
-   "dataState": "content-absent",
-   "viewport": "320x640",
-   "browser": "chromium",
-   "locale": "de",
-   "condition": "pseudo-locale (+40%)",
-   "verdict": {
-    "met": true,
-    "readable": true,
-    "judge": "vision-judge",
-    "screenshotSha256": "2fb3bda845d0fae832bf69bb2ca19c4c89ecc44ba02818ca26635d40812068d1",
-    "notes": "Expanded brand and instructions wrap, with the three steps and reload control legible."
-   }
-  },
-  {
-   "id": "slice-2-layout-setup-chromium-ru-spacing320",
-   "slice": 2,
-   "screen": "S0 Setup",
-   "requirements": [
-    "NFR-20"
-   ],
-   "screenshot": "docs/qa/vision/slice-2-layout-setup-chromium-ru-spacing320.png",
-   "screenshotSha256": "32a26d5851379bbf1440945f63476b2c82acb0344be955f2a8132c63520ec765",
-   "sources": [
-    "app",
-    "lib"
-   ],
-   "implementationDigest": "68e8e795feaff3f332ae0f108c02df292bc6947d7cf2a2d3aad43c281f4ea23e",
-   "dataset": "synthetic-fixture",
-   "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
-   "dataState": "content-absent",
-   "viewport": "320x640",
-   "browser": "chromium",
-   "locale": "ru",
-   "condition": "WCAG text-spacing overrides",
-   "verdict": {
-    "met": true,
-    "readable": true,
-    "judge": "vision-judge",
-    "screenshotSha256": "32a26d5851379bbf1440945f63476b2c82acb0344be955f2a8132c63520ec765",
-    "notes": "Cyrillic heading and all three instructions remain legible, with a complete reload control."
-   }
-  },
-  {
-   "id": "slice-2-layout-setup-chromium-ru-zoom200",
-   "slice": 2,
-   "screen": "S0 Setup",
-   "requirements": [
-    "NFR-20"
-   ],
-   "screenshot": "docs/qa/vision/slice-2-layout-setup-chromium-ru-zoom200.png",
-   "screenshotSha256": "53783a27b9a6415e7c2127bb926127329e76100018ab8517168ca3feb635d5b4",
-   "sources": [
-    "app",
-    "lib"
-   ],
-   "implementationDigest": "68e8e795feaff3f332ae0f108c02df292bc6947d7cf2a2d3aad43c281f4ea23e",
-   "dataset": "synthetic-fixture",
-   "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
-   "dataState": "content-absent",
-   "viewport": "640x400",
-   "browser": "chromium",
-   "locale": "ru",
-   "condition": "200% zoom layout model (DPR 2)",
-   "verdict": {
-    "met": true,
-    "readable": true,
-    "judge": "vision-judge",
-    "screenshotSha256": "53783a27b9a6415e7c2127bb926127329e76100018ab8517168ca3feb635d5b4",
-    "notes": "Cyrillic heading and all three instructions remain legible, with a complete reload control."
-   }
-  },
-  {
-   "id": "slice-2-layout-setup-webkit-pseudo-1440",
-   "slice": 2,
-   "screen": "S0 Setup",
-   "requirements": [
-    "NFR-30"
-   ],
-   "screenshot": "docs/qa/vision/slice-2-layout-setup-webkit-pseudo-1440.png",
-   "screenshotSha256": "7192ee7dd8cb77f25012003f1412ac4666cec2a839baacfabb357d92fa54a94c",
-   "sources": [
-    "app",
-    "lib"
-   ],
-   "implementationDigest": "68e8e795feaff3f332ae0f108c02df292bc6947d7cf2a2d3aad43c281f4ea23e",
-   "dataset": "synthetic-fixture",
-   "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
-   "dataState": "content-absent",
-   "viewport": "1440x900",
-   "browser": "webkit",
-   "locale": "de",
-   "condition": "pseudo-locale (+40%)",
-   "verdict": {
-    "met": true,
-    "readable": true,
-    "judge": "vision-judge",
-    "screenshotSha256": "7192ee7dd8cb77f25012003f1412ac4666cec2a839baacfabb357d92fa54a94c",
-    "notes": "Expanded brand and instructions wrap, with the three steps and reload control legible."
-   }
-  },
-  {
-   "id": "slice-2-layout-setup-webkit-pseudo-320",
-   "slice": 2,
-   "screen": "S0 Setup",
-   "requirements": [
-    "NFR-30"
-   ],
-   "screenshot": "docs/qa/vision/slice-2-layout-setup-webkit-pseudo-320.png",
-   "screenshotSha256": "ea4e923b55a451be1d6b77a68b32dc4b2f983dd91633a579bb8095838eb3ffa7",
-   "sources": [
-    "app",
-    "lib"
-   ],
-   "implementationDigest": "68e8e795feaff3f332ae0f108c02df292bc6947d7cf2a2d3aad43c281f4ea23e",
-   "dataset": "synthetic-fixture",
-   "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
-   "dataState": "content-absent",
-   "viewport": "320x640",
-   "browser": "webkit",
-   "locale": "de",
-   "condition": "pseudo-locale (+40%)",
-   "verdict": {
-    "met": true,
-    "readable": true,
-    "judge": "vision-judge",
-    "screenshotSha256": "ea4e923b55a451be1d6b77a68b32dc4b2f983dd91633a579bb8095838eb3ffa7",
-    "notes": "Expanded brand and instructions wrap, with the three steps and reload control legible."
-   }
-  },
-  {
-   "id": "slice-2-layout-setup-webkit-ru-spacing320",
-   "slice": 2,
-   "screen": "S0 Setup",
-   "requirements": [
-    "NFR-20"
-   ],
-   "screenshot": "docs/qa/vision/slice-2-layout-setup-webkit-ru-spacing320.png",
-   "screenshotSha256": "09422691410d229fe26e222dfa2b21cd9757dd6ca5a4dd59d1e78a405b89459f",
-   "sources": [
-    "app",
-    "lib"
-   ],
-   "implementationDigest": "68e8e795feaff3f332ae0f108c02df292bc6947d7cf2a2d3aad43c281f4ea23e",
-   "dataset": "synthetic-fixture",
-   "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
-   "dataState": "content-absent",
-   "viewport": "320x640",
-   "browser": "webkit",
-   "locale": "ru",
-   "condition": "WCAG text-spacing overrides",
-   "verdict": {
-    "met": true,
-    "readable": true,
-    "judge": "vision-judge",
-    "screenshotSha256": "09422691410d229fe26e222dfa2b21cd9757dd6ca5a4dd59d1e78a405b89459f",
-    "notes": "Cyrillic heading and all three instructions remain legible, with a complete reload control."
-   }
-  },
-  {
-   "id": "slice-2-layout-setup-webkit-ru-zoom200",
-   "slice": 2,
-   "screen": "S0 Setup",
-   "requirements": [
-    "NFR-20"
-   ],
-   "screenshot": "docs/qa/vision/slice-2-layout-setup-webkit-ru-zoom200.png",
-   "screenshotSha256": "c98ba3bb54431a261fc1d44eef54021b53bc56baefec6b17180bb183f6a0c7a1",
-   "sources": [
-    "app",
-    "lib"
-   ],
-   "implementationDigest": "68e8e795feaff3f332ae0f108c02df292bc6947d7cf2a2d3aad43c281f4ea23e",
-   "dataset": "synthetic-fixture",
-   "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
-   "dataState": "content-absent",
-   "viewport": "640x400",
-   "browser": "webkit",
-   "locale": "ru",
-   "condition": "200% zoom layout model (DPR 2)",
-   "verdict": {
-    "met": true,
-    "readable": true,
-    "judge": "vision-judge",
-    "screenshotSha256": "c98ba3bb54431a261fc1d44eef54021b53bc56baefec6b17180bb183f6a0c7a1",
-    "notes": "Cyrillic heading and all three instructions remain legible, with a complete reload control."
-   }
-  }
- ]
+  "version": 1,
+  "met": true,
+  "entries": [
+    {
+      "id": "slice-2-shell-chromium-320",
+      "slice": 2,
+      "screen": "S2 shell",
+      "requirements": [
+        "NFR-16"
+      ],
+      "screenshot": "docs/qa/vision/slice-2-shell-chromium-320.png",
+      "screenshotSha256": "3d7b837382a32b943e342805bee53875697252eb80bf762415995bb4b783bba8",
+      "sources": [
+        "app",
+        "lib"
+      ],
+      "implementationDigest": "3b54068ebced0d1463dc43f55ede162046eb1bf5d536e18109abf8c6573d5cbc",
+      "dataset": "synthetic-fixture",
+      "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
+      "viewport": "320x640",
+      "locale": "de",
+      "verdict": {
+        "met": true,
+        "readable": true,
+        "judge": "vision-judge",
+        "screenshotSha256": "3d7b837382a32b943e342805bee53875697252eb80bf762415995bb4b783bba8"
+      }
+    },
+    {
+      "id": "slice-2-shell-chromium-375",
+      "slice": 2,
+      "screen": "S2 shell",
+      "requirements": [
+        "NFR-16"
+      ],
+      "screenshot": "docs/qa/vision/slice-2-shell-chromium-375.png",
+      "screenshotSha256": "434d6f62a6bb530f82e74e7dc0f5dad0bb77800434281d6e1eb7eb71a5f41445",
+      "sources": [
+        "app",
+        "lib"
+      ],
+      "implementationDigest": "3b54068ebced0d1463dc43f55ede162046eb1bf5d536e18109abf8c6573d5cbc",
+      "dataset": "synthetic-fixture",
+      "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
+      "viewport": "375x760",
+      "locale": "de",
+      "verdict": {
+        "met": true,
+        "readable": true,
+        "judge": "vision-judge",
+        "screenshotSha256": "434d6f62a6bb530f82e74e7dc0f5dad0bb77800434281d6e1eb7eb71a5f41445"
+      }
+    },
+    {
+      "id": "slice-2-shell-chromium-375-ru",
+      "slice": 2,
+      "screen": "S2 shell",
+      "requirements": [
+        "NFR-16"
+      ],
+      "screenshot": "docs/qa/vision/slice-2-shell-chromium-375-ru.png",
+      "screenshotSha256": "abcd53e84c29c4b5c3054bdfd5f700fc380621babe8a83f80353a5d69007eb78",
+      "sources": [
+        "app",
+        "lib"
+      ],
+      "implementationDigest": "3b54068ebced0d1463dc43f55ede162046eb1bf5d536e18109abf8c6573d5cbc",
+      "dataset": "synthetic-fixture",
+      "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
+      "viewport": "375x760",
+      "locale": "ru",
+      "verdict": {
+        "met": true,
+        "readable": true,
+        "judge": "vision-judge",
+        "screenshotSha256": "abcd53e84c29c4b5c3054bdfd5f700fc380621babe8a83f80353a5d69007eb78"
+      }
+    },
+    {
+      "id": "slice-2-shell-chromium-1440",
+      "slice": 2,
+      "screen": "S2 shell",
+      "requirements": [
+        "NFR-16"
+      ],
+      "screenshot": "docs/qa/vision/slice-2-shell-chromium-1440.png",
+      "screenshotSha256": "0f4f339d40830e517680eda67f059eca9f760a884a7d07a549ac90fb3534cc82",
+      "sources": [
+        "app",
+        "lib"
+      ],
+      "implementationDigest": "3b54068ebced0d1463dc43f55ede162046eb1bf5d536e18109abf8c6573d5cbc",
+      "dataset": "synthetic-fixture",
+      "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
+      "viewport": "1440x900",
+      "locale": "de",
+      "verdict": {
+        "met": true,
+        "readable": true,
+        "judge": "vision-judge",
+        "screenshotSha256": "0f4f339d40830e517680eda67f059eca9f760a884a7d07a549ac90fb3534cc82"
+      }
+    },
+    {
+      "id": "slice-2-shell-webkit-320",
+      "slice": 2,
+      "screen": "S2 shell",
+      "requirements": [
+        "NFR-16"
+      ],
+      "screenshot": "docs/qa/vision/slice-2-shell-webkit-320.png",
+      "screenshotSha256": "15b70b5bfb834eeaff7fa8eb35ff94faf2ce1695a1cfd48b73321e0c237bbb1a",
+      "sources": [
+        "app",
+        "lib"
+      ],
+      "implementationDigest": "3b54068ebced0d1463dc43f55ede162046eb1bf5d536e18109abf8c6573d5cbc",
+      "dataset": "synthetic-fixture",
+      "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
+      "viewport": "320x640",
+      "locale": "de",
+      "verdict": {
+        "met": true,
+        "readable": true,
+        "judge": "vision-judge",
+        "screenshotSha256": "15b70b5bfb834eeaff7fa8eb35ff94faf2ce1695a1cfd48b73321e0c237bbb1a"
+      }
+    },
+    {
+      "id": "slice-2-shell-webkit-375",
+      "slice": 2,
+      "screen": "S2 shell",
+      "requirements": [
+        "NFR-16"
+      ],
+      "screenshot": "docs/qa/vision/slice-2-shell-webkit-375.png",
+      "screenshotSha256": "9e7906613496a232b082eedb3fbe763c1ede5eadb67149ab1b083ce5a145a259",
+      "sources": [
+        "app",
+        "lib"
+      ],
+      "implementationDigest": "3b54068ebced0d1463dc43f55ede162046eb1bf5d536e18109abf8c6573d5cbc",
+      "dataset": "synthetic-fixture",
+      "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
+      "viewport": "375x760",
+      "locale": "de",
+      "verdict": {
+        "met": true,
+        "readable": true,
+        "judge": "vision-judge",
+        "screenshotSha256": "9e7906613496a232b082eedb3fbe763c1ede5eadb67149ab1b083ce5a145a259"
+      }
+    },
+    {
+      "id": "slice-2-shell-webkit-375-ru",
+      "slice": 2,
+      "screen": "S2 shell",
+      "requirements": [
+        "NFR-16"
+      ],
+      "screenshot": "docs/qa/vision/slice-2-shell-webkit-375-ru.png",
+      "screenshotSha256": "d198d09e323e4f047c8cdd49e87977136ca0e6b2841ea7db07f28fbb77e25bc8",
+      "sources": [
+        "app",
+        "lib"
+      ],
+      "implementationDigest": "3b54068ebced0d1463dc43f55ede162046eb1bf5d536e18109abf8c6573d5cbc",
+      "dataset": "synthetic-fixture",
+      "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
+      "viewport": "375x760",
+      "locale": "ru",
+      "verdict": {
+        "met": true,
+        "readable": true,
+        "judge": "vision-judge",
+        "screenshotSha256": "d198d09e323e4f047c8cdd49e87977136ca0e6b2841ea7db07f28fbb77e25bc8"
+      }
+    },
+    {
+      "id": "slice-2-shell-webkit-1440",
+      "slice": 2,
+      "screen": "S2 shell",
+      "requirements": [
+        "NFR-16"
+      ],
+      "screenshot": "docs/qa/vision/slice-2-shell-webkit-1440.png",
+      "screenshotSha256": "8c088b8d4ee24f701c983ce0a36b4de4a2eee6feda1018763ee747b0b2eb2aeb",
+      "sources": [
+        "app",
+        "lib"
+      ],
+      "implementationDigest": "3b54068ebced0d1463dc43f55ede162046eb1bf5d536e18109abf8c6573d5cbc",
+      "dataset": "synthetic-fixture",
+      "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
+      "viewport": "1440x900",
+      "locale": "de",
+      "verdict": {
+        "met": true,
+        "readable": true,
+        "judge": "vision-judge",
+        "screenshotSha256": "8c088b8d4ee24f701c983ce0a36b4de4a2eee6feda1018763ee747b0b2eb2aeb"
+      }
+    },
+    {
+      "id": "slice-2-layout-shell-chromium-pseudo-1440",
+      "slice": 2,
+      "screen": "S2 shell",
+      "requirements": [
+        "NFR-30"
+      ],
+      "screenshot": "docs/qa/vision/slice-2-layout-shell-chromium-pseudo-1440.png",
+      "screenshotSha256": "356252289fa7fe80a7d273c36d758cc0f80b2f45c684cb4943adc9232b2c2293",
+      "sources": [
+        "app",
+        "lib"
+      ],
+      "implementationDigest": "3b54068ebced0d1463dc43f55ede162046eb1bf5d536e18109abf8c6573d5cbc",
+      "dataset": "synthetic-fixture",
+      "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
+      "dataState": "fixture-present",
+      "viewport": "1440x900",
+      "browser": "chromium",
+      "locale": "de",
+      "condition": "pseudo-locale (+40%)",
+      "verdict": {
+        "met": true,
+        "readable": true,
+        "judge": "vision-judge",
+        "screenshotSha256": "356252289fa7fe80a7d273c36d758cc0f80b2f45c684cb4943adc9232b2c2293",
+        "notes": "Expanded branding, content and navigation labels wrap within the layout."
+      }
+    },
+    {
+      "id": "slice-2-layout-shell-chromium-pseudo-320",
+      "slice": 2,
+      "screen": "S2 shell",
+      "requirements": [
+        "NFR-30"
+      ],
+      "screenshot": "docs/qa/vision/slice-2-layout-shell-chromium-pseudo-320.png",
+      "screenshotSha256": "a14229ed04ba3517323863ed67163b72115821030193e2af7c26dc697319334e",
+      "sources": [
+        "app",
+        "lib"
+      ],
+      "implementationDigest": "3b54068ebced0d1463dc43f55ede162046eb1bf5d536e18109abf8c6573d5cbc",
+      "dataset": "synthetic-fixture",
+      "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
+      "dataState": "fixture-present",
+      "viewport": "320x640",
+      "browser": "chromium",
+      "locale": "de",
+      "condition": "pseudo-locale (+40%)",
+      "verdict": {
+        "met": true,
+        "readable": true,
+        "judge": "vision-judge",
+        "screenshotSha256": "a14229ed04ba3517323863ed67163b72115821030193e2af7c26dc697319334e",
+        "notes": "Expanded branding, content and navigation labels wrap within the layout."
+      }
+    },
+    {
+      "id": "slice-2-layout-shell-chromium-ru-spacing320",
+      "slice": 2,
+      "screen": "S2 shell",
+      "requirements": [
+        "NFR-20"
+      ],
+      "screenshot": "docs/qa/vision/slice-2-layout-shell-chromium-ru-spacing320.png",
+      "screenshotSha256": "d24c8b016ae47f039eeb849ea90cc98a9fc25e02505686e53aaed5a4d999019a",
+      "sources": [
+        "app",
+        "lib"
+      ],
+      "implementationDigest": "3b54068ebced0d1463dc43f55ede162046eb1bf5d536e18109abf8c6573d5cbc",
+      "dataset": "synthetic-fixture",
+      "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
+      "dataState": "fixture-present",
+      "viewport": "320x640",
+      "browser": "chromium",
+      "locale": "ru",
+      "condition": "WCAG text-spacing overrides",
+      "verdict": {
+        "met": true,
+        "readable": true,
+        "judge": "vision-judge",
+        "screenshotSha256": "d24c8b016ae47f039eeb849ea90cc98a9fc25e02505686e53aaed5a4d999019a",
+        "notes": "Russian heading, content and the four navigation labels are legible, with no clipping."
+      }
+    },
+    {
+      "id": "slice-2-layout-shell-chromium-ru-zoom200",
+      "slice": 2,
+      "screen": "S2 shell",
+      "requirements": [
+        "NFR-20"
+      ],
+      "screenshot": "docs/qa/vision/slice-2-layout-shell-chromium-ru-zoom200.png",
+      "screenshotSha256": "5774f1dca9eb011c6766eca572e408662f633add890833c3633cc1261149c79b",
+      "sources": [
+        "app",
+        "lib"
+      ],
+      "implementationDigest": "3b54068ebced0d1463dc43f55ede162046eb1bf5d536e18109abf8c6573d5cbc",
+      "dataset": "synthetic-fixture",
+      "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
+      "dataState": "fixture-present",
+      "viewport": "640x400",
+      "browser": "chromium",
+      "locale": "ru",
+      "condition": "200% zoom layout model (DPR 2)",
+      "verdict": {
+        "met": true,
+        "readable": true,
+        "judge": "vision-judge",
+        "screenshotSha256": "5774f1dca9eb011c6766eca572e408662f633add890833c3633cc1261149c79b",
+        "notes": "Russian heading, content and the four navigation labels are legible, with no clipping."
+      }
+    },
+    {
+      "id": "slice-2-layout-shell-webkit-pseudo-1440",
+      "slice": 2,
+      "screen": "S2 shell",
+      "requirements": [
+        "NFR-30"
+      ],
+      "screenshot": "docs/qa/vision/slice-2-layout-shell-webkit-pseudo-1440.png",
+      "screenshotSha256": "2be66f9c9e3445f2cb082277acc75c1889fdd48c930e649a207befab29a934e7",
+      "sources": [
+        "app",
+        "lib"
+      ],
+      "implementationDigest": "3b54068ebced0d1463dc43f55ede162046eb1bf5d536e18109abf8c6573d5cbc",
+      "dataset": "synthetic-fixture",
+      "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
+      "dataState": "fixture-present",
+      "viewport": "1440x900",
+      "browser": "webkit",
+      "locale": "de",
+      "condition": "pseudo-locale (+40%)",
+      "verdict": {
+        "met": true,
+        "readable": true,
+        "judge": "vision-judge",
+        "screenshotSha256": "2be66f9c9e3445f2cb082277acc75c1889fdd48c930e649a207befab29a934e7",
+        "notes": "Expanded branding, content and navigation labels wrap within the layout."
+      }
+    },
+    {
+      "id": "slice-2-layout-shell-webkit-pseudo-320",
+      "slice": 2,
+      "screen": "S2 shell",
+      "requirements": [
+        "NFR-30"
+      ],
+      "screenshot": "docs/qa/vision/slice-2-layout-shell-webkit-pseudo-320.png",
+      "screenshotSha256": "0edc957b16086930fdaecef8b38d4a18b3f619fc585a79ddb11a7253660add94",
+      "sources": [
+        "app",
+        "lib"
+      ],
+      "implementationDigest": "3b54068ebced0d1463dc43f55ede162046eb1bf5d536e18109abf8c6573d5cbc",
+      "dataset": "synthetic-fixture",
+      "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
+      "dataState": "fixture-present",
+      "viewport": "320x640",
+      "browser": "webkit",
+      "locale": "de",
+      "condition": "pseudo-locale (+40%)",
+      "verdict": {
+        "met": true,
+        "readable": true,
+        "judge": "vision-judge",
+        "screenshotSha256": "0edc957b16086930fdaecef8b38d4a18b3f619fc585a79ddb11a7253660add94",
+        "notes": "Expanded branding, content and navigation labels wrap within the layout."
+      }
+    },
+    {
+      "id": "slice-2-layout-shell-webkit-ru-spacing320",
+      "slice": 2,
+      "screen": "S2 shell",
+      "requirements": [
+        "NFR-20"
+      ],
+      "screenshot": "docs/qa/vision/slice-2-layout-shell-webkit-ru-spacing320.png",
+      "screenshotSha256": "a5fde35bc9fd14cd9b41324d17e5e63b820841cd3ac4561b10ea7cab0473b5b4",
+      "sources": [
+        "app",
+        "lib"
+      ],
+      "implementationDigest": "3b54068ebced0d1463dc43f55ede162046eb1bf5d536e18109abf8c6573d5cbc",
+      "dataset": "synthetic-fixture",
+      "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
+      "dataState": "fixture-present",
+      "viewport": "320x640",
+      "browser": "webkit",
+      "locale": "ru",
+      "condition": "WCAG text-spacing overrides",
+      "verdict": {
+        "met": true,
+        "readable": true,
+        "judge": "vision-judge",
+        "screenshotSha256": "a5fde35bc9fd14cd9b41324d17e5e63b820841cd3ac4561b10ea7cab0473b5b4",
+        "notes": "Russian heading, content and the four navigation labels are legible, with no clipping."
+      }
+    },
+    {
+      "id": "slice-2-layout-shell-webkit-ru-zoom200",
+      "slice": 2,
+      "screen": "S2 shell",
+      "requirements": [
+        "NFR-20"
+      ],
+      "screenshot": "docs/qa/vision/slice-2-layout-shell-webkit-ru-zoom200.png",
+      "screenshotSha256": "670f0268d747a778d79fb02fc5c75627405bec90b84867d2dc0c904c28524e39",
+      "sources": [
+        "app",
+        "lib"
+      ],
+      "implementationDigest": "3b54068ebced0d1463dc43f55ede162046eb1bf5d536e18109abf8c6573d5cbc",
+      "dataset": "synthetic-fixture",
+      "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
+      "dataState": "fixture-present",
+      "viewport": "640x400",
+      "browser": "webkit",
+      "locale": "ru",
+      "condition": "200% zoom layout model (DPR 2)",
+      "verdict": {
+        "met": true,
+        "readable": true,
+        "judge": "vision-judge",
+        "screenshotSha256": "670f0268d747a778d79fb02fc5c75627405bec90b84867d2dc0c904c28524e39",
+        "notes": "Russian heading, content and the four navigation labels are legible, with no clipping."
+      }
+    },
+    {
+      "id": "slice-2-layout-setup-chromium-pseudo-1440",
+      "slice": 2,
+      "screen": "S0 Setup",
+      "requirements": [
+        "NFR-30"
+      ],
+      "screenshot": "docs/qa/vision/slice-2-layout-setup-chromium-pseudo-1440.png",
+      "screenshotSha256": "f52ba0cc67a139c9defbf0e8d135580f1a87238e169c869729a83cc7dc2de077",
+      "sources": [
+        "app",
+        "lib"
+      ],
+      "implementationDigest": "3b54068ebced0d1463dc43f55ede162046eb1bf5d536e18109abf8c6573d5cbc",
+      "dataset": "synthetic-fixture",
+      "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
+      "dataState": "content-absent",
+      "viewport": "1440x900",
+      "browser": "chromium",
+      "locale": "de",
+      "condition": "pseudo-locale (+40%)",
+      "verdict": {
+        "met": true,
+        "readable": true,
+        "judge": "vision-judge",
+        "screenshotSha256": "f52ba0cc67a139c9defbf0e8d135580f1a87238e169c869729a83cc7dc2de077",
+        "notes": "Expanded brand and instructions wrap, with the three steps and reload control legible."
+      }
+    },
+    {
+      "id": "slice-2-layout-setup-chromium-pseudo-320",
+      "slice": 2,
+      "screen": "S0 Setup",
+      "requirements": [
+        "NFR-30"
+      ],
+      "screenshot": "docs/qa/vision/slice-2-layout-setup-chromium-pseudo-320.png",
+      "screenshotSha256": "2fb3bda845d0fae832bf69bb2ca19c4c89ecc44ba02818ca26635d40812068d1",
+      "sources": [
+        "app",
+        "lib"
+      ],
+      "implementationDigest": "3b54068ebced0d1463dc43f55ede162046eb1bf5d536e18109abf8c6573d5cbc",
+      "dataset": "synthetic-fixture",
+      "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
+      "dataState": "content-absent",
+      "viewport": "320x640",
+      "browser": "chromium",
+      "locale": "de",
+      "condition": "pseudo-locale (+40%)",
+      "verdict": {
+        "met": true,
+        "readable": true,
+        "judge": "vision-judge",
+        "screenshotSha256": "2fb3bda845d0fae832bf69bb2ca19c4c89ecc44ba02818ca26635d40812068d1",
+        "notes": "Expanded brand and instructions wrap, with the three steps and reload control legible."
+      }
+    },
+    {
+      "id": "slice-2-layout-setup-chromium-ru-spacing320",
+      "slice": 2,
+      "screen": "S0 Setup",
+      "requirements": [
+        "NFR-20"
+      ],
+      "screenshot": "docs/qa/vision/slice-2-layout-setup-chromium-ru-spacing320.png",
+      "screenshotSha256": "32a26d5851379bbf1440945f63476b2c82acb0344be955f2a8132c63520ec765",
+      "sources": [
+        "app",
+        "lib"
+      ],
+      "implementationDigest": "3b54068ebced0d1463dc43f55ede162046eb1bf5d536e18109abf8c6573d5cbc",
+      "dataset": "synthetic-fixture",
+      "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
+      "dataState": "content-absent",
+      "viewport": "320x640",
+      "browser": "chromium",
+      "locale": "ru",
+      "condition": "WCAG text-spacing overrides",
+      "verdict": {
+        "met": true,
+        "readable": true,
+        "judge": "vision-judge",
+        "screenshotSha256": "32a26d5851379bbf1440945f63476b2c82acb0344be955f2a8132c63520ec765",
+        "notes": "Cyrillic heading and all three instructions remain legible, with a complete reload control."
+      }
+    },
+    {
+      "id": "slice-2-layout-setup-chromium-ru-zoom200",
+      "slice": 2,
+      "screen": "S0 Setup",
+      "requirements": [
+        "NFR-20"
+      ],
+      "screenshot": "docs/qa/vision/slice-2-layout-setup-chromium-ru-zoom200.png",
+      "screenshotSha256": "53783a27b9a6415e7c2127bb926127329e76100018ab8517168ca3feb635d5b4",
+      "sources": [
+        "app",
+        "lib"
+      ],
+      "implementationDigest": "3b54068ebced0d1463dc43f55ede162046eb1bf5d536e18109abf8c6573d5cbc",
+      "dataset": "synthetic-fixture",
+      "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
+      "dataState": "content-absent",
+      "viewport": "640x400",
+      "browser": "chromium",
+      "locale": "ru",
+      "condition": "200% zoom layout model (DPR 2)",
+      "verdict": {
+        "met": true,
+        "readable": true,
+        "judge": "vision-judge",
+        "screenshotSha256": "53783a27b9a6415e7c2127bb926127329e76100018ab8517168ca3feb635d5b4",
+        "notes": "Cyrillic heading and all three instructions remain legible, with a complete reload control."
+      }
+    },
+    {
+      "id": "slice-2-layout-setup-webkit-pseudo-1440",
+      "slice": 2,
+      "screen": "S0 Setup",
+      "requirements": [
+        "NFR-30"
+      ],
+      "screenshot": "docs/qa/vision/slice-2-layout-setup-webkit-pseudo-1440.png",
+      "screenshotSha256": "7192ee7dd8cb77f25012003f1412ac4666cec2a839baacfabb357d92fa54a94c",
+      "sources": [
+        "app",
+        "lib"
+      ],
+      "implementationDigest": "3b54068ebced0d1463dc43f55ede162046eb1bf5d536e18109abf8c6573d5cbc",
+      "dataset": "synthetic-fixture",
+      "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
+      "dataState": "content-absent",
+      "viewport": "1440x900",
+      "browser": "webkit",
+      "locale": "de",
+      "condition": "pseudo-locale (+40%)",
+      "verdict": {
+        "met": true,
+        "readable": true,
+        "judge": "vision-judge",
+        "screenshotSha256": "7192ee7dd8cb77f25012003f1412ac4666cec2a839baacfabb357d92fa54a94c",
+        "notes": "Expanded brand and instructions wrap, with the three steps and reload control legible."
+      }
+    },
+    {
+      "id": "slice-2-layout-setup-webkit-pseudo-320",
+      "slice": 2,
+      "screen": "S0 Setup",
+      "requirements": [
+        "NFR-30"
+      ],
+      "screenshot": "docs/qa/vision/slice-2-layout-setup-webkit-pseudo-320.png",
+      "screenshotSha256": "ea4e923b55a451be1d6b77a68b32dc4b2f983dd91633a579bb8095838eb3ffa7",
+      "sources": [
+        "app",
+        "lib"
+      ],
+      "implementationDigest": "3b54068ebced0d1463dc43f55ede162046eb1bf5d536e18109abf8c6573d5cbc",
+      "dataset": "synthetic-fixture",
+      "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
+      "dataState": "content-absent",
+      "viewport": "320x640",
+      "browser": "webkit",
+      "locale": "de",
+      "condition": "pseudo-locale (+40%)",
+      "verdict": {
+        "met": true,
+        "readable": true,
+        "judge": "vision-judge",
+        "screenshotSha256": "ea4e923b55a451be1d6b77a68b32dc4b2f983dd91633a579bb8095838eb3ffa7",
+        "notes": "Expanded brand and instructions wrap, with the three steps and reload control legible."
+      }
+    },
+    {
+      "id": "slice-2-layout-setup-webkit-ru-spacing320",
+      "slice": 2,
+      "screen": "S0 Setup",
+      "requirements": [
+        "NFR-20"
+      ],
+      "screenshot": "docs/qa/vision/slice-2-layout-setup-webkit-ru-spacing320.png",
+      "screenshotSha256": "09422691410d229fe26e222dfa2b21cd9757dd6ca5a4dd59d1e78a405b89459f",
+      "sources": [
+        "app",
+        "lib"
+      ],
+      "implementationDigest": "3b54068ebced0d1463dc43f55ede162046eb1bf5d536e18109abf8c6573d5cbc",
+      "dataset": "synthetic-fixture",
+      "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
+      "dataState": "content-absent",
+      "viewport": "320x640",
+      "browser": "webkit",
+      "locale": "ru",
+      "condition": "WCAG text-spacing overrides",
+      "verdict": {
+        "met": true,
+        "readable": true,
+        "judge": "vision-judge",
+        "screenshotSha256": "09422691410d229fe26e222dfa2b21cd9757dd6ca5a4dd59d1e78a405b89459f",
+        "notes": "Cyrillic heading and all three instructions remain legible, with a complete reload control."
+      }
+    },
+    {
+      "id": "slice-2-layout-setup-webkit-ru-zoom200",
+      "slice": 2,
+      "screen": "S0 Setup",
+      "requirements": [
+        "NFR-20"
+      ],
+      "screenshot": "docs/qa/vision/slice-2-layout-setup-webkit-ru-zoom200.png",
+      "screenshotSha256": "c98ba3bb54431a261fc1d44eef54021b53bc56baefec6b17180bb183f6a0c7a1",
+      "sources": [
+        "app",
+        "lib"
+      ],
+      "implementationDigest": "3b54068ebced0d1463dc43f55ede162046eb1bf5d536e18109abf8c6573d5cbc",
+      "dataset": "synthetic-fixture",
+      "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
+      "dataState": "content-absent",
+      "viewport": "640x400",
+      "browser": "webkit",
+      "locale": "ru",
+      "condition": "200% zoom layout model (DPR 2)",
+      "verdict": {
+        "met": true,
+        "readable": true,
+        "judge": "vision-judge",
+        "screenshotSha256": "c98ba3bb54431a261fc1d44eef54021b53bc56baefec6b17180bb183f6a0c7a1",
+        "notes": "Cyrillic heading and all three instructions remain legible, with a complete reload control."
+      }
+    }
+  ]
 }
