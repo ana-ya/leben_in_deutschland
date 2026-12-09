@@ -8,7 +8,7 @@
     "docs/mvp-capability-plan.md": "eacbe96e54d1e3848d56e66045ff667d83276f318c877122cf82c337baa1f221",
     "openspec/changes/add-content-foundation/design.md": "9732f0ff52ace52872cd96ebb401311ce69da73a91cf4b3a5585c9d5adc6319a",
     "docs/qa/phase-4/slice-1-g4-evidence-classification.json": "2944e0b6f27f47ff505fd0d824fa84798426a3a4d23b1476d6fbf0d869f2abd3",
-    "openspec/changes/add-app-shell/specs/app-shell/spec.md": "0e68e8c5d152af3f44fe87d89beb9e19c2ac998987fb6ef73d3cbab335e7d06b",
+    "openspec/changes/add-app-shell/specs/app-shell/spec.md": "a8d0b07ba3bde79b21b66ea88a08f332c1c1171456ffe930cd46c4cb7ee075fb",
     "openspec/changes/add-app-shell/specs/content-ingestion/spec.md": "442a7bab456314e8d2daaf5290a965d9823e84ce5d4855db5310fcd34f82484b"
   },
   "limits": [
@@ -4114,15 +4114,18 @@
       "artifact": "evals/results/latest.json",
       "reason": "Approved capability plan ownership",
       "proposalScope": "NOT_DUE_LATER_MVP",
-      "scopeStatus": "DUE_CURRENT_NOT_EARNED",
-      "scenarioBinding": "Full later-spec scenario binding remains required before reuse for that selected slice",
+      "scopeStatus": "DUE_CURRENT_EVIDENCE_BOUND",
+      "scenarioBinding": "Bound to the slice 2 scenario parts of the archived add-app-shell delta (owner approval 2026-12-09).",
       "origin": [
         "canonical-requirement",
         "approved-capability-plan",
         "diagnostic-raw-status-preserved"
       ],
       "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX",
-      "currentObligation": "Approved plan: cross-cutting slice-2 baseline (Klar voice). No scenario-bound evidence; NOT-EARNED."
+      "currentObligation": "Approved plan: cross-cutting slice-2 baseline (Klar voice). No scenario-bound evidence; NOT-EARNED.",
+      "scenarioKeys": [
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 UI copy follows the Klar voice::Rubric review of tone::1"
+      ]
     },
     {
       "id": "NFR-26",
@@ -4134,15 +4137,19 @@
       "artifact": null,
       "reason": "Approved capability plan ownership",
       "proposalScope": "NOT_DUE_LATER_MVP",
-      "scopeStatus": "DUE_CURRENT_NOT_EARNED",
-      "scenarioBinding": "Full later-spec scenario binding remains required before reuse for that selected slice",
+      "scopeStatus": "DUE_CURRENT_EVIDENCE_BOUND",
+      "scenarioBinding": "Bound to the slice 2 scenario parts of the archived add-app-shell delta (owner approval 2026-12-09).",
       "origin": [
         "canonical-requirement",
         "approved-capability-plan",
         "diagnostic-raw-status-preserved"
       ],
       "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX",
-      "currentObligation": "Approved plan: cross-cutting slice-2 baseline (Klar voice). No scenario-bound evidence; NOT-EARNED."
+      "currentObligation": "Approved plan: cross-cutting slice-2 baseline (Klar voice). No scenario-bound evidence; NOT-EARNED.",
+      "scenarioKeys": [
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 UI copy follows the Klar voice::No emoji::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 UI copy follows the Klar voice::Digits, not number words::1"
+      ]
     },
     {
       "id": "NFR-27",
@@ -4154,15 +4161,19 @@
       "artifact": null,
       "reason": "Approved capability plan ownership",
       "proposalScope": "NOT_DUE_LATER_MVP",
-      "scopeStatus": "DUE_CURRENT_NOT_EARNED",
-      "scenarioBinding": "Full later-spec scenario binding remains required before reuse for that selected slice",
+      "scopeStatus": "DUE_CURRENT_EVIDENCE_BOUND",
+      "scenarioBinding": "Bound to the slice 2 scenario parts of the archived add-app-shell delta (owner approval 2026-12-09).",
       "origin": [
         "canonical-requirement",
         "approved-capability-plan",
         "diagnostic-raw-status-preserved"
       ],
       "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX",
-      "currentObligation": "Approved plan: cross-cutting slice-2 baseline (official names). No scenario-bound evidence; NOT-EARNED."
+      "currentObligation": "Approved plan: cross-cutting slice-2 baseline (official names). No scenario-bound evidence; NOT-EARNED.",
+      "scenarioKeys": [
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 UI catalogues keep official names::Listed terms survive in English and Russian strings::1",
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 UI catalogues keep official names::No translated forms in English and Russian strings::1"
+      ]
     },
     {
       "id": "NFR-28",
@@ -4270,15 +4281,18 @@
       "artifact": null,
       "reason": "Approved capability plan ownership",
       "proposalScope": "NOT_DUE_LATER_MVP",
-      "scopeStatus": "DUE_CURRENT_NOT_EARNED",
-      "scenarioBinding": "Full later-spec scenario binding remains required before reuse for that selected slice",
+      "scopeStatus": "DUE_CURRENT_EVIDENCE_BOUND",
+      "scenarioBinding": "Bound to the slice 2 scenario parts of the archived add-app-shell delta (owner approval 2026-12-09).",
       "origin": [
         "canonical-requirement",
         "approved-capability-plan",
         "diagnostic-raw-status-preserved"
       ],
       "laterSelectionStatus": "UNSUPPORTED_FAIL_CLOSED_UNTIL_COMPLETE_SCENARIO_MATRIX",
-      "currentObligation": "Approved plan: cross-cutting slice-2 baseline (logical properties). No scenario-bound evidence; NOT-EARNED."
+      "currentObligation": "Approved plan: cross-cutting slice-2 baseline (logical properties). No scenario-bound evidence; NOT-EARNED.",
+      "scenarioKeys": [
+        "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 styles use logical properties::No physical inline-direction properties::1"
+      ]
     },
     {
       "id": "NFR-32",
@@ -4468,7 +4482,7 @@
               "observedResult": "passed",
               "assertionLocator": "FR-1: 300 general questions numbered 1–300, each once, with non-empty text and 4 non-empty options",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -4505,7 +4519,7 @@
               "observedResult": "passed",
               "assertionLocator": "meets the FR-1..FR-4 loader assertions (460; 43 image questions: 24 + 19 × 4; 100 files with alt text)",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ],
           "manualEvidence": [
@@ -4582,7 +4596,7 @@
               "observedResult": "passed",
               "assertionLocator": "git check-ignore reports the 3 paths",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         },
@@ -4652,7 +4666,7 @@
               "observedResult": "passed",
               "assertionLocator": "3 options on general question 7 fails and names G-007",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/validate.test.ts",
@@ -4661,7 +4675,7 @@
               "observedResult": "passed",
               "assertionLocator": "5 options on general question 7 fails and names G-007",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         },
@@ -4688,7 +4702,7 @@
               "observedResult": "passed",
               "assertionLocator": "shows setup for missing and incomplete datasets",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/app-shell/render.test.tsx",
@@ -4697,7 +4711,7 @@
               "observedResult": "passed",
               "assertionLocator": "renders the localized setup and shell boundaries",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "e2e/page-recovery.setup.spec.ts",
@@ -4743,7 +4757,7 @@
               "observedResult": "passed",
               "assertionLocator": "FR-2: 160 Bundesland questions, 10 per Land numbered 1–10; Bayern has none numbered 301–310",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/local-dataset.test.ts",
@@ -4752,7 +4766,7 @@
               "observedResult": "passed",
               "assertionLocator": "meets the FR-1..FR-4 loader assertions (460; 43 image questions: 24 + 19 × 4; 100 files with alt text)",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ],
           "manualEvidence": [
@@ -4802,7 +4816,7 @@
               "observedResult": "passed",
               "assertionLocator": "FR-2: 160 Bundesland questions, 10 per Land numbered 1–10; Bayern has none numbered 301–310",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         },
@@ -4883,7 +4897,7 @@
               "observedResult": "passed",
               "assertionLocator": "Hessen with 9 questions fails, names Hessen and the expected count 10",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         },
@@ -4910,7 +4924,7 @@
               "observedResult": "passed",
               "assertionLocator": "shows setup for missing and incomplete datasets",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/app-shell/render.test.tsx",
@@ -4919,7 +4933,7 @@
               "observedResult": "passed",
               "assertionLocator": "renders the localized setup and shell boundaries",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "e2e/page-recovery.setup.spec.ts",
@@ -4965,7 +4979,7 @@
               "observedResult": "passed",
               "assertionLocator": "FR-3: every question has exactly one correct option index in 0–3",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/local-dataset.test.ts",
@@ -4974,7 +4988,7 @@
               "observedResult": "passed",
               "assertionLocator": "meets the FR-1..FR-4 loader assertions (460; 43 image questions: 24 + 19 × 4; 100 files with alt text)",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ],
           "manualEvidence": [
@@ -5024,7 +5038,7 @@
               "observedResult": "passed",
               "assertionLocator": "a question with no correct option fails and names it",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/validate.test.ts",
@@ -5033,7 +5047,7 @@
               "observedResult": "passed",
               "assertionLocator": "a question with two correct options fails and names it",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/validate.test.ts",
@@ -5042,7 +5056,7 @@
               "observedResult": "passed",
               "assertionLocator": "a correct index of 4 fails and names the question",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         },
@@ -5069,7 +5083,7 @@
               "observedResult": "passed",
               "assertionLocator": "shows setup for missing and incomplete datasets",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/app-shell/render.test.tsx",
@@ -5078,7 +5092,7 @@
               "observedResult": "passed",
               "assertionLocator": "renders the localized setup and shell boundaries",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "e2e/page-recovery.setup.spec.ts",
@@ -5125,7 +5139,7 @@
               "observedResult": "passed",
               "assertionLocator": "writes a dataset that passes validate, with images/<id>.png and images/<id>-<n>.png, and touches neither sources nor local",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/ingest/match.r1.test.ts",
@@ -5134,7 +5148,7 @@
               "observedResult": "passed",
               "assertionLocator": "option B equals the marked text up to quotes, a dash variant, a no-break space and NFC → B",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         },
@@ -5203,7 +5217,7 @@
               "observedResult": "passed",
               "assertionLocator": "FR-4: question images exactly on the 24 FR-4 IDs, picture options exactly on the 19 FR-4 IDs, never both or mixed",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/loader.test.ts",
@@ -5212,7 +5226,7 @@
               "observedResult": "passed",
               "assertionLocator": "FR-4: the 100 image references resolve to 100 distinct existing files, each with non-empty alt text",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/local-dataset.test.ts",
@@ -5221,7 +5235,7 @@
               "observedResult": "passed",
               "assertionLocator": "meets the FR-1..FR-4 loader assertions (460; 43 image questions: 24 + 19 × 4; 100 files with alt text)",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ],
           "manualEvidence": [
@@ -5270,7 +5284,7 @@
               "observedResult": "passed",
               "assertionLocator": "FR-4: each picture-option question's correct index points to an option that carries an image",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -5524,7 +5538,7 @@
               "observedResult": "passed",
               "assertionLocator": "an empty alt text on the question image of G-055 fails and names G-055",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/validate.test.ts",
@@ -5533,7 +5547,7 @@
               "observedResult": "passed",
               "assertionLocator": "an empty alt text on option C of BY-01 fails and names BY-01 with option C",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/validate.test.ts",
@@ -5542,7 +5556,7 @@
               "observedResult": "passed",
               "assertionLocator": "a missing question image file of G-055 fails and names G-055",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/validate.test.ts",
@@ -5551,7 +5565,7 @@
               "observedResult": "passed",
               "assertionLocator": "a missing image file for option C of BY-01 fails and names BY-01 with option C",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         },
@@ -5578,7 +5592,7 @@
               "observedResult": "passed",
               "assertionLocator": "shows setup for missing and incomplete datasets",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/app-shell/render.test.tsx",
@@ -5587,7 +5601,7 @@
               "observedResult": "passed",
               "assertionLocator": "renders the localized setup and shell boundaries",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "e2e/page-recovery.setup.spec.ts",
@@ -5634,7 +5648,7 @@
               "observedResult": "passed",
               "assertionLocator": "picture-option question G-209 with images on only 3 options fails and names G-209",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         },
@@ -5661,7 +5675,7 @@
               "observedResult": "passed",
               "assertionLocator": "shows setup for missing and incomplete datasets",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/app-shell/render.test.tsx",
@@ -5670,7 +5684,7 @@
               "observedResult": "passed",
               "assertionLocator": "renders the localized setup and shell boundaries",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "e2e/page-recovery.setup.spec.ts",
@@ -5716,7 +5730,7 @@
               "observedResult": "passed",
               "assertionLocator": "image.file \"../outside.png\": a failing check names G-055 and imageExists is not called with it",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/schema.r1.test.ts",
@@ -5725,7 +5739,7 @@
               "observedResult": "passed",
               "assertionLocator": "image.file \"images/G-055.png/../../x.png\": a failing check names G-055 and imageExists is not called with it",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/schema.r1.test.ts",
@@ -5734,7 +5748,7 @@
               "observedResult": "passed",
               "assertionLocator": "image.file \"../outside.png\" → status incomplete with G-055 among the failure IDs",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/schema.r1.test.ts",
@@ -5743,7 +5757,7 @@
               "observedResult": "passed",
               "assertionLocator": "image.file \"images/G-055.png/../../x.png\" → status incomplete with G-055 among the failure IDs",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/schema.r1.test.ts",
@@ -5752,7 +5766,7 @@
               "observedResult": "passed",
               "assertionLocator": "an option image with a traversal name (BY-01 option C) names BY-01 and is not probed",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -5816,7 +5830,7 @@
               "observedResult": "passed",
               "assertionLocator": "names the local classification procedure and its ID-only outputs",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "tests/content/readme.test.ts",
@@ -5825,7 +5839,7 @@
               "observedResult": "passed",
               "assertionLocator": "the app contains no runtime call to an AI service (A-2)",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -5862,7 +5876,7 @@
               "observedResult": "passed",
               "assertionLocator": "the 300 general questions split into all 3 topics, each with at least 1",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/validate.test.ts",
@@ -5871,7 +5885,7 @@
               "observedResult": "passed",
               "assertionLocator": "the unmodified fixture passes every check, and there are checks to pass (no vacuous pass)",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -5908,7 +5922,7 @@
               "observedResult": "passed",
               "assertionLocator": "rejects a mapping entry with an extra field (strict entries, FR-7: IDs only)",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -5945,7 +5959,7 @@
               "observedResult": "passed",
               "assertionLocator": "an unmapped general question fails and names it",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -5982,7 +5996,7 @@
               "observedResult": "passed",
               "assertionLocator": "an unknown topic key fails and names the ID and invalid field without echoing its value",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -6019,7 +6033,7 @@
               "observedResult": "passed",
               "assertionLocator": "a duplicate mapping ID fails and names it",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -6056,7 +6070,7 @@
               "observedResult": "passed",
               "assertionLocator": "a mapping ID not in the dataset fails and names it",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -6121,7 +6135,7 @@
               "observedResult": "passed",
               "assertionLocator": "FR-8: Land questions have topic 'Bundesland' and the Land whose set contains them; general ones a topic key",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -6159,7 +6173,7 @@
               "observedResult": "passed",
               "assertionLocator": "a Land ID given a general topic fails and names it (FR-8)",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -6280,7 +6294,7 @@
               "observedResult": "passed",
               "assertionLocator": "flagged entries and review rows that correspond 1:1 with decisions reflected pass",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/topic-review.test.ts",
@@ -6289,7 +6303,7 @@
               "observedResult": "passed",
               "assertionLocator": "a flagged entry without a review row fails and names the ID",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/topic-review.test.ts",
@@ -6298,7 +6312,7 @@
               "observedResult": "passed",
               "assertionLocator": "a review row for an unflagged ID fails and names the ID",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/topic-review.test.ts",
@@ -6307,7 +6321,7 @@
               "observedResult": "passed",
               "assertionLocator": "two rows for the same flagged ID fail and name the ID",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -6344,7 +6358,7 @@
               "observedResult": "passed",
               "assertionLocator": "a table with an extra column is an error (rows contain only ID, proposed topic and decision)",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/topic-review.test.ts",
@@ -6353,7 +6367,7 @@
               "observedResult": "passed",
               "assertionLocator": "free text in a cell is an error and the error does not repeat the text",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/topic-review.test.ts",
@@ -6362,7 +6376,7 @@
               "observedResult": "passed",
               "assertionLocator": "a cell that is not a question ID is an error",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -6399,7 +6413,7 @@
               "observedResult": "passed",
               "assertionLocator": "an empty decision fails the check and names the ID",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "tests/content/check.int.test.ts",
@@ -6408,7 +6422,7 @@
               "observedResult": "passed",
               "assertionLocator": "an undecided review row exits non-zero and names the ID on a failing line",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -6445,7 +6459,7 @@
               "observedResult": "passed",
               "assertionLocator": "an overriding decision (gesellschaft → politik) passes only if the mapping says politik",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "tests/content/check.int.test.ts",
@@ -6454,7 +6468,7 @@
               "observedResult": "passed",
               "assertionLocator": "a stale override (mapping still on the proposed topic) exits non-zero and names the ID",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -6491,7 +6505,7 @@
               "observedResult": "passed",
               "assertionLocator": "no flags passes with 0 rows",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -6529,7 +6543,7 @@
               "observedResult": "passed",
               "assertionLocator": "writes a dataset that passes validate, with images/<id>.png and images/<id>-<n>.png, and touches neither sources nor local",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/local-dataset.test.ts",
@@ -6538,7 +6552,7 @@
               "observedResult": "passed",
               "assertionLocator": "meets the FR-1..FR-4 loader assertions (460; 43 image questions: 24 + 19 × 4; 100 files with alt text)",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "tests/content/guard.test.ts",
@@ -6547,7 +6561,7 @@
               "observedResult": "passed",
               "assertionLocator": "git check-ignore reports the 3 paths",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ],
           "manualEvidence": [
@@ -6625,7 +6639,7 @@
               "observedResult": "passed",
               "assertionLocator": "spec: a stray line below option B of G-010 → non-zero, names G-010, writes nothing",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -6662,7 +6676,7 @@
               "observedResult": "passed",
               "assertionLocator": "a missing catalogue exits non-zero, names file, URL and target path, and creates no output",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -6699,7 +6713,7 @@
               "observedResult": "passed",
               "assertionLocator": "a different answer hash leaves the existing output files byte-identical",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -6736,7 +6750,7 @@
               "observedResult": "passed",
               "assertionLocator": "a catalogue without 'Stand 07.05.2025' exits non-zero, names the file and the expected version, writes nothing",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -6773,7 +6787,7 @@
               "observedResult": "passed",
               "assertionLocator": "writes a dataset that passes validate, with images/<id>.png and images/<id>-<n>.png, and touches neither sources nor local",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "tests/content/ingest.int.test.ts",
@@ -6782,7 +6796,7 @@
               "observedResult": "passed",
               "assertionLocator": "a question with options 1–4 whose marked answer text ends in its digit is matched automatically and counted",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ],
           "manualEvidence": [
@@ -6832,7 +6846,7 @@
               "observedResult": "passed",
               "assertionLocator": "unresolved answers exit non-zero, list exactly the 2 unresolved IDs and write nothing (CF-10)",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -6869,7 +6883,7 @@
               "observedResult": "passed",
               "assertionLocator": "a missing resolution file lists every unmatched ID and creates nothing",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -6906,7 +6920,7 @@
               "observedResult": "passed",
               "assertionLocator": "meets the FR-1..FR-4 loader assertions (460; 43 image questions: 24 + 19 × 4; 100 files with alt text)",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ],
           "manualEvidence": [
@@ -6955,7 +6969,7 @@
               "observedResult": "passed",
               "assertionLocator": "option image BY-01-2 without any description exits non-zero, lists BY-01-2 without text, writes nothing",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -6992,7 +7006,7 @@
               "observedResult": "passed",
               "assertionLocator": "writes a dataset that passes validate, with images/<id>.png and images/<id>-<n>.png, and touches neither sources nor local",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -7029,7 +7043,7 @@
               "observedResult": "passed",
               "assertionLocator": "spec: a hand description for G-070 exits non-zero, lists G-070 without either description and writes nothing",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -7066,7 +7080,7 @@
               "observedResult": "passed",
               "assertionLocator": "git check-ignore reports the 3 paths",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -7103,7 +7117,7 @@
               "observedResult": "passed",
               "assertionLocator": "names the public BAMF catalogue URL recorded in docs/input/sources/README.md",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "tests/content/readme.test.ts",
@@ -7112,7 +7126,7 @@
               "observedResult": "passed",
               "assertionLocator": "names lid-einbuergerung.de for the answer PDF",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "tests/content/readme.test.ts",
@@ -7121,7 +7135,7 @@
               "observedResult": "passed",
               "assertionLocator": "names the target path docs/input/sources/",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "tests/content/readme.test.ts",
@@ -7130,7 +7144,7 @@
               "observedResult": "passed",
               "assertionLocator": "names the command npm run content:ingest",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "tests/content/readme.test.ts",
@@ -7139,7 +7153,7 @@
               "observedResult": "passed",
               "assertionLocator": "states that the source files and the generated content must not be committed",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "tests/content/readme.r1.test.ts",
@@ -7148,7 +7162,7 @@
               "observedResult": "passed",
               "assertionLocator": "one numbered step points to docs/content-preparation.md and names content/topic-mapping.json and content/topic-review.md",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "tests/content/readme.r1.test.ts",
@@ -7157,7 +7171,7 @@
               "observedResult": "passed",
               "assertionLocator": "that step comes after the ingestion step (the classification runs on the generated dataset)",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -7195,7 +7209,7 @@
               "observedResult": "passed",
               "assertionLocator": "names the command npm run content:ingest",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "tests/content/readme.r1.test.ts",
@@ -7204,7 +7218,7 @@
               "observedResult": "passed",
               "assertionLocator": "that step comes after the ingestion step (the classification runs on the generated dataset)",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ],
           "evidenceLimit": "README npm install→ingest→check prerequisite only; no npm run dev/opening S1 outcome. Existing committed topic decisions reused unchanged; no hand file needed per conditional README step3.",
@@ -7221,15 +7235,15 @@
           "manualEvidence": [
             {
               "path": "docs/qa/phase-4/pd16-current-evidence.md",
-              "sha256": "867576883fd73960d96fa4bbcb0181fd1e55181665f299f384c1d367475f88d9"
+              "sha256": "0ed25c388ff641a629d0ce7d9574b6659c3e1d2741e712c505fc3304df39d3ad"
             },
             {
               "path": "docs/qa/phase-4/pd16-current-evidence.json",
-              "sha256": "d7cfacc57d392107e16488c9797ee9209a64e38a354e7b01865a18b41ce41836"
+              "sha256": "0c3a1da8167b7eaba626257a410eccec598411ec72f1f00860bfa6fdff6549e5"
             },
             {
               "path": "docs/qa/phase-4/pd16-current-evidence.txt",
-              "sha256": "e11beecf559f153fd5396185bfd2aded4f27a93a2ba84c186bc66ab613f52c83"
+              "sha256": "47ca486040aafba5ae68f0c5a889ee1548c286f0779cd5817a2fd7153cde6382"
             }
           ]
         },
@@ -7338,7 +7352,7 @@
               "observedResult": "passed",
               "assertionLocator": "refuses a force-added source PDF and names the path",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -7375,7 +7389,7 @@
               "observedResult": "passed",
               "assertionLocator": "refuses a file in content/generated/ and names the path",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -7412,7 +7426,7 @@
               "observedResult": "passed",
               "assertionLocator": "refuses content/local/answer-resolutions.json and names the path",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -7449,7 +7463,7 @@
               "observedResult": "passed",
               "assertionLocator": "spec scenario: DOCS/Input/Sources/Katalog.PDF, Content/Generated/questions.json, content/LOCAL/answer-resolutions.json → 3 violations, each with its rule",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -7486,7 +7500,7 @@
               "observedResult": "passed",
               "assertionLocator": "spec: a staged file with a README-pinned source PDF hash, under any name, is refused as a source PDF copy",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "tests/content/guard.r1.test.ts",
@@ -7495,7 +7509,7 @@
               "observedResult": "passed",
               "assertionLocator": "spec: a tracked file whose SHA-256 equals a README-pinned source PDF hash fails, naming the path as a source PDF copy",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -7532,7 +7546,7 @@
               "observedResult": "passed",
               "assertionLocator": "spec: a copy of a generated image under another name is refused, naming the path and the image key G-055",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -7569,7 +7583,7 @@
               "observedResult": "passed",
               "assertionLocator": "spec: 8 consecutive words of a question, re-cased, straight quotes, wrapped in an escaped string literal → refused, path and G-042, no text",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "tests/content/guard.r1.int.test.ts",
@@ -7578,7 +7592,7 @@
               "observedResult": "passed",
               "assertionLocator": "control: the whole long question copied verbatim is refused too (G-042)",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -7615,7 +7629,7 @@
               "observedResult": "passed",
               "assertionLocator": "spec: a whole short option (2–7 words, >= 20 characters) is refused, naming the path and G-042, without the text",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -7652,7 +7666,7 @@
               "observedResult": "passed",
               "assertionLocator": "spec: below the floor, a single long word and a 7-word run are not flagged — the commit is created",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -7689,7 +7703,7 @@
               "observedResult": "passed",
               "assertionLocator": "spec: an answer-key dump (20 pairs, all equal to the key) is refused with the path and the pair count only",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -7726,7 +7740,7 @@
               "observedResult": "passed",
               "assertionLocator": "spec: 5 agreeing pairs in a test file and 40 pairs at 50 % in another are not a leak — the commit is created",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -7763,7 +7777,7 @@
               "observedResult": "passed",
               "assertionLocator": "spec: a clean commit succeeds and prints the visible skip of the dataset-dependent checks",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -7800,7 +7814,7 @@
               "observedResult": "passed",
               "assertionLocator": "spec: answers.json missing → the commit is refused, 'content scan NOT RUN', naming the affected path",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "tests/content/guard.r1.int.test.ts",
@@ -7809,7 +7823,7 @@
               "observedResult": "passed",
               "assertionLocator": "spec: questions.json not valid JSON → refused, naming content/generated/questions.json",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -7846,7 +7860,7 @@
               "observedResult": "passed",
               "assertionLocator": "spec: a staged binary and a > 5 MiB text file are listed with their skip reason and a separate skipped count",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -7883,7 +7897,7 @@
               "observedResult": "passed",
               "assertionLocator": "a tree that tracks a generated file and a source PDF fails and names both paths",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -7920,7 +7934,7 @@
               "observedResult": "passed",
               "assertionLocator": "spec: a clean tree passes; the log says the text scan, the answer-key check and the image-hash check were skipped (no local dataset)",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "tests/content/guard.r1.test.ts",
@@ -7929,7 +7943,7 @@
               "observedResult": "passed",
               "assertionLocator": "spec: the path rules and the source PDF hash check still ran, and say so",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -7966,7 +7980,7 @@
               "observedResult": "passed",
               "assertionLocator": "spec: after `npm ci` in a fresh git work tree, `git config core.hooksPath` prints .githooks",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -8003,7 +8017,7 @@
               "observedResult": "passed",
               "assertionLocator": "git check-ignore reports the 3 paths",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -8040,7 +8054,7 @@
               "observedResult": "passed",
               "assertionLocator": "the committed fixture validates against the committed JSON Schemas in content/schema/ (FR-88)",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/loader.test.ts",
@@ -8049,7 +8063,7 @@
               "observedResult": "passed",
               "assertionLocator": "FR-1: 300 general questions numbered 1–300, each once, with non-empty text and 4 non-empty options",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/loader.test.ts",
@@ -8058,7 +8072,7 @@
               "observedResult": "passed",
               "assertionLocator": "FR-2: 160 Bundesland questions, 10 per Land numbered 1–10; Bayern has none numbered 301–310",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/loader.test.ts",
@@ -8067,7 +8081,7 @@
               "observedResult": "passed",
               "assertionLocator": "FR-3: every question has exactly one correct option index in 0–3",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/loader.test.ts",
@@ -8076,7 +8090,7 @@
               "observedResult": "passed",
               "assertionLocator": "FR-4: the 100 image references resolve to 100 distinct existing files, each with non-empty alt text",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -8113,7 +8127,7 @@
               "observedResult": "passed",
               "assertionLocator": "the fixture's image IDs equal those in lib/content/images.ts",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -8150,7 +8164,7 @@
               "observedResult": "passed",
               "assertionLocator": "every question, option and alt-text string matches the synthetic pattern",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -8187,7 +8201,7 @@
               "observedResult": "passed",
               "assertionLocator": "shares no image hash and no string with the fixture (FR-88)",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ],
           "manualEvidence": [
@@ -8236,7 +8250,7 @@
               "observedResult": "passed",
               "assertionLocator": "shares no image hash and no string with the fixture (FR-88)",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ],
           "manualEvidence": [
@@ -8287,7 +8301,7 @@
               "observedResult": "passed",
               "assertionLocator": "the committed fixture validates against the committed JSON Schemas in content/schema/ (FR-88)",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/boundaries.test.ts",
@@ -8296,7 +8310,7 @@
               "observedResult": "passed",
               "assertionLocator": "no workflow references docs/input/sources/ or runs content:check / the comparison",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ],
           "evidenceLimit": "Local macOS/Node24 recorded reproduction; no remote GitHub Ubuntu/Node22 execution or full CI result.",
@@ -8313,15 +8327,15 @@
           "manualEvidence": [
             {
               "path": "docs/qa/phase-4/pd16-current-evidence.md",
-              "sha256": "867576883fd73960d96fa4bbcb0181fd1e55181665f299f384c1d367475f88d9"
+              "sha256": "0ed25c388ff641a629d0ce7d9574b6659c3e1d2741e712c505fc3304df39d3ad"
             },
             {
               "path": "docs/qa/phase-4/pd16-current-evidence.json",
-              "sha256": "d7cfacc57d392107e16488c9797ee9209a64e38a354e7b01865a18b41ce41836"
+              "sha256": "0c3a1da8167b7eaba626257a410eccec598411ec72f1f00860bfa6fdff6549e5"
             },
             {
               "path": "docs/qa/phase-4/pd16-current-evidence.txt",
-              "sha256": "e11beecf559f153fd5396185bfd2aded4f27a93a2ba84c186bc66ab613f52c83"
+              "sha256": "47ca486040aafba5ae68f0c5a889ee1548c286f0779cd5817a2fd7153cde6382"
             }
           ]
         },
@@ -8386,7 +8400,7 @@
               "observedResult": "passed",
               "assertionLocator": "meets the FR-1..FR-4 loader assertions (460; 43 image questions: 24 + 19 × 4; 100 files with alt text)",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "tests/content/check.int.test.ts",
@@ -8395,7 +8409,7 @@
               "observedResult": "passed",
               "assertionLocator": "structural checks pass, the image checks show 24, 19 × 4 and 100, word-for-word is not applicable",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ],
           "manualEvidence": [
@@ -8444,7 +8458,7 @@
               "observedResult": "passed",
               "assertionLocator": "option C of BY-01 without image and option A of G-021 with empty alt: exit non-zero, names BY-01/C and G-021/A",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -8481,7 +8495,7 @@
               "observedResult": "passed",
               "assertionLocator": "3 options and an unmapped general question: exit non-zero, both checks 'fail' with the IDs",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -8518,7 +8532,7 @@
               "observedResult": "passed",
               "assertionLocator": "the content-check report contains no generated string (NFR-32)",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "tests/content/check.int.test.ts",
@@ -8527,7 +8541,7 @@
               "observedResult": "passed",
               "assertionLocator": "the report contains no fixture strings",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ],
           "manualEvidence": [
@@ -8576,7 +8590,7 @@
               "observedResult": "passed",
               "assertionLocator": "a missing dataset exits non-zero, says 'missing' and never 'pass'",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -8613,7 +8627,7 @@
               "observedResult": "passed",
               "assertionLocator": "the 17th question's id holds a sentence → exit non-zero; terminal and report say 'question 17' and contain no part of the id",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "tests/content/check.r1.int.test.ts",
@@ -8622,7 +8636,7 @@
               "observedResult": "passed",
               "assertionLocator": "an id that looks like a path or markup is not printed either (position only)",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "tests/content/check.r1.int.test.ts",
@@ -8631,7 +8645,7 @@
               "observedResult": "passed",
               "assertionLocator": "control: well-formed IDs are still printed as IDs (G-007 with 3 options is named)",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -8668,7 +8682,7 @@
               "observedResult": "passed",
               "assertionLocator": "the committed fixture validates against the committed JSON Schemas in content/schema/ (FR-88)",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/validate.test.ts",
@@ -8677,7 +8691,7 @@
               "observedResult": "passed",
               "assertionLocator": "the unmodified fixture passes every check, and there are checks to pass (no vacuous pass)",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -8714,7 +8728,7 @@
               "observedResult": "passed",
               "assertionLocator": "control: the unaltered generated copy compares with 0 mismatches and exits 0",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ],
           "manualEvidence": [
@@ -8763,7 +8777,7 @@
               "observedResult": "passed",
               "assertionLocator": "option C of G-002 altered → exit non-zero; terminal and report both name G-002 and 'C'; neither text appears",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -8800,7 +8814,7 @@
               "observedResult": "passed",
               "assertionLocator": "catalogue breaks 'Ant-' / 'wort' across lines, dataset holds 'Antwort' → 0 mismatches",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/ingest/compare.r1.test.ts",
@@ -8809,7 +8823,7 @@
               "observedResult": "passed",
               "assertionLocator": "catalogue breaks 'Ant-' / 'wort', dataset holds the line-end hyphen 'Ant-wort' → 0 mismatches",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/ingest/compare.r1.test.ts",
@@ -8818,7 +8832,7 @@
               "observedResult": "passed",
               "assertionLocator": "any other difference still mismatches, by ID and position (a dropped letter next to a line-end hyphen)",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -8855,7 +8869,7 @@
               "observedResult": "passed",
               "assertionLocator": "dataset option C '7' while the window holds '17' and no standalone 7 → mismatch at C",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/ingest/compare.r1.test.ts",
@@ -8864,7 +8878,7 @@
               "observedResult": "passed",
               "assertionLocator": "a 2-character option 'Ab' does not match inside 'Abend'",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/ingest/compare.r1.test.ts",
@@ -8873,7 +8887,7 @@
               "observedResult": "passed",
               "assertionLocator": "control: a standalone '7' (bounded by spaces, line breaks or punctuation) matches",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -8910,7 +8924,7 @@
               "observedResult": "passed",
               "assertionLocator": "a generated dataset without the catalogue PDF reports word-for-word as 'not run', exits non-zero, points to the README",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -8947,7 +8961,7 @@
               "observedResult": "passed",
               "assertionLocator": "no workflow references docs/input/sources/ or runs content:check / the comparison",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -8986,7 +9000,7 @@
               "observedResult": "passed",
               "assertionLocator": "NFR-37: a second synthetic dataset with different texts gives different text for the same ID",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         },
@@ -9040,7 +9054,7 @@
               "observedResult": "passed",
               "assertionLocator": "app/, components/ and lib/ reference CONTENT_DIR, content/generated or content/fixture only in lib/content/loader.ts and tests",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -9077,7 +9091,7 @@
               "observedResult": "passed",
               "assertionLocator": "no generated string of >= 20 characters, except exact approved Land names, occurs in source (NFR-37)",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ],
           "manualEvidence": [
@@ -9126,7 +9140,7 @@
               "observedResult": "passed",
               "assertionLocator": "git ls-files content docs/qa/content-check-report.md lists only the allowed paths, and the fixture and schema are tracked",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -9165,7 +9179,7 @@
               "observedResult": "passed",
               "assertionLocator": "option B equals the marked text up to quotes, a dash variant, a no-break space and NFC → B",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -9204,7 +9218,7 @@
               "observedResult": "passed",
               "assertionLocator": "options A and C both equal the marked text after normalisation → unmatched, listed for a hand resolution",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -9243,7 +9257,7 @@
               "observedResult": "passed",
               "assertionLocator": "options \"1\"–\"4\" and a marked text that ends in the standalone digit \"3\" → C, counted as automatic",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -9282,7 +9296,7 @@
               "observedResult": "passed",
               "assertionLocator": "option B equals the marked text up to quotes, a dash variant, a no-break space and NFC → B",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/ingest/match.r1.test.ts",
@@ -9291,7 +9305,7 @@
               "observedResult": "passed",
               "assertionLocator": "options A and C both equal the marked text after normalisation → unmatched, listed for a hand resolution",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/ingest/match.r1.test.ts",
@@ -9300,7 +9314,7 @@
               "observedResult": "passed",
               "assertionLocator": "does not change the option texts it is given (matching only)",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/ingest/match.r1.test.ts",
@@ -9309,7 +9323,7 @@
               "observedResult": "passed",
               "assertionLocator": "options \"1\"–\"4\" and a marked text that ends in the standalone digit \"3\" → C, counted as automatic",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/ingest/match.r1.test.ts",
@@ -9318,7 +9332,7 @@
               "observedResult": "passed",
               "assertionLocator": "trailing whitespace after the digit is removed first",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/ingest/match.r1.test.ts",
@@ -9327,7 +9341,7 @@
               "observedResult": "passed",
               "assertionLocator": "a digit \"0\" option is a single digit too (options \"0\"–\"3\", marked text ends in \"0\" → A)",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/ingest/match.r1.test.ts",
@@ -9336,7 +9350,7 @@
               "observedResult": "passed",
               "assertionLocator": "options are compared after matching normalisation (NBSP and surrounding spaces around a digit)",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/ingest/match.r1.test.ts",
@@ -9345,7 +9359,7 @@
               "observedResult": "passed",
               "assertionLocator": "a digit glued to the preceding word still ends the text in a 1-digit run (…Zahl3 → C)",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/ingest/match.r1.test.ts",
@@ -9354,7 +9368,7 @@
               "observedResult": "passed",
               "assertionLocator": "the order of the options decides the index, not the digit value (options 4,3,2,1; ends in 3 → B)",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/ingest/match.r1.test.ts",
@@ -9363,7 +9377,7 @@
               "observedResult": "passed",
               "assertionLocator": "(a) no option equals the final digit: options 1–4, ends in 7 → unmatched",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/ingest/match.r1.test.ts",
@@ -9372,7 +9386,7 @@
               "observedResult": "passed",
               "assertionLocator": "(b) two options equal the final digit: options 2,2,3,4, ends in 2 → unmatched",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/ingest/match.r1.test.ts",
@@ -9381,7 +9395,7 @@
               "observedResult": "passed",
               "assertionLocator": "(c) an option is not a single digit: options 1,2,3,10, ends in 3 → unmatched",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/ingest/match.r1.test.ts",
@@ -9390,7 +9404,7 @@
               "observedResult": "passed",
               "assertionLocator": "(d) the digit is part of a longer number: options 1–4, ends in 12 → unmatched",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/ingest/match.r1.test.ts",
@@ -9399,7 +9413,7 @@
               "observedResult": "passed",
               "assertionLocator": "(e) the digit is not at the end: options 1–4, contains 3, ends in a letter → unmatched",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/ingest/match.r1.test.ts",
@@ -9408,7 +9422,7 @@
               "observedResult": "passed",
               "assertionLocator": "trailing punctuation after the digit disqualifies (ends in '3.') → unmatched",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/ingest/match.r1.test.ts",
@@ -9417,7 +9431,7 @@
               "observedResult": "passed",
               "assertionLocator": "a closing parenthesis after the digit disqualifies → unmatched",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/ingest/match.r1.test.ts",
@@ -9426,7 +9440,7 @@
               "observedResult": "passed",
               "assertionLocator": "a 2-digit final run whose last digit is an option ('Nr. 23') does not qualify → unmatched",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/ingest/match.r1.test.ts",
@@ -9435,7 +9449,7 @@
               "observedResult": "passed",
               "assertionLocator": "a decimal comma number '2,5' ends in the 1-digit run 5, which equals no option → unmatched",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/ingest/match.r1.test.ts",
@@ -9444,7 +9458,7 @@
               "observedResult": "passed",
               "assertionLocator": "an empty marked text → unmatched",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/ingest/match.r1.test.ts",
@@ -9453,7 +9467,7 @@
               "observedResult": "passed",
               "assertionLocator": "a marked text of only whitespace → unmatched",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/ingest/match.r1.test.ts",
@@ -9462,7 +9476,7 @@
               "observedResult": "passed",
               "assertionLocator": "a non-ASCII digit (Arabic-Indic ٣) is not a digit 0–9 → unmatched",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/ingest/match.r1.test.ts",
@@ -9471,7 +9485,7 @@
               "observedResult": "passed",
               "assertionLocator": "a superscript digit (³) is not a digit 0–9 → unmatched",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/ingest/match.r1.test.ts",
@@ -9480,7 +9494,7 @@
               "observedResult": "passed",
               "assertionLocator": "options with a letter digit-lookalike (1, 2, 3, 'l') are not all single digits → unmatched",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/ingest/match.r1.test.ts",
@@ -9489,7 +9503,7 @@
               "observedResult": "passed",
               "assertionLocator": "an empty option makes the options not all single digits → unmatched",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/ingest/match.r1.test.ts",
@@ -9498,7 +9512,7 @@
               "observedResult": "passed",
               "assertionLocator": "picture options ('Bild 1'–'Bild 4') never use the rule: a marked text ending in 3 that equals no option stays unmatched",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/ingest/match.r1.test.ts",
@@ -9507,7 +9521,7 @@
               "observedResult": "passed",
               "assertionLocator": "picture options still match their label exactly ('Bild 3' → C)",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/ingest/match.r1.test.ts",
@@ -9516,7 +9530,7 @@
               "observedResult": "passed",
               "assertionLocator": "zero or two marked texts are never rescued by the rule",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/ingest/match.r1.test.ts",
@@ -9525,7 +9539,7 @@
               "observedResult": "passed",
               "assertionLocator": "one exact hit wins even when the options are not all digits (the rule is not consulted)",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/ingest/match.r1.test.ts",
@@ -9534,7 +9548,7 @@
               "observedResult": "passed",
               "assertionLocator": "a marked text equal to option \"3\" is an exact hit → C",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/ingest/match.r1.test.ts",
@@ -9543,7 +9557,7 @@
               "observedResult": "passed",
               "assertionLocator": "an exact match on two options (options 2,2,3,4, marked '2') stays unmatched: the rule does not rescue an exact conflict",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/ingest/match.r1.test.ts",
@@ -9552,7 +9566,7 @@
               "observedResult": "passed",
               "assertionLocator": "deterministic: the same input gives the same result across runs and option-object identities",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/ingest/match.r1.test.ts",
@@ -9561,7 +9575,7 @@
               "observedResult": "passed",
               "assertionLocator": "several questions: rule hits, exact hits and ambiguous cases are reported independently, in question order",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -9600,7 +9614,7 @@
               "observedResult": "passed",
               "assertionLocator": "control: the complete synthetic answer document parses without integrity errors",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/ingest/parse-answers.r1.test.ts",
@@ -9609,7 +9623,7 @@
               "observedResult": "passed",
               "assertionLocator": "459 entries (G-100 missing) → an integrity error naming G-100",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/ingest/parse-answers.r1.test.ts",
@@ -9618,7 +9632,7 @@
               "observedResult": "passed",
               "assertionLocator": "a missing Land entry (HE-05) → an integrity error naming HE-05",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/ingest/parse-answers.r1.test.ts",
@@ -9627,7 +9641,7 @@
               "observedResult": "passed",
               "assertionLocator": "a duplicate entry for G-100 → an integrity error naming G-100 as duplicate",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/ingest/parse-answers.r1.test.ts",
@@ -9636,7 +9650,7 @@
               "observedResult": "passed",
               "assertionLocator": "an entry for an ID not in the catalogue (an 11th Bayern question, BY-11) → an integrity error naming BY-11 as unknown",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/ingest/parse-answers.r1.test.ts",
@@ -9645,7 +9659,7 @@
               "observedResult": "passed",
               "assertionLocator": "15 instead of 16 Land sections (Thüringen absent) → an integrity error stating the section count 15 of 16",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/ingest/parse-answers.r1.test.ts",
@@ -9654,7 +9668,7 @@
               "observedResult": "passed",
               "assertionLocator": "integrity errors carry IDs and counts only, never option text",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/ingest/parse-answers.r1.test.ts",
@@ -9663,7 +9677,7 @@
               "observedResult": "passed",
               "assertionLocator": "the entries follow allQuestionIds order (control on the complete document)",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/ingest/parse-answers.r1.test.ts",
@@ -9672,7 +9686,7 @@
               "observedResult": "passed",
               "assertionLocator": "3 items on one page without a resolvable font name → exactly 1 error for that page, stating 3",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "lib/content/ingest/parse-answers.r1.test.ts",
@@ -9681,7 +9695,7 @@
               "observedResult": "passed",
               "assertionLocator": "unresolved items on 2 pages → exactly 2 font-name errors, one per page",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             },
             {
               "file": "tests/content/ingest.int.test.ts",
@@ -9690,7 +9704,7 @@
               "observedResult": "passed",
               "assertionLocator": "spec: an answer section with 459 entries (G-100 missing) → non-zero, names G-100, writes nothing",
               "execution": "execution.command",
-              "report": "docs/qa/phase-4/pd16-pr4-followup-execution.md"
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
             }
           ]
         }
@@ -9769,7 +9783,7 @@
       "requirement": "Slice 2 provides a usable shared shell",
       "scenario": "Language switch preserves the route",
       "line": 1,
-      "sourceSha256": "bb544b21419921fd35a2d57b7890a94ae412750f8ccd6a7391def250aea23386",
+      "sourceSha256": "b43d3ddeafd489974d1b1fa8c1df9976f9728a1bdaff728a8df70906f6f2a7f1",
       "parts": [
         {
           "key": "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Language switch preserves the route::1",
@@ -9796,7 +9810,8 @@
             }
           ]
         }
-      ]
+      ],
+      "sourceRestamp": "Trailing blank line only: the scenario stopped being last in the file when the slice 2 NFR requirements were appended (2026-12-09); text unchanged."
     },
     {
       "source": "openspec/changes/add-app-shell/specs/content-ingestion/spec.md",
@@ -9865,6 +9880,318 @@
           ]
         }
       ]
+    },
+    {
+      "source": "openspec/changes/add-app-shell/specs/app-shell/spec.md",
+      "requirement": "Slice 2 UI copy follows the Klar voice",
+      "scenario": "No emoji",
+      "line": 28,
+      "sourceSha256": "111230682a42a67668acfb47d08f7d067b738ad4cb943a82183b959332ef17b8",
+      "covers": [
+        "NFR-26"
+      ],
+      "parts": [
+        {
+          "key": "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 UI copy follows the Klar voice::No emoji::1",
+          "part": "whole scenario",
+          "method": "local-verifiable",
+          "proposedDue": 2,
+          "status": "ASSERTION_EVIDENCE_BOUND",
+          "evidenceBinding": "Exact executed assertions mapped, including a planted-violation control that proves the check can fail; source and execution hashes pinned. Not a whole-requirement PASS.",
+          "origin": [
+            "ARCHIVED_SLICE_2_DELTA",
+            "OWNER_APPROVED_EARN_IN_SLICE_2_2026-12-09"
+          ],
+          "scopeStatus": "DUE_CURRENT_ARCHIVED_SLICE_2",
+          "bindingValidation": "VALIDATED_AGAINST_PLAN_AND_ARCHIVED_DELTA",
+          "executionEvidence": [
+            {
+              "file": "lib/app-shell/copy-voice.test.ts",
+              "fileSha256": "249d012b47b8bd4a445667513f9899f1248468fd32c62732a467bcdca7e5d10b",
+              "testName": "Klar voice in the UI catalogues (NFR-26) scans every value of all three catalogues",
+              "observedResult": "passed",
+              "assertionLocator": "scans every value of all three catalogues",
+              "execution": "execution.command",
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
+            },
+            {
+              "file": "lib/app-shell/copy-voice.test.ts",
+              "fileSha256": "249d012b47b8bd4a445667513f9899f1248468fd32c62732a467bcdca7e5d10b",
+              "testName": "Klar voice in the UI catalogues (NFR-26) No emoji: 0 Extended_Pictographic matches",
+              "observedResult": "passed",
+              "assertionLocator": "No emoji: 0 Extended_Pictographic matches",
+              "execution": "execution.command",
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
+            },
+            {
+              "file": "lib/app-shell/copy-voice.test.ts",
+              "fileSha256": "249d012b47b8bd4a445667513f9899f1248468fd32c62732a467bcdca7e5d10b",
+              "testName": "Klar voice in the UI catalogues (NFR-26) No emoji: the detector flags a planted emoji",
+              "observedResult": "passed",
+              "assertionLocator": "No emoji: the detector flags a planted emoji",
+              "execution": "execution.command",
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "openspec/changes/add-app-shell/specs/app-shell/spec.md",
+      "requirement": "Slice 2 UI copy follows the Klar voice",
+      "scenario": "Digits, not number words",
+      "line": 33,
+      "sourceSha256": "55ce3579e09a71d41cabe272196d2172fe631ebd2243e2429d2486a037f63ea3",
+      "covers": [
+        "NFR-26"
+      ],
+      "parts": [
+        {
+          "key": "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 UI copy follows the Klar voice::Digits, not number words::1",
+          "part": "whole scenario",
+          "method": "local-verifiable",
+          "proposedDue": 2,
+          "status": "ASSERTION_EVIDENCE_BOUND",
+          "evidenceBinding": "Exact executed assertions mapped, including a planted-violation control that proves the check can fail; source and execution hashes pinned. Not a whole-requirement PASS.",
+          "origin": [
+            "ARCHIVED_SLICE_2_DELTA",
+            "OWNER_APPROVED_EARN_IN_SLICE_2_2026-12-09"
+          ],
+          "scopeStatus": "DUE_CURRENT_ARCHIVED_SLICE_2",
+          "bindingValidation": "VALIDATED_AGAINST_PLAN_AND_ARCHIVED_DELTA",
+          "executionEvidence": [
+            {
+              "file": "lib/app-shell/copy-voice.test.ts",
+              "fileSha256": "249d012b47b8bd4a445667513f9899f1248468fd32c62732a467bcdca7e5d10b",
+              "testName": "Klar voice in the UI catalogues (NFR-26) scans every value of all three catalogues",
+              "observedResult": "passed",
+              "assertionLocator": "scans every value of all three catalogues",
+              "execution": "execution.command",
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
+            },
+            {
+              "file": "lib/app-shell/copy-voice.test.ts",
+              "fileSha256": "249d012b47b8bd4a445667513f9899f1248468fd32c62732a467bcdca7e5d10b",
+              "testName": "Klar voice in the UI catalogues (NFR-26) Digits, not number words: 0 number words before a count noun",
+              "observedResult": "passed",
+              "assertionLocator": "Digits, not number words: 0 number words before a count noun",
+              "execution": "execution.command",
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
+            },
+            {
+              "file": "lib/app-shell/copy-voice.test.ts",
+              "fileSha256": "249d012b47b8bd4a445667513f9899f1248468fd32c62732a467bcdca7e5d10b",
+              "testName": "Klar voice in the UI catalogues (NFR-26) Digits, not number words: the detector flags planted phrases in all three languages",
+              "observedResult": "passed",
+              "assertionLocator": "Digits, not number words: the detector flags planted phrases in all three languages",
+              "execution": "execution.command",
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "openspec/changes/add-app-shell/specs/app-shell/spec.md",
+      "requirement": "Slice 2 UI copy follows the Klar voice",
+      "scenario": "Rubric review of tone",
+      "line": 38,
+      "sourceSha256": "306002ede3fd98f510a91bb0aae77270ee8bdd5e986786773c4f18b0708cf141",
+      "covers": [
+        "NFR-26"
+      ],
+      "parts": [
+        {
+          "key": "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 UI copy follows the Klar voice::Rubric review of tone::1",
+          "part": "whole scenario",
+          "method": "local-verifiable",
+          "proposedDue": 2,
+          "status": "ASSERTION_EVIDENCE_BOUND",
+          "evidenceBinding": "Exact executed assertions mapped, including a planted-violation control that proves the check can fail; source and execution hashes pinned. Not a whole-requirement PASS.",
+          "origin": [
+            "ARCHIVED_SLICE_2_DELTA",
+            "OWNER_APPROVED_EARN_IN_SLICE_2_2026-12-09"
+          ],
+          "scopeStatus": "DUE_CURRENT_ARCHIVED_SLICE_2",
+          "bindingValidation": "VALIDATED_AGAINST_PLAN_AND_ARCHIVED_DELTA",
+          "executionEvidence": [
+            {
+              "file": "lib/app-shell/copy-tone-eval.test.ts",
+              "fileSha256": "ee1cc60e1bd17fa624a9f7b9444e0ff69ec7c0b63a1a944fa2dc47ffad7e2255",
+              "testName": "copy-tone eval (NFR-26 rubric review) Rubric review of tone: cases for de, en and ru exist",
+              "observedResult": "passed",
+              "assertionLocator": "Rubric review of tone: cases for de, en and ru exist",
+              "execution": "execution.command",
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
+            },
+            {
+              "file": "lib/app-shell/copy-tone-eval.test.ts",
+              "fileSha256": "ee1cc60e1bd17fa624a9f7b9444e0ff69ec7c0b63a1a944fa2dc47ffad7e2255",
+              "testName": "copy-tone eval (NFR-26 rubric review) Rubric review of tone: every case is graded, passing, on the current copy",
+              "observedResult": "passed",
+              "assertionLocator": "Rubric review of tone: every case is graded, passing, on the current copy",
+              "execution": "execution.command",
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
+            },
+            {
+              "file": "lib/app-shell/copy-tone-eval.test.ts",
+              "fileSha256": "ee1cc60e1bd17fa624a9f7b9444e0ff69ec7c0b63a1a944fa2dc47ffad7e2255",
+              "testName": "copy-tone eval (NFR-26 rubric review) Rubric review of tone: the ratchet guards copy-tone and exits 0",
+              "observedResult": "passed",
+              "assertionLocator": "Rubric review of tone: the ratchet guards copy-tone and exits 0",
+              "execution": "execution.command",
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "openspec/changes/add-app-shell/specs/app-shell/spec.md",
+      "requirement": "Slice 2 UI catalogues keep official names",
+      "scenario": "Listed terms survive in English and Russian strings",
+      "line": 48,
+      "sourceSha256": "ba773f68feea55006ae2cbeed8dcd0d569ad391cd48d1789c4c378b791092747",
+      "covers": [
+        "NFR-27"
+      ],
+      "parts": [
+        {
+          "key": "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 UI catalogues keep official names::Listed terms survive in English and Russian strings::1",
+          "part": "whole scenario",
+          "method": "local-verifiable",
+          "proposedDue": 2,
+          "status": "ASSERTION_EVIDENCE_BOUND",
+          "evidenceBinding": "Exact executed assertions mapped, including a planted-violation control that proves the check can fail; source and execution hashes pinned. Not a whole-requirement PASS.",
+          "origin": [
+            "ARCHIVED_SLICE_2_DELTA",
+            "OWNER_APPROVED_EARN_IN_SLICE_2_2026-12-09"
+          ],
+          "scopeStatus": "DUE_CURRENT_ARCHIVED_SLICE_2",
+          "bindingValidation": "VALIDATED_AGAINST_PLAN_AND_ARCHIVED_DELTA",
+          "executionEvidence": [
+            {
+              "file": "lib/app-shell/official-names.test.ts",
+              "fileSha256": "525e803c0491e4a080f5ad659f9e1488c4b631ec54b9d31c79ca747000ff875b",
+              "testName": "official names in the UI catalogues (NFR-27) Listed terms survive in English and Russian strings",
+              "observedResult": "passed",
+              "assertionLocator": "Listed terms survive in English and Russian strings",
+              "execution": "execution.command",
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
+            },
+            {
+              "file": "lib/app-shell/official-names.test.ts",
+              "fileSha256": "525e803c0491e4a080f5ad659f9e1488c4b631ec54b9d31c79ca747000ff875b",
+              "testName": "official names in the UI catalogues (NFR-27) Listed terms: the check flags a translated counterpart",
+              "observedResult": "passed",
+              "assertionLocator": "Listed terms: the check flags a translated counterpart",
+              "execution": "execution.command",
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "openspec/changes/add-app-shell/specs/app-shell/spec.md",
+      "requirement": "Slice 2 UI catalogues keep official names",
+      "scenario": "No translated forms in English and Russian strings",
+      "line": 54,
+      "sourceSha256": "60d6ed4139ba4ed59a9fd93bc6aaf810a72e08d584dd62f829d6ffb0f97bee30",
+      "covers": [
+        "NFR-27"
+      ],
+      "parts": [
+        {
+          "key": "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 UI catalogues keep official names::No translated forms in English and Russian strings::1",
+          "part": "whole scenario",
+          "method": "local-verifiable",
+          "proposedDue": 2,
+          "status": "ASSERTION_EVIDENCE_BOUND",
+          "evidenceBinding": "Exact executed assertions mapped, including a planted-violation control that proves the check can fail; source and execution hashes pinned. Not a whole-requirement PASS.",
+          "origin": [
+            "ARCHIVED_SLICE_2_DELTA",
+            "OWNER_APPROVED_EARN_IN_SLICE_2_2026-12-09"
+          ],
+          "scopeStatus": "DUE_CURRENT_ARCHIVED_SLICE_2",
+          "bindingValidation": "VALIDATED_AGAINST_PLAN_AND_ARCHIVED_DELTA",
+          "executionEvidence": [
+            {
+              "file": "lib/app-shell/official-names.test.ts",
+              "fileSha256": "525e803c0491e4a080f5ad659f9e1488c4b631ec54b9d31c79ca747000ff875b",
+              "testName": "official names in the UI catalogues (NFR-27) No translated forms in English and Russian strings",
+              "observedResult": "passed",
+              "assertionLocator": "No translated forms in English and Russian strings",
+              "execution": "execution.command",
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
+            },
+            {
+              "file": "lib/app-shell/official-names.test.ts",
+              "fileSha256": "525e803c0491e4a080f5ad659f9e1488c4b631ec54b9d31c79ca747000ff875b",
+              "testName": "official names in the UI catalogues (NFR-27) No translated forms: the check flags planted translations",
+              "observedResult": "passed",
+              "assertionLocator": "No translated forms: the check flags planted translations",
+              "execution": "execution.command",
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "openspec/changes/add-app-shell/specs/app-shell/spec.md",
+      "requirement": "Slice 2 styles use logical properties",
+      "scenario": "No physical inline-direction properties",
+      "line": 64,
+      "sourceSha256": "b0ad2e7006443b61c1b51b0a9279aafc19a1a03e46fa57c770634b643c4e990f",
+      "covers": [
+        "NFR-31"
+      ],
+      "parts": [
+        {
+          "key": "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 styles use logical properties::No physical inline-direction properties::1",
+          "part": "whole scenario",
+          "method": "local-verifiable",
+          "proposedDue": 2,
+          "status": "ASSERTION_EVIDENCE_BOUND",
+          "evidenceBinding": "Exact executed assertions mapped, including a planted-violation control that proves the check can fail; source and execution hashes pinned. Not a whole-requirement PASS.",
+          "origin": [
+            "ARCHIVED_SLICE_2_DELTA",
+            "OWNER_APPROVED_EARN_IN_SLICE_2_2026-12-09"
+          ],
+          "scopeStatus": "DUE_CURRENT_ARCHIVED_SLICE_2",
+          "bindingValidation": "VALIDATED_AGAINST_PLAN_AND_ARCHIVED_DELTA",
+          "executionEvidence": [
+            {
+              "file": "lib/app-shell/logical-properties.test.ts",
+              "fileSha256": "9ec67dfbf3eb24f7b4c1c923194df5993af0600c33ca0f98f9c8f71d119904aa",
+              "testName": "logical properties without RTL (NFR-31) scans the app's own styles and class names",
+              "observedResult": "passed",
+              "assertionLocator": "scans the app's own styles and class names",
+              "execution": "execution.command",
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
+            },
+            {
+              "file": "lib/app-shell/logical-properties.test.ts",
+              "fileSha256": "9ec67dfbf3eb24f7b4c1c923194df5993af0600c33ca0f98f9c8f71d119904aa",
+              "testName": "logical properties without RTL (NFR-31) No physical inline-direction properties",
+              "observedResult": "passed",
+              "assertionLocator": "No physical inline-direction properties",
+              "execution": "execution.command",
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
+            },
+            {
+              "file": "lib/app-shell/logical-properties.test.ts",
+              "fileSha256": "9ec67dfbf3eb24f7b4c1c923194df5993af0600c33ca0f98f9c8f71d119904aa",
+              "testName": "logical properties without RTL (NFR-31) the scan flags planted physical classes, declarations and inline styles",
+              "observedResult": "passed",
+              "assertionLocator": "the scan flags planted physical classes, declarations and inline styles",
+              "execution": "execution.command",
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
+            }
+          ]
+        }
+      ]
     }
   ],
   "schemaVersion": 1,
@@ -9872,7 +10199,7 @@
   "sourceResolution": {
     "rule": "Active MODIFIED requirement replaces same-named baseline requirement; active ADDED appends; all untouched baseline duties survive. No removal in active delta. Full 106 active scenarios retained; inherited FR-86 scenarios owned by slice 2 remain not-due, never discharged.",
     "baselineSources": {
-      "openspec/specs/app-shell/spec.md": "a0ee856d4fd2ba830f9291de9d512b18305b7b2a2378845ea5aa76f091f41c05",
+      "openspec/specs/app-shell/spec.md": "6516d797dc986dceb92fdfa9d1d01306bd72631116d7def736919059646b42b9",
       "openspec/specs/content-ingestion/spec.md": "f458f94d57a34f7fca7d478e75bd202b0855f55682741d80d8a6db51f02d34f2",
       "openspec/specs/exam-simulation/spec.md": "fc0f823c544fefbf6844b7232342a3f6df6fbb20d4feff1925cb068dc22ab49d",
       "openspec/specs/information-and-legal/spec.md": "a4050d5af392a801bcfb30854f4345c8a8f7c0a4d60732ca373a1bff88c990e0",
@@ -9908,7 +10235,7 @@
           {
             "activePath": "openspec/changes/add-app-shell/specs/app-shell/spec.md",
             "archivedPath": "openspec/changes/archive/2026-12-03-add-app-shell/specs/app-shell/spec.md",
-            "sha256": "0e68e8c5d152af3f44fe87d89beb9e19c2ac998987fb6ef73d3cbab335e7d06b"
+            "sha256": "a8d0b07ba3bde79b21b66ea88a08f332c1c1171456ffe930cd46c4cb7ee075fb"
           },
           {
             "activePath": "openspec/changes/add-app-shell/specs/content-ingestion/spec.md",
@@ -10022,30 +10349,43 @@
       "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Responsive navigation switches at the desktop breakpoint::1",
       "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 provides a usable shared shell::Language switch preserves the route::1",
       "openspec/changes/add-app-shell/specs/content-ingestion/spec.md::Slice 2 switches safely between complete and incomplete content::Missing content shows setup instructions::1",
-      "openspec/changes/add-app-shell/specs/content-ingestion/spec.md::Slice 2 switches safely between complete and incomplete content::Valid fixture shows the shell::1"
+      "openspec/changes/add-app-shell/specs/content-ingestion/spec.md::Slice 2 switches safely between complete and incomplete content::Valid fixture shows the shell::1",
+      "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 UI copy follows the Klar voice::No emoji::1",
+      "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 UI copy follows the Klar voice::Digits, not number words::1",
+      "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 UI copy follows the Klar voice::Rubric review of tone::1",
+      "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 UI catalogues keep official names::Listed terms survive in English and Russian strings::1",
+      "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 UI catalogues keep official names::No translated forms in English and Russian strings::1",
+      "openspec/changes/add-app-shell/specs/app-shell/spec.md::Slice 2 styles use logical properties::No physical inline-direction properties::1"
     ]
   },
   "execution": {
     "command": "CONTENT_LOCAL=1 npx vitest run lib/content tests/content lib/app-shell --reporter=json --outputFile=node_modules/.cache/pd16-rerun-vitest.json",
-    "head": "be7ce251e27bef2630aac8628d4c2c84ba30a8f4",
-    "startedAt": "2026-12-08T20:40:18.937Z",
+    "head": "792bf4415b55ef25f100f6267236458ecdda5521",
+    "startedAt": "2026-12-09T09:47:04.129Z",
     "exitCode": 0,
-    "passed": 537,
+    "passed": 555,
     "failed": 0,
     "pending": 1,
-    "rawReportSha256": "73f8733b50d09835a43734e1b168d43b32137ae5cabe7985f7d846d313ce9569",
-    "persistentEvidence": "docs/qa/phase-4/pd16-pr4-followup-execution.md",
+    "rawReportSha256": "00aada821c27489715babc8a83624f7029aed3f3a20ac53d0f8ef3aa739ada68",
+    "persistentEvidence": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md",
     "priorCommittedRun": "docs/qa/phase-4/slice-1-milestone-validation.txt",
     "supersedes": {
-      "command": "CONTENT_LOCAL=1 npx vitest run lib/content tests/content --reporter=json --outputFile=/tmp/pd16-binding-vitest.json",
-      "startedAt": "2026-12-02T16:59:36.481000+00:00",
-      "passed": 455,
-      "persistentEvidence": "docs/qa/phase-4/pd16-binding-validation.md",
-      "reason": "Execution roots changed after that run (.gitignore in 1574a5a, lib/content/ingest/messages.test.ts in e1b4ddc); its result is not evidence for the current bytes.",
-      "previousPr4Run": {
-        "head": "cbda7f914f3985272610492d2cbdc0a48d5633f9",
-        "startedAt": "2026-12-08T20:13:42.295Z",
-        "persistentEvidence": "docs/qa/phase-4/pd16-pr4-execution.md"
+      "head": "be7ce251e27bef2630aac8628d4c2c84ba30a8f4",
+      "startedAt": "2026-12-08T20:40:18.937Z",
+      "passed": 537,
+      "persistentEvidence": "docs/qa/phase-4/pd16-pr4-followup-execution.md",
+      "reason": "lib/app-shell gained the NFR-26/27/31 tests and the English setup copy changed; that run is not evidence for the current bytes.",
+      "earlier": {
+        "command": "CONTENT_LOCAL=1 npx vitest run lib/content tests/content --reporter=json --outputFile=/tmp/pd16-binding-vitest.json",
+        "startedAt": "2026-12-02T16:59:36.481000+00:00",
+        "passed": 455,
+        "persistentEvidence": "docs/qa/phase-4/pd16-binding-validation.md",
+        "reason": "Execution roots changed after that run (.gitignore in 1574a5a, lib/content/ingest/messages.test.ts in e1b4ddc); its result is not evidence for the current bytes.",
+        "previousPr4Run": {
+          "head": "cbda7f914f3985272610492d2cbdc0a48d5633f9",
+          "startedAt": "2026-12-08T20:13:42.295Z",
+          "persistentEvidence": "docs/qa/phase-4/pd16-pr4-execution.md"
+        }
       }
     },
     "note": "Exact assertion results are extracted from the fresh Vitest JSON of this re-execution. The inactive-placeholder skip is not acceptance evidence."
@@ -10059,11 +10399,11 @@
       "future_milestone": 58,
       "slice2_required": 33
     },
-    "activeScenarios": 111,
-    "parts": 125,
+    "activeScenarios": 117,
+    "parts": 131,
     "duePartCounts": {
       "1": 90,
-      "2": 12,
+      "2": 18,
       "4": 1,
       "5": 13,
       "6": 5,
@@ -10072,19 +10412,14 @@
       "Future": 1
     },
     "duePartStatuses": {
-      "ASSERTION_EVIDENCE_BOUND": 100,
+      "ASSERTION_EVIDENCE_BOUND": 106,
       "MANUAL_EXECUTION_EVIDENCE_BOUND": 2
     },
     "currentExecutionGaps": 0,
     "remainingSourceConflicts": 0,
     "currentRequiredPairs": 49,
-    "currentParts": 102,
-    "currentNotEarnedPairs": [
-      "NFR-26|eval",
-      "NFR-26|local-verifiable",
-      "NFR-27|local-verifiable",
-      "NFR-31|local-verifiable"
-    ]
+    "currentParts": 108,
+    "currentNotEarnedPairs": []
   },
   "validationAssertions": {
     "215PairsExactlyEqualLiveTrace": true,

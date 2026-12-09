@@ -175,28 +175,41 @@ const PASSED_RUN = '{\n  "status": "passed",\n  "failedTests": []\n}\n';
 // union now owes every part and pair whose approved due slice is an archived
 // slice. That adds the 7 inherited proposedDue-2 parts (95 -> 102 current,
 // 30 -> 23 later) and the dueSlice-2 pairs the old union reported not-due.
-// NFR-7 is due in slice 5. NFR-26, NFR-27 and NFR-31 lack scenario-bound
-// evidence in slice 2. The reviewed vision report supplies the NFR-20 and
-// NFR-30 evidence. The following control removes it to reproduce COR-8.
+// NFR-7 is due in slice 5. The reviewed vision report supplies the NFR-20 and
+// NFR-30 evidence; the control below removes it to reproduce COR-8.
+// Deliberate change (owner decision 2026-12-09, docs/qa/improvements/PD-16/
+// owner-approval-nfr-26-27-31.md): NFR-26, NFR-27 and NFR-31 are earned in
+// slice 2 by six new scenario parts (102 -> 108 current, 125 -> 131 parts), so
+// the incremental scope now passes; the control after it removes one binding.
 const UNEARNED_SLICE2 = /^Due obligation (NFR-(?:26|27|31)) (eval|local-verifiable) \(approved dueSlice 2\) lacks scenario proof/;
 const MISSING_VISION = /^Supplied vision-verify evidence fails: live check:vision(?::| NOT-EARNED:) \[missing-evidence\] (NFR-(?:20|30)) for slice 2: no valid, met vision verdict(?: \(slice archived; evidence is due\))?$/;
-test('incremental scope verifies both reviewed archived slices and fails only on the unearned dueSlice-2 obligations', () => fixture(f => {
+test('incremental scope verifies both reviewed archived slices and passes with every dueSlice-2 obligation bound', () => fixture(f => {
   restoreReviewedArchives(f);
   f.put('test-results/.last-run.json', PASSED_RUN);
   f.put('test-results-setup/.last-run.json', PASSED_RUN);
   const r = f.invoke([...scopedArgs, '--incremental']);
-  assert.notEqual(r.status, 0, r.output);
-  assert.match(r.output, /102 current scenario part\(s\); 23 later part\(s\)/);
+  assert.match(r.output, /108 current scenario part\(s\); 23 later part\(s\)/);
   const m = r.json();
-  assert.equal(m.result, 'NOT-EARNED', r.output);
-  const pairs = m.problems.map(p => p.match(UNEARNED_SLICE2)).filter(Boolean);
-  assert.deepEqual(pairs.map(([, id, method]) => `${id}|${method}`).sort(), [
-    'NFR-26|eval', 'NFR-26|local-verifiable', 'NFR-27|local-verifiable',
-    'NFR-31|local-verifiable',
-  ], r.output);
-  assert.deepEqual(m.problems.filter(p => !UNEARNED_SLICE2.test(p)), [], r.output);
-  assert.equal(m.scenarioParts.length, 125);
+  assert.deepEqual(m.problems, [], r.output);
+  assert.equal(m.result, 'PASS', r.output);
+  assert.equal(r.status, 0, r.output);
+  assert.equal(m.scenarioParts.length, 131);
   assert.equal(m.scenarioParts.filter(p => p.dueCurrent && p.status === 'not-earned').length, 0, r.output);
+}));
+test('CONTROL incremental scope blocks again when a dueSlice-2 NFR loses its scenario binding', () => fixture(f => {
+  restoreReviewedArchives(f);
+  f.put('test-results/.last-run.json', PASSED_RUN);
+  f.put('test-results-setup/.last-run.json', PASSED_RUN);
+  const path = 'docs/qa/improvements/PD-16/validated-bindings.json';
+  const matrix = JSON.parse(f.read(path));
+  const pair = matrix.pairs.find(p => p.id === 'NFR-31' && p.method === 'local-verifiable');
+  assert.ok(pair.scenarioKeys.length > 0, 'tamper must remove an actual binding');
+  pair.scenarioKeys = [];
+  f.put(path, JSON.stringify(matrix, null, 2) + '\n');
+  const r = f.invoke([...scopedArgs, '--incremental']);
+  blocked(r);
+  const pairs = r.json().problems.map(p => p.match(UNEARNED_SLICE2)).filter(Boolean);
+  assert.deepEqual(pairs.map(([, id, method]) => `${id}|${method}`), ['NFR-31|local-verifiable'], r.output);
 }));
 test('CONTROL incremental scope blocks when the due NFR-20 and NFR-30 visual evidence is missing', () => fixture(f => {
   restoreReviewedArchives(f);

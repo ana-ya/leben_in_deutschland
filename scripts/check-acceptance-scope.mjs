@@ -17,10 +17,10 @@ import { pathToFileURL } from "node:url";
 
 const CHANGE = "add-content-foundation";
 const MATRIX = "docs/qa/improvements/PD-16/validated-bindings.json";
-const MATRIX_SHA256 = "f97aac2dd9ce421b4cf96df66968911222a54334b1670c1c3fca887810a8c534";
-const EXECUTION_TREE_SHA256 = "31c298fea2ec6a135824ebaa337d8639398f7ec7980b3d0f2ec1d6702901e8e9";
-const PERSISTENT_EVIDENCE_SHA256 = "290eb19f4d6609b18e8ac7c5a2b9b5e5424118342e1ea57fad82a179dd91e17a";
-const EXECUTION_PASSED = 537;
+const MATRIX_SHA256 = "2725a8dc2541b98d55d7815a27e008c977f09c531bab8d39a8af0c31ca0d0bdf";
+const EXECUTION_TREE_SHA256 = "4a87f4a1faa8f8f9f86042838aa458f45c18891f7c211ff545778216dba9d4c4";
+const PERSISTENT_EVIDENCE_SHA256 = "89e9cad407e26b0c9a7c6e1845a640c89ea1fa161173fe7e682b28b1b9d92bf2";
+const EXECUTION_PASSED = 555;
 const EXECUTION_ROOTS = ["lib/content", "scripts/content", "content/schema", "content/fixture", ".githooks", ".gitignore", "scripts/hooks-pre-commit.mjs", "lib/app-shell", "app/page.tsx"];
 // Playwright suites as the two configs define them: playwright.setup.config.ts
 // runs only /setup\.spec\.ts/ into test-results-setup/; playwright.config.ts

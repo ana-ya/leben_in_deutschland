@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "kind": "LOCAL_REPRODUCTION_NOT_REMOTE_CI_OR_FULL_FR85",
-  "generatedAt": "2026-12-08T21:13:31+01:00",
-  "head": "cbda7f914f3985272610492d2cbdc0a48d5633f9",
+  "generatedAt": "2026-12-09T10:50:29+01:00",
+  "head": "792bf4415b55ef25f100f6267236458ecdda5521",
   "host": {
     "node": "v24.10.0",
     "npm": "11.21.3",
@@ -38,7 +38,7 @@
         "sha256": "dc464e525cc907a164e19318c6ac1983c4309605e865c7ed8d020b7a8de8a468"
       }
     ],
-    "dependencyInstall": "npm install with npm_config_offline=true and a private logs dir; the prepare lifecycle ran (hooks installed); npm 11 allowScripts left the optional fsevents install script unapproved (warning recorded); not npm ci, no symlinked node_modules.",
+    "dependencyInstall": "npm install with npm_config_offline=true and a private logs dir; the prepare lifecycle ran (hooks installed); npm 11 allowScripts left the optional fsevents install script unapproved (warning recorded); npm also printed a deprecation warning for eslint@9.39.5; not npm ci, no symlinked node_modules.",
     "orderedCommands": [
       {
         "name": "readme-install",
@@ -131,21 +131,21 @@
         "noLocalBefore": true
       }
     ],
-    "unitFilesPassed": 38,
+    "unitFilesPassed": 42,
     "unitFilesSkipped": 1,
-    "unitTestsPassed": 470,
+    "unitTestsPassed": 488,
     "unitTestsSkipped": 5,
     "skipExplanation": "lib/content/local-dataset.test.ts is inactive without content/generated (local only): its generated-dataset assertions and the inactive placeholder are skipped; none count as acceptance evidence.",
     "coverage": {
-      "statements": 94.4,
-      "branches": 88.34,
-      "functions": 96.04,
-      "lines": 96.17
+      "statements": 94.41,
+      "branches": 88.37,
+      "functions": 96.07,
+      "lines": 96.18
     },
     "structuralTopicChecks": 25,
     "wordForWord": "not applicable to fixture",
-    "lintWarnings": 2,
-    "lintWarningDetail": "0 errors; 2 existing unused-variable warnings (docs/qa/improvements/PD-15/run-regression.mjs, tests/pd16-source-binding.test.mjs).",
+    "lintWarnings": 1,
+    "lintWarningDetail": "0 errors; 1 existing unused-variable warning (docs/qa/improvements/PD-15/run-regression.mjs).",
     "workflowLimitation": "Local execution of the current CI command bodies in a clean source-free checkout, not a GitHub Actions run (no Ubuntu/Node 22 runner)."
   },
   "fixtureBattery": {
@@ -164,9 +164,9 @@
           "test:run"
         ],
         "exit": 0,
-        "testFilesPassed": 38,
+        "testFilesPassed": 42,
         "testFilesSkipped": 1,
-        "testsPassed": 470,
+        "testsPassed": 488,
         "testsSkipped": 5
       },
       {
@@ -192,7 +192,7 @@
           "chromium",
           "webkit"
         ],
-        "testsPassed": 68,
+        "testsPassed": 136,
         "testsFailed": 0,
         "lastRun": {
           "status": "passed",
@@ -211,7 +211,7 @@
           "chromium",
           "webkit"
         ],
-        "testsPassed": 8,
+        "testsPassed": 88,
         "testsFailed": 0,
         "lastRun": {
           "status": "passed",
@@ -268,20 +268,20 @@
         "sourcesGeneratedLocalAbsent": true
       }
     ],
-    "passedTests": 470,
+    "passedTests": 488,
     "skippedTests": 5,
-    "filesPassed": 38,
+    "filesPassed": 42,
     "filesSkipped": 1,
     "sourcesGeneratedLocalAbsentBeforeAndAfter": true,
     "meaning": "Same current workflow command bodies and relevant content env locally; not a remote GitHub runner or entire CI pass."
   },
   "cleanup": {
     "privateCheckoutsAndDataRemoved": true,
-    "verifiedAt": "2026-12-08T21:16:19+01:00"
+    "verifiedAt": "2026-12-09T10:50:40+01:00"
   },
   "supersedes": {
-    "generatedAt": "2026-12-02T18:06:17+01:00",
-    "head": "540918cbc0c8b8f9f59f6d078c920486a7a614a6",
-    "reason": "PR #4 review 4846092747: that record's transcripts named HEAD 4187580 while the JSON named 540918c, and its source hashes were refreshed without re-execution. This record replaces it with a re-execution at one declared HEAD."
+    "generatedAt": "2026-12-08T21:13:31+01:00",
+    "head": "cbda7f914f3985272610492d2cbdc0a48d5633f9",
+    "reason": "Commit cbda7f9 record: lib/app-shell gained the NFR-26/27/31 tests, copy and layout changes after it, so the execution roots changed and need a new execution, not a new hash. This record replaces it with a re-execution at one declared commit."
   }
 }
