@@ -23,7 +23,7 @@ Owner decision: earn the three due slice 2 obligations in slice 2 (`docs/qa/impr
 ## Execution
 
 `docs/qa/phase-4/pd16-nfr-26-27-31-execution.md`: Vitest at `ab1968bb5cce` (re-executed after the Linux TabBar break-hint fix; earlier run at `792bf4415b55`), 568 passed, 0 failed, 1 pending,
-raw report SHA-256 `00aada821c27…`. The first execution at `355cc67` was discarded when the vision review led to the
+raw report SHA-256 `faec7f1e1080…`. The first execution at `355cc67` was discarded when the vision review led to the
 layout fixes in `lib/app-shell`. The clean-checkout record `docs/qa/phase-4/pd16-current-evidence.{json,md,txt}`
 was re-executed at the same commit (see that record).
 

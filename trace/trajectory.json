@@ -5,7 +5,7 @@
     {
       "slice": "2026-12-03-add-app-shell",
       "reviewEvidence": "clean",
-      "trailerCommits": 60,
+      "trailerCommits": 61,
       "libDomains": [
         "app-shell",
         "content"
