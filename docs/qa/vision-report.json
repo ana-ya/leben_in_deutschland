@@ -15,7 +15,7 @@
     "app",
     "lib"
    ],
-   "implementationDigest": "1581808dbe31a045bf7e3b20e6685fd158efe53565183ea3979531576ec4abc7",
+   "implementationDigest": "d18848b759df91b42a7dcac670f2d9b4f9f0d75110ab5cef1c146f52c15926be",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "viewport": "320x640",
@@ -23,7 +23,7 @@
    "verdict": {
     "met": true,
     "readable": true,
-    "judge": "vision-judge",
+    "judge": "layout_evidence_review",
     "screenshotSha256": "51bc751d97463fdccaec9d153d6e1fa5a97ead76c2c4e9757260def4cefb505f"
    }
   },
@@ -40,7 +40,7 @@
     "app",
     "lib"
    ],
-   "implementationDigest": "1581808dbe31a045bf7e3b20e6685fd158efe53565183ea3979531576ec4abc7",
+   "implementationDigest": "d18848b759df91b42a7dcac670f2d9b4f9f0d75110ab5cef1c146f52c15926be",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "viewport": "375x760",
@@ -48,7 +48,7 @@
    "verdict": {
     "met": true,
     "readable": true,
-    "judge": "vision-judge",
+    "judge": "layout_evidence_review",
     "screenshotSha256": "434d6f62a6bb530f82e74e7dc0f5dad0bb77800434281d6e1eb7eb71a5f41445"
    }
   },
@@ -65,7 +65,7 @@
     "app",
     "lib"
    ],
-   "implementationDigest": "1581808dbe31a045bf7e3b20e6685fd158efe53565183ea3979531576ec4abc7",
+   "implementationDigest": "d18848b759df91b42a7dcac670f2d9b4f9f0d75110ab5cef1c146f52c15926be",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "viewport": "375x760",
@@ -73,7 +73,7 @@
    "verdict": {
     "met": true,
     "readable": true,
-    "judge": "vision-judge",
+    "judge": "layout_evidence_review",
     "screenshotSha256": "abcd53e84c29c4b5c3054bdfd5f700fc380621babe8a83f80353a5d69007eb78"
    }
   },
@@ -90,7 +90,7 @@
     "app",
     "lib"
    ],
-   "implementationDigest": "1581808dbe31a045bf7e3b20e6685fd158efe53565183ea3979531576ec4abc7",
+   "implementationDigest": "d18848b759df91b42a7dcac670f2d9b4f9f0d75110ab5cef1c146f52c15926be",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "viewport": "1440x900",
@@ -98,7 +98,7 @@
    "verdict": {
     "met": true,
     "readable": true,
-    "judge": "vision-judge",
+    "judge": "layout_evidence_review",
     "screenshotSha256": "76d357fd400499af60582f708f058cba5343c0178c496a6e7fd1cafee3bcb94d"
    }
   },
@@ -115,7 +115,7 @@
     "app",
     "lib"
    ],
-   "implementationDigest": "1581808dbe31a045bf7e3b20e6685fd158efe53565183ea3979531576ec4abc7",
+   "implementationDigest": "d18848b759df91b42a7dcac670f2d9b4f9f0d75110ab5cef1c146f52c15926be",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "viewport": "320x640",
@@ -123,7 +123,7 @@
    "verdict": {
     "met": true,
     "readable": true,
-    "judge": "vision-judge",
+    "judge": "layout_evidence_review",
     "screenshotSha256": "e8332a929334c215c720b40567f0da258485d2547649bd06b44ca2255cbc7f77"
    }
   },
@@ -140,7 +140,7 @@
     "app",
     "lib"
    ],
-   "implementationDigest": "1581808dbe31a045bf7e3b20e6685fd158efe53565183ea3979531576ec4abc7",
+   "implementationDigest": "d18848b759df91b42a7dcac670f2d9b4f9f0d75110ab5cef1c146f52c15926be",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "viewport": "375x760",
@@ -148,7 +148,7 @@
    "verdict": {
     "met": true,
     "readable": true,
-    "judge": "vision-judge",
+    "judge": "layout_evidence_review",
     "screenshotSha256": "4ff9297ee7c6c3b0d0ff5153f6fbf36413e47bf6ef7db3d02263b95ae9a7b94b"
    }
   },
@@ -165,7 +165,7 @@
     "app",
     "lib"
    ],
-   "implementationDigest": "1581808dbe31a045bf7e3b20e6685fd158efe53565183ea3979531576ec4abc7",
+   "implementationDigest": "d18848b759df91b42a7dcac670f2d9b4f9f0d75110ab5cef1c146f52c15926be",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "viewport": "375x760",
@@ -173,7 +173,7 @@
    "verdict": {
     "met": true,
     "readable": true,
-    "judge": "vision-judge",
+    "judge": "layout_evidence_review",
     "screenshotSha256": "d198d09e323e4f047c8cdd49e87977136ca0e6b2841ea7db07f28fbb77e25bc8"
    }
   },
@@ -190,7 +190,7 @@
     "app",
     "lib"
    ],
-   "implementationDigest": "1581808dbe31a045bf7e3b20e6685fd158efe53565183ea3979531576ec4abc7",
+   "implementationDigest": "d18848b759df91b42a7dcac670f2d9b4f9f0d75110ab5cef1c146f52c15926be",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "viewport": "1440x900",
@@ -198,7 +198,7 @@
    "verdict": {
     "met": true,
     "readable": true,
-    "judge": "vision-judge",
+    "judge": "layout_evidence_review",
     "screenshotSha256": "555ea3e5d3fee80f2f5bcf0c42d09dc27c7a66d32c06cb8b9334446f6ff08954"
    }
   },
@@ -215,7 +215,7 @@
     "app",
     "lib"
    ],
-   "implementationDigest": "1581808dbe31a045bf7e3b20e6685fd158efe53565183ea3979531576ec4abc7",
+   "implementationDigest": "d18848b759df91b42a7dcac670f2d9b4f9f0d75110ab5cef1c146f52c15926be",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "dataState": "fixture-present",
@@ -244,7 +244,7 @@
     "app",
     "lib"
    ],
-   "implementationDigest": "1581808dbe31a045bf7e3b20e6685fd158efe53565183ea3979531576ec4abc7",
+   "implementationDigest": "d18848b759df91b42a7dcac670f2d9b4f9f0d75110ab5cef1c146f52c15926be",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "dataState": "fixture-present",
@@ -273,7 +273,7 @@
     "app",
     "lib"
    ],
-   "implementationDigest": "1581808dbe31a045bf7e3b20e6685fd158efe53565183ea3979531576ec4abc7",
+   "implementationDigest": "d18848b759df91b42a7dcac670f2d9b4f9f0d75110ab5cef1c146f52c15926be",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "dataState": "fixture-present",
@@ -302,7 +302,7 @@
     "app",
     "lib"
    ],
-   "implementationDigest": "1581808dbe31a045bf7e3b20e6685fd158efe53565183ea3979531576ec4abc7",
+   "implementationDigest": "d18848b759df91b42a7dcac670f2d9b4f9f0d75110ab5cef1c146f52c15926be",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "dataState": "fixture-present",
@@ -331,7 +331,7 @@
     "app",
     "lib"
    ],
-   "implementationDigest": "1581808dbe31a045bf7e3b20e6685fd158efe53565183ea3979531576ec4abc7",
+   "implementationDigest": "d18848b759df91b42a7dcac670f2d9b4f9f0d75110ab5cef1c146f52c15926be",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "dataState": "fixture-present",
@@ -360,7 +360,7 @@
     "app",
     "lib"
    ],
-   "implementationDigest": "1581808dbe31a045bf7e3b20e6685fd158efe53565183ea3979531576ec4abc7",
+   "implementationDigest": "d18848b759df91b42a7dcac670f2d9b4f9f0d75110ab5cef1c146f52c15926be",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "dataState": "fixture-present",
@@ -389,7 +389,7 @@
     "app",
     "lib"
    ],
-   "implementationDigest": "1581808dbe31a045bf7e3b20e6685fd158efe53565183ea3979531576ec4abc7",
+   "implementationDigest": "d18848b759df91b42a7dcac670f2d9b4f9f0d75110ab5cef1c146f52c15926be",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "dataState": "fixture-present",
@@ -418,7 +418,7 @@
     "app",
     "lib"
    ],
-   "implementationDigest": "1581808dbe31a045bf7e3b20e6685fd158efe53565183ea3979531576ec4abc7",
+   "implementationDigest": "d18848b759df91b42a7dcac670f2d9b4f9f0d75110ab5cef1c146f52c15926be",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "dataState": "fixture-present",
@@ -447,7 +447,7 @@
     "app",
     "lib"
    ],
-   "implementationDigest": "1581808dbe31a045bf7e3b20e6685fd158efe53565183ea3979531576ec4abc7",
+   "implementationDigest": "d18848b759df91b42a7dcac670f2d9b4f9f0d75110ab5cef1c146f52c15926be",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "dataState": "content-absent",
@@ -476,7 +476,7 @@
     "app",
     "lib"
    ],
-   "implementationDigest": "1581808dbe31a045bf7e3b20e6685fd158efe53565183ea3979531576ec4abc7",
+   "implementationDigest": "d18848b759df91b42a7dcac670f2d9b4f9f0d75110ab5cef1c146f52c15926be",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "dataState": "content-absent",
@@ -505,7 +505,7 @@
     "app",
     "lib"
    ],
-   "implementationDigest": "1581808dbe31a045bf7e3b20e6685fd158efe53565183ea3979531576ec4abc7",
+   "implementationDigest": "d18848b759df91b42a7dcac670f2d9b4f9f0d75110ab5cef1c146f52c15926be",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "dataState": "content-absent",
@@ -534,7 +534,7 @@
     "app",
     "lib"
    ],
-   "implementationDigest": "1581808dbe31a045bf7e3b20e6685fd158efe53565183ea3979531576ec4abc7",
+   "implementationDigest": "d18848b759df91b42a7dcac670f2d9b4f9f0d75110ab5cef1c146f52c15926be",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "dataState": "content-absent",
@@ -563,7 +563,7 @@
     "app",
     "lib"
    ],
-   "implementationDigest": "1581808dbe31a045bf7e3b20e6685fd158efe53565183ea3979531576ec4abc7",
+   "implementationDigest": "d18848b759df91b42a7dcac670f2d9b4f9f0d75110ab5cef1c146f52c15926be",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "dataState": "content-absent",
@@ -592,7 +592,7 @@
     "app",
     "lib"
    ],
-   "implementationDigest": "1581808dbe31a045bf7e3b20e6685fd158efe53565183ea3979531576ec4abc7",
+   "implementationDigest": "d18848b759df91b42a7dcac670f2d9b4f9f0d75110ab5cef1c146f52c15926be",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "dataState": "content-absent",
@@ -621,7 +621,7 @@
     "app",
     "lib"
    ],
-   "implementationDigest": "1581808dbe31a045bf7e3b20e6685fd158efe53565183ea3979531576ec4abc7",
+   "implementationDigest": "d18848b759df91b42a7dcac670f2d9b4f9f0d75110ab5cef1c146f52c15926be",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "dataState": "content-absent",
@@ -650,7 +650,7 @@
     "app",
     "lib"
    ],
-   "implementationDigest": "1581808dbe31a045bf7e3b20e6685fd158efe53565183ea3979531576ec4abc7",
+   "implementationDigest": "d18848b759df91b42a7dcac670f2d9b4f9f0d75110ab5cef1c146f52c15926be",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "dataState": "content-absent",

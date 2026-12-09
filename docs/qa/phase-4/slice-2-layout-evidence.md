@@ -1,6 +1,6 @@
 # Slice 2 reflow and localization evidence
 
-Captured 2026-12-08 on production Turbopack builds. The shell server loaded
+Captured 2026-12-08 and refreshed 2026-12-09 on production Turbopack builds. The shell server loaded
 the committed synthetic fixture and emitted the fixture marker. The S0
 server used the configured absent-content path and showed the localized
 setup heading with no navigation or dataset marker. Capture mode requires
@@ -27,12 +27,26 @@ directory for captures:
 
 ```text
 CI=1 npx --no-install playwright test --retries=0 --workers=4 --reporter=list
-136 passed
+ 136 passed (main Chromium/WebKit suite)
 CI=1 npm run test:e2e:setup -- --retries=0 --workers=4 --reporter=list
-86 passed
+88 passed
 node scripts/check-vision.mjs
 PASS, 24 entries including the eight earlier NFR-16 frames
 ```
+
+GitHub CI run 48162504558 exposed a Linux WebKit S0 failure that the earlier
+macOS run did not: Russian heading text overflowed at 320 px with text-spacing
+overrides. The executed fallback-font regression was committed RED as
+`2ba5997`; the scoped CSS reflow fix now passes in Chromium and WebKit. Fresh
+production captures for all 8 setup and 16 shell layout cases are byte-stable
+against the reviewed evidence. Three independent visual reviewers inspected
+the retained setup, shell layout and NFR-16 frames. The current implementation
+digest and all 24 verdict bindings pass `check-vision`.
+
+The focused PD-16 suite passes 84/84. Incremental acceptance now reports
+`NOT-EARNED` for the still-missing NFR-26, NFR-27 and NFR-31 evidence; those
+requirements and their quality gates remain unchanged. The PR verification
+workflow must be rerun against the committed fix before its outcome is known.
 
 The 84 focused PD-16 tests and the gate regression suite passed. The
 missing-evidence control removes both sets of new captures and confirms
