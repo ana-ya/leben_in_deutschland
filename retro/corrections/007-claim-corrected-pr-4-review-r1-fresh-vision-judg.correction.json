@@ -13,5 +13,10 @@
   "failureModeSource": "explicit",
   "source": "human",
   "autoKey": null,
-  "disposition": null
+  "disposition": {
+    "status": "resolved",
+    "by": "ana-ya (project owner; decision given in chat 2026-12-09, recorded by the orchestrator)",
+    "ts": "2026-12-09T10:36:30Z",
+    "note": "Owner decision, verbatim: \"disposition COR-6 to COR-9 as accepted\". The schema has no \"accepted\" status; recorded as resolved because the correction was accepted as valid and fixed by evidence, not waived. The 375 px met verdicts hid a clipped 'Einstellungen' label. Fixed RED->GREEN (872a31f, bec5c93; docs/qa/phase-4/pr4-review-r1/red-evidence-tabbar.txt, green-evidence-tabbar.txt), later the Linux syllable break hints (7965d6e, 95bf5d2); vision verdicts re-judged 24/24 met at ab1968b (docs/qa/phase-4/pr4-review-r1/vision-rejudge.md, docs/qa/vision-report.json)."
+  }
 }

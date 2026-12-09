@@ -12,5 +12,10 @@
   "failureModeSource": "explicit",
   "source": "human",
   "autoKey": null,
-  "disposition": null
+  "disposition": {
+    "status": "resolved",
+    "by": "ana-ya (project owner; decision given in chat 2026-12-09, recorded by the orchestrator)",
+    "ts": "2026-12-09T10:36:30Z",
+    "note": "Owner decision, verbatim: \"disposition COR-6 to COR-9 as accepted\". The schema has no \"accepted\" status; recorded as resolved because the correction was accepted as valid and fixed by evidence, not waived. The Klar port claim in tasks.md 2.1 was false (app-local Button and Dialog). Fixed RED->GREEN: docs/qa/phase-4/pr4-review-r1/red-evidence.txt, green-evidence.txt (commit 1574a5a), LanguageDialog unit tests (e1b4ddc); PR #4 CI verify and vision pass at d3b740b."
+  }
 }

@@ -13,5 +13,10 @@
   "failureModeSource": "explicit",
   "source": "human",
   "autoKey": null,
-  "disposition": null
+  "disposition": {
+    "status": "resolved",
+    "by": "ana-ya (project owner; decision given in chat 2026-12-09, recorded by the orchestrator)",
+    "ts": "2026-12-09T10:36:30Z",
+    "note": "Owner decision, verbatim: \"disposition COR-6 to COR-9 as accepted\". The schema has no \"accepted\" status; recorded as resolved because the correction was accepted as valid and fixed by evidence, not waived. Task 4.3 was ticked before its evidence existed. Unticked, then re-ticked only after the binding, re-execution, two independent reviews and reseal: docs/qa/phase-4/pr4-nfr-26-27-31/binding.md; incremental acceptance PASS in CI verify at d3b740b."
+  }
 }

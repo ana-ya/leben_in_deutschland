@@ -12,5 +12,10 @@
   "failureModeSource": "explicit",
   "source": "human",
   "autoKey": null,
-  "disposition": null
+  "disposition": {
+    "status": "resolved",
+    "by": "ana-ya (project owner; decision given in chat 2026-12-09, recorded by the orchestrator)",
+    "ts": "2026-12-09T10:36:30Z",
+    "note": "Owner decision, verbatim: \"disposition COR-6 to COR-9 as accepted\". The schema has no \"accepted\" status; recorded as resolved because the correction was accepted as valid and fixed by evidence, not waived. NFR-20/NFR-30 were over-bound to 320 px shell frames. Binding narrowed to NFR-16, then NFR-20 and NFR-30 earned by 16 dedicated layout frames (Russian at 320 px with text spacing, 200% zoom, +40% pseudo strings), judged met by a fresh vision-judge (docs/qa/vision-report.json, docs/qa/phase-4/pr4-review-r1/vision-rejudge.md); check-vision PASS in CI at d3b740b."
+  }
 }
