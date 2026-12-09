@@ -20,7 +20,7 @@ const ACTIVE = "openspec/changes/add-app-shell/specs/app-shell/spec.md";
 const ARCHIVED = "openspec/changes/archive/2026-12-03-add-app-shell/specs/app-shell/spec.md";
 const BASELINE = "openspec/specs/app-shell/spec.md";
 const COMMAND = "CONTENT_LOCAL=1 npx vitest run lib/content tests/content lib/app-shell --reporter=json --outputFile=node_modules/.cache/pd16-rerun-vitest.json";
-const EXECUTION_ROOTS = ["lib/content", "scripts/content", "content/schema", "content/fixture", ".githooks", ".gitignore", "scripts/hooks-pre-commit.mjs", "lib/app-shell", "app/page.tsx"];
+const EXECUTION_ROOTS = ["lib/content", "scripts/content", "content/schema", "content/fixture", ".githooks", ".gitignore", "scripts/hooks-pre-commit.mjs", "lib/app-shell", "app", "evals/cases/copy-tone.eval.ts", "evals/results/latest.json"];
 
 const arg = (name) => {
   const index = process.argv.indexOf(`--${name}`);
@@ -72,7 +72,7 @@ const BINDINGS = {
   "Slice 2 UI copy follows the Klar voice": {
     "No emoji": ["lib/app-shell/copy-voice.test.ts", ["scans every value of all three catalogues", "No emoji: 0 Extended_Pictographic matches", "No emoji: the detector flags a planted emoji"]],
     "Digits, not number words": ["lib/app-shell/copy-voice.test.ts", ["scans every value of all three catalogues", "Digits, not number words: 0 number words before a count noun", "Digits, not number words: the detector flags planted phrases in all three languages"]],
-    "Rubric review of tone": ["lib/app-shell/copy-tone-eval.test.ts", ["Rubric review of tone: cases for de, en and ru exist", "Rubric review of tone: every case is graded, passing, on the current copy", "Rubric review of tone: the ratchet guards copy-tone and exits 0"]],
+    "Rubric review of tone": ["lib/app-shell/copy-tone-eval.test.ts", ["Rubric review of tone: cases for de, en and ru exist", "Rubric review of tone: each case renders every UI string of its language", "Rubric review of tone: every case is graded, passing, on the current copy", "Rubric review of tone: the ratchet guards copy-tone and exits 0"]],
   },
   "Slice 2 UI catalogues keep official names": {
     "Listed terms survive in English and Russian strings": ["lib/app-shell/official-names.test.ts", ["Listed terms survive in English and Russian strings", "Listed terms: the check flags a translated counterpart"]],

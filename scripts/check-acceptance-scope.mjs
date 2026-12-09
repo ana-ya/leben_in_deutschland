@@ -17,11 +17,11 @@ import { pathToFileURL } from "node:url";
 
 const CHANGE = "add-content-foundation";
 const MATRIX = "docs/qa/improvements/PD-16/validated-bindings.json";
-const MATRIX_SHA256 = "2725a8dc2541b98d55d7815a27e008c977f09c531bab8d39a8af0c31ca0d0bdf";
-const EXECUTION_TREE_SHA256 = "4a87f4a1faa8f8f9f86042838aa458f45c18891f7c211ff545778216dba9d4c4";
+const MATRIX_SHA256 = "c8d48886cf2b6647b9ae3968881a8adb0759f30a5158c1c2040bc405bf9f81d3";
+const EXECUTION_TREE_SHA256 = "b023c405e21375d5c520cd1f73ad3391ba9511ca468eb6f2c1a7f0cd00cb80bb";
 const PERSISTENT_EVIDENCE_SHA256 = "89e9cad407e26b0c9a7c6e1845a640c89ea1fa161173fe7e682b28b1b9d92bf2";
 const EXECUTION_PASSED = 555;
-const EXECUTION_ROOTS = ["lib/content", "scripts/content", "content/schema", "content/fixture", ".githooks", ".gitignore", "scripts/hooks-pre-commit.mjs", "lib/app-shell", "app/page.tsx"];
+const EXECUTION_ROOTS = ["lib/content", "scripts/content", "content/schema", "content/fixture", ".githooks", ".gitignore", "scripts/hooks-pre-commit.mjs", "lib/app-shell", "app", "evals/cases/copy-tone.eval.ts", "evals/results/latest.json"];
 // Playwright suites as the two configs define them: playwright.setup.config.ts
 // runs only /setup\.spec\.ts/ into test-results-setup/; playwright.config.ts
 // ignores exactly those files and writes test-results/.

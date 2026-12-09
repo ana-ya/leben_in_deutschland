@@ -10027,6 +10027,15 @@
             {
               "file": "lib/app-shell/copy-tone-eval.test.ts",
               "fileSha256": "ee1cc60e1bd17fa624a9f7b9444e0ff69ec7c0b63a1a944fa2dc47ffad7e2255",
+              "testName": "copy-tone eval (NFR-26 rubric review) Rubric review of tone: each case renders every UI string of its language",
+              "observedResult": "passed",
+              "assertionLocator": "Rubric review of tone: each case renders every UI string of its language",
+              "execution": "execution.command",
+              "report": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md"
+            },
+            {
+              "file": "lib/app-shell/copy-tone-eval.test.ts",
+              "fileSha256": "ee1cc60e1bd17fa624a9f7b9444e0ff69ec7c0b63a1a944fa2dc47ffad7e2255",
               "testName": "copy-tone eval (NFR-26 rubric review) Rubric review of tone: every case is graded, passing, on the current copy",
               "observedResult": "passed",
               "assertionLocator": "Rubric review of tone: every case is graded, passing, on the current copy",

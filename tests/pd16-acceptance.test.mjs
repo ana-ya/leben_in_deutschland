@@ -202,14 +202,16 @@ test('CONTROL incremental scope blocks again when a dueSlice-2 NFR loses its sce
   f.put('test-results-setup/.last-run.json', PASSED_RUN);
   const path = 'docs/qa/improvements/PD-16/validated-bindings.json';
   const matrix = JSON.parse(f.read(path));
-  const pair = matrix.pairs.find(p => p.id === 'NFR-31' && p.method === 'local-verifiable');
-  assert.ok(pair.scenarioKeys.length > 0, 'tamper must remove an actual binding');
-  pair.scenarioKeys = [];
+  for (const key of ['NFR-31|local-verifiable', 'NFR-26|eval']) {
+    const pair = matrix.pairs.find(p => `${p.id}|${p.method}` === key);
+    assert.ok(pair.scenarioKeys.length > 0, 'tamper must remove an actual binding');
+    pair.scenarioKeys = [];
+  }
   f.put(path, JSON.stringify(matrix, null, 2) + '\n');
   const r = f.invoke([...scopedArgs, '--incremental']);
   blocked(r);
   const pairs = r.json().problems.map(p => p.match(UNEARNED_SLICE2)).filter(Boolean);
-  assert.deepEqual(pairs.map(([, id, method]) => `${id}|${method}`), ['NFR-31|local-verifiable'], r.output);
+  assert.deepEqual(pairs.map(([, id, method]) => `${id}|${method}`).sort(), ['NFR-26|eval', 'NFR-31|local-verifiable'], r.output);
 }));
 test('CONTROL incremental scope blocks when the due NFR-20 and NFR-30 visual evidence is missing', () => fixture(f => {
   restoreReviewedArchives(f);

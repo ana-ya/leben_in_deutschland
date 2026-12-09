@@ -18,7 +18,7 @@ Owner decision: earn the three due slice 2 obligations in slice 2 (`docs/qa/impr
 - Re-pinned sources: the archived app-shell delta, its active-path input, and the baseline `openspec/specs/app-shell/spec.md`.
 - One existing scenario digest restamped by the script (step 2b) ("Language switch preserves the route"): its block gained a trailing blank
   line when it stopped being the last scenario in the file; the text is unchanged (verified against the old digest).
-- Every execution-bound assertion of a due part (209) was re-read from the new run and passed.
+- Every execution-bound assertion of a due part (210) was re-read from the new run and passed.
 
 ## Execution
 
@@ -29,7 +29,21 @@ was re-executed at the same commit (see that record).
 
 ## Checker seals (`scripts/check-acceptance-scope.mjs`, `Refs: PD-16`)
 
-`MATRIX_SHA256` (`2725a8dc…`), `EXECUTION_TREE_SHA256` (`4a87f4a1…`), `PERSISTENT_EVIDENCE_SHA256` (`89e9cad4…`) and
+`MATRIX_SHA256` (`c8d48886…`), `EXECUTION_TREE_SHA256` (`b023c405…`), `PERSISTENT_EVIDENCE_SHA256` (`89e9cad4…`) and
 `EXECUTION_PASSED` (537 -> 555) updated to the reviewed matrix, the executed source tree and the new execution record.
 No rule of the checker changed. `tests/pd16-acceptance.test.mjs`: the incremental-scope test now expects PASS with 108
 current parts (131 in all) and a new control removes the NFR-31 binding and expects the obligation to block again.
+
+## Independent review (approve-with-changes) and dispositions
+
+- F1 (major) and F2 (minor), sealing gap: `EXECUTION_ROOTS` covered only `app/page.tsx` under `app/` and none of the
+  eval inputs, so a later `margin-left` in `app/globals.css` or a changed `copy-tone` grade would not invalidate the
+  sealed evidence. **Fixed:** the roots now include `app`, `evals/cases/copy-tone.eval.ts` and
+  `evals/results/latest.json` (a tightening). Those bytes are unchanged since `792bf44` (`git diff --stat 792bf44` is
+  empty), so the existing execution still covers them; `EXECUTION_TREE_SHA256` resealed.
+- F3 (minor), eval baseline: kept at 85.33 deliberately, as a documented floor below the 2-judge mean (86.67) for judge
+  noise (`evals/README.md`). Raising it is the owner's call (`node scripts/check-eval-ratchet.mjs --update`).
+- F4 (minor): the "Rubric review of tone" part now also binds "each case renders every UI string of its language".
+- F5 (nit): the `line` field is informational; the checker does not read it. Not changed.
+- F6 (nit): the CONTROL in `tests/pd16-acceptance.test.mjs` now removes both the NFR-31 and the NFR-26 eval bindings
+  and expects both to block.
