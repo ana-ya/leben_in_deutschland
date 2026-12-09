@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "kind": "LOCAL_REPRODUCTION_NOT_REMOTE_CI_OR_FULL_FR85",
-  "generatedAt": "2026-12-09T10:50:29+01:00",
-  "head": "792bf4415b55ef25f100f6267236458ecdda5521",
+  "generatedAt": "2026-12-09T11:20:08+01:00",
+  "head": "ab1968bb5cce688c21e77c618e36dd65f7fe4c1d",
   "host": {
     "node": "v24.10.0",
     "npm": "11.21.3",
@@ -131,16 +131,16 @@
         "noLocalBefore": true
       }
     ],
-    "unitFilesPassed": 42,
+    "unitFilesPassed": 43,
     "unitFilesSkipped": 1,
-    "unitTestsPassed": 488,
+    "unitTestsPassed": 501,
     "unitTestsSkipped": 5,
     "skipExplanation": "lib/content/local-dataset.test.ts is inactive without content/generated (local only): its generated-dataset assertions and the inactive placeholder are skipped; none count as acceptance evidence.",
     "coverage": {
-      "statements": 94.41,
-      "branches": 88.37,
-      "functions": 96.07,
-      "lines": 96.18
+      "statements": 94.43,
+      "branches": 88.4,
+      "functions": 96.09,
+      "lines": 96.2
     },
     "structuralTopicChecks": 25,
     "wordForWord": "not applicable to fixture",
@@ -164,9 +164,9 @@
           "test:run"
         ],
         "exit": 0,
-        "testFilesPassed": 42,
+        "testFilesPassed": 43,
         "testFilesSkipped": 1,
-        "testsPassed": 488,
+        "testsPassed": 501,
         "testsSkipped": 5
       },
       {
@@ -268,20 +268,20 @@
         "sourcesGeneratedLocalAbsent": true
       }
     ],
-    "passedTests": 488,
+    "passedTests": 501,
     "skippedTests": 5,
-    "filesPassed": 42,
+    "filesPassed": 43,
     "filesSkipped": 1,
     "sourcesGeneratedLocalAbsentBeforeAndAfter": true,
     "meaning": "Same current workflow command bodies and relevant content env locally; not a remote GitHub runner or entire CI pass."
   },
   "cleanup": {
     "privateCheckoutsAndDataRemoved": true,
-    "verifiedAt": "2026-12-09T10:50:40+01:00"
+    "verifiedAt": "2026-12-09T11:22:44+01:00"
   },
   "supersedes": {
-    "generatedAt": "2026-12-08T21:13:31+01:00",
-    "head": "cbda7f914f3985272610492d2cbdc0a48d5633f9",
-    "reason": "Commit cbda7f9 record: lib/app-shell gained the NFR-26/27/31 tests, copy and layout changes after it, so the execution roots changed and need a new execution, not a new hash. This record replaces it with a re-execution at one declared commit."
+    "generatedAt": "2026-12-09T10:50:29+01:00",
+    "head": "792bf4415b55ef25f100f6267236458ecdda5521",
+    "reason": "Commit 792bf44 record: lib/app-shell gained TabBar syllable break hints after Linux CI run 48276570234 broke labels mid-word, so the execution roots changed and need a new execution, not a new hash. This record replaces it with a re-execution at one declared commit."
   }
 }

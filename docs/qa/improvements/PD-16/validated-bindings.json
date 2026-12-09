@@ -7235,15 +7235,15 @@
           "manualEvidence": [
             {
               "path": "docs/qa/phase-4/pd16-current-evidence.md",
-              "sha256": "0ed25c388ff641a629d0ce7d9574b6659c3e1d2741e712c505fc3304df39d3ad"
+              "sha256": "b0af77093df62cf70510293be4e486e3f9e28bc9fad43bd98713784fde2cf629"
             },
             {
               "path": "docs/qa/phase-4/pd16-current-evidence.json",
-              "sha256": "0c3a1da8167b7eaba626257a410eccec598411ec72f1f00860bfa6fdff6549e5"
+              "sha256": "657070279fc1027a0a3dc679565521dfb2a88b72bc409fea6d863f335de43feb"
             },
             {
               "path": "docs/qa/phase-4/pd16-current-evidence.txt",
-              "sha256": "47ca486040aafba5ae68f0c5a889ee1548c286f0779cd5817a2fd7153cde6382"
+              "sha256": "6b2621bd63f9efb94ed6ff81eaffb38692bd4bb5cba8050dc51fe5b232479f63"
             }
           ]
         },
@@ -8327,15 +8327,15 @@
           "manualEvidence": [
             {
               "path": "docs/qa/phase-4/pd16-current-evidence.md",
-              "sha256": "0ed25c388ff641a629d0ce7d9574b6659c3e1d2741e712c505fc3304df39d3ad"
+              "sha256": "b0af77093df62cf70510293be4e486e3f9e28bc9fad43bd98713784fde2cf629"
             },
             {
               "path": "docs/qa/phase-4/pd16-current-evidence.json",
-              "sha256": "0c3a1da8167b7eaba626257a410eccec598411ec72f1f00860bfa6fdff6549e5"
+              "sha256": "657070279fc1027a0a3dc679565521dfb2a88b72bc409fea6d863f335de43feb"
             },
             {
               "path": "docs/qa/phase-4/pd16-current-evidence.txt",
-              "sha256": "47ca486040aafba5ae68f0c5a889ee1548c286f0779cd5817a2fd7153cde6382"
+              "sha256": "6b2621bd63f9efb94ed6ff81eaffb38692bd4bb5cba8050dc51fe5b232479f63"
             }
           ]
         },
@@ -10369,13 +10369,13 @@
   },
   "execution": {
     "command": "CONTENT_LOCAL=1 npx vitest run lib/content tests/content lib/app-shell --reporter=json --outputFile=node_modules/.cache/pd16-rerun-vitest.json",
-    "head": "792bf4415b55ef25f100f6267236458ecdda5521",
-    "startedAt": "2026-12-09T09:47:04.129Z",
+    "head": "ab1968bb5cce688c21e77c618e36dd65f7fe4c1d",
+    "startedAt": "2026-12-09T10:19:34.590Z",
     "exitCode": 0,
-    "passed": 555,
+    "passed": 568,
     "failed": 0,
     "pending": 1,
-    "rawReportSha256": "00aada821c27489715babc8a83624f7029aed3f3a20ac53d0f8ef3aa739ada68",
+    "rawReportSha256": "faec7f1e1080b8423b65d6d21186dc01552b60ac9fa98ad9cc290047b540e589",
     "persistentEvidence": "docs/qa/phase-4/pd16-nfr-26-27-31-execution.md",
     "priorCommittedRun": "docs/qa/phase-4/slice-1-milestone-validation.txt",
     "supersedes": {

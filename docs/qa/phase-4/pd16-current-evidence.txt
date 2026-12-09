@@ -1,6 +1,6 @@
 # PD-16 current evidence — retained counts-only command excerpts
-HEAD: 792bf4415b55ef25f100f6267236458ecdda5521
-Captured: 2026-12-09T10:50:29+01:00 (re-execution after the NFR-26/27/31 changes to lib/app-shell; replaces the commit cbda7f9 record)
+HEAD: ab1968bb5cce688c21e77c618e36dd65f7fe4c1d
+Captured: 2026-12-09T11:20:08+01:00 (re-execution after the TabBar syllable break hints in lib/app-shell; replaces the commit 792bf44 record)
 Full temporary runner logs are not retained; excerpts omit timing/decorative output and absolute paths.
 Both checkouts are fresh local clones checked out detached at the HEAD above.
 
@@ -48,13 +48,13 @@ CONTENT_LOCAL: unset
 Exit: 0
 CONTENT_DIR: content/fixture
 CONTENT_LOCAL: unset
-Scope: 43 test file(s) in layer 'unit'
- Test Files  42 passed | 1 skipped (43)
-      Tests  488 passed | 5 skipped (493)
-Statements   : 94.41% ( 1218/1290 )
-Branches     : 88.37% ( 783/886 )
-Functions    : 96.07% ( 269/280 )
-Lines        : 96.18% ( 959/997 )
+Scope: 44 test file(s) in layer 'unit'
+ Test Files  43 passed | 1 skipped (44)
+      Tests  501 passed | 5 skipped (506)
+Statements   : 94.43% ( 1222/1294 )
+Branches     : 88.4% ( 785/888 )
+Functions    : 96.09% ( 271/282 )
+Lines        : 96.2% ( 963/1001 )
 
 ## fixture-content-check
 Exit: 0
@@ -78,21 +78,21 @@ Exit: 0
 CONTENT_DIR: unset
 CONTENT_LOCAL: unset
 No PDFs, generated data or local resolutions before and after.
-Scope: 43 test file(s) in layer 'unit'
- Test Files  42 passed | 1 skipped (43)
-      Tests  488 passed | 5 skipped (493)
-Statements   : 94.41% ( 1218/1290 )
-Branches     : 88.37% ( 783/886 )
-Functions    : 96.07% ( 269/280 )
-Lines        : 96.18% ( 959/997 )
+Scope: 44 test file(s) in layer 'unit'
+ Test Files  43 passed | 1 skipped (44)
+      Tests  501 passed | 5 skipped (506)
+Statements   : 94.43% ( 1222/1294 )
+Branches     : 88.4% ( 785/888 )
+Functions    : 96.09% ( 271/282 )
+Lines        : 96.2% ( 963/1001 )
 
 ## battery-unit
 Exit: 0
 CONTENT_DIR: unset
 CONTENT_LOCAL: unset
-Scope: 43 test file(s) in layer 'unit'
- Test Files  42 passed | 1 skipped (43)
-      Tests  488 passed | 5 skipped (493)
+Scope: 44 test file(s) in layer 'unit'
+ Test Files  43 passed | 1 skipped (44)
+      Tests  501 passed | 5 skipped (506)
 
 ## battery-integration
 Exit: 0
@@ -131,5 +131,5 @@ Exit: 0
 The .next cache left by the preceding Playwright webServer builds was reused.
 
 ## cleanup
-Both private checkouts, the copied PDFs and their generated datasets were deleted at 2026-12-09T10:50:40+01:00.
+Both private checkouts, the copied PDFs and their generated datasets were deleted at 2026-12-09T11:22:44+01:00.
 Runner logs stayed in a private temporary directory outside the repository; they are not retained evidence.

@@ -22,15 +22,15 @@ Owner decision: earn the three due slice 2 obligations in slice 2 (`docs/qa/impr
 
 ## Execution
 
-`docs/qa/phase-4/pd16-nfr-26-27-31-execution.md`: Vitest at `792bf4415b55`, 555 passed, 0 failed, 1 pending,
+`docs/qa/phase-4/pd16-nfr-26-27-31-execution.md`: Vitest at `ab1968bb5cce` (re-executed after the Linux TabBar break-hint fix; earlier run at `792bf4415b55`), 568 passed, 0 failed, 1 pending,
 raw report SHA-256 `00aada821c27…`. The first execution at `355cc67` was discarded when the vision review led to the
 layout fixes in `lib/app-shell`. The clean-checkout record `docs/qa/phase-4/pd16-current-evidence.{json,md,txt}`
 was re-executed at the same commit (see that record).
 
 ## Checker seals (`scripts/check-acceptance-scope.mjs`, `Refs: PD-16`)
 
-`MATRIX_SHA256` (`c8d48886…`), `EXECUTION_TREE_SHA256` (`b023c405…`), `PERSISTENT_EVIDENCE_SHA256` (`89e9cad4…`) and
-`EXECUTION_PASSED` (537 -> 555) updated to the reviewed matrix, the executed source tree and the new execution record.
+`MATRIX_SHA256` (`c0ab8672…`), `EXECUTION_TREE_SHA256` (`337e1a1f…`), `PERSISTENT_EVIDENCE_SHA256` (`89e9cad4…`) and
+`EXECUTION_PASSED` (537 -> 568) updated to the reviewed matrix, the executed source tree and the new execution record.
 No rule of the checker changed. `tests/pd16-acceptance.test.mjs`: the incremental-scope test now expects PASS with 108
 current parts (131 in all) and a new control removes the NFR-31 binding and expects the obligation to block again.
 
