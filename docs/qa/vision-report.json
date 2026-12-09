@@ -10,12 +10,12 @@
     "NFR-16"
    ],
    "screenshot": "docs/qa/vision/slice-2-shell-chromium-320.png",
-   "screenshotSha256": "51bc751d97463fdccaec9d153d6e1fa5a97ead76c2c4e9757260def4cefb505f",
+   "screenshotSha256": "3d7b837382a32b943e342805bee53875697252eb80bf762415995bb4b783bba8",
    "sources": [
     "app",
     "lib"
    ],
-   "implementationDigest": "d18848b759df91b42a7dcac670f2d9b4f9f0d75110ab5cef1c146f52c15926be",
+   "implementationDigest": "68e8e795feaff3f332ae0f108c02df292bc6947d7cf2a2d3aad43c281f4ea23e",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "viewport": "320x640",
@@ -23,8 +23,8 @@
    "verdict": {
     "met": true,
     "readable": true,
-    "judge": "layout_evidence_review",
-    "screenshotSha256": "51bc751d97463fdccaec9d153d6e1fa5a97ead76c2c4e9757260def4cefb505f"
+    "judge": "vision-judge",
+    "screenshotSha256": "3d7b837382a32b943e342805bee53875697252eb80bf762415995bb4b783bba8"
    }
   },
   {
@@ -40,7 +40,7 @@
     "app",
     "lib"
    ],
-   "implementationDigest": "d18848b759df91b42a7dcac670f2d9b4f9f0d75110ab5cef1c146f52c15926be",
+   "implementationDigest": "68e8e795feaff3f332ae0f108c02df292bc6947d7cf2a2d3aad43c281f4ea23e",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "viewport": "375x760",
@@ -48,7 +48,7 @@
    "verdict": {
     "met": true,
     "readable": true,
-    "judge": "layout_evidence_review",
+    "judge": "vision-judge",
     "screenshotSha256": "434d6f62a6bb530f82e74e7dc0f5dad0bb77800434281d6e1eb7eb71a5f41445"
    }
   },
@@ -65,7 +65,7 @@
     "app",
     "lib"
    ],
-   "implementationDigest": "d18848b759df91b42a7dcac670f2d9b4f9f0d75110ab5cef1c146f52c15926be",
+   "implementationDigest": "68e8e795feaff3f332ae0f108c02df292bc6947d7cf2a2d3aad43c281f4ea23e",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "viewport": "375x760",
@@ -73,7 +73,7 @@
    "verdict": {
     "met": true,
     "readable": true,
-    "judge": "layout_evidence_review",
+    "judge": "vision-judge",
     "screenshotSha256": "abcd53e84c29c4b5c3054bdfd5f700fc380621babe8a83f80353a5d69007eb78"
    }
   },
@@ -85,12 +85,12 @@
     "NFR-16"
    ],
    "screenshot": "docs/qa/vision/slice-2-shell-chromium-1440.png",
-   "screenshotSha256": "76d357fd400499af60582f708f058cba5343c0178c496a6e7fd1cafee3bcb94d",
+   "screenshotSha256": "0f4f339d40830e517680eda67f059eca9f760a884a7d07a549ac90fb3534cc82",
    "sources": [
     "app",
     "lib"
    ],
-   "implementationDigest": "d18848b759df91b42a7dcac670f2d9b4f9f0d75110ab5cef1c146f52c15926be",
+   "implementationDigest": "68e8e795feaff3f332ae0f108c02df292bc6947d7cf2a2d3aad43c281f4ea23e",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "viewport": "1440x900",
@@ -98,8 +98,8 @@
    "verdict": {
     "met": true,
     "readable": true,
-    "judge": "layout_evidence_review",
-    "screenshotSha256": "76d357fd400499af60582f708f058cba5343c0178c496a6e7fd1cafee3bcb94d"
+    "judge": "vision-judge",
+    "screenshotSha256": "0f4f339d40830e517680eda67f059eca9f760a884a7d07a549ac90fb3534cc82"
    }
   },
   {
@@ -110,12 +110,12 @@
     "NFR-16"
    ],
    "screenshot": "docs/qa/vision/slice-2-shell-webkit-320.png",
-   "screenshotSha256": "e8332a929334c215c720b40567f0da258485d2547649bd06b44ca2255cbc7f77",
+   "screenshotSha256": "e4068d73eae7a7faf1b1427371a40384d48f5920f753b08a4f94619f398e7daf",
    "sources": [
     "app",
     "lib"
    ],
-   "implementationDigest": "d18848b759df91b42a7dcac670f2d9b4f9f0d75110ab5cef1c146f52c15926be",
+   "implementationDigest": "68e8e795feaff3f332ae0f108c02df292bc6947d7cf2a2d3aad43c281f4ea23e",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "viewport": "320x640",
@@ -123,8 +123,8 @@
    "verdict": {
     "met": true,
     "readable": true,
-    "judge": "layout_evidence_review",
-    "screenshotSha256": "e8332a929334c215c720b40567f0da258485d2547649bd06b44ca2255cbc7f77"
+    "judge": "vision-judge",
+    "screenshotSha256": "e4068d73eae7a7faf1b1427371a40384d48f5920f753b08a4f94619f398e7daf"
    }
   },
   {
@@ -140,7 +140,7 @@
     "app",
     "lib"
    ],
-   "implementationDigest": "d18848b759df91b42a7dcac670f2d9b4f9f0d75110ab5cef1c146f52c15926be",
+   "implementationDigest": "68e8e795feaff3f332ae0f108c02df292bc6947d7cf2a2d3aad43c281f4ea23e",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "viewport": "375x760",
@@ -148,7 +148,7 @@
    "verdict": {
     "met": true,
     "readable": true,
-    "judge": "layout_evidence_review",
+    "judge": "vision-judge",
     "screenshotSha256": "4ff9297ee7c6c3b0d0ff5153f6fbf36413e47bf6ef7db3d02263b95ae9a7b94b"
    }
   },
@@ -165,7 +165,7 @@
     "app",
     "lib"
    ],
-   "implementationDigest": "d18848b759df91b42a7dcac670f2d9b4f9f0d75110ab5cef1c146f52c15926be",
+   "implementationDigest": "68e8e795feaff3f332ae0f108c02df292bc6947d7cf2a2d3aad43c281f4ea23e",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "viewport": "375x760",
@@ -173,7 +173,7 @@
    "verdict": {
     "met": true,
     "readable": true,
-    "judge": "layout_evidence_review",
+    "judge": "vision-judge",
     "screenshotSha256": "d198d09e323e4f047c8cdd49e87977136ca0e6b2841ea7db07f28fbb77e25bc8"
    }
   },
@@ -185,12 +185,12 @@
     "NFR-16"
    ],
    "screenshot": "docs/qa/vision/slice-2-shell-webkit-1440.png",
-   "screenshotSha256": "555ea3e5d3fee80f2f5bcf0c42d09dc27c7a66d32c06cb8b9334446f6ff08954",
+   "screenshotSha256": "8c088b8d4ee24f701c983ce0a36b4de4a2eee6feda1018763ee747b0b2eb2aeb",
    "sources": [
     "app",
     "lib"
    ],
-   "implementationDigest": "d18848b759df91b42a7dcac670f2d9b4f9f0d75110ab5cef1c146f52c15926be",
+   "implementationDigest": "68e8e795feaff3f332ae0f108c02df292bc6947d7cf2a2d3aad43c281f4ea23e",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "viewport": "1440x900",
@@ -198,8 +198,8 @@
    "verdict": {
     "met": true,
     "readable": true,
-    "judge": "layout_evidence_review",
-    "screenshotSha256": "555ea3e5d3fee80f2f5bcf0c42d09dc27c7a66d32c06cb8b9334446f6ff08954"
+    "judge": "vision-judge",
+    "screenshotSha256": "8c088b8d4ee24f701c983ce0a36b4de4a2eee6feda1018763ee747b0b2eb2aeb"
    }
   },
   {
@@ -210,12 +210,12 @@
     "NFR-30"
    ],
    "screenshot": "docs/qa/vision/slice-2-layout-shell-chromium-pseudo-1440.png",
-   "screenshotSha256": "68d961a8de5a9c5a3e3683efae7dddd716344e1a079779495baf8920bf0c79ef",
+   "screenshotSha256": "356252289fa7fe80a7d273c36d758cc0f80b2f45c684cb4943adc9232b2c2293",
    "sources": [
     "app",
     "lib"
    ],
-   "implementationDigest": "d18848b759df91b42a7dcac670f2d9b4f9f0d75110ab5cef1c146f52c15926be",
+   "implementationDigest": "68e8e795feaff3f332ae0f108c02df292bc6947d7cf2a2d3aad43c281f4ea23e",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "dataState": "fixture-present",
@@ -226,8 +226,8 @@
    "verdict": {
     "met": true,
     "readable": true,
-    "judge": "shell_layout_vision_judge",
-    "screenshotSha256": "68d961a8de5a9c5a3e3683efae7dddd716344e1a079779495baf8920bf0c79ef",
+    "judge": "vision-judge",
+    "screenshotSha256": "356252289fa7fe80a7d273c36d758cc0f80b2f45c684cb4943adc9232b2c2293",
     "notes": "Expanded branding, content and navigation labels wrap within the layout."
    }
   },
@@ -239,12 +239,12 @@
     "NFR-30"
    ],
    "screenshot": "docs/qa/vision/slice-2-layout-shell-chromium-pseudo-320.png",
-   "screenshotSha256": "a6a97f9b799f18e9a8e5f75caaa90b351df5a3d8bc2ae8da916c4494a08eaed8",
+   "screenshotSha256": "a938c714e64fb5b172c252728023f6122d0235fa9c05eae5a64a117e8f59df6b",
    "sources": [
     "app",
     "lib"
    ],
-   "implementationDigest": "d18848b759df91b42a7dcac670f2d9b4f9f0d75110ab5cef1c146f52c15926be",
+   "implementationDigest": "68e8e795feaff3f332ae0f108c02df292bc6947d7cf2a2d3aad43c281f4ea23e",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "dataState": "fixture-present",
@@ -255,8 +255,8 @@
    "verdict": {
     "met": true,
     "readable": true,
-    "judge": "shell_layout_vision_judge",
-    "screenshotSha256": "a6a97f9b799f18e9a8e5f75caaa90b351df5a3d8bc2ae8da916c4494a08eaed8",
+    "judge": "vision-judge",
+    "screenshotSha256": "a938c714e64fb5b172c252728023f6122d0235fa9c05eae5a64a117e8f59df6b",
     "notes": "Expanded branding, content and navigation labels wrap within the layout."
    }
   },
@@ -268,12 +268,12 @@
     "NFR-20"
    ],
    "screenshot": "docs/qa/vision/slice-2-layout-shell-chromium-ru-spacing320.png",
-   "screenshotSha256": "54a39d255797527698e981706123edbe5627685e92540b49c58e8d6308e31246",
+   "screenshotSha256": "d24c8b016ae47f039eeb849ea90cc98a9fc25e02505686e53aaed5a4d999019a",
    "sources": [
     "app",
     "lib"
    ],
-   "implementationDigest": "d18848b759df91b42a7dcac670f2d9b4f9f0d75110ab5cef1c146f52c15926be",
+   "implementationDigest": "68e8e795feaff3f332ae0f108c02df292bc6947d7cf2a2d3aad43c281f4ea23e",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "dataState": "fixture-present",
@@ -284,8 +284,8 @@
    "verdict": {
     "met": true,
     "readable": true,
-    "judge": "shell_layout_vision_judge",
-    "screenshotSha256": "54a39d255797527698e981706123edbe5627685e92540b49c58e8d6308e31246",
+    "judge": "vision-judge",
+    "screenshotSha256": "d24c8b016ae47f039eeb849ea90cc98a9fc25e02505686e53aaed5a4d999019a",
     "notes": "Russian heading, content and the four navigation labels are legible, with no clipping."
    }
   },
@@ -302,7 +302,7 @@
     "app",
     "lib"
    ],
-   "implementationDigest": "d18848b759df91b42a7dcac670f2d9b4f9f0d75110ab5cef1c146f52c15926be",
+   "implementationDigest": "68e8e795feaff3f332ae0f108c02df292bc6947d7cf2a2d3aad43c281f4ea23e",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "dataState": "fixture-present",
@@ -313,7 +313,7 @@
    "verdict": {
     "met": true,
     "readable": true,
-    "judge": "shell_layout_vision_judge",
+    "judge": "vision-judge",
     "screenshotSha256": "5774f1dca9eb011c6766eca572e408662f633add890833c3633cc1261149c79b",
     "notes": "Russian heading, content and the four navigation labels are legible, with no clipping."
    }
@@ -326,12 +326,12 @@
     "NFR-30"
    ],
    "screenshot": "docs/qa/vision/slice-2-layout-shell-webkit-pseudo-1440.png",
-   "screenshotSha256": "ef516c9744fb7d159f8e2042cf58e35199e2ba6f6b004ce1d3a2517aa127a7e8",
+   "screenshotSha256": "2be66f9c9e3445f2cb082277acc75c1889fdd48c930e649a207befab29a934e7",
    "sources": [
     "app",
     "lib"
    ],
-   "implementationDigest": "d18848b759df91b42a7dcac670f2d9b4f9f0d75110ab5cef1c146f52c15926be",
+   "implementationDigest": "68e8e795feaff3f332ae0f108c02df292bc6947d7cf2a2d3aad43c281f4ea23e",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "dataState": "fixture-present",
@@ -342,8 +342,8 @@
    "verdict": {
     "met": true,
     "readable": true,
-    "judge": "shell_layout_vision_judge",
-    "screenshotSha256": "ef516c9744fb7d159f8e2042cf58e35199e2ba6f6b004ce1d3a2517aa127a7e8",
+    "judge": "vision-judge",
+    "screenshotSha256": "2be66f9c9e3445f2cb082277acc75c1889fdd48c930e649a207befab29a934e7",
     "notes": "Expanded branding, content and navigation labels wrap within the layout."
    }
   },
@@ -355,12 +355,12 @@
     "NFR-30"
    ],
    "screenshot": "docs/qa/vision/slice-2-layout-shell-webkit-pseudo-320.png",
-   "screenshotSha256": "8e07a4f98ebddb113679d79a29cefeaf368e2cf54d5bd8ee48927fdd54b3e7f3",
+   "screenshotSha256": "cc258f2449f47e9d03522f22dbdb5356c722d589eb53ee0a2277465fa844aa30",
    "sources": [
     "app",
     "lib"
    ],
-   "implementationDigest": "d18848b759df91b42a7dcac670f2d9b4f9f0d75110ab5cef1c146f52c15926be",
+   "implementationDigest": "68e8e795feaff3f332ae0f108c02df292bc6947d7cf2a2d3aad43c281f4ea23e",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "dataState": "fixture-present",
@@ -371,8 +371,8 @@
    "verdict": {
     "met": true,
     "readable": true,
-    "judge": "shell_layout_vision_judge",
-    "screenshotSha256": "8e07a4f98ebddb113679d79a29cefeaf368e2cf54d5bd8ee48927fdd54b3e7f3",
+    "judge": "vision-judge",
+    "screenshotSha256": "cc258f2449f47e9d03522f22dbdb5356c722d589eb53ee0a2277465fa844aa30",
     "notes": "Expanded branding, content and navigation labels wrap within the layout."
    }
   },
@@ -384,12 +384,12 @@
     "NFR-20"
    ],
    "screenshot": "docs/qa/vision/slice-2-layout-shell-webkit-ru-spacing320.png",
-   "screenshotSha256": "7a44d5bc03f87ffe61647aa41cee1a2fc2db241b234cbf7469fe694e003e503e",
+   "screenshotSha256": "a5fde35bc9fd14cd9b41324d17e5e63b820841cd3ac4561b10ea7cab0473b5b4",
    "sources": [
     "app",
     "lib"
    ],
-   "implementationDigest": "d18848b759df91b42a7dcac670f2d9b4f9f0d75110ab5cef1c146f52c15926be",
+   "implementationDigest": "68e8e795feaff3f332ae0f108c02df292bc6947d7cf2a2d3aad43c281f4ea23e",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "dataState": "fixture-present",
@@ -400,8 +400,8 @@
    "verdict": {
     "met": true,
     "readable": true,
-    "judge": "shell_layout_vision_judge",
-    "screenshotSha256": "7a44d5bc03f87ffe61647aa41cee1a2fc2db241b234cbf7469fe694e003e503e",
+    "judge": "vision-judge",
+    "screenshotSha256": "a5fde35bc9fd14cd9b41324d17e5e63b820841cd3ac4561b10ea7cab0473b5b4",
     "notes": "Russian heading, content and the four navigation labels are legible, with no clipping."
    }
   },
@@ -418,7 +418,7 @@
     "app",
     "lib"
    ],
-   "implementationDigest": "d18848b759df91b42a7dcac670f2d9b4f9f0d75110ab5cef1c146f52c15926be",
+   "implementationDigest": "68e8e795feaff3f332ae0f108c02df292bc6947d7cf2a2d3aad43c281f4ea23e",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "dataState": "fixture-present",
@@ -429,7 +429,7 @@
    "verdict": {
     "met": true,
     "readable": true,
-    "judge": "shell_layout_vision_judge",
+    "judge": "vision-judge",
     "screenshotSha256": "670f0268d747a778d79fb02fc5c75627405bec90b84867d2dc0c904c28524e39",
     "notes": "Russian heading, content and the four navigation labels are legible, with no clipping."
    }
@@ -442,12 +442,12 @@
     "NFR-30"
    ],
    "screenshot": "docs/qa/vision/slice-2-layout-setup-chromium-pseudo-1440.png",
-   "screenshotSha256": "1cbee63937e651c190f885620ae4fc4eef7a4defb2d5cacb7d5f368271743454",
+   "screenshotSha256": "f52ba0cc67a139c9defbf0e8d135580f1a87238e169c869729a83cc7dc2de077",
    "sources": [
     "app",
     "lib"
    ],
-   "implementationDigest": "d18848b759df91b42a7dcac670f2d9b4f9f0d75110ab5cef1c146f52c15926be",
+   "implementationDigest": "68e8e795feaff3f332ae0f108c02df292bc6947d7cf2a2d3aad43c281f4ea23e",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "dataState": "content-absent",
@@ -458,8 +458,8 @@
    "verdict": {
     "met": true,
     "readable": true,
-    "judge": "setup_layout_vision_judge",
-    "screenshotSha256": "1cbee63937e651c190f885620ae4fc4eef7a4defb2d5cacb7d5f368271743454",
+    "judge": "vision-judge",
+    "screenshotSha256": "f52ba0cc67a139c9defbf0e8d135580f1a87238e169c869729a83cc7dc2de077",
     "notes": "Expanded brand and instructions wrap, with the three steps and reload control legible."
    }
   },
@@ -471,12 +471,12 @@
     "NFR-30"
    ],
    "screenshot": "docs/qa/vision/slice-2-layout-setup-chromium-pseudo-320.png",
-   "screenshotSha256": "b77e573fd8248d4bf7d7ceda3c0426585d2746df4a76867a81b92d773433f292",
+   "screenshotSha256": "2fb3bda845d0fae832bf69bb2ca19c4c89ecc44ba02818ca26635d40812068d1",
    "sources": [
     "app",
     "lib"
    ],
-   "implementationDigest": "d18848b759df91b42a7dcac670f2d9b4f9f0d75110ab5cef1c146f52c15926be",
+   "implementationDigest": "68e8e795feaff3f332ae0f108c02df292bc6947d7cf2a2d3aad43c281f4ea23e",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "dataState": "content-absent",
@@ -487,8 +487,8 @@
    "verdict": {
     "met": true,
     "readable": true,
-    "judge": "setup_layout_vision_judge",
-    "screenshotSha256": "b77e573fd8248d4bf7d7ceda3c0426585d2746df4a76867a81b92d773433f292",
+    "judge": "vision-judge",
+    "screenshotSha256": "2fb3bda845d0fae832bf69bb2ca19c4c89ecc44ba02818ca26635d40812068d1",
     "notes": "Expanded brand and instructions wrap, with the three steps and reload control legible."
    }
   },
@@ -500,12 +500,12 @@
     "NFR-20"
    ],
    "screenshot": "docs/qa/vision/slice-2-layout-setup-chromium-ru-spacing320.png",
-   "screenshotSha256": "a97dc8c2a46dc2199653ac8cb4e81be574a7310f80975311b5413c86cb170960",
+   "screenshotSha256": "32a26d5851379bbf1440945f63476b2c82acb0344be955f2a8132c63520ec765",
    "sources": [
     "app",
     "lib"
    ],
-   "implementationDigest": "d18848b759df91b42a7dcac670f2d9b4f9f0d75110ab5cef1c146f52c15926be",
+   "implementationDigest": "68e8e795feaff3f332ae0f108c02df292bc6947d7cf2a2d3aad43c281f4ea23e",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "dataState": "content-absent",
@@ -516,8 +516,8 @@
    "verdict": {
     "met": true,
     "readable": true,
-    "judge": "setup_layout_vision_judge",
-    "screenshotSha256": "a97dc8c2a46dc2199653ac8cb4e81be574a7310f80975311b5413c86cb170960",
+    "judge": "vision-judge",
+    "screenshotSha256": "32a26d5851379bbf1440945f63476b2c82acb0344be955f2a8132c63520ec765",
     "notes": "Cyrillic heading and all three instructions remain legible, with a complete reload control."
    }
   },
@@ -529,12 +529,12 @@
     "NFR-20"
    ],
    "screenshot": "docs/qa/vision/slice-2-layout-setup-chromium-ru-zoom200.png",
-   "screenshotSha256": "7c384627676639006b4d26a22b7ed926511f68da4303d864fbf1151c6e32c265",
+   "screenshotSha256": "53783a27b9a6415e7c2127bb926127329e76100018ab8517168ca3feb635d5b4",
    "sources": [
     "app",
     "lib"
    ],
-   "implementationDigest": "d18848b759df91b42a7dcac670f2d9b4f9f0d75110ab5cef1c146f52c15926be",
+   "implementationDigest": "68e8e795feaff3f332ae0f108c02df292bc6947d7cf2a2d3aad43c281f4ea23e",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "dataState": "content-absent",
@@ -545,8 +545,8 @@
    "verdict": {
     "met": true,
     "readable": true,
-    "judge": "setup_layout_vision_judge",
-    "screenshotSha256": "7c384627676639006b4d26a22b7ed926511f68da4303d864fbf1151c6e32c265",
+    "judge": "vision-judge",
+    "screenshotSha256": "53783a27b9a6415e7c2127bb926127329e76100018ab8517168ca3feb635d5b4",
     "notes": "Cyrillic heading and all three instructions remain legible, with a complete reload control."
    }
   },
@@ -558,12 +558,12 @@
     "NFR-30"
    ],
    "screenshot": "docs/qa/vision/slice-2-layout-setup-webkit-pseudo-1440.png",
-   "screenshotSha256": "f7f9cbea80a6f6721968e02e041900c31272d7f3a02cc313e40f9cd874983f0c",
+   "screenshotSha256": "7192ee7dd8cb77f25012003f1412ac4666cec2a839baacfabb357d92fa54a94c",
    "sources": [
     "app",
     "lib"
    ],
-   "implementationDigest": "d18848b759df91b42a7dcac670f2d9b4f9f0d75110ab5cef1c146f52c15926be",
+   "implementationDigest": "68e8e795feaff3f332ae0f108c02df292bc6947d7cf2a2d3aad43c281f4ea23e",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "dataState": "content-absent",
@@ -574,8 +574,8 @@
    "verdict": {
     "met": true,
     "readable": true,
-    "judge": "setup_layout_vision_judge",
-    "screenshotSha256": "f7f9cbea80a6f6721968e02e041900c31272d7f3a02cc313e40f9cd874983f0c",
+    "judge": "vision-judge",
+    "screenshotSha256": "7192ee7dd8cb77f25012003f1412ac4666cec2a839baacfabb357d92fa54a94c",
     "notes": "Expanded brand and instructions wrap, with the three steps and reload control legible."
    }
   },
@@ -587,12 +587,12 @@
     "NFR-30"
    ],
    "screenshot": "docs/qa/vision/slice-2-layout-setup-webkit-pseudo-320.png",
-   "screenshotSha256": "dba6a712cb0c7e4fe3ab91562b54782e6d3527e8beaf32d593f2a05c75a51565",
+   "screenshotSha256": "ea4e923b55a451be1d6b77a68b32dc4b2f983dd91633a579bb8095838eb3ffa7",
    "sources": [
     "app",
     "lib"
    ],
-   "implementationDigest": "d18848b759df91b42a7dcac670f2d9b4f9f0d75110ab5cef1c146f52c15926be",
+   "implementationDigest": "68e8e795feaff3f332ae0f108c02df292bc6947d7cf2a2d3aad43c281f4ea23e",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "dataState": "content-absent",
@@ -603,8 +603,8 @@
    "verdict": {
     "met": true,
     "readable": true,
-    "judge": "setup_layout_vision_judge",
-    "screenshotSha256": "dba6a712cb0c7e4fe3ab91562b54782e6d3527e8beaf32d593f2a05c75a51565",
+    "judge": "vision-judge",
+    "screenshotSha256": "ea4e923b55a451be1d6b77a68b32dc4b2f983dd91633a579bb8095838eb3ffa7",
     "notes": "Expanded brand and instructions wrap, with the three steps and reload control legible."
    }
   },
@@ -616,12 +616,12 @@
     "NFR-20"
    ],
    "screenshot": "docs/qa/vision/slice-2-layout-setup-webkit-ru-spacing320.png",
-   "screenshotSha256": "802da6a470055a86e2b3922ea88273da25e1f4ae476c674fe2b28d47dca03449",
+   "screenshotSha256": "09422691410d229fe26e222dfa2b21cd9757dd6ca5a4dd59d1e78a405b89459f",
    "sources": [
     "app",
     "lib"
    ],
-   "implementationDigest": "d18848b759df91b42a7dcac670f2d9b4f9f0d75110ab5cef1c146f52c15926be",
+   "implementationDigest": "68e8e795feaff3f332ae0f108c02df292bc6947d7cf2a2d3aad43c281f4ea23e",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "dataState": "content-absent",
@@ -632,8 +632,8 @@
    "verdict": {
     "met": true,
     "readable": true,
-    "judge": "setup_layout_vision_judge",
-    "screenshotSha256": "802da6a470055a86e2b3922ea88273da25e1f4ae476c674fe2b28d47dca03449",
+    "judge": "vision-judge",
+    "screenshotSha256": "09422691410d229fe26e222dfa2b21cd9757dd6ca5a4dd59d1e78a405b89459f",
     "notes": "Cyrillic heading and all three instructions remain legible, with a complete reload control."
    }
   },
@@ -645,12 +645,12 @@
     "NFR-20"
    ],
    "screenshot": "docs/qa/vision/slice-2-layout-setup-webkit-ru-zoom200.png",
-   "screenshotSha256": "759f07d182d94c4138a8c789c4962c9ba29d42e54ef940e9168e175891488ef5",
+   "screenshotSha256": "c98ba3bb54431a261fc1d44eef54021b53bc56baefec6b17180bb183f6a0c7a1",
    "sources": [
     "app",
     "lib"
    ],
-   "implementationDigest": "d18848b759df91b42a7dcac670f2d9b4f9f0d75110ab5cef1c146f52c15926be",
+   "implementationDigest": "68e8e795feaff3f332ae0f108c02df292bc6947d7cf2a2d3aad43c281f4ea23e",
    "dataset": "synthetic-fixture",
    "fixtureDigest": "fbda7d992a5b3fdd8c2ee745d9f1550e497597c218969fa9eed604c7b3edc666",
    "dataState": "content-absent",
@@ -661,8 +661,8 @@
    "verdict": {
     "met": true,
     "readable": true,
-    "judge": "setup_layout_vision_judge",
-    "screenshotSha256": "759f07d182d94c4138a8c789c4962c9ba29d42e54ef940e9168e175891488ef5",
+    "judge": "vision-judge",
+    "screenshotSha256": "c98ba3bb54431a261fc1d44eef54021b53bc56baefec6b17180bb183f6a0c7a1",
     "notes": "Cyrillic heading and all three instructions remain legible, with a complete reload control."
    }
   }

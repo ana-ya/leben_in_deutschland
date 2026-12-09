@@ -9,7 +9,7 @@
       "viewport": "320x640",
       "locale": "de",
       "screenshot": "docs/qa/vision/slice-2-shell-chromium-320.png",
-      "screenshotSha256": "51bc751d97463fdccaec9d153d6e1fa5a97ead76c2c4e9757260def4cefb505f"
+      "screenshotSha256": "3d7b837382a32b943e342805bee53875697252eb80bf762415995bb4b783bba8"
     },
     {
       "id": "slice-2-shell-chromium-375",
@@ -36,7 +36,7 @@
       "viewport": "1440x900",
       "locale": "de",
       "screenshot": "docs/qa/vision/slice-2-shell-chromium-1440.png",
-      "screenshotSha256": "76d357fd400499af60582f708f058cba5343c0178c496a6e7fd1cafee3bcb94d"
+      "screenshotSha256": "0f4f339d40830e517680eda67f059eca9f760a884a7d07a549ac90fb3534cc82"
     },
     {
       "id": "slice-2-shell-webkit-320",
@@ -45,7 +45,7 @@
       "viewport": "320x640",
       "locale": "de",
       "screenshot": "docs/qa/vision/slice-2-shell-webkit-320.png",
-      "screenshotSha256": "e8332a929334c215c720b40567f0da258485d2547649bd06b44ca2255cbc7f77"
+      "screenshotSha256": "e4068d73eae7a7faf1b1427371a40384d48f5920f753b08a4f94619f398e7daf"
     },
     {
       "id": "slice-2-shell-webkit-375",
@@ -72,7 +72,7 @@
       "viewport": "1440x900",
       "locale": "de",
       "screenshot": "docs/qa/vision/slice-2-shell-webkit-1440.png",
-      "screenshotSha256": "555ea3e5d3fee80f2f5bcf0c42d09dc27c7a66d32c06cb8b9334446f6ff08954"
+      "screenshotSha256": "8c088b8d4ee24f701c983ce0a36b4de4a2eee6feda1018763ee747b0b2eb2aeb"
     }
   ]
 }

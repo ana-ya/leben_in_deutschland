@@ -55,3 +55,21 @@ Judge findings for the owner, not fixed:
 - Cyrillic headings fall back to a different font weight in Chromium than in WebKit.
 - The bottom-nav labels sit 6–10 px from the viewport edges.
 - The desktop language-button icon reads as a tray, not a globe.
+
+## Re-judges during the NFR-26/27/31 work (2026-12-09)
+
+All 24 slice 2 frames (8 shell, 16 layout) were judged by fresh `vision-judge` agents after each code change:
+
+1. Code at `355cc67` (frames byte-identical to the bound ones): 16 met, 8 not met. The "L" logo badge squashed into a
+   pill when the brand wrapped (6 NFR-30 frames), and Russian "Настройки" broke as "Настройк / и" under text spacing
+   (2 NFR-20 frames). An earlier judge had passed the same bytes and listed both only as defects.
+   RED `2130d31` (measured: square badge, no single-letter word fragment), GREEN `1339abc` (`shrink-0` badges,
+   `hyphenate-limit-chars` 8_4_2, soft hyphen "Настрой-ки", because Chromium has no Russian hyphenation dictionary).
+2. Code at `1339abc`: 24 met, but 1 frame not readable. Chromium hyphenated the typed command as "content:in-gest".
+   RED check in `e2e/slice2-layout-evidence.ts` (commit after `1339abc`), GREEN `792bf44` (commands rendered as `<code>` with
+   `hyphens: none`).
+3. Code at `792bf44`: **24 of 24 met and readable**. Bound at implementation digest `68e8e795feaff3f332ae0f108c02df292bc6947d7cf2a2d3aad43c281f4ea23e`.
+
+Polish the last judge listed (not requirement failures, not fixed): Chromium renders Cyrillic headings condensed
+(font fallback); the 2-letter tail "Настрой-/ки" sits close to "Прогресс" at 320 px; the full stop touches the command
+`content:ingest.`; the setup description column is narrow at 320 px.
