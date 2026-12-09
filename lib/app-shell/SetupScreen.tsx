@@ -14,6 +14,15 @@ function readStorage(): string | null {
   try { return window.localStorage.getItem(LOCALE_STORAGE_KEY); } catch { return null; }
 }
 
+// A typed command must never gain an automatic hyphen ("content:in-gest"): render it as code
+// with hyphenation off; it may still wrap at its spaces.
+const COMMAND = /(npm run [\w:.-]+)/;
+function withCommands(text: string) {
+  return text.split(COMMAND).map((part, index) =>
+    index % 2 === 1 ? <code key={index} className="hyphens-none">{part}</code> : part,
+  );
+}
+
 export function SetupScreen() {
   // The server cannot see the learner's storage: the server HTML and the FIRST (hydration) client
   // render both use the server snapshot, i.e. the default locale (no hydration mismatch); React then
@@ -38,7 +47,7 @@ export function SetupScreen() {
             </div>
           </div>
           <ol className="mt-7 grid gap-3" aria-label={messages.setup.title}>
-            {messages.setup.steps.map((step, index) => <li key={step} className="flex items-start gap-3 text-body"><span className="grid size-8 shrink-0 place-items-center rounded-full bg-ink-100 font-semibold text-ink-900">{index + 1}</span><span className="pt-1">{step}</span></li>)}
+            {messages.setup.steps.map((step, index) => <li key={step} className="flex items-start gap-3 text-body"><span className="grid size-8 shrink-0 place-items-center rounded-full bg-ink-100 font-semibold text-ink-900">{index + 1}</span><span className="pt-1">{withCommands(step)}</span></li>)}
           </ol>
           <Button size="lg" className="mt-8" onClick={() => window.location.reload()}>{messages.setup.reload}</Button>
         </section>
