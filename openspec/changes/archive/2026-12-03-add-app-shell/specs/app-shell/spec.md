@@ -19,3 +19,49 @@ The application SHALL provide the shared four-destination shell and app-language
 - **GIVEN** the shell is open in German
 - **WHEN** the learner chooses English in the language dialog
 - **THEN** the UI language and `html[lang]` become English, focus returns to the language button, and the URL is unchanged
+
+### Requirement: Slice 2 UI copy follows the Klar voice
+The slice 2 UI catalogues (German, English, Russian) SHALL follow the Klar voice: no emoji and digits for numbers, checked by an automated string test; tone (plain language at about A2 to B1, *du* in German, polite *вы* in Russian, sentence case, verb-first button labels) checked by a rubric eval.
+
+Covers: NFR-26
+
+#### Scenario: No emoji
+- **GIVEN** all three UI catalogues
+- **WHEN** the string test scans every value for the Unicode property Extended_Pictographic
+- **THEN** it finds 0 matches
+
+#### Scenario: Digits, not number words
+- **GIVEN** all three UI catalogues and the test's committed list of spelled-out number words (German, English, Russian, 1 to 12)
+- **WHEN** the string test scans values for a listed number word before a count noun ("zwei Fragen", "two questions", "два вопроса")
+- **THEN** it finds 0 matches
+
+#### Scenario: Rubric review of tone
+- **GIVEN** the copy-tone eval cases for German, English and Russian, graded by a fresh eval judge on the current copy
+- **WHEN** `node scripts/check-eval-ratchet.mjs` runs
+- **THEN** every case passes, the graded output matches the current copy, and the ratchet exits 0
+
+### Requirement: Slice 2 UI catalogues keep official names
+The slice 2 UI catalogues SHALL keep the official terms BAMF, Bundestag, Bundesrat, Grundgesetz, "Leben in Deutschland", "Einbürgerungstest" and the 16 Bundesland names in their German form in every app language. The Bundesland list on the welcome screen (S1) is verified with onboarding (slice 4).
+
+Covers: NFR-27
+
+#### Scenario: Listed terms survive in English and Russian strings
+- **GIVEN** the de, en and ru UI catalogues
+- **WHEN** a unit test checks, for each listed term, every de string containing it
+- **THEN** the en and ru counterparts contain the same term verbatim
+- **AND** the app name is "Leben in Deutschland" in all three catalogues
+
+#### Scenario: No translated forms in English and Russian strings
+- **GIVEN** the en and ru UI catalogues
+- **WHEN** a unit test searches them with the denylist of translated forms from the question-catalogue requirement "Official names are never translated"
+- **THEN** none occurs
+
+### Requirement: Slice 2 styles use logical properties
+The app's own styles and class names SHALL use CSS logical properties as Klar requires; a right-to-left layout SHALL NOT be required.
+
+Covers: NFR-31
+
+#### Scenario: No physical inline-direction properties
+- **GIVEN** the app's own styles, class names and inline styles under `app/` and `lib/` (vendored Klar files and tests excluded)
+- **WHEN** a static check scans them
+- **THEN** it finds none of the declarations `margin-left/right`, `padding-left/right`, `border-left/right`, `left`, `right`, `float: left/right`, `text-align: left/right`, `border-*-left/right-radius`, and none of the Tailwind utilities `ml-`, `mr-`, `pl-`, `pr-`, `left-`, `right-`, `border-l`, `border-r`, `rounded-l`, `rounded-r`, `rounded-tl/tr/bl/br`, `text-left`, `text-right`, `float-left`, `float-right`

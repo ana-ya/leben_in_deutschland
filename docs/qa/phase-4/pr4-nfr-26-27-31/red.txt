@@ -1,0 +1,28 @@
+# RED — NFR-26/27/31 slice 2 evidence (owner: "earn them in slice 2, go ahead", 2026-12-09)
+HEAD 2e349811a790f77219477e819429f2468996e4d8
+Command: npx vitest run lib/app-shell/copy-voice.test.ts lib/app-shell/official-names.test.ts lib/app-shell/logical-properties.test.ts lib/app-shell/copy-tone-eval.test.ts
+
+     × Digits, not number words: 0 number words before a count noun 5ms
+     × Rubric review of tone: cases for de, en and ru exist 4ms
+     × Rubric review of tone: every case is graded, passing, on the current copy 7ms
+     × Rubric review of tone: the ratchet guards copy-tone and exits 0 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |unit| lib/app-shell/copy-tone-eval.test.ts > copy-tone eval (NFR-26 rubric review) > Rubric review of tone: cases for de, en and ru exist
+AssertionError: expected false to be true // Object.is equality
+ FAIL  |unit| lib/app-shell/copy-tone-eval.test.ts > copy-tone eval (NFR-26 rubric review) > Rubric review of tone: every case is graded, passing, on the current copy
+ FAIL  |unit| lib/app-shell/copy-tone-eval.test.ts > copy-tone eval (NFR-26 rubric review) > Rubric review of tone: the ratchet guards copy-tone and exits 0
+AssertionError: expected 'undefined' to be 'number' // Object.is equality
+ FAIL  |unit| lib/app-shell/copy-voice.test.ts > Klar voice in the UI catalogues (NFR-26) > Digits, not number words: 0 number words before a count noun
+AssertionError: expected [ { path: 'setup.body', …(3) } ] to deeply equal []
+ Test Files  2 failed | 2 passed (4)
+      Tests  4 failed | 11 passed (15)
+
+Notes:
+- NFR-26 digits: real violation in en setup.body ("the two source PDFs").
+- NFR-26 rubric: copy-tone eval cases, graded results and baseline dimension do not exist yet.
+- NFR-27 and NFR-31 pass on the current catalogues and styles at their first run. Their RED evidence is
+  that the obligations had no test at all (incremental acceptance NOT-EARNED, CI run 48262442913); each
+  file carries a permanent planted-violation control test that passes only if the check can fail.
+- Spec: the slice 2 delta (archived, unmerged branch) and the baseline app-shell spec gain the three
+  slice 2 requirements that carry NFR-26, NFR-27 (UI catalogues; S1 Bundesland list stays with slice 4)
+  and NFR-31.
