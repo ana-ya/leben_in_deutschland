@@ -29,8 +29,8 @@ was re-executed at the same commit (see that record).
 
 ## Checker seals (`scripts/check-acceptance-scope.mjs`, `Refs: PD-16`)
 
-`MATRIX_SHA256` (`c0ab8672…`), `EXECUTION_TREE_SHA256` (`337e1a1f…`), `PERSISTENT_EVIDENCE_SHA256` (`89e9cad4…`) and
-`EXECUTION_PASSED` (537 -> 568) updated to the reviewed matrix, the executed source tree and the new execution record.
+`MATRIX_SHA256` (`c0ab8672…`), `EXECUTION_TREE_SHA256` (`337e1a1f…`), `PERSISTENT_EVIDENCE_SHA256` (`0ac74880…`) and
+`EXECUTION_PASSED` (537 -> 555 -> 568) updated to the reviewed matrix, the executed source tree and the new execution record.
 No rule of the checker changed. `tests/pd16-acceptance.test.mjs`: the incremental-scope test now expects PASS with 108
 current parts (131 in all) and a new control removes the NFR-31 binding and expects the obligation to block again.
 
