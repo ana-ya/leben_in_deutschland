@@ -4,8 +4,61 @@
   "rubricChange": "verb-first buttons made CRITICAL; language-code buttons keep the code first (WCAG 2.5.3) then a verb phrase",
   "supersedes": "first grading (1 judge per case: de 84, en 86, ru 86) on copy that has since changed (language button name, removed unused string, language options added)",
   "verdicts": [
-    {"id": "eval-copy-tone-de", "scores": [85, 84], "pass": [true, true], "notes": "All CRITICAL criteria met (du throughout, verb-first buttons, 'DE – Sprache ändern: Deutsch', no emoji). Deductions: technical setup body ('Quell-PDFs', 'Import', 'README'), unnamed 'Quellenordner', body overlaps the numbered steps.", "suggestions": ["Point the body at the steps instead of repeating them", "Name the source folder path", "Align the status icon name with 'noch nicht vorbereitet'"]},
-    {"id": "eval-copy-tone-en", "scores": [87, 88], "pass": [true, true], "notes": "All criteria met including both CRITICAL ones ('EN – Change app language: English'). Deductions: 'run the import' slightly technical, status icon cause ('could not be loaded') differs from the heading/body, step 1 does not repeat the download.", "suggestions": ["Status icon name matching the cause", "Self-contained step 1", "Replace 'run the import' with 'follow the steps below'"]},
-    {"id": "eval-copy-tone-ru", "scores": [87, 88], "pass": [true, true], "notes": "All CRITICAL criteria met (polite вы throughout, verb buttons, 'RU – Сменить язык приложения: русский'). Deductions: 'каталог BAMF' ambiguous (directory), 'папку источников' unnamed, error-style status text.", "suggestions": ["'каталог вопросов BAMF'", "Name the source folder", "Status text 'Содержимое ещё не подготовлено.'"]}
+    {
+      "id": "eval-copy-tone-de",
+      "scores": [
+        85,
+        84
+      ],
+      "pass": [
+        true,
+        true
+      ],
+      "notes": "All CRITICAL criteria met (du throughout, verb-first buttons, 'DE – Sprache ändern: Deutsch', no emoji). Deductions: technical setup body ('Quell-PDFs', 'Import', 'README'), unnamed 'Quellenordner', body overlaps the numbered steps.",
+      "suggestions": [
+        "Point the body at the steps instead of repeating them",
+        "Name the source folder path",
+        "Align the status icon name with 'noch nicht vorbereitet'"
+      ]
+    },
+    {
+      "id": "eval-copy-tone-en",
+      "scores": [
+        87,
+        88
+      ],
+      "pass": [
+        true,
+        true
+      ],
+      "notes": "All criteria met including both CRITICAL ones ('EN – Change app language: English'). Deductions: 'run the import' slightly technical, status icon cause ('could not be loaded') differs from the heading/body, step 1 does not repeat the download.",
+      "suggestions": [
+        "Status icon name matching the cause",
+        "Self-contained step 1",
+        "Replace 'run the import' with 'follow the steps below'"
+      ]
+    },
+    {
+      "id": "eval-copy-tone-ru",
+      "scores": [
+        88,
+        88
+      ],
+      "pass": [
+        true,
+        true
+      ],
+      "notes": "All CRITICAL criteria met (polite вы, verb buttons, RU code first, no emoji). Small deductions: B1-edge setup terms, unnamed source folder, failure-style status text, bare heading. Soft hyphen invisible, not counted.",
+      "suggestions": [
+        "'каталог вопросов BAMF'",
+        "Name the source folder",
+        "Status text 'Содержимое ещё не подготовлено.'"
+      ],
+      "previousScores": [
+        87,
+        88
+      ],
+      "regradedReason": "soft hyphen added to the Russian settings label (Настрой­ки) for the NFR-20 layout fix; 2 fresh judges"
+    }
   ]
 }

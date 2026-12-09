@@ -5,7 +5,7 @@ App language: Русский (ru)
 [navigation item] Главная
 [navigation item] Темы
 [navigation item] Прогресс
-[navigation item] Настройки
+[navigation item] Настрой­ки
 [skip link] Перейти к содержимому
 [language button, accessible name] RU – Сменить язык приложения: русский
 [placeholder body text] Этот раздел появится в следующей версии.

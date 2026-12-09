@@ -26,7 +26,7 @@ export function SetupScreen() {
     <main id="main" className="min-h-screen bg-surface-page px-5 py-10 sm:px-8">
       <div className="mx-auto flex min-h-[calc(100vh-5rem)] max-w-2xl flex-col justify-center">
         <div className="mb-8 flex items-center gap-3 text-ink-900">
-          <span className="grid size-12 place-items-center rounded-lg bg-ink-900 text-white" aria-hidden="true">L</span>
+          <span className="grid size-12 shrink-0 place-items-center rounded-lg bg-ink-900 text-white" aria-hidden="true">L</span>
           <span className="font-display text-heading-2">{messages.productName}</span>
         </div>
         <section className="rounded-xl border border-ink-300 bg-surface-card p-6 shadow-card sm:p-8" aria-labelledby="setup-title">

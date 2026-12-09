@@ -17,6 +17,7 @@ describe("app-shell locale state", () => {
   });
 
   it("exposes the typed catalogue through the locale helper", () => {
-    expect(messageFor("ru").navigation.settings).toBe("Настройки");
+    // Deliberate: a soft hyphen marks the Russian syllable break (Chromium has no Russian hyphenation dictionary).
+    expect(messageFor("ru").navigation.settings).toBe("Настрой\u00ADки");
   });
 });

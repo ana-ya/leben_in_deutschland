@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-09T09:30:33.928Z",
+  "generatedAt": "2026-12-09T09:40:06.877Z",
   "threshold": 70,
   "dimensions": {
     "error-clarity": 100,
-    "copy-tone": 86.5
+    "copy-tone": 86.67
   },
   "cases": [
     {
@@ -90,16 +90,16 @@
         "NFR-26"
       ],
       "capability": "app-shell",
-      "score": 87.5,
+      "score": 88,
       "judgeScores": [
-        87,
+        88,
         88
       ],
       "pass": true,
       "judges": 2,
       "disagreement": false,
-      "notes": "All CRITICAL criteria met (polite вы throughout, verb buttons, 'RU – Сменить язык приложения: русский'). Deductions: 'каталог BAMF' ambiguous (directory), 'папку источников' unnamed, error-style status text.",
-      "outputSha256": "641a11e4bf492ab0f46c2c79bb8a7af59848366976b3c959a1d1257d5d12a26f",
+      "notes": "All CRITICAL criteria met (polite вы, verb buttons, RU code first, no emoji). Small deductions: B1-edge setup terms, unnamed source folder, failure-style status text, bare heading. Soft hyphen invisible, not counted.",
+      "outputSha256": "3aa5d399b97395f8850eec70c98cc8b446ad25fdd6938a7d74a82990b47ae35c",
       "evidence": "docs/qa/phase-4/pr4-nfr-26-27-31/eval/judges.json"
     }
   ]

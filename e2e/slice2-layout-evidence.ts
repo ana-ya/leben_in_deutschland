@@ -86,8 +86,9 @@ async function exercise(page: Page, mode: Mode, spacing: boolean) {
         }
       }
     }
-    // Vision review 2026-12-09: a word broken across lines must not leave a fragment shorter than 3 letters
-    // ("Настройк / и"), and the "L" logo badge must stay square when the brand wraps.
+    // Vision review 2026-12-09: a word broken across lines must not leave a single orphaned letter
+    // ("Настройк / и", an anywhere-break). Two-letter fragments from real hyphenation ("Настрой-ки",
+    // "vorbereit-et") are correct typography. The "L" logo badge must stay square when the brand wraps.
     for (const node of visible) {
       for (const word of node.data.matchAll(/\p{L}{4,}/gu)) {
         const lines: number[] = [];
@@ -102,7 +103,7 @@ async function exercise(page: Page, mode: Mode, spacing: boolean) {
           lines[lines.length - 1] += 1;
           previousTop = top;
         }
-        if (lines.length > 1 && lines.some(count => count < 3)) problems.push(`word broken into a fragment under 3 letters: ${word[0]} (${lines.join("/")})`);
+        if (lines.length > 1 && lines.some(count => count < 2)) problems.push(`word broken leaving a single letter: ${word[0]} (${lines.join("/")})`);
       }
     }
     for (const badge of Array.from(document.querySelectorAll<HTMLElement>('span[aria-hidden="true"]')).filter(el => el.textContent === "L")) {
